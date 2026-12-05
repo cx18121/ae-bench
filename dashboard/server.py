@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import urllib.request
 import time
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -175,8 +176,39 @@ def ensure_downloaded(run_id: str, status: str | None, force: bool = False) -> P
 # ---------------------------------------------------------------- task definitions
 
 
-def metric_cost(m: dict):
-    """Claude Code stores a number; Codex stores {total, ...} or null."""
+_openrouter_prices: dict[str, dict] | None = None
+
+
+def openrouter_prices() -> dict[str, dict]:
+    global _openrouter_prices
+    if _openrouter_prices is None:
+        with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=20) as resp:
+            _openrouter_prices = {m["id"]: m.get("pricing") or {} for m in json.load(resp)["data"]}
+    return _openrouter_prices
+
+
+def openrouter_cost(model: str, m: dict) -> float | None:
+    price = openrouter_prices().get(model.removeprefix("openrouter/"))
+    if not price:
+        return None
+    rate = lambda key: float(price.get(key) or 0)
+    num = lambda key: m.get(key) if isinstance(m.get(key), (int, float)) else 0
+    if "cached_input_tokens" in m:
+        cached = num("cached_input_tokens")
+        uncached, written = num("input_tokens") - cached, 0
+    else:
+        cached, written, uncached = num("cache_read_input_tokens"), num("cache_creation_input_tokens"), num("input_tokens")
+    if not (uncached or cached or written or num("output_tokens")):
+        return None
+    return (uncached * rate("prompt") + cached * (rate("input_cache_read") or rate("prompt"))
+            + written * (rate("input_cache_write") or rate("prompt")) + num("output_tokens") * rate("completion"))
+
+
+def metric_cost(m: dict, model: str | None = None):
+    """OpenRouter-routed models are priced from OpenRouter's own rates (the agent CLIs only know
+    their vendor's list prices). Otherwise Claude Code stores a number; Codex stores {total, ...} or null."""
+    if model and model.startswith("openrouter/"):
+        return openrouter_cost(model, m or {})
     c = (m or {}).get("cost")
     if isinstance(c, (int, float)):
         return float(c)
@@ -427,7 +459,7 @@ def artifact_group(rel: str) -> str:
     return "Agent logs"
 
 
-def parse_stage(task_id: str, stage: str, d: Path, idx: dict) -> dict:
+def parse_stage(task_id: str, stage: str, d: Path, idx: dict, model: str | None = None) -> dict:
     ver = d / "verifier_output" / "verifier"
     logs = d / "agent_output" / "logs"
     report = read_json(ver / "grading_report.json", {}) or {}
@@ -465,7 +497,7 @@ def parse_stage(task_id: str, stage: str, d: Path, idx: dict) -> dict:
         "final_message": read_text(logs / "final_message.txt", 60_000),
         "agent_ok": (summary.get("metadata") or {}).get("success"),
         "metrics": {
-            "cost": metric_cost(metrics),
+            "cost": metric_cost(metrics, model),
             "duration": metrics.get("wall_clock_duration"),
             "input_tokens": metric_tokens(metrics)[0],
             "output_tokens": metric_tokens(metrics)[1],
@@ -511,7 +543,7 @@ def run_detail(run_id: str, force: bool = False) -> dict:
     status_by_task = {t.get("task_id"): t for t in tasks_status}
     task_dirs = sorted(p for p in dest.iterdir() if p.is_dir() and not p.name.startswith("."))
     for tdir in task_dirs:
-        stages = [parse_stage(tdir.name, name, d, idx) for name, d in stage_dirs(tdir)]
+        stages = [parse_stage(tdir.name, name, d, idx, meta.get("model")) for name, d in stage_dirs(tdir)]
         st = status_by_task.get(tdir.name, {})
         tasks.append({
             "id": tdir.name,
@@ -920,7 +952,7 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
                     "skipped": bool(report.get("skipped_reason")),
                     "killed": bool(killed_by) and not report.get("skipped_reason"),
                     "killed_by": killed_by,
-                    "cost": metric_cost(met),
+                    "cost": metric_cost(met, meta.get("model")),
                     "duration": met.get("wall_clock_duration") if isinstance(met.get("wall_clock_duration"), (int, float)) else None,
                     "tokens": (lambda t: (t[0] or 0) + (t[1] or 0) if t[0] is not None or t[1] is not None else None)(metric_tokens(met)),
                     "fails": fails,

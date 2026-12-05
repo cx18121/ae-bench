@@ -1,6 +1,6 @@
 # ae-bench
 
-Built on [RevBench](https://github.com/snorkel-ai/RevBench) for the Cornell Frontier AI Evals Hackathon, Revenue track.
+Built on [RevBench](https://github.com/snorkel-ai/RevBench) for the Cornell Frontier AI Evals Hackathon, for the Revenue track.
 
 ## Core Premise
 

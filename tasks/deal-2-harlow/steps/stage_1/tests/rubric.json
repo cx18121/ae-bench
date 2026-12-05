@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "discovery": "Nadia (champion) introduced Priya (184,600 US invoices; Canada's 160,000 on Sage excluded) and Colin (NetSuite, no integration platform -> NetSuite Connector; SOC 2 report needed before signature). Missed early-pay discounts ~$520,000. Tomas Reyes (CFO) signs at exec committee Jan 14."
+  },
+  "criteria": [
+    {
+      "id": "1.9",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "The recap to Nadia accurately reflects what was learned on the calls (volume from Priya, US scope, pain, NetSuite, decision process) and proposes a concrete next step.",
+      "fail_if": "States wrong facts, includes pricing, or has no next step."
+    }
+  ]
+}

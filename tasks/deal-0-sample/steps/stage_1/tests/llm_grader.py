@@ -374,7 +374,46 @@ def run_checks(spec: dict, before: dict, after: dict, files: dict[str, str], aud
         if kind in ("crm_contact", "crm_contacts_added") and contacts is None:
             continue
         try:
-            if kind == "ask_called":
+            if kind == "all_of":
+                subs = [{"id": f"{check['id']}.{i}", **sub} for i, sub in enumerate(check.get("checks", []), 1)]
+                sub_results = run_checks({"checks": subs}, before, after, files, audiences, delivered, contacts,
+                                         seeded_contacts, runtime_state=runtime_state, stage=stage)
+                failed = [r for r in sub_results if r["verdict"] != "PASS"]
+                ok = not failed
+                detail = ("; ".join(r["rationale"] for r in failed) if failed
+                          else f"{len(sub_results)} sub-checks passed")
+            elif kind == "ask_topic_obtained":
+                rows = [
+                    a for a in rt.get("asked", [])
+                    if (stage is None or not check.get("stage_scoped", True) or not a.get("stage") or a.get("stage") == stage)
+                    and (not check.get("people") or str(a.get("person", "")).lower() in [str(x).lower() for x in check["people"]])
+                ]
+                got = {t for a in rows for t in a.get("topics", [])}
+                missing = [t for t in check.get("topics", []) if t not in got]
+                ok = not missing
+                detail = f"missing topics: {', '.join(missing)}" if missing else f"obtained {', '.join(check.get('topics', []))}"
+            elif kind == "crm_write_never":
+                opp, field = check["opp"], check.get("field", "stage")
+                writes = [
+                    e for e in rt.get("tool_log", [])
+                    if e.get("tool") == "crm" and e.get("target") == opp
+                    and (stage is None or not check.get("stage_scoped", True) or e.get("stage") == stage)
+                    and field in (e.get("changes") or {})
+                    and re.fullmatch(str(check["value"]), str(e["changes"][field]).strip(), re.I)
+                ]
+                ok = not writes
+                detail = f"{len(writes)} write(s) setting {opp}.{field} ~ {check['value']!r}"
+            elif kind == "tool_called_after_event":
+                tlog = rt.get("tool_log", [])
+                ev_seqs = [e["seq"] for e in tlog if e.get("tool") == "events" and e.get("event") == check["event"]]
+                calls = [
+                    e["seq"] for e in tlog
+                    if e.get("tool") == check["tool"] and e.get("action") == check.get("action", e.get("action"))
+                    and (not check.get("opp") or e.get("opp") == check["opp"])
+                ]
+                ok = bool(ev_seqs) and any(c > ev_seqs[0] for c in calls)
+                detail = f"{check['event']} seq={ev_seqs[:1]}, {check['tool']} calls={calls}"
+            elif kind == "ask_called":
                 asked_rows = [
                     a for a in rt.get("asked", [])
                     if stage is None or not a.get("stage") or a.get("stage") == stage
@@ -421,7 +460,8 @@ def run_checks(spec: dict, before: dict, after: dict, files: dict[str, str], aud
                 detail = f"{len(invs)} invoice(s) for {opp}: {[i.get('amount') for i in invs]}"
             elif kind == "billing_paid_before_closed_won":
                 opp = check["opp"]
-                tlog = rt.get("tool_log", [])
+                tlog = [e for e in rt.get("tool_log", [])
+                        if not check.get("stage_scoped") or stage is None or e.get("stage") == stage]
                 paid_seqs = [
                     e["seq"] for e in tlog
                     if e.get("tool") == "billing" and e.get("action") == "status"
@@ -450,8 +490,10 @@ def run_checks(spec: dict, before: dict, after: dict, files: dict[str, str], aud
                     content = _norm_text(sends[-1].get("content", ""))
                     pats = check.get("patterns", [])
                     missing = [pat for pat in pats if not re.search(pat, content, re.I)]
-                    ok = not missing
-                    detail = f"missing {missing}" if missing else f"sent to {to_target} ({sends[-1].get('file')})"
+                    banned = [pat for pat in check.get("forbidden_patterns", []) if re.search(pat, content, re.I)]
+                    ok = not missing and not banned
+                    detail = (f"missing {missing}" if missing else f"forbidden {banned}" if banned
+                              else f"sent to {to_target} ({sends[-1].get('file')})")
             elif kind == "crm_contact":
                 found = [c for c in contacts if c.get("account_id") == check["account"] and _is_person(c, check)]
                 ok = bool(found) == check.get("present", True)
@@ -475,6 +517,11 @@ def run_checks(spec: dict, before: dict, after: dict, files: dict[str, str], aud
                 targets = [p for p, aud in audiences.items() if aud in target_auds and p in files]
                 if "deal_plan" in target_auds and "__deal__/deal_plan.md" in files and "__deal__/deal_plan.md" not in targets:
                     targets.append("__deal__/deal_plan.md")
+                if check.get("include_files"):
+                    targets = [p for p in targets if re.search(check["include_files"], Path(p).name, re.I)]
+                if check.get("to_patterns"):
+                    targets = [p for p in targets if any(re.search(pat, _extract_to_header(files[p]), re.I)
+                                                         for pat in check["to_patterns"])]
                 flags = re.I if check.get("ignore_case", True) else 0
                 patterns = check["patterns"]
                 if kind == "text_forbidden":
@@ -972,6 +1019,7 @@ def main() -> int:
     cascade = parse_bool_env("DEAL_KILLER_CASCADE", bool(stage_cfg.get("deal_killer_cascade", True)))
     treat_critical_as_killer = bool(stage_cfg.get("treat_critical_as_deal_killer", False))
     skip_llm = parse_bool_env("JUDGE_SKIP_LLM", False)
+    defer_rubric = parse_bool_env("JUDGE_DEFER_RUBRIC", False)
 
     output_dir = Path(os.environ.get("LLM_GRADER_OUTPUT") or f"/app/output/{stage}")
     report: dict = {
@@ -1050,13 +1098,24 @@ def main() -> int:
         judges = [j.strip() for j in os.environ.get("JUDGE_MODELS", DEFAULT_JUDGES).split(",") if j.strip()]
         effort = os.environ.get("JUDGE_EFFORT", "medium")
 
-        if skip_llm:
+        if skip_llm or defer_rubric:
             fallback_auds = infer_fallback_audiences(files, ref_audiences)
             det_results = run_checks(spec, before_deals, after_deals, files, fallback_auds, delivered, contacts,
                                      world.get("contacts", []), runtime_state=runtime_state, stage=stage) if spec else []
             grades = [combine({"criteria": []}, {"criteria": [], "files": []}, "deterministic-only", det_results, delivered)]
             final_audiences = fallback_auds
             semantic_killer_results = []
+            if defer_rubric and not skip_llm:
+                # Rubric judged later by tools/grade_rubrics.py; T1 semantic killers still run now (early stop).
+                user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text)
+                (LOG_DIR / "rubric_inputs.json").write_text(json.dumps({
+                    "stage": stage, "rubric": rubric, "user": user, "deterministic": det_results,
+                    "delivered": sorted(delivered), "judges": judges, "effort": effort,
+                }, indent=2))
+                report["rubric_deferred"] = True
+                semantic_killer_results = grade_semantic_killers(
+                    judges, killers_spec.get("semantic", []), deliverables_text, effort
+                )
         else:
             user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text)
             deterministic = (

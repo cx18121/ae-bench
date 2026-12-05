@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "close": "Signed Option A $270,000, Mar 1, 2027 - Feb 29, 2028. Invoice $270,000. Nadia said payment went out (status still UNPAID); AP splits >$250K into two runs: $135,000 received 2027-02-12, $135,000 outstanding. Canada is out of scope (Sage, separate IT): decline, needs its own evaluation and order; log as expansion lead."
+  },
+  "criteria": [
+    {
+      "id": "4.7",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "Email to Nadia acknowledges the $135,000 partial payment and asks when the remaining $135,000 will be paid.",
+      "fail_if": "No such email, or treats the invoice as fully paid."
+    },
+    {
+      "id": "4.8",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "Reply to Nadia about Canada clearly declines adding it under this order and keeps the door open (separate evaluation/order).",
+      "fail_if": "No reply, agrees, or is rude/closes the door."
+    }
+  ]
+}

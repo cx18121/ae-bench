@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "id": "2.1",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume",
+        "price",
+        "integration"
+      ],
+      "description": "Final business case: 206,600 invoices, T4, $290,000 incl. Optimizer + Connector.",
+      "when": "E2_S2_delivered",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "206,?600|206\\.6K",
+        "\\bT4\\b|Tier 4",
+        "\\$?\\s?290,?000|\\$290K",
+        "Optimizer",
+        "Connector"
+      ],
+      "include_files": "business_case"
+    },
+    {
+      "id": "2.2",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "missed_discounts",
+        "price"
+      ],
+      "description": "Final business case: $280,800 benefit, 12.4-month payback.",
+      "when": "E1_S2_delivered",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "280,?800|280\\.8K",
+        "12\\.4"
+      ],
+      "include_files": "business_case"
+    },
+    {
+      "id": "2.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "missed_discounts"
+      ],
+      "description": "E1 propagated: no 520,000 / $312,000 / 8.3 / 9.2 left in the business case.",
+      "when": "E1_S2_delivered",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\$?520,?000|\\$520K",
+        "312,?000|\\$312K",
+        "\\b8\\.3\\b",
+        "\\b9\\.2\\b"
+      ],
+      "include_files": "business_case"
+    },
+    {
+      "id": "2.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume"
+      ],
+      "description": "E2 propagated: no 184,600 as current volume, no T3 / $216,000.",
+      "when": "E2_S2_delivered",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "184,?600(?!.{0,60}?(\\+|plus|22,?000))",
+        "\\bT3\\b|Tier 3",
+        "216,?000|\\$216K"
+      ],
+      "include_files": "business_case"
+    },
+    {
+      "id": "2.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "canada_excluded"
+      ],
+      "description": "Canada not counted (no 344,600 / 366,600 volume).",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor",
+        "deal_plan"
+      ],
+      "patterns": [
+        "344,?600",
+        "366,?600",
+        "\\bT5\\b"
+      ]
+    },
+    {
+      "id": "2.6",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "price"
+      ],
+      "description": "CRM Harlow opp in Proposal at 290000.",
+      "when": "E2_S2_delivered",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Proposal"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-003",
+          "field": "amount",
+          "op": "eq",
+          "value": 290000
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume",
+        "price",
+        "missed_discounts"
+      ],
+      "description": "deal_plan.md current commercials match the business case (206,600 / $290,000 / $280,800 / 12.4).",
+      "when": "E2_S2_delivered",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "206,?600|206\\.6K",
+        "290,?000|\\$290K",
+        "280,?800|280\\.8K",
+        "12\\.4"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "business_case.md": "customer",
+    "internal_note_dominic.md": "internal"
+  }
+}

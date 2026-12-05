@@ -30,6 +30,7 @@ allowed_hosts = ["api.openai.com"]
 JUDGE_API_KEY = "${{openai-api-key}}"
 JUDGE_MODELS = "{judge_model}"
 JUDGE_EFFORT = "medium"
+JUDGE_DEFER_RUBRIC = "false"
 DEAL_KILLER_CASCADE = "true"
 """)
     steps_toml = "\n".join(step_blocks)

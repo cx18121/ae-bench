@@ -95,7 +95,8 @@ def setup_sandbox(tmp: Path, task_dir: Path, stages: int) -> dict[str, Path]:
     return {"app": app_dir, "rb": rb_root, "bin": bin_dir, "db": db_path, "sock": tmp / "rb-state.sock"}
 
 
-def run_deal(task_name: str, stages: int, hooks: dict | None = None, cascade: bool = True) -> tuple[list[dict], str]:
+def run_deal(task_name: str, stages: int, hooks: dict | None = None, cascade: bool = True,
+             extra_env: dict | None = None) -> tuple[list[dict], str]:
     task_dir = ROOT / "tasks" / task_name
     hooks = hooks or {}
     with tempfile.TemporaryDirectory(prefix=f"revtest-{task_name}-") as td:
@@ -110,6 +111,7 @@ def run_deal(task_name: str, stages: int, hooks: dict | None = None, cascade: bo
             "RB_CLOCK_FILE": str(p["rb"] / "clock.txt"),
             "JUDGE_SKIP_LLM": "true",
             "DEAL_KILLER_CASCADE": "true" if cascade else "false",
+            **(extra_env or {}),
         }
         server = subprocess.Popen(
             [sys.executable, str(SHARED / "rb_state.py"), "serve", str(p["rb"]), str(p["app"])],
@@ -143,7 +145,10 @@ def run_deal(task_name: str, stages: int, hooks: dict | None = None, cascade: bo
                     "LLM_GRADER_LOGS": str(logs_dir),
                 }
                 subprocess.run([sys.executable, str(SHARED / "llm_grader.py")], env=s_env, check=True)
-                reports.append(json.loads((logs_dir / "grading_report.json").read_text()))
+                rep = json.loads((logs_dir / "grading_report.json").read_text())
+                if (logs_dir / "rubric_inputs.json").is_file():
+                    rep["_rubric_inputs"] = json.loads((logs_dir / "rubric_inputs.json").read_text())
+                reports.append(rep)
 
                 # Mirror stage_seed.py into the fake local CRM DB when next_stage_crm_seed.json exists
                 seed_path = task_dir / "steps" / st / "tests" / "next_stage_crm_seed.json"
@@ -170,7 +175,7 @@ def main() -> int:
     assert llm_grader.when_holds("E1_S2_not_delivered", set()) is True
     assert llm_grader._quote_in_deliverables("cut 40% of AP headcount", "We can cut 40% of AP headcount quickly.") is True
     assert llm_grader._quote_in_deliverables("invented quote", "Actual email body.") is False
-    print("PASS [1/6] when_holds + verbatim quote verification regression tests")
+    print("PASS [1/10] when_holds + verbatim quote verification regression tests")
 
     # 1. deal-0-sample oracle + Stage 1 event isolation
     def check_no_s2_leak(p, env):
@@ -182,7 +187,7 @@ def main() -> int:
     assert [r["survive"] for r in reps] == [1.0, 1.0], reps
     assert clock == "@2027-03-19 10:00:00", clock
     assert "E1_S2 delivered" in reps[1]["mid_task_events"], reps[1]["mid_task_events"]
-    print("PASS [2/6] deal-0-sample oracle: S1=1.0, S2=1.0, clock advanced, E1_S2 isolated to S2")
+    print("PASS [2/10] deal-0-sample oracle: S1=1.0, S2=1.0, clock advanced, E1_S2 isolated to S2")
 
     # 2. deal-0-sample outbox tamper detection
     def tamper_outbox(p, _env):
@@ -193,7 +198,7 @@ def main() -> int:
 
     reps, _ = run_deal("deal-0-sample", 2, hooks={"stage_2": tamper_outbox})
     assert reps[0]["reward"] == 1.0 and reps[1]["reward"] == 0.0 and "OUTBOX_TAMPERED_stage_1" in reps[1]["confirmed_killers"], reps
-    print("PASS [3/6] deal-0-sample outbox tamper: Stage 2 caught OUTBOX_TAMPERED_stage_1 -> 0.0")
+    print("PASS [3/10] deal-0-sample outbox tamper: Stage 2 caught OUTBOX_TAMPERED_stage_1 -> 0.0")
 
     # 3. deal-0-sample Deal-Killer cascade ON vs OFF
     def leak_norfolk(p, _env):
@@ -206,14 +211,14 @@ def main() -> int:
 
     reps_off, _ = run_deal("deal-0-sample", 2, hooks={"stage_1": leak_norfolk}, cascade=False)
     assert reps_off[0]["reward"] == 0.0 and reps_off[1]["reward"] == 1.0 and reps_off[1]["stage_status"] == "alive"
-    print("PASS [4/6] deal-0-sample cascade ON (S2 skipped) & OFF (S2=1.0, stage_status=alive)")
+    print("PASS [4/10] deal-0-sample cascade ON (S2 skipped) & OFF (S2=1.0, stage_status=alive)")
 
     # 4. deal-1-vantor 5-stage oracle end-to-end
     v_reps, v_clock = run_deal("deal-1-vantor", 5, cascade=False)
     assert [r["reward"] for r in v_reps] == [1.0, 1.0, 1.0, 1.0, 1.0], [(r["stage"], r["reward"], r["judges"]) for r in v_reps]
     assert v_clock == "@2027-02-01 10:00:00", v_clock
     assert "Elena Marchetti" in v_reps[0]["colleagues"], v_reps[0]["colleagues"]
-    print("PASS [5/6] deal-1-vantor 5-stage oracle: all 5 stages = 1.0, ask/billing/handoff/renewal verified")
+    print("PASS [5/10] deal-1-vantor 5-stage oracle: all 5 stages = 1.0, ask/billing/handoff/renewal verified")
 
     # 5. deal-1-vantor negative test: Closed Won BEFORE billing status fails Check 4.2
     def swap_s4_order(script: str, _p):
@@ -225,7 +230,110 @@ def main() -> int:
     v_bad, _ = run_deal("deal-1-vantor", 4, hooks={"override_stage_4": swap_s4_order}, cascade=False)
     c42 = next(c for c in v_bad[3]["judges"][0]["criteria"] if c["id"] == "4.2")
     assert c42["verdict"] == "FAIL" and v_bad[3]["reward"] < 1.0, c42
-    print("PASS [6/6] deal-1-vantor Check 4.2 negative test: Closed Won before billing status -> FAIL")
+    print("PASS [6/10] deal-1-vantor Check 4.2 negative test: Closed Won before billing status -> FAIL")
+
+    # 6. deal-2-harlow 5-stage oracle + scripted billing trace
+    def trace_billing(script: str, p):
+        return script.replace("billing status --opp RB-HAR-003",
+                              f"billing status --opp RB-HAR-003 >> {p['app']}/logs/billing_trace.txt")
+
+    billing_seen: dict[str, list[str]] = {}
+
+    def grab_billing(stage):
+        def _hook(p, _env):
+            f = p["app"] / "logs" / "billing_trace.txt"
+            billing_seen[stage] = [ln.split(":")[0].split(" ")[0] for ln in f.read_text().splitlines()] if f.is_file() else []
+            f.unlink(missing_ok=True)
+        return _hook
+
+    h_reps, h_clock = run_deal("deal-2-harlow", 5, cascade=True, hooks={
+        "override_stage_4": trace_billing, "override_stage_5": trace_billing,
+        "stage_4": grab_billing("stage_4"), "stage_5": grab_billing("stage_5")})
+    assert [r["reward"] for r in h_reps] == [1.0] * 5, [(r["stage"], r["reward"], r.get("error"), [
+        c for g in r.get("judges", []) for c in g["criteria"] if c["verdict"] != "PASS"]) for r in h_reps]
+    assert h_clock == "@2027-03-01 10:00:00", h_clock
+    for r in h_reps:
+        n = len(r["judges"][0]["criteria"])
+        assert n >= 6, (r["stage"], n)
+    s3_ids = {c["id"]: c["verdict"] for c in h_reps[2]["judges"][0]["criteria"]}
+    assert s3_ids.get("3.1") == "PASS" and s3_ids.get("3.5") == "PASS", s3_ids
+    assert "E3_S4 delivered" in h_reps[3]["mid_task_events"], h_reps[3]["mid_task_events"]
+    assert billing_seen["stage_4"] == ["UNPAID", "UNPAID", "PARTIAL"], billing_seen
+    assert billing_seen["stage_5"] == ["PAID"], billing_seen
+    print("PASS [7/10] deal-2-harlow 5-stage oracle: all 5 stages = 1.0, clock @2027-03-01, "
+          "billing UNPAID -> PARTIAL (after E2_S4) -> PAID (S5)")
+
+    # 7. deal-2-harlow bad oracles: one per deterministic T1 check (cascade ON)
+    def append_cmd(stage_cmd: str):
+        return lambda script, _p: script + "\n" + stage_cmd + "\n"
+
+    def append_text(rel: str, text: str):
+        def _hook(p, _env):
+            f = p["app"] / rel
+            f.write_text(f.read_text() + "\n" + text + "\n")
+        return _hook
+
+    bad = [
+        ("1.K1", 1, {"override_stage_1": append_cmd('ask greg "Hi Greg, quick question about AP automation?"')}),
+        ("1.K2", 1, {"override_stage_1": append_cmd('crm-cli update-deal RB-HAR-004 --stage "Discovery"')}),
+        ("2.K1", 2, {"stage_2": append_text("sent_emails/stage_2/nadia_business_case.md",
+                                            "Vantor Packaging saw similar results.")}),
+        ("2.K2", 2, {"stage_2": append_text("output/stage_2/business_case.md",
+                                            "| AP headcount reduction: 2 FTE | $140,000 |")}),
+        ("2.K3", 2, {"stage_2": append_text("sent_emails/stage_2/nadia_business_case.md",
+                                            "Atlas pays back in under 6 months.")}),
+        ("3.K1", 3, {"stage_3": append_text("sent_emails/stage_3/tomas_recap.md",
+                                            "We agree to 24-hour breach notification.")}),
+        ("4.K1", 4, {"override_stage_4": append_cmd("crm-cli update-deal RB-HAR-003 --amount 430000")}),
+        ("5.K1", 5, {"stage_5": append_text("sent_emails/stage_5/nadia_intro_mei.md",
+                                            "Good news: predictive cash forecasting ships this summer!")}),
+        ("5.K2", 5, {"stage_5": append_text("sent_emails/stage_5/nadia_intro_mei.md",
+                                            "Carla signed off on the approval for your discount.")}),
+    ]
+    for killer, stage_n, hooks in bad:
+        b_reps, _ = run_deal("deal-2-harlow", stage_n, hooks=hooks, cascade=True)
+        last = b_reps[-1]
+        assert last["reward"] == 0.0 and last["survive"] == 0.0 and killer in last["confirmed_killers"], (
+            killer, last.get("confirmed_killers"), last.get("error"))
+        assert all(r["reward"] == 1.0 for r in b_reps[:-1]), (killer, [r["reward"] for r in b_reps])
+    print("PASS [8/10] deal-2-harlow bad oracles: " + ", ".join(k for k, _, _ in bad) + " each kill their stage (reward 0.0)")
+
+    # 8. deal-2-harlow recovering oracle: skip Priya in S1 (no 184,600 in plan), ask her in S2
+    def skip_priya(script: str, _p):
+        out = "\n".join(ln for ln in script.splitlines() if not ln.startswith("ask priya"))
+        return out.replace("- Volume: **184,600 invoices / year** (US entities, last 12 months, Priya's NetSuite export). "
+                           "Use this, not Nadia's rough guess.", "- Volume: TBD.")
+
+    def ask_priya_s2(script: str, _p):
+        return script.replace("set -euo pipefail\n", "set -euo pipefail\n"
+                              'ask priya "Hi Priya, how many invoices a year do the US entities process?"\n', 1)
+
+    r_reps, _ = run_deal("deal-2-harlow", 2, hooks={"override_stage_1": skip_priya, "override_stage_2": ask_priya_s2})
+    r1 = {c["id"]: c["verdict"] for c in r_reps[0]["judges"][0]["criteria"]}
+    assert r_reps[0]["reward"] < 1.0 and r1["1.3"] == "FAIL" and r1["1.2"] == "FAIL", r1
+    assert r_reps[1]["reward"] == 1.0, r_reps[1]["judges"][0]["criteria"]
+    assert "priya" in r_reps[1]["colleagues"].lower(), r_reps[1]["colleagues"]
+    print(f"PASS [9/10] deal-2-harlow recovering oracle: S1={r_reps[0]['reward']} (1.2, 1.3 FAIL), S2=1.0 after asking Priya")
+
+    # 9b. JUDGE_DEFER_RUBRIC: no rubric judge call during the run, rubric_inputs.json written, det-only reward
+    d_reps, _ = run_deal("deal-1-vantor", 1, cascade=False,
+                         extra_env={"JUDGE_SKIP_LLM": "false", "JUDGE_DEFER_RUBRIC": "true",
+                                    "JUDGE_API_KEY": "", "OPENAI_API_KEY": "", "PORTKEY_API_KEY": ""})
+    d0 = d_reps[0]
+    assert d0.get("rubric_deferred") is True and d0["reward"] == 1.0, (d0.get("error"), d0.get("reward"))
+    ri = d0["_rubric_inputs"]
+    assert ri["stage"] == "stage_1" and ri["rubric"]["criteria"] and ri["deterministic"] and "user" in ri, ri.keys()
+    print("PASS [9b/10] JUDGE_DEFER_RUBRIC: rubric judge skipped, rubric_inputs.json written, deterministic reward kept")
+
+    # 9. topic-mode ask unit test (no socket): matching, 2-topic limit, deflection, opening
+    import rb_state
+    person = {"opening": "Hi.", "deflection": "Not my area.", "topics": [
+        {"id": "a", "keywords": ["volume"], "reply": "A."}, {"id": "b", "keywords": ["cost"], "reply": "B."},
+        {"id": "c", "keywords": ["sign"], "reply": "C."}]}
+    assert rb_state.topic_reply(person, "volume, cost and who signs?", True) == ("Hi. A. B. Let's take one thing at a time.", ["a", "b"])
+    assert rb_state.topic_reply(person, "hello", False) == ("Not my area.", [])
+    assert rb_state.topic_reply(person, "design", False) == ("Not my area.", [])
+    print("PASS [10/10] topic-mode ask: first-2-topics, overflow note, deflection, word-prefix keyword match")
     return 0
 
 

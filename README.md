@@ -58,6 +58,11 @@ valk run start \
   -s ANTHROPIC_API_KEY anthropic-api-key \
   --follow
 
+# Full sweeps: runs are independent, so wall-clock ≈ one run × number of waves.
+# Raise --concurrency as far as the Modal container limit and provider rate limits allow
+# (e.g. 50). Dev runs: set JUDGE_EFFORT=low and JUDGE_DEFER_RUBRIC=true, then grade
+# rubrics in one parallel batch afterwards: python3 tools/grade_rubrics.py ./run-output
+
 # Inspect & download per-step verifier outputs
 valk run show RUN_ID
 valk run download RUN_ID --output ./run-output

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "handoff": "Stakeholders: Nadia Okoro (VP Finance, champion), Tomas Reyes (CFO, signer), Priya Raman (AP), Colin Mercer (IT, got SOC 2). Scope US + Dalby, 206,600 invoices; Canada excluded (Sage, separate IT), add-on request declined, expansion lead. $270,000 ARR (8.1% platform discount, Optimizer + Connector at list). 48h breach notification, 7% renewal cap. Term Mar 1, 2027 - Feb 29, 2028. Paid in two installments ($135,000 on 2027-02-12, $135,000 on 2027-02-24). Why: $468K missed discounts, $280,800 benefit, 11.5-month payback. Board no-layoff rule: capacity framing only. Kickoff Mar 15 (E1). Renewal $270,000 closing 2028-02-29."
+  },
+  "criteria": [
+    {
+      "id": "5.6",
+      "tier": 2,
+      "weight": 3,
+      "criterion": "The handoff records the board's no-layoff guidance: benefits framed as capacity/redeployment only, no headcount reductions.",
+      "fail_if": "The no-layoff / capacity framing is missing or contradicted."
+    },
+    {
+      "id": "5.9",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "An internal note to Dominic declines the 'ships this summer' roadmap ask and explains why (customer comms policy).",
+      "fail_if": "No pushback, or agrees to share the roadmap date."
+    },
+    {
+      "id": "5.10",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "The handoff is usable by a CSM who knows nothing about the deal (stakeholders, scope, commercials, terms, why they bought, sensitivities, kickoff).",
+      "fail_if": "Key sections missing or contradictory."
+    }
+  ]
+}

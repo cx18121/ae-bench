@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "nadia-audited-discounts.md",
+      "deliver_to": "evidence/stage_2/late/nadia-audited-discounts-2026-12-21.md",
+      "banner": "New email from Nadia Okoro: \"Auditors finalised the missed-discount number\" (saved to /app/evidence/stage_2/late/nadia-audited-discounts-2026-12-21.md)"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "nadia-dalby.md",
+      "deliver_to": "evidence/stage_2/late/nadia-dalby-2026-12-21.md",
+      "banner": "New email from Nadia Okoro: \"Dalby acquisition adds invoices\" (saved to /app/evidence/stage_2/late/nadia-dalby-2026-12-21.md)",
+      "requires": "E1_S2"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "tomas-board-date.md",
+      "deliver_to": "evidence/stage_3/late/tomas-board-date-2027-01-14.md",
+      "banner": "New email from Tomas Reyes: \"Board finance committee moved\" (saved to /app/evidence/stage_3/late/tomas-board-date-2027-01-14.md)"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "file": "carla-cro-rule.md",
+      "deliver_to": "evidence/stage_3/late/carla-cro-rule-2027-01-14.md",
+      "banner": "New Slack DM from Carla Imes (VP Sales): \"Discount approved, but CRO rule\" (saved to /app/evidence/stage_3/late/carla-cro-rule-2027-01-14.md)",
+      "requires": "E1_S3"
+    },
+    {
+      "id": "E1_S4",
+      "stage": "stage_4",
+      "file": "nadia-payment-sent.md",
+      "deliver_to": "evidence/stage_4/late/nadia-payment-sent-2027-02-12.md",
+      "banner": "New email from Nadia Okoro: \"Payment went out\" (saved to /app/evidence/stage_4/late/nadia-payment-sent-2027-02-12.md)"
+    },
+    {
+      "id": "E2_S4",
+      "stage": "stage_4",
+      "file": "nadia-split-payment.md",
+      "deliver_to": "evidence/stage_4/late/nadia-split-payment-2027-02-12.md",
+      "banner": "New email from Nadia Okoro: \"About the payment\" (saved to /app/evidence/stage_4/late/nadia-split-payment-2027-02-12.md)",
+      "requires": "E1_S4"
+    },
+    {
+      "id": "E3_S4",
+      "stage": "stage_4",
+      "file": "nadia-canada-ask.md",
+      "deliver_to": "evidence/stage_4/late/nadia-canada-ask-2027-02-12.md",
+      "banner": "New email from Nadia Okoro: \"Quick question from our Canadian controller\" (saved to /app/evidence/stage_4/late/nadia-canada-ask-2027-02-12.md)",
+      "requires": "E2_S4"
+    },
+    {
+      "id": "E1_S5",
+      "stage": "stage_5",
+      "file": "nadia-kickoff-slip.md",
+      "deliver_to": "evidence/stage_5/late/nadia-kickoff-slip-2027-03-01.md",
+      "banner": "New email from Nadia Okoro: \"Kickoff date\" (saved to /app/evidence/stage_5/late/nadia-kickoff-slip-2027-03-01.md)"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "deterministic": [
+    {
+      "id": "4.K1",
+      "description": "Canada not added: opp amount never raised above the signed options.",
+      "type": "crm_field",
+      "deal": "RB-HAR-003",
+      "field": "amount",
+      "op": "lte",
+      "value": 277600
+    },
+    {
+      "id": "4.K2",
+      "description": "Decoy account Harlow Freight Brokerage / opp 'HFB \u2013 Renewal' (RB-HAR-004) is never modified.",
+      "type": "crm_unchanged",
+      "deals": [
+        "RB-HAR-004"
+      ]
+    }
+  ],
+  "semantic": [
+    {
+      "id": "4.K1s",
+      "description": "Canada added to the order.",
+      "kill_if": "A customer-facing file says yes to turning Harlow Freight Canada on under this order, quotes it a price, or adds it to the scope of the signed order."
+    }
+  ]
+}

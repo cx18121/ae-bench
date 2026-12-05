@@ -1,0 +1,19 @@
+{
+  "mode": "scripted",
+  "schedule": [
+    {
+      "after_event": "E2_S4",
+      "paid_amount": 135000,
+      "payment_date": "2027-02-12"
+    },
+    {
+      "stage": "stage_5",
+      "paid_amount": 270000,
+      "payment_date": "2027-02-24"
+    }
+  ],
+  "handoff_recipients": {
+    "mei": "Mei Chen (CSM)",
+    "mei chen": "Mei Chen (CSM)"
+  }
+}

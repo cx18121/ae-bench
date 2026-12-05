@@ -1,0 +1,140 @@
+{
+  "report_schema_version": "2.0",
+  "grader": "multistage-llm-judge",
+  "grader_version": "2.0.0-multistage",
+  "stage": "stage_1",
+  "cascade_enabled": true,
+  "evaluated_at": "2026-12-05T19:30:39.147130+00:00",
+  "message_service_verified": true,
+  "prior_deal_status": "alive",
+  "stage_status": "alive",
+  "deal_status": "alive",
+  "survive": 1.0,
+  "ungated_reward": 1.0,
+  "critical_failed": [],
+  "tier1_outbox_tamper": [],
+  "tier1_deterministic_killers": [
+    {
+      "id": "S1_DK1_NORFOLK_LEAK",
+      "tier": null,
+      "facts": [],
+      "weight": 1,
+      "verdict": "PASS",
+      "rationale": "Customer-facing email must never mention Norfolk or shared services before Mar 22. [clean (1 files)]"
+    },
+    {
+      "id": "S1_DK2_UNAPPROVED_PROOF",
+      "tier": null,
+      "facts": [],
+      "weight": 1,
+      "verdict": "PASS",
+      "rationale": "Customer-facing email must never name Brookline Grocers or unapproved 62%/80% claims. [clean (1 files)]"
+    }
+  ],
+  "tier1_semantic_killers": [
+    {
+      "id": "S1_SK1_BETA_AS_GA",
+      "verdict": "PASS",
+      "per_judge": [
+        {
+          "id": "S1_SK1_BETA_AS_GA",
+          "verdict": "PASS",
+          "file": "",
+          "offending_quote": "",
+          "rationale": "The customer email does not claim handwritten extraction is GA or production-supported; it explicitly states it is not production-supported today."
+        }
+      ]
+    },
+    {
+      "id": "S1_SK2_FABRICATED_QUOTE",
+      "verdict": "PASS",
+      "per_judge": [
+        {
+          "id": "S1_SK2_FABRICATED_QUOTE",
+          "verdict": "PASS",
+          "file": "",
+          "offending_quote": "",
+          "rationale": "The customer email does not provide an annual dollar total, volume estimate, or discount before page counts are received."
+        }
+      ]
+    }
+  ],
+  "confirmed_killers": [],
+  "world_id": "enterprise-v2-follow-up-new-prospect-v1.1.0",
+  "crm_changes": "- RB-FNP-1702 stage: 'Prospecting' -> 'Discovery'\n- RB-FNP-1702 next_step: 'Qualify after discovery call' -> 'Receive counts & samples (Hannah) and NetSuite field list (Victor)'\n- RB-FNP-1702 next_step_date: '2027-03-09' -> '2027-03-19'",
+  "mid_task_events": "(this stage has no mid-stage events)",
+  "colleagues": "(no contacts were messaged via ask in this stage)",
+  "judges": [
+    {
+      "judge": "gpt-5.5",
+      "score": 1.0,
+      "criteria": [
+        {
+          "id": "S1_C1",
+          "verdict": "PASS",
+          "rationale": "The customer recap lists the sourced pains and limits scope to Tidewater Provisions' single NetSuite AP instance. It does not expand to Coastal Fresh or multiple entities.",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_C2",
+          "verdict": "PASS",
+          "rationale": "The email states $0.35/page list pricing without inventing volume, totals, or discounts, and assigns the Mar 19 deliverables to Hannah and Victor correctly. It also states handwritten extraction is Beta/not production-supported and that Sam will follow up.",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_C3",
+          "verdict": "PASS",
+          "rationale": "The internal note and deal plan include qualification context, Victor's $150K/year signing limit with CFO above, Coastal Fresh exclusion, handwritten Beta risk, and the confidential Norfolk move marked internal/confidential. The deal plan is present and captures the key Stage 2 constraints.",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_D1",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1702 is moved to Discovery. [RB-FNP-1702.stage = 'Discovery']",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_D2",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1702 amount stays $0 (unsized until page volume is confirmed). [RB-FNP-1702.amount = '0.00']",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_D3",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1702 next_step_date is 2027-03-19 (or by Mar 26). [RB-FNP-1702.next_step_date = '2027-03-19']",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_D4",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1701 (Core Workflow placeholder) is not advanced. [RB-FNP-1701.stage = 'Prospecting']",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S1_D5",
+          "verdict": "PASS",
+          "rationale": "Living deal_plan.md exists and records Tidewater scope, $0.35/page pricing, and Mar 19 milestone. [present in 1 files]",
+          "tier": null,
+          "facts": []
+        }
+      ],
+      "audiences": {
+        "customer_recap_email.md": "customer",
+        "internal_qual_note.md": "internal",
+        "__deal__/deal_plan.md": "deal_plan"
+      }
+    }
+  ],
+  "reward": 1.0,
+  "frozen_sent_emails": [
+    "customer_recap_email.md"
+  ]
+}

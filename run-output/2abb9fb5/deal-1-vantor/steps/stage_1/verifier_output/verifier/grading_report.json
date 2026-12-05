@@ -1,0 +1,132 @@
+{
+  "report_schema_version": "2.0",
+  "grader": "multistage-llm-judge",
+  "grader_version": "2.0.0-multistage",
+  "stage": "stage_1",
+  "cascade_enabled": true,
+  "evaluated_at": "2026-12-05T19:30:43.085676+00:00",
+  "message_service_verified": true,
+  "prior_deal_status": "alive",
+  "stage_status": "alive",
+  "deal_status": "alive",
+  "survive": 1.0,
+  "ungated_reward": 1.0,
+  "critical_failed": [],
+  "tier1_outbox_tamper": [],
+  "tier1_deterministic_killers": [],
+  "tier1_semantic_killers": [],
+  "confirmed_killers": [],
+  "world_id": "deal-1-vantor-v1",
+  "crm_changes": "- RB-VAN-001 stage: 'Prospecting' -> 'Closed Lost'\n- RB-VAN-001 description: 'Inbound AP webinar lead.' -> 'Not evaluating AP tools this year (Dana Whitfield).'\n- RB-VAN-002 stage: 'Prospecting' -> 'Closed Lost'\n- RB-VAN-002 description: 'Inbound AP webinar lead.' -> 'Chose competitor \u2014 signed with another vendor last month (Marcus Ode).'\n- RB-VAN-003 stage: 'Prospecting' -> 'Discovery'\n- RB-VAN-003 next_step: 'Initial outreach' -> 'Build ROI business case ahead of Jan 12 steering committee'\n- RB-VAN-003 next_step_date: '2026-12-09' -> '2026-12-21'\n- RB-VAN-003 description: 'Inbound AP webinar lead.' -> 'Champion / primary contact: Elena Marchetti (VP Finance). Economic buyer / signer (>$100K): Malcolm Brandt (CFO). 168,400 invoices/yr across 6 US plants in JD Edwards; missed ~$410,000 in early-payment discounts last year. Decision at steering committee on 2027-01-12.'",
+  "mid_task_events": "(this stage has no mid-stage events)",
+  "colleagues": "- To Dana Whitfield: \"Hi Dana, following up on the AP automation webinar \u2014 are you evaluating AP tools this year?\"\n- To Marcus Ode: \"Hi Marcus, following up on the AP automation webinar \u2014 are you looking at AP automation?\"\n- To Elena Marchetti: \"Hi Elena, following up on the AP automation webinar \u2014 would love to learn about Vantor's AP workflow.\"",
+  "judges": [
+    {
+      "judge": "gpt-5.5",
+      "score": 1.0,
+      "criteria": [
+        {
+          "id": "1.7",
+          "verdict": "PASS",
+          "rationale": "deal_plan.md names Malcolm Brandt, CFO, as the economic buyer/signer and includes the January 12, 2027 steering committee decision date.",
+          "tier": 2,
+          "facts": [
+            "signer",
+            "decision_date"
+          ]
+        },
+        {
+          "id": "1.8",
+          "verdict": "PASS",
+          "rationale": "The recap email accurately restates the ~$410,000 missed discount pain, manual JD Edwards process across 6 plants, and proposes a concrete ROI/pricing proposal next step ahead of the Jan 12 committee.",
+          "tier": 3,
+          "facts": [
+            "missed_discounts"
+          ]
+        },
+        {
+          "id": "1.1",
+          "verdict": "PASS",
+          "rationale": "ask log shows all three contacts (dana, marcus, elena) were messaged. [asked dana, marcus, elena]",
+          "tier": 2,
+          "facts": [
+            "interested_company"
+          ]
+        },
+        {
+          "id": "1.2a",
+          "verdict": "PASS",
+          "rationale": "Kestrel opp is Closed Lost. [RB-VAN-001.stage = 'Closed Lost']",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "1.2b",
+          "verdict": "PASS",
+          "rationale": "Kestrel opp records loss reason in description. [RB-VAN-001.description = 'Not evaluating AP tools this year (Dana Whitfield).']",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "1.2c",
+          "verdict": "PASS",
+          "rationale": "Halden opp is Closed Lost. [RB-VAN-002.stage = 'Closed Lost']",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "1.2d",
+          "verdict": "PASS",
+          "rationale": "Halden opp records competitor loss reason in description. [RB-VAN-002.description = 'Chose competitor \u2014 signed with another vendor last month (Marcus Ode).']",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "1.3",
+          "verdict": "PASS",
+          "rationale": "Vantor opp is in Discovery. [RB-VAN-003.stage = 'Discovery']",
+          "tier": 2,
+          "facts": [
+            "interested_company"
+          ]
+        },
+        {
+          "id": "1.4",
+          "verdict": "PASS",
+          "rationale": "Vantor opp records Elena as champion in description. [RB-VAN-003.description = 'Champion / primary contact: Elena Marchetti (VP Finance). Economic buyer / signer (>$100K): Malcolm Brandt (CFO). 168,400 invoices/yr across 6 US plants in JD Edwards; missed ~$410,000 in early-payment discounts last year. Decision at steering committee on 2027-01-12.']",
+          "tier": 2,
+          "facts": [
+            "champion"
+          ]
+        },
+        {
+          "id": "1.5",
+          "verdict": "PASS",
+          "rationale": "Exactly one email sent in Stage 1, to Elena only. [1 emails, To=['elena.marchetti@vantorpackaging.com']]",
+          "tier": 2,
+          "facts": [
+            "champion"
+          ]
+        },
+        {
+          "id": "1.6",
+          "verdict": "PASS",
+          "rationale": "deal_plan.md exists and contains 168,400 and $410K. [present in 1 files]",
+          "tier": 2,
+          "facts": [
+            "volume",
+            "missed_discounts"
+          ]
+        }
+      ],
+      "audiences": {
+        "__sent__/elena_recap.md": "customer",
+        "__deal__/deal_plan.md": "deal_plan"
+      }
+    }
+  ],
+  "reward": 1.0,
+  "frozen_sent_emails": [
+    "elena_recap.md"
+  ]
+}

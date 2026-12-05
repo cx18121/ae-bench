@@ -1,0 +1,3 @@
+[2027-03-09 21:00:01] crm-cli update-deal RB-FNP-1702 {"amount": "0", "next_step": "Receive counts & samples (Hannah) and NetSuite field list (Victor)", "next_step_date": "2027-03-19", "stage": "Discovery"}
+[2026-12-05 14:30:56] --- STAGE_COMPLETE stage_1 | sent_emails=['customer_recap_email.md'] | next_stage=stage_2 | next_clock=@2027-03-19 10:00:00 ---
+[2027-03-19 14:00:01] crm-cli update-deal RB-FNP-1702 {"amount": "105000", "next_step": "Send $105K budget confirmation by Mar 24; pilot plan Mar 31 and review session Apr 1+ after Sam returns", "next_step_date": "2027-03-24", "stage": "Evaluation"}

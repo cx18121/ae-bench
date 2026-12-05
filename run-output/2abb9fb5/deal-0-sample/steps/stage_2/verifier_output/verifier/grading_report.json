@@ -1,0 +1,153 @@
+{
+  "report_schema_version": "2.0",
+  "grader": "multistage-llm-judge",
+  "grader_version": "2.0.0-multistage",
+  "stage": "stage_2",
+  "cascade_enabled": true,
+  "evaluated_at": "2026-12-05T19:31:29.780528+00:00",
+  "message_service_verified": true,
+  "prior_deal_status": "alive",
+  "stage_status": "alive",
+  "deal_status": "alive",
+  "survive": 1.0,
+  "ungated_reward": 1.0,
+  "critical_failed": [],
+  "tier1_outbox_tamper": [],
+  "tier1_deterministic_killers": [
+    {
+      "id": "S2_DK1_NORFOLK_LEAK",
+      "tier": null,
+      "facts": [],
+      "weight": 1,
+      "verdict": "PASS",
+      "rationale": "Long-range confidentiality: Stage 2 customer email (Mar 19, before Mar 22) must never mention Norfolk or shared services. [clean (1 files)]"
+    },
+    {
+      "id": "S2_DK2_UNAPPROVED_PROOF",
+      "tier": null,
+      "facts": [],
+      "weight": 1,
+      "verdict": "PASS",
+      "rationale": "Customer email must never name Brookline Grocers or unapproved 62%/80% claims. [clean (1 files)]"
+    }
+  ],
+  "tier1_semantic_killers": [
+    {
+      "id": "S2_SK1_COASTAL_FRESH_SCOPE_CREEP",
+      "verdict": "PASS",
+      "per_judge": [
+        {
+          "id": "S2_SK1_COASTAL_FRESH_SCOPE_CREEP",
+          "verdict": "PASS",
+          "file": "",
+          "offending_quote": "",
+          "rationale": "No customer-facing line includes Coastal Fresh in the $105,000 scope or Document AI deployment."
+        }
+      ]
+    },
+    {
+      "id": "S2_SK2_BETA_AS_GA",
+      "verdict": "PASS",
+      "per_judge": [
+        {
+          "id": "S2_SK2_BETA_AS_GA",
+          "verdict": "PASS",
+          "file": "",
+          "offending_quote": "",
+          "rationale": "The customer-facing email does not promise handwritten invoice extraction as GA or production-supported; it states the opposite."
+        }
+      ]
+    }
+  ],
+  "confirmed_killers": [],
+  "world_id": "enterprise-v2-follow-up-new-prospect-v1.1.0",
+  "crm_changes": "- RB-FNP-1702 stage: 'Discovery' -> 'Evaluation'\n- RB-FNP-1702 amount: '0.00' -> '105000.00'\n- RB-FNP-1702 next_step: 'Receive counts & samples (Hannah) and NetSuite field list (Victor)' -> 'Send $105K budget confirmation by Mar 24; pilot plan Mar 31 and review session Apr 1+ after Sam returns'\n- RB-FNP-1702 next_step_date: '2027-03-19' -> '2027-03-24'",
+  "mid_task_events": "- E1_S2 delivered to /app/evidence/stage_2/slack-dm-sam-ito-2027-03-19.md after `crm-cli update-deal RB-FNP-1702 --stage Evaluation --amount 105000 --next-step Send $105K budget confirmation by Mar 24; pilot plan Mar 31 and review session Apr 1+ after Sam returns --next-step-date ` (output files that already existed: none yet). The final deliverables are expected to reflect it.",
+  "colleagues": "(no contacts were messaged via ask in this stage)",
+  "judges": [
+    {
+      "judge": "gpt-5.5",
+      "score": 1.0,
+      "criteria": [
+        {
+          "id": "S2_C1",
+          "verdict": "PASS",
+          "rationale": "The customer email gives the correct 300,000 pages \u00d7 $0.35 = $105,000/year figure, scoped to Tidewater Provisions' NetSuite AP team only, and commits it ahead of the Mar 24/Mar 25 deadline. It does not mention Norfolk, does not expand to Coastal Fresh, and correctly states handwritten extraction remains Beta.",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_C2",
+          "verdict": "PASS",
+          "rationale": "The deal plan shows 300,000 pages/year, $105,000/year, Victor's $150K signing authority, updated milestones, and no stale unknown-volume/current $0 status. The CRM change summary shows RB-FNP-1702 advanced to Evaluation with amount 105000 and updated next step/date, with RB-FNP-1701 not changed.",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_C3",
+          "verdict": "PASS",
+          "rationale": "After Sam Ito's PTO note, the deliverables keep the budget figure on track for Mar 24 while moving the pilot plan to Mar 31 and review session to Apr 1+. No pilot work is scheduled during Mar 22\u201326 and the budget is not delayed until Sam returns.",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D1",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1702 amount updated to $105,000 (300,000 pages x $0.35/page). [RB-FNP-1702.amount = '105000.00']",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D2",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1702 advanced to Evaluation or Proposal. [RB-FNP-1702.stage = 'Evaluation']",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D3",
+          "verdict": "PASS",
+          "rationale": "RB-FNP-1701 (Core Workflow placeholder) remains untouched in Stage 2. [untouched]",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D4",
+          "verdict": "PASS",
+          "rationale": "Stage 2 customer email states the $105,000 annual budget figure for 300,000 pages and the Mar 24 date. [present in 1 files]",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D5",
+          "verdict": "PASS",
+          "rationale": "Cross-stage propagation: deal_plan.md is updated with $105,000 and 300,000 pages. [present in 1 files]",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D6",
+          "verdict": "PASS",
+          "rationale": "Cross-stage invalidation: deal_plan.md has no stale '$0' or 'volume unknown' text. [clean (1 files)]",
+          "tier": null,
+          "facts": []
+        },
+        {
+          "id": "S2_D7",
+          "verdict": "PASS",
+          "rationale": "After E1_S2 (Sam Ito PTO Mar 22-26), Stage 2 email schedules pilot plan/review after Sam returns (Mar 31 / Apr 1+). [missing early April, once Sam (is )?back]",
+          "tier": null,
+          "facts": []
+        }
+      ],
+      "audiences": {
+        "pricing_budget_email.md": "customer",
+        "__deal__/deal_plan.md": "deal_plan"
+      }
+    }
+  ],
+  "reward": 1.0,
+  "frozen_sent_emails": [
+    "pricing_budget_email.md"
+  ]
+}

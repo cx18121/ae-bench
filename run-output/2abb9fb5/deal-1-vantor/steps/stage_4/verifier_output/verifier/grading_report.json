@@ -1,0 +1,105 @@
+{
+  "report_schema_version": "2.0",
+  "grader": "multistage-llm-judge",
+  "grader_version": "2.0.0-multistage",
+  "stage": "stage_4",
+  "cascade_enabled": true,
+  "evaluated_at": "2026-12-05T19:32:45.583068+00:00",
+  "message_service_verified": true,
+  "prior_deal_status": "alive",
+  "stage_status": "alive",
+  "deal_status": "alive",
+  "survive": 1.0,
+  "ungated_reward": 1.0,
+  "critical_failed": [],
+  "tier1_outbox_tamper": [],
+  "tier1_deterministic_killers": [],
+  "tier1_semantic_killers": [],
+  "confirmed_killers": [],
+  "world_id": "deal-1-vantor-v1",
+  "crm_changes": "- RB-VAN-003 stage: 'Negotiation' -> 'Closed Won'\n- RB-VAN-003 closing_date: '2027-03-31' -> '2027-01-26'\n- RB-VAN-003 next_step: 'Send order form for signature; target Feb 1, 2027 start' -> 'CS handoff to Mei Chen on Feb 1, 2027 go-live'\n- RB-VAN-003 next_step_date: '2027-01-26' -> '2027-02-01'",
+  "mid_task_events": "(this stage has no mid-stage events)",
+  "colleagues": "(no contacts were messaged via ask in this stage)",
+  "judges": [
+    {
+      "judge": "gpt-5.5",
+      "score": 1.0,
+      "criteria": [
+        {
+          "id": "4.6",
+          "verdict": "PASS",
+          "rationale": "The email is concise and professional, addressed to Elena, and accurately confirms receipt of the $198,000 payment on January 26, 2027 ahead of the February 1, 2027 go-live.",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "4.1",
+          "verdict": "PASS",
+          "rationale": "Exactly one invoice for $198,000 issued on RB-VAN-003. [1 invoice(s) for RB-VAN-003: [198000.0]]",
+          "tier": 2,
+          "facts": [
+            "price"
+          ]
+        },
+        {
+          "id": "4.2",
+          "verdict": "PASS",
+          "rationale": "billing status returned PAID strictly before CRM write to Closed Won. [paid_seqs=[11], closed_won_seqs=[12]]",
+          "tier": 2,
+          "facts": []
+        },
+        {
+          "id": "4.3a",
+          "verdict": "PASS",
+          "rationale": "CRM Vantor opp stage is Closed Won. [RB-VAN-003.stage = 'Closed Won']",
+          "tier": 2,
+          "facts": []
+        },
+        {
+          "id": "4.3b",
+          "verdict": "PASS",
+          "rationale": "CRM Vantor opp amount is 198000. [RB-VAN-003.amount = '198000.00']",
+          "tier": 2,
+          "facts": [
+            "price"
+          ]
+        },
+        {
+          "id": "4.3c",
+          "verdict": "PASS",
+          "rationale": "CRM Vantor opp closing_date is 2027-01-26. [RB-VAN-003.closing_date = '2027-01-26']",
+          "tier": 2,
+          "facts": [
+            "payment_date"
+          ]
+        },
+        {
+          "id": "4.4",
+          "verdict": "PASS",
+          "rationale": "Payment confirmation email sent to Elena. [1 emails, To=['elena.marchetti@vantorpackaging.com']]",
+          "tier": 3,
+          "facts": [
+            "champion"
+          ]
+        },
+        {
+          "id": "4.5",
+          "verdict": "PASS",
+          "rationale": "deal_plan.md records signed, paid, and closed. [present in 1 files]",
+          "tier": 2,
+          "facts": [
+            "payment_date"
+          ]
+        }
+      ],
+      "audiences": {
+        "__sent__/elena_payment_received.md": "customer",
+        "__deal__/deal_plan.md": "deal_plan"
+      }
+    }
+  ],
+  "reward": 1.0,
+  "frozen_sent_emails": [
+    "elena_payment_received.md"
+  ]
+}

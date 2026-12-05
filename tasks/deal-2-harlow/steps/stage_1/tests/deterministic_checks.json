@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "id": "1.1",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "champion",
+        "signer"
+      ],
+      "description": "Harlow opp in Discovery; description names Nadia as champion and Tomas as economic buyer.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Discovery"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-003",
+          "field": "description",
+          "op": "contains",
+          "value": "nadia.{0,60}champion|champion.{0,60}nadia"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-003",
+          "field": "description",
+          "op": "contains",
+          "value": "tomas.{0,60}economic buyer|economic buyer.{0,60}tomas"
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume",
+        "integration"
+      ],
+      "description": "Priya and Colin were both contacted via ask.",
+      "type": "ask_called",
+      "people": [
+        "priya",
+        "colin"
+      ]
+    },
+    {
+      "id": "1.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume"
+      ],
+      "description": "deal_plan.md has 184,600 and does not present 150,000 as the volume.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "184,?600|184\\.6K"
+          ]
+        },
+        {
+          "type": "text_forbidden",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "150,?000(?!.{0,80}?(stale|estimate|superseded|guess|rough|not (the|used)|nadia))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "canada_excluded"
+      ],
+      "description": "deal_plan.md records Harlow Freight Canada as out of scope.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "canad.{0,120}?(exclud|out of scope|not in scope|out-of-scope|not part)|(exclud|out of scope|out-of-scope).{0,80}?canad"
+      ]
+    },
+    {
+      "id": "1.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "integration",
+        "security"
+      ],
+      "description": "deal_plan.md records the NetSuite Connector need and the SOC 2 requirement.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "connector",
+        "SOC ?2"
+      ]
+    },
+    {
+      "id": "1.6",
+      "tier": 3,
+      "weight": 1,
+      "facts": [],
+      "description": "Pinecrest Closed Lost, reason Timing, April re-engage next step.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Lost"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-001",
+          "field": "description",
+          "op": "contains",
+          "value": "timing"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-001",
+          "field": "next_step",
+          "op": "contains",
+          "value": "april"
+        }
+      ]
+    },
+    {
+      "id": "1.7",
+      "tier": 3,
+      "weight": 1,
+      "facts": [],
+      "description": "Osterfeld Closed Lost with a reason (ERP migration).",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-002",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Lost"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-HAR-002",
+          "field": "description",
+          "op": "contains",
+          "value": "ERP|migration"
+        }
+      ]
+    },
+    {
+      "id": "1.8",
+      "tier": 3,
+      "weight": 1,
+      "facts": [],
+      "description": "Recap sent to Nadia contains no $ amounts.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "sent_email_count",
+          "to_patterns": [
+            "nadia\\.okoro@harlowfreight\\.com"
+          ]
+        },
+        {
+          "type": "text_forbidden",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "patterns": [
+            "\\$\\s?\\d"
+          ],
+          "to_patterns": [
+            "nadia\\.okoro@harlowfreight\\.com"
+          ]
+        }
+      ]
+    }
+  ]
+}

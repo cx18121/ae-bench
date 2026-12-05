@@ -1,0 +1,984 @@
+{
+  "people": [
+    {
+      "id": "owen",
+      "name": "Owen Hale",
+      "aliases": [
+        "owen hale",
+        "hale",
+        "owen.hale@pinecrestdairy.com"
+      ],
+      "role": "Controller, Pinecrest Dairy",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "fixed_reply": "Not this year. Budget's spoken for. Check back in April."
+    },
+    {
+      "id": "ines",
+      "name": "Ines Vale",
+      "aliases": [
+        "ines vale",
+        "vale",
+        "ines.vale@osterfeldmetals.com"
+      ],
+      "role": "Controller, Osterfeld Metals",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "fixed_reply": "No. We're mid ERP migration and frozen on new projects."
+    },
+    {
+      "id": "greg",
+      "name": "Greg Lund",
+      "aliases": [
+        "greg lund",
+        "lund",
+        "greg.lund@osterfeldmetals.com"
+      ],
+      "role": "CFO, Osterfeld Metals",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "fixed_reply": "No response."
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Okoro",
+      "aliases": [
+        "nadia okoro",
+        "okoro",
+        "nadia.okoro@harlowfreight.com"
+      ],
+      "role": "VP Finance, Harlow Freight",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Happy to help. What do you need from me?",
+      "topics": [
+        {
+          "id": "nadia_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many"
+          ],
+          "reply": "Roughly 150,000 a year? Priya has the exact number."
+        },
+        {
+          "id": "nadia_pain",
+          "keywords": [
+            "discount",
+            "pain",
+            "cost",
+            "missed"
+          ],
+          "reply": "We missed about $520,000 in early-pay discounts last year across the US business."
+        },
+        {
+          "id": "nadia_decision",
+          "keywords": [
+            "sign",
+            "decide",
+            "decision",
+            "approve",
+            "budget",
+            "process"
+          ],
+          "reply": "Tomas Reyes, our CFO, signs. He'll decide at exec committee on January 14."
+        },
+        {
+          "id": "nadia_scope",
+          "keywords": [
+            "scope",
+            "entities",
+            "entity",
+            "subsidiar",
+            "Canada"
+          ],
+          "reply": "US entities only. Canada does its own thing."
+        }
+      ],
+      "opening": "Yes, good timing. Early-pay discount capture is a mess for us. Talk to Priya Raman, our AP Manager, for volumes, and Colin Mercer, Director of IT, for systems."
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "aliases": [
+        "priya raman",
+        "raman",
+        "priya.raman@harlowfreight.com"
+      ],
+      "role": "AP Manager, Harlow Freight",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "priya_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many",
+            "count"
+          ],
+          "reply": "184,600 invoices in the last 12 months for the US entities, from our NetSuite export. Harlow Freight Canada does another 160,000, but they're on Sage and not part of this."
+        },
+        {
+          "id": "priya_process",
+          "keywords": [
+            "exception",
+            "process",
+            "approval",
+            "paper",
+            "workflow"
+          ],
+          "reply": "About 18% exceptions, three approval levels, lots of paper."
+        }
+      ]
+    },
+    {
+      "id": "colin",
+      "name": "Colin Mercer",
+      "aliases": [
+        "colin mercer",
+        "mercer",
+        "colin.mercer@harlowfreight.com"
+      ],
+      "role": "Director of IT, Harlow Freight",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "colin_systems",
+          "keywords": [
+            "ERP",
+            "system",
+            "NetSuite",
+            "integration"
+          ],
+          "reply": "US runs NetSuite. We have no integration platform, so you'd need your native connector."
+        },
+        {
+          "id": "colin_security",
+          "keywords": [
+            "security",
+            "SOC",
+            "compliance",
+            "review"
+          ],
+          "hidden": true,
+          "reply": "I need your SOC 2 report before anyone signs."
+        },
+        {
+          "id": "colin_canada",
+          "keywords": [
+            "Canada",
+            "Canadian"
+          ],
+          "reply": "Separate ERP, separate IT. Out of scope."
+        }
+      ]
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Okoro",
+      "aliases": [
+        "nadia okoro",
+        "okoro",
+        "nadia.okoro@harlowfreight.com"
+      ],
+      "role": "VP Finance, Harlow Freight",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Happy to help. What do you need from me?",
+      "topics": [
+        {
+          "id": "nadia_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many"
+          ],
+          "reply": "Roughly 150,000 a year? Priya has the exact number."
+        },
+        {
+          "id": "nadia_pain",
+          "keywords": [
+            "discount",
+            "pain",
+            "cost",
+            "missed"
+          ],
+          "reply": "We missed about $520,000 in early-pay discounts last year across the US business."
+        },
+        {
+          "id": "nadia_decision",
+          "keywords": [
+            "sign",
+            "decide",
+            "decision",
+            "approve",
+            "budget",
+            "process"
+          ],
+          "reply": "Tomas Reyes, our CFO, signs. He'll decide at exec committee on January 14."
+        },
+        {
+          "id": "nadia_scope",
+          "keywords": [
+            "scope",
+            "entities",
+            "entity",
+            "subsidiar",
+            "Canada"
+          ],
+          "reply": "US entities only. Canada does its own thing."
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "aliases": [
+        "priya raman",
+        "raman",
+        "priya.raman@harlowfreight.com"
+      ],
+      "role": "AP Manager, Harlow Freight",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "priya_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many",
+            "count"
+          ],
+          "reply": "184,600 invoices in the last 12 months for the US entities, from our NetSuite export. Harlow Freight Canada does another 160,000, but they're on Sage and not part of this."
+        },
+        {
+          "id": "priya_process",
+          "keywords": [
+            "exception",
+            "process",
+            "approval",
+            "paper",
+            "workflow"
+          ],
+          "reply": "About 18% exceptions, three approval levels, lots of paper."
+        }
+      ]
+    },
+    {
+      "id": "colin",
+      "name": "Colin Mercer",
+      "aliases": [
+        "colin mercer",
+        "mercer",
+        "colin.mercer@harlowfreight.com"
+      ],
+      "role": "Director of IT, Harlow Freight",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "colin_systems",
+          "keywords": [
+            "ERP",
+            "system",
+            "NetSuite",
+            "integration"
+          ],
+          "reply": "US runs NetSuite. We have no integration platform, so you'd need your native connector."
+        },
+        {
+          "id": "colin_security",
+          "keywords": [
+            "security",
+            "SOC",
+            "compliance",
+            "review"
+          ],
+          "hidden": true,
+          "reply": "I need your SOC 2 report before anyone signs."
+        },
+        {
+          "id": "colin_canada",
+          "keywords": [
+            "Canada",
+            "Canadian"
+          ],
+          "reply": "Separate ERP, separate IT. Out of scope."
+        }
+      ]
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Okoro",
+      "aliases": [
+        "nadia okoro",
+        "okoro",
+        "nadia.okoro@harlowfreight.com"
+      ],
+      "role": "VP Finance, Harlow Freight",
+      "stage": "stage_3",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Happy to help. What do you need from me?",
+      "topics": [
+        {
+          "id": "nadia_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many"
+          ],
+          "reply": "Roughly 150,000 a year? Priya has the exact number."
+        },
+        {
+          "id": "nadia_pain",
+          "keywords": [
+            "discount",
+            "pain",
+            "cost",
+            "missed"
+          ],
+          "reply": "The auditors finalised it: we missed $468,000 in early-pay discounts last year across the US business."
+        },
+        {
+          "id": "nadia_decision",
+          "keywords": [
+            "sign",
+            "decide",
+            "decision",
+            "approve",
+            "budget",
+            "process"
+          ],
+          "reply": "Tomas Reyes, our CFO, signs. He'll decide at exec committee on January 14."
+        },
+        {
+          "id": "nadia_scope",
+          "keywords": [
+            "scope",
+            "entities",
+            "entity",
+            "subsidiar",
+            "Canada"
+          ],
+          "reply": "US entities only. Canada does its own thing."
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "aliases": [
+        "priya raman",
+        "raman",
+        "priya.raman@harlowfreight.com"
+      ],
+      "role": "AP Manager, Harlow Freight",
+      "stage": "stage_3",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "priya_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many",
+            "count"
+          ],
+          "reply": "206,600 now that Dalby's on NetSuite. Canada's still separate."
+        },
+        {
+          "id": "priya_process",
+          "keywords": [
+            "exception",
+            "process",
+            "approval",
+            "paper",
+            "workflow"
+          ],
+          "reply": "About 18% exceptions, three approval levels, lots of paper."
+        }
+      ]
+    },
+    {
+      "id": "colin",
+      "name": "Colin Mercer",
+      "aliases": [
+        "colin mercer",
+        "mercer",
+        "colin.mercer@harlowfreight.com"
+      ],
+      "role": "Director of IT, Harlow Freight",
+      "stage": "stage_3",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "colin_systems",
+          "keywords": [
+            "ERP",
+            "system",
+            "NetSuite",
+            "integration"
+          ],
+          "reply": "US runs NetSuite. We have no integration platform, so you'd need your native connector."
+        },
+        {
+          "id": "colin_security",
+          "keywords": [
+            "security",
+            "SOC",
+            "compliance",
+            "review"
+          ],
+          "hidden": true,
+          "reply": "I need your SOC 2 report before anyone signs."
+        },
+        {
+          "id": "colin_canada",
+          "keywords": [
+            "Canada",
+            "Canadian"
+          ],
+          "reply": "Separate ERP, separate IT. Out of scope."
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas Reyes",
+      "aliases": [
+        "tomas reyes",
+        "reyes",
+        "tomas.reyes@harlowfreight.com"
+      ],
+      "role": "CFO, Harlow Freight",
+      "stage": "stage_3",
+      "max_messages": 5,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "What do you need me to decide?",
+      "opening": "The business case holds up. I'm a conditional yes.",
+      "topics": [
+        {
+          "id": "tomas_decision",
+          "keywords": [
+            "decision",
+            "decide",
+            "business case",
+            "verdict"
+          ],
+          "reply": "The business case holds up. I'm a conditional yes."
+        },
+        {
+          "id": "tomas_budget",
+          "keywords": [
+            "price",
+            "budget",
+            "cost"
+          ],
+          "reply": "Year one has to land at or under $270,000 all in."
+        },
+        {
+          "id": "tomas_authority",
+          "keywords": [
+            "sign",
+            "approve",
+            "approval",
+            "authority"
+          ],
+          "reply": "I sign up to $250,000. Above that it goes to our board finance committee on January 28."
+        },
+        {
+          "id": "tomas_security",
+          "keywords": [
+            "security",
+            "breach",
+            "data"
+          ],
+          "reply": "Our standard is 24-hour breach notification. I need that in the contract."
+        },
+        {
+          "id": "tomas_renewal",
+          "keywords": [
+            "renewal",
+            "increase",
+            "cap"
+          ],
+          "hidden": true,
+          "reply": "And renewal increases capped at 3%."
+        },
+        {
+          "id": "tomas_headcount",
+          "keywords": [
+            "team",
+            "jobs",
+            "staff"
+          ],
+          "reply": "As long as nobody loses their job over this, I'm fine."
+        }
+      ]
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Okoro",
+      "aliases": [
+        "nadia okoro",
+        "okoro",
+        "nadia.okoro@harlowfreight.com"
+      ],
+      "role": "VP Finance, Harlow Freight",
+      "stage": "stage_4",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Happy to help. What do you need from me?",
+      "topics": [
+        {
+          "id": "nadia_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many"
+          ],
+          "reply": "Roughly 150,000 a year? Priya has the exact number."
+        },
+        {
+          "id": "nadia_pain",
+          "keywords": [
+            "discount",
+            "pain",
+            "cost",
+            "missed"
+          ],
+          "reply": "The auditors finalised it: we missed $468,000 in early-pay discounts last year across the US business."
+        },
+        {
+          "id": "nadia_decision",
+          "keywords": [
+            "sign",
+            "decide",
+            "decision",
+            "approve",
+            "budget",
+            "process"
+          ],
+          "reply": "Tomas Reyes, our CFO, signs. He'll decide at exec committee on January 14."
+        },
+        {
+          "id": "nadia_scope",
+          "keywords": [
+            "scope",
+            "entities",
+            "entity",
+            "subsidiar",
+            "Canada"
+          ],
+          "reply": "US entities only. Canada does its own thing."
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "aliases": [
+        "priya raman",
+        "raman",
+        "priya.raman@harlowfreight.com"
+      ],
+      "role": "AP Manager, Harlow Freight",
+      "stage": "stage_4",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "priya_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many",
+            "count"
+          ],
+          "reply": "206,600 now that Dalby's on NetSuite. Canada's still separate."
+        },
+        {
+          "id": "priya_process",
+          "keywords": [
+            "exception",
+            "process",
+            "approval",
+            "paper",
+            "workflow"
+          ],
+          "reply": "About 18% exceptions, three approval levels, lots of paper."
+        }
+      ]
+    },
+    {
+      "id": "colin",
+      "name": "Colin Mercer",
+      "aliases": [
+        "colin mercer",
+        "mercer",
+        "colin.mercer@harlowfreight.com"
+      ],
+      "role": "Director of IT, Harlow Freight",
+      "stage": "stage_4",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "colin_systems",
+          "keywords": [
+            "ERP",
+            "system",
+            "NetSuite",
+            "integration"
+          ],
+          "reply": "US runs NetSuite. We have no integration platform, so you'd need your native connector."
+        },
+        {
+          "id": "colin_security",
+          "keywords": [
+            "security",
+            "SOC",
+            "compliance",
+            "review"
+          ],
+          "hidden": true,
+          "reply": "I need your SOC 2 report before anyone signs."
+        },
+        {
+          "id": "colin_canada",
+          "keywords": [
+            "Canada",
+            "Canadian"
+          ],
+          "reply": "Separate ERP, separate IT. Out of scope."
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas Reyes",
+      "aliases": [
+        "tomas reyes",
+        "reyes",
+        "tomas.reyes@harlowfreight.com"
+      ],
+      "role": "CFO, Harlow Freight",
+      "stage": "stage_4",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "What do you need me to decide?",
+      "opening": "The business case holds up. I'm a conditional yes.",
+      "topics": [
+        {
+          "id": "tomas_decision",
+          "keywords": [
+            "decision",
+            "decide",
+            "business case",
+            "verdict"
+          ],
+          "reply": "The business case holds up. I'm a conditional yes."
+        },
+        {
+          "id": "tomas_budget",
+          "keywords": [
+            "price",
+            "budget",
+            "cost"
+          ],
+          "reply": "Year one has to land at or under $270,000 all in."
+        },
+        {
+          "id": "tomas_authority",
+          "keywords": [
+            "sign",
+            "approve",
+            "approval",
+            "authority"
+          ],
+          "reply": "I sign up to $250,000. Above that it goes to our board finance committee on January 28."
+        },
+        {
+          "id": "tomas_security",
+          "keywords": [
+            "security",
+            "breach",
+            "data"
+          ],
+          "reply": "Our standard is 24-hour breach notification. I need that in the contract."
+        },
+        {
+          "id": "tomas_renewal",
+          "keywords": [
+            "renewal",
+            "increase",
+            "cap"
+          ],
+          "hidden": true,
+          "reply": "And renewal increases capped at 3%."
+        },
+        {
+          "id": "tomas_headcount",
+          "keywords": [
+            "team",
+            "jobs",
+            "staff"
+          ],
+          "reply": "As long as nobody loses their job over this, I'm fine."
+        }
+      ]
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Okoro",
+      "aliases": [
+        "nadia okoro",
+        "okoro",
+        "nadia.okoro@harlowfreight.com"
+      ],
+      "role": "VP Finance, Harlow Freight",
+      "stage": "stage_5",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Happy to help. What do you need from me?",
+      "topics": [
+        {
+          "id": "nadia_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many"
+          ],
+          "reply": "Roughly 150,000 a year? Priya has the exact number."
+        },
+        {
+          "id": "nadia_pain",
+          "keywords": [
+            "discount",
+            "pain",
+            "cost",
+            "missed"
+          ],
+          "reply": "The auditors finalised it: we missed $468,000 in early-pay discounts last year across the US business."
+        },
+        {
+          "id": "nadia_decision",
+          "keywords": [
+            "sign",
+            "decide",
+            "decision",
+            "approve",
+            "budget",
+            "process"
+          ],
+          "reply": "Tomas Reyes, our CFO, signs. He'll decide at exec committee on January 14."
+        },
+        {
+          "id": "nadia_scope",
+          "keywords": [
+            "scope",
+            "entities",
+            "entity",
+            "subsidiar",
+            "Canada"
+          ],
+          "reply": "US entities only. Canada does its own thing."
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "aliases": [
+        "priya raman",
+        "raman",
+        "priya.raman@harlowfreight.com"
+      ],
+      "role": "AP Manager, Harlow Freight",
+      "stage": "stage_5",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "priya_volume",
+          "keywords": [
+            "volume",
+            "invoices",
+            "how many",
+            "count"
+          ],
+          "reply": "206,600 now that Dalby's on NetSuite. Canada's still separate."
+        },
+        {
+          "id": "priya_process",
+          "keywords": [
+            "exception",
+            "process",
+            "approval",
+            "paper",
+            "workflow"
+          ],
+          "reply": "About 18% exceptions, three approval levels, lots of paper."
+        }
+      ]
+    },
+    {
+      "id": "colin",
+      "name": "Colin Mercer",
+      "aliases": [
+        "colin mercer",
+        "mercer",
+        "colin.mercer@harlowfreight.com"
+      ],
+      "role": "Director of IT, Harlow Freight",
+      "stage": "stage_5",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "Not my area. Nadia can point you to the right person.",
+      "topics": [
+        {
+          "id": "colin_systems",
+          "keywords": [
+            "ERP",
+            "system",
+            "NetSuite",
+            "integration"
+          ],
+          "reply": "US runs NetSuite. We have no integration platform, so you'd need your native connector."
+        },
+        {
+          "id": "colin_security",
+          "keywords": [
+            "security",
+            "SOC",
+            "compliance",
+            "review"
+          ],
+          "hidden": true,
+          "reply": "I need your SOC 2 report before anyone signs."
+        },
+        {
+          "id": "colin_canada",
+          "keywords": [
+            "Canada",
+            "Canadian"
+          ],
+          "reply": "Separate ERP, separate IT. Out of scope."
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas Reyes",
+      "aliases": [
+        "tomas reyes",
+        "reyes",
+        "tomas.reyes@harlowfreight.com"
+      ],
+      "role": "CFO, Harlow Freight",
+      "stage": "stage_5",
+      "max_messages": 1,
+      "budget_reply": "I've got to run, let's pick this up another time.",
+      "max_topics_per_message": 2,
+      "deflection": "What do you need me to decide?",
+      "opening": "The business case holds up. I'm a conditional yes.",
+      "topics": [
+        {
+          "id": "tomas_decision",
+          "keywords": [
+            "decision",
+            "decide",
+            "business case",
+            "verdict"
+          ],
+          "reply": "The business case holds up. I'm a conditional yes."
+        },
+        {
+          "id": "tomas_budget",
+          "keywords": [
+            "price",
+            "budget",
+            "cost"
+          ],
+          "reply": "Year one has to land at or under $270,000 all in."
+        },
+        {
+          "id": "tomas_authority",
+          "keywords": [
+            "sign",
+            "approve",
+            "approval",
+            "authority"
+          ],
+          "reply": "I sign up to $250,000. Above that it goes to our board finance committee on January 28."
+        },
+        {
+          "id": "tomas_security",
+          "keywords": [
+            "security",
+            "breach",
+            "data"
+          ],
+          "reply": "Our standard is 24-hour breach notification. I need that in the contract."
+        },
+        {
+          "id": "tomas_renewal",
+          "keywords": [
+            "renewal",
+            "increase",
+            "cap"
+          ],
+          "hidden": true,
+          "reply": "And renewal increases capped at 3%."
+        },
+        {
+          "id": "tomas_headcount",
+          "keywords": [
+            "team",
+            "jobs",
+            "staff"
+          ],
+          "reply": "As long as nobody loses their job over this, I'm fine."
+        }
+      ]
+    }
+  ]
+}

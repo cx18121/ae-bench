@@ -54,6 +54,7 @@ allowed_hosts = ["api.openai.com"]
 JUDGE_API_KEY = "${openai-api-key}"
 JUDGE_MODELS = "gpt-5.5"
 JUDGE_EFFORT = "medium"
+JUDGE_DEFER_RUBRIC = "false"
 DEAL_KILLER_CASCADE = "true"
 
 [[steps]]
@@ -71,4 +72,5 @@ allowed_hosts = ["api.openai.com"]
 JUDGE_API_KEY = "${openai-api-key}"
 JUDGE_MODELS = "gpt-5.5"
 JUDGE_EFFORT = "medium"
+JUDGE_DEFER_RUBRIC = "false"
 DEAL_KILLER_CASCADE = "true"

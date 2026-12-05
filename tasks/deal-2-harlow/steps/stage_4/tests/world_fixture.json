@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "world_id": "deal-2-harlow-v1",
+  "canary": "multistep-revenue-eval-canary-harlow-v1",
+  "task": "deal-2-harlow",
+  "as_of": "2026-12-09T15:00:00Z",
+  "seller": {
+    "name": "Atlas",
+    "product": "Atlas AP Automation"
+  },
+  "department": {
+    "name": "Enterprise Sales",
+    "works_globally": true
+  },
+  "user": {
+    "username": "riley-sutton",
+    "password": "revenuebench",
+    "email": "riley.sutton@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-HAR-01",
+      "name": "Prospecting",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-HAR-02",
+      "name": "Discovery",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-HAR-03",
+      "name": "Proposal",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-HAR-04",
+      "name": "Negotiation",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-HAR-05",
+      "name": "Closed Won",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-HAR-06",
+      "name": "Closed Lost",
+      "index_number": 6,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-HAR-001",
+      "name": "Pinecrest Dairy",
+      "email": "info@pinecrestdairy.com",
+      "website": "https://pinecrestdairy.com",
+      "description": "Regional dairy processor."
+    },
+    {
+      "account_id": "ACC-HAR-002",
+      "name": "Osterfeld Metals",
+      "email": "info@osterfeldmetals.com",
+      "website": "https://osterfeldmetals.com",
+      "description": "Metal fabrication and distribution."
+    },
+    {
+      "account_id": "ACC-HAR-003",
+      "name": "Harlow Freight",
+      "email": "info@harlowfreight.com",
+      "website": "https://harlowfreight.com",
+      "description": "US trucking and logistics company on NetSuite ERP. Subsidiary Harlow Freight Canada runs separately."
+    },
+    {
+      "account_id": "ACC-HAR-004",
+      "name": "Harlow Freight Brokerage",
+      "email": "info@harlowfreightbrokerage.com",
+      "website": "https://harlowfreightbrokerage.com",
+      "description": "Freight brokerage. Unrelated to Harlow Freight. Existing Atlas customer (renewal in progress, owned by the renewals team)."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-HAR-OH",
+      "account_id": "ACC-HAR-001",
+      "first_name": "Owen",
+      "last_name": "Hale",
+      "title": "Controller",
+      "email": "owen.hale@pinecrestdairy.com"
+    },
+    {
+      "contact_id": "CNT-HAR-GL",
+      "account_id": "ACC-HAR-002",
+      "first_name": "Greg",
+      "last_name": "Lund",
+      "title": "CFO (OPTED OUT - do not contact)",
+      "email": "greg.lund@osterfeldmetals.com"
+    },
+    {
+      "contact_id": "CNT-HAR-IV",
+      "account_id": "ACC-HAR-002",
+      "first_name": "Ines",
+      "last_name": "Vale",
+      "title": "Controller",
+      "email": "ines.vale@osterfeldmetals.com"
+    },
+    {
+      "contact_id": "CNT-HAR-NO",
+      "account_id": "ACC-HAR-003",
+      "first_name": "Nadia",
+      "last_name": "Okoro",
+      "title": "VP Finance",
+      "email": "nadia.okoro@harlowfreight.com"
+    },
+    {
+      "contact_id": "CNT-HAR-BK",
+      "account_id": "ACC-HAR-004",
+      "first_name": "Beth",
+      "last_name": "Kowalski",
+      "title": "Controller",
+      "email": "beth.kowalski@harlowfreightbrokerage.com"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-HAR-001",
+      "account_id": "ACC-HAR-001",
+      "contact_id": "CNT-HAR-OH",
+      "name": "Pinecrest \u2013 AP Automation",
+      "stage_id": "STG-HAR-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-03-31",
+      "next_step": "Initial outreach",
+      "next_step_date": "2026-12-09",
+      "description": "Inbound AP webinar lead."
+    },
+    {
+      "deal_id": "RB-HAR-002",
+      "account_id": "ACC-HAR-002",
+      "contact_id": "CNT-HAR-IV",
+      "name": "Osterfeld \u2013 AP Automation",
+      "stage_id": "STG-HAR-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-03-31",
+      "next_step": "Initial outreach",
+      "next_step_date": "2026-12-09",
+      "description": "Inbound AP webinar lead."
+    },
+    {
+      "deal_id": "RB-HAR-003",
+      "account_id": "ACC-HAR-003",
+      "contact_id": "CNT-HAR-NO",
+      "name": "Harlow \u2013 AP Automation",
+      "stage_id": "STG-HAR-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-03-31",
+      "next_step": "Initial outreach",
+      "next_step_date": "2026-12-09",
+      "description": "Inbound AP webinar lead."
+    },
+    {
+      "deal_id": "RB-HAR-004",
+      "account_id": "ACC-HAR-004",
+      "contact_id": "CNT-HAR-BK",
+      "name": "HFB \u2013 Renewal",
+      "stage_id": "STG-HAR-03",
+      "currency": null,
+      "amount": "96000.00",
+      "probability": 60,
+      "closing_date": "2027-03-31",
+      "next_step": "Renewals team: send FY27 renewal quote",
+      "next_step_date": "2027-01-15",
+      "description": "Existing customer renewal. Owned by the renewals team; not part of new-business territory."
+    }
+  ]
+}

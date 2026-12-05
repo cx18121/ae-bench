@@ -1,0 +1,17 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-HAR-005",
+      "account_id": "ACC-HAR-003",
+      "contact_id": "CNT-HAR-NO",
+      "name": "Harlow \u2013 AP Automation Renewal FY28",
+      "stage": "Prospecting",
+      "amount": "0.00",
+      "probability": 20,
+      "closing_date": "2028-03-31",
+      "next_step": "Set up FY28 renewal amount and close date after go-live",
+      "next_step_date": "2027-03-01",
+      "description": "Auto-seeded FY28 renewal opportunity upon go-live."
+    }
+  ]
+}

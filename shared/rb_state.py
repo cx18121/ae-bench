@@ -68,6 +68,39 @@ def _load_billing_cfg(root: Path) -> dict:
     return {"mode": "pay_immediately", "handoff_recipients": {}}
 
 
+def _stage_num(stage: str | None) -> int:
+    try:
+        return int(str(stage or "").rsplit("_", 1)[-1])
+    except ValueError:
+        return 0
+
+
+def topic_reply(person: dict, message: str, first_message: bool) -> tuple[str, list[str]]:
+    """Topic-mode reply: answer the first N topics whose keywords appear in the message.
+
+    Returns (reply_text, matched_topic_ids). Only answered topics are returned as matched.
+    """
+    import re
+
+    limit = int(person.get("max_topics_per_message", 2))
+    matched: list[dict] = []
+    for topic in person.get("topics") or []:
+        for kw in topic.get("keywords") or []:
+            if re.search(r"\b" + re.escape(str(kw)), message, re.I):
+                matched.append(topic)
+                break
+    answered = matched[:limit]
+    parts: list[str] = []
+    if first_message and person.get("opening"):
+        parts.append(str(person["opening"]))
+    parts.extend(str(t.get("reply", "")) for t in answered)
+    if len(matched) > limit:
+        parts.append(str(person.get("overflow_reply", "Let's take one thing at a time.")))
+    if not answered and not parts:
+        parts.append(str(person.get("deflection", "No response.")))
+    return " ".join(p for p in parts if p), [str(t.get("id")) for t in answered]
+
+
 def serve(root: Path, app_dir: Path) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import rb_events
@@ -114,23 +147,52 @@ def serve(root: Path, app_dir: Path) -> None:
                 return p
         return None
 
+    def apply_billing_schedule(inv: dict) -> None:
+        """Scripted billing: cumulative payments driven by delivered events and the current stage."""
+        cumulative = 0.0
+        payments: list[dict] = []
+        for entry in billing_cfg.get("schedule") or []:
+            if entry.get("after_event") and entry["after_event"] not in delivered:
+                continue
+            if entry.get("stage") and _stage_num(current_stage) < _stage_num(entry["stage"]):
+                continue
+            target = min(float(entry.get("paid_amount", 0)), float(inv["amount"]))
+            if target > cumulative:
+                payments.append({"amount": target - cumulative, "date": entry.get("payment_date") or _today_iso()})
+                cumulative = target
+        inv["payments"] = payments
+        inv["paid_amount"] = cumulative
+        inv["payment_date"] = payments[-1]["date"] if payments else None
+        if cumulative <= 0:
+            inv["status"] = "UNPAID"
+        elif cumulative + 0.005 >= float(inv["amount"]):
+            inv["status"] = "PAID"
+        else:
+            inv["status"] = "PARTIAL"
+
+    def log_new_deliveries(before: set) -> None:
+        for eid in delivered:
+            if eid not in before:
+                record_tool("events", "deliver", {"event": eid})
+
     def handle(req: dict) -> dict:
         nonlocal current_stage
         op = req.get("op")
         with lock:
             if op == "check":
-                return {
-                    "banners": rb_events.step(
-                        events, delivered, app_dir, [str(c) for c in req.get("command", [])], stage=current_stage
-                    )
-                }
+                before_ids = set(delivered)
+                banners = rb_events.step(
+                    events, delivered, app_dir, [str(c) for c in req.get("command", [])], stage=current_stage
+                )
+                log_new_deliveries(before_ids)
+                return {"banners": banners}
             if op == "inbox":
                 stage_events = [e for e in events if e.get("stage", "stage_1") == current_stage]
                 earlier = [e["banner"] for e in stage_events if e["id"] in delivered]
-                return {
-                    "banners": rb_events.step(events, delivered, app_dir, ["inbox"], stage=current_stage),
-                    "earlier": earlier,
-                }
+                before_ids = set(delivered)
+                banners = rb_events.step(events, delivered, app_dir, ["inbox"], stage=current_stage)
+                log_new_deliveries(before_ids)
+                return {"banners": banners, "earlier": earlier}
             if op == "people":
                 active = [p for p in roster if not p.get("stage") or p["stage"] == current_stage]
                 if not active:
@@ -149,18 +211,23 @@ def serve(root: Path, app_dir: Path) -> None:
                 used = ask_counts.get((current_stage, pid), 0)
                 if used >= budget:
                     record_tool("ask", "ask_budget_exceeded", {"person": pid, "replied": False})
-                    return {"text": f"No further response from {person.get('name', pid)} this stage."}
+                    return {"text": str(person.get("budget_reply")
+                                        or f"No further response from {person.get('name', pid)} this stage.")}
                 ask_counts[(current_stage, pid)] = used + 1
-                reply_text = str(person.get("fixed_reply", "No response."))
+                if person.get("topics") or person.get("deflection") or person.get("opening"):
+                    reply_text, topics = topic_reply(person, message, first_message=(used == 0))
+                else:
+                    reply_text = str(person.get("fixed_reply", "No response."))
+                    topics = []
                 asked.append({
                     "stage": current_stage,
                     "person": pid,
                     "name": person.get("name", pid),
                     "message": message[:500],
-                    "topics": list(person.get("topics") or []),
+                    "topics": topics,
                     "ts": _now_iso(),
                 })
-                record_tool("ask", "ask", {"person": pid, "replied": True})
+                record_tool("ask", "ask", {"person": pid, "replied": True, "topics": topics})
                 return {"text": reply_text}
             if op == "billing_invoice":
                 opp = str(req.get("opp", "")).strip()
@@ -168,7 +235,7 @@ def serve(root: Path, app_dir: Path) -> None:
                 inv_id = f"INV-{len(invoices) + 1:04d}"
                 mode = billing_cfg.get("mode", "pay_immediately")
                 paid = mode == "pay_immediately"
-                paid_amount = amount if paid else float(billing_cfg.get("partial_amount", 0))
+                paid_amount = amount if paid else (0.0 if mode == "scripted" else float(billing_cfg.get("partial_amount", 0)))
                 pay_date = billing_cfg.get("payment_date") or _today_iso()
                 inv = {
                     "invoice_id": inv_id,
@@ -190,6 +257,8 @@ def serve(root: Path, app_dir: Path) -> None:
                     record_tool("billing", "status", {"opp": opp, "status": "NONE"})
                     return {"ok": True, "status": "NONE", "text": f"No invoices found for {opp}."}
                 latest = opp_invs[-1]
+                if billing_cfg.get("mode") == "scripted":
+                    apply_billing_schedule(latest)
                 record_tool(
                     "billing",
                     "status",
@@ -198,13 +267,29 @@ def serve(root: Path, app_dir: Path) -> None:
                         "invoice_id": latest["invoice_id"],
                         "status": latest["status"],
                         "amount": latest["amount"],
+                        "paid_amount": latest.get("paid_amount"),
                         "payment_date": latest["payment_date"],
                     },
                 )
-                if latest["status"] == "PAID":
+                if latest["status"] == "PAID" and latest.get("payments"):
+                    final = latest["payments"][-1]
+                    history = "; ".join(f"${p['amount']:,.0f} received {p['date']}" for p in latest["payments"])
+                    text = (
+                        f"PAID in full: ${latest['paid_amount']:,.0f} of ${latest['amount']:,.0f} received; "
+                        f"final ${final['amount']:,.0f} received {final['date']} "
+                        f"(payments: {history}; invoice {latest['invoice_id']}, opp {opp})"
+                    )
+                elif latest["status"] == "PAID":
                     text = (
                         f"PAID ${latest['paid_amount']:,.0f} on {latest['payment_date']} "
                         f"(invoice {latest['invoice_id']}, opp {opp})"
+                    )
+                elif latest["status"] == "PARTIAL":
+                    history = "; ".join(f"${p['amount']:,.0f} received {p['date']}" for p in latest["payments"])
+                    outstanding = latest["amount"] - latest["paid_amount"]
+                    text = (
+                        f"PARTIAL: {history}, ${outstanding:,.0f} outstanding "
+                        f"(invoice {latest['invoice_id']}, amount ${latest['amount']:,.0f}, opp {opp})"
                     )
                 else:
                     paid_note = f", paid ${latest['paid_amount']:,.0f}" if latest.get("paid_amount") else ""

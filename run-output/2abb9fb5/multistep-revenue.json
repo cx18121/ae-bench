@@ -1,0 +1,240 @@
+{
+    "benchmark_id": "2abb9fb5-84a5-4316-953b-02741d300225",
+    "benchmark_name": "multistep-revenue",
+    "started_at": "2026-12-05T19:29:28.147163",
+    "finished_at": "2026-12-05T19:33:40.809962Z",
+    "status": "FINISHED",
+    "benchmark_arguments": {
+        "contract": {
+            "name": "oracle",
+            "install_cmd": "",
+            "run_cmd": "DEBIAN_FRONTEND=noninteractive bash /solution/solve.sh; echo \"solve.sh exited with $?\"",
+            "output_artifacts": [],
+            "egress_allowlist": [],
+            "allow_provider_tools": false,
+            "isolate_agent_uid": false,
+            "secrets": {},
+            "kwargs": {},
+            "inference_settings_attested": false
+        },
+        "concurrency": 2,
+        "dataset": "smoke",
+        "dataset_version": {
+            "id": "multistep-revenue/smoke@6"
+        },
+        "sandbox_provider": "modal",
+        "sandbox_provider_secret_name": "valkyrie/tenants/36076382-08ff-4d9a-a2e0-94c8eb4c3a16/modal-credentials",
+        "environment": "aws",
+        "properties": {
+            "region": "us-east-1",
+            "s3_bucket": "valkyrie-629807611108-prod-bf29e25291df70bb",
+            "log_group": "/valkyrie/benchmarks-prod/tenants/36076382-08ff-4d9a-a2e0-94c8eb4c3a16",
+            "log_retention_days": 365
+        }
+    },
+    "final_evaluation": {
+        "id": "bf14e213-519c-4af4-8b2b-ff4d12e1ef44",
+        "org_id": "36076382-08ff-4d9a-a2e0-94c8eb4c3a16",
+        "benchmark": "2abb9fb5-84a5-4316-953b-02741d300225",
+        "final_score": 100.0,
+        "properties": {
+            "total": 2,
+            "n_trials": 2,
+            "n_errors": 0,
+            "metrics": [
+                {
+                    "reward": 1.0,
+                    "survive": 1.0
+                }
+            ],
+            "reward_stats": {
+                "reward": {
+                    "1.0": [
+                        "deal-0-sample",
+                        "deal-1-vantor"
+                    ]
+                },
+                "survive": {
+                    "1.0": [
+                        "deal-0-sample",
+                        "deal-1-vantor"
+                    ]
+                }
+            },
+            "score_key": "reward",
+            "mean_reward": 1.0
+        }
+    },
+    "average_task_breakdown": {
+        "sandbox_build_duration": 0.5223650814999985,
+        "agent_run_duration": 7.722995521999984,
+        "evaluation_run_duration": 126.16771715250002,
+        "sandbox_run_duration": 167.06377629300002
+    },
+    "evaluation_results": {
+        "deal-1-vantor": {
+            "task_id": "deal-1-vantor",
+            "rewards": {
+                "reward": 1.0,
+                "survive": 1.0
+            },
+            "verifier_result": {
+                "rewards": {
+                    "reward": 1.0,
+                    "survive": 1.0
+                }
+            },
+            "metadata": {
+                "multi_step_reward_strategy": "mean",
+                "steps": [
+                    {
+                        "name": "stage_1",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_1\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    },
+                    {
+                        "name": "stage_2",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_2\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    },
+                    {
+                        "name": "stage_3",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_3\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    },
+                    {
+                        "name": "stage_4",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_4\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    },
+                    {
+                        "name": "stage_5",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_5\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    }
+                ]
+            },
+            "agent_caused_exit_reason": null,
+            "task_breakdown": {
+                "evaluation_run_duration": 163.15259997100003,
+                "accounting_id": null,
+                "cumulative_time_credit_cap_seconds": null,
+                "external_service_credit_applied_seconds": null,
+                "generation_elapsed_seconds": 12.134259697999966,
+                "sandbox_build_duration": 0.4307305439999993,
+                "agent_run_duration": 12.134244403999986,
+                "sandbox_run_duration": 218.10717088500002,
+                "base_generation_allowance_seconds": 6000.0,
+                "external_service_overhead_seconds": null,
+                "external_service_credit_revision": null
+            },
+            "attempts": 1
+        },
+        "deal-0-sample": {
+            "task_id": "deal-0-sample",
+            "rewards": {
+                "reward": 1.0,
+                "survive": 1.0
+            },
+            "verifier_result": {
+                "rewards": {
+                    "reward": 1.0,
+                    "survive": 1.0
+                }
+            },
+            "metadata": {
+                "multi_step_reward_strategy": "mean",
+                "steps": [
+                    {
+                        "name": "stage_1",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_1\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    },
+                    {
+                        "name": "stage_2",
+                        "rewards": {
+                            "reward": 1.0,
+                            "survive": 1.0
+                        },
+                        "stopped": null,
+                        "problem": null,
+                        "metadata": {
+                            "reward_source": "/logs/verifier/reward.json",
+                            "verifier_exit_code": 0,
+                            "verifier_output": "{\"stage\": \"stage_2\", \"reward\": 1.0, \"survive\": 1.0, \"deal_status\": \"alive\", \"confirmed_killers\": [], \"error\": null}\n"
+                        }
+                    }
+                ]
+            },
+            "agent_caused_exit_reason": null,
+            "task_breakdown": {
+                "evaluation_run_duration": 89.18283433399999,
+                "accounting_id": null,
+                "cumulative_time_credit_cap_seconds": null,
+                "external_service_credit_applied_seconds": null,
+                "generation_elapsed_seconds": 3.3117607929999906,
+                "sandbox_build_duration": 0.6139996189999977,
+                "agent_run_duration": 3.3117466399999813,
+                "sandbox_run_duration": 116.020381701,
+                "base_generation_allowance_seconds": 2400.0,
+                "external_service_overhead_seconds": null,
+                "external_service_credit_revision": null
+            },
+            "attempts": 1
+        }
+    }
+}

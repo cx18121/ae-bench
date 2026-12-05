@@ -1,0 +1,13 @@
+{
+  "stage": "stage_8",
+  "prev_stage": "stage_7",
+  "next_stage": null,
+  "next_clock": null,
+  "sent_email_audiences": [
+    "customer",
+    "partner",
+    "vendor"
+  ],
+  "include_deal_plan": true,
+  "deal_killer_cascade": true
+}

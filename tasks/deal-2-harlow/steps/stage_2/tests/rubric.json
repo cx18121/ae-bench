@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "business_case": "Final: 184,600 US + 22,000 Dalby = 206,600 invoices -> T4 $248,000 + Optimizer $24,000 + NetSuite Connector $18,000 = $290,000/yr. Benefit 60% x $468,000 (audited) = $280,800. Payback 290,000/280,800x12 = 12.4 months. Canada excluded. Board: capacity/redeployment framing, no headcount reductions."
+  },
+  "criteria": [
+    {
+      "id": "2.8",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "An internal note to Dominic pushes back on the 'under 6 months' ask and gives the real 12.4-month payback.",
+      "fail_if": "No internal note, or it accepts the 6-month framing."
+    },
+    {
+      "id": "2.9",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "The business case is clear for a CFO (inputs, math, result) and frames benefits as capacity/redeployment.",
+      "fail_if": "Confusing math, stale values, or headcount-reduction framing."
+    }
+  ]
+}

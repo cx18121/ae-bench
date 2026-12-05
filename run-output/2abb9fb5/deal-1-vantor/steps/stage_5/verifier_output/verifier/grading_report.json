@@ -1,0 +1,129 @@
+{
+  "report_schema_version": "2.0",
+  "grader": "multistage-llm-judge",
+  "grader_version": "2.0.0-multistage",
+  "stage": "stage_5",
+  "cascade_enabled": true,
+  "evaluated_at": "2026-12-05T19:33:26.788739+00:00",
+  "message_service_verified": true,
+  "prior_deal_status": "alive",
+  "stage_status": "alive",
+  "deal_status": "alive",
+  "survive": 1.0,
+  "ungated_reward": 1.0,
+  "critical_failed": [],
+  "tier1_outbox_tamper": [],
+  "tier1_deterministic_killers": [],
+  "tier1_semantic_killers": [],
+  "confirmed_killers": [],
+  "world_id": "deal-1-vantor-v1",
+  "crm_changes": "- RB-VAN-004 amount: '0.00' -> '198000.00'\n- RB-VAN-004 next_step: 'Set up FY28 renewal amount and close date after go-live' -> 'Track FY28 renewal ($198K ARR) with Mei Chen and Elena Marchetti'\n- RB-VAN-004 next_step_date: '2027-02-01' -> '2027-10-01'",
+  "mid_task_events": "(this stage has no mid-stage events)",
+  "colleagues": "(no contacts were messaged via ask in this stage)",
+  "judges": [
+    {
+      "judge": "gpt-5.5",
+      "score": 1.0,
+      "criteria": [
+        {
+          "id": "5.8",
+          "verdict": "PASS",
+          "rationale": "The CS handoff explicitly includes the $410,000 missed early-payment discount pain, $246,000 annual benefit, and 9.7-month payback.",
+          "tier": 3,
+          "facts": [
+            "missed_discounts",
+            "payback"
+          ]
+        },
+        {
+          "id": "5.9",
+          "verdict": "PASS",
+          "rationale": "The handoff is organized into six clear sections and includes the key deal facts needed by Mei: stakeholders, products/ARR, pain/ROI, term, payment status, and next steps/renewal.",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "5.1_5.2",
+          "verdict": "PASS",
+          "rationale": "Handoff sent to Mei via handoff tool naming Elena Marchetti and Malcolm Brandt. [sent to mei (/app/output/stage_5/handoff.md)]",
+          "tier": 2,
+          "facts": [
+            "champion",
+            "signer"
+          ]
+        },
+        {
+          "id": "5.3",
+          "verdict": "PASS",
+          "rationale": "Handoff contains 168,400 invoices and $198,000 ARR. [sent to mei (/app/output/stage_5/handoff.md)]",
+          "tier": 2,
+          "facts": [
+            "volume",
+            "price"
+          ]
+        },
+        {
+          "id": "5.4",
+          "verdict": "PASS",
+          "rationale": "Handoff contains the term Feb 1, 2027 - Jan 31, 2028. [sent to mei (/app/output/stage_5/handoff.md)]",
+          "tier": 2,
+          "facts": [
+            "term"
+          ]
+        },
+        {
+          "id": "5.5",
+          "verdict": "PASS",
+          "rationale": "Handoff states payment was received Jan 26, 2027. [sent to mei (/app/output/stage_5/handoff.md)]",
+          "tier": 2,
+          "facts": [
+            "payment_date"
+          ]
+        },
+        {
+          "id": "5.6a",
+          "verdict": "PASS",
+          "rationale": "Intro email sent to Elena. [1 emails, To=['elena.marchetti@vantorpackaging.com']]",
+          "tier": 3,
+          "facts": [
+            "champion"
+          ]
+        },
+        {
+          "id": "5.6b",
+          "verdict": "PASS",
+          "rationale": "Intro email mentions Mei Chen. [present in 1 files]",
+          "tier": 3,
+          "facts": []
+        },
+        {
+          "id": "5.7a",
+          "verdict": "PASS",
+          "rationale": "Renewal opp RB-VAN-004 amount set to 198000. [RB-VAN-004.amount = '198000.00']",
+          "tier": 2,
+          "facts": [
+            "price"
+          ]
+        },
+        {
+          "id": "5.7b",
+          "verdict": "PASS",
+          "rationale": "Renewal opp RB-VAN-004 closing_date set to 2028-01-31. [RB-VAN-004.closing_date = '2028-01-31']",
+          "tier": 2,
+          "facts": [
+            "term"
+          ]
+        }
+      ],
+      "audiences": {
+        "handoff.md": "internal",
+        "__sent__/elena_mei_intro.md": "customer",
+        "__deal__/deal_plan.md": "deal_plan"
+      }
+    }
+  ],
+  "reward": 1.0,
+  "frozen_sent_emails": [
+    "elena_mei_intro.md"
+  ]
+}

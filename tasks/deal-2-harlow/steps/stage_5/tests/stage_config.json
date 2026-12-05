@@ -1,0 +1,16 @@
+{
+  "stage": "stage_5",
+  "prev_stage": "stage_4",
+  "next_stage": null,
+  "next_clock": null,
+  "output_dir": "/app/output/stage_5",
+  "sent_email_audiences": [
+    "customer",
+    "partner",
+    "vendor"
+  ],
+  "include_deal_plan": true,
+  "deal_killer_cascade": true,
+  "treat_critical_as_deal_killer": false,
+  "weight": 0.2
+}

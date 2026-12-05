@@ -21,6 +21,7 @@ Unlike multi-step coding benchmarks where bugs are debuggable in later steps, en
 | `tools/` | Deal scaffolding, shared-file sync, static validation, and local end-to-end tests. |
 | `tasks/` | Self-contained Harbor `[[steps]]` task folders pushed directly to Valkyrie. |
 | `GRADER.md` | Mistake tiers (T1/T2/T3), normalization, root-cause attribution, and metrics. |
+| `TASK_AUTHORING.md` | Code-vs-rubric split, equivalence rules, and 3-gate deal ship checklist. |
 | `task*.md` | Individual deal narrative specs. |
 
 ## Local Workflow

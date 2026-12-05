@@ -100,9 +100,32 @@ def validate_task(task_dir: Path) -> list[str]:
                         if data.get("next_stage") != expected_next:
                             problems.append(f"steps/{name}/tests/stage_config.json next_stage={data.get('next_stage')!r} != {expected_next!r}")
                     if jf == "deterministic_checks.json":
-                        det_count = len(data.get("checks", []))
+                        checks = data.get("checks", [])
+                        det_count = len(checks)
+                        seen_ids: set[str] = set()
+                        for chk in checks:
+                            cid = chk.get("id", "")
+                            if not cid or not chk.get("type") or not str(chk.get("description", "")).strip():
+                                problems.append(f"steps/{name}/tests/deterministic_checks.json: check missing id/type/description: {chk}")
+                            if cid in seen_ids:
+                                problems.append(f"steps/{name}/tests/deterministic_checks.json: duplicate check id {cid!r}")
+                            seen_ids.add(cid)
                     if jf == "rubric.json":
-                        rub_count = len(data.get("criteria", []))
+                        criteria = data.get("criteria", [])
+                        rub_count = len(criteria)
+                        seen_rids: set[str] = set()
+                        for crit in criteria:
+                            cid = crit.get("id", "")
+                            if not cid or not str(crit.get("criterion", "")).strip() or not str(crit.get("fail_if", "")).strip():
+                                problems.append(f"steps/{name}/tests/rubric.json: criterion {cid!r} must have non-empty id, criterion, and fail_if")
+                            if cid in seen_rids:
+                                problems.append(f"steps/{name}/tests/rubric.json: duplicate criterion id {cid!r}")
+                            seen_rids.add(cid)
+                    if jf == "deal_killers.json":
+                        for sk in data.get("semantic", []):
+                            sid = sk.get("id", "")
+                            if not sid or not str(sk.get("description", "")).strip() or not str(sk.get("kill_if", "")).strip():
+                                problems.append(f"steps/{name}/tests/deal_killers.json: semantic killer {sid!r} must have id, description, and kill_if")
                 except json.JSONDecodeError as exc:
                     problems.append(f"steps/{name}/tests/{jf}: invalid JSON: {exc}")
         if det_count == 0 and rub_count == 0:

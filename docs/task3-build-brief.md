@@ -20,7 +20,7 @@ a local clone of snorkel-ai/RevBench (`gh repo clone snorkel-ai/RevBench`), task
 ## 3. Edit only
 steps/stage_k/** (instruction.md, README.md, tests/{rubric,deterministic_checks,deal_killers,next_stage_crm_seed}.json, solution/*), your evidence dir, environment/events/s<k>-*.md, your frag files, tools/deal3_negatives/s<k>.json. Never touch shared/, tools/*.py, other deals, other stages, task3.md, stage_config.json, synthetic_world.json, billing.json. Never commit. If you need a shared/grader change, stop and report it.
 
-## 4. Canon discipline (multi-stage rules, TASKS.md §0)
+## 4. Canon discipline (multi-stage rules, TASK_AUTHORING.md §6)
 - R5 one canon: names, prices, dates from task3.md/contract. Your stage's post-E3 end state must equal the next stage's starting canon as task3.md describes it. New facts you invent (filler people, a third late message, extra distractors) must be LOCAL: they may not change any number, date, person or term a later stage depends on. List every invented fact in your README under "Invented (local)".
 - R1 plant→test: facts planted in earlier stages (task3.md §4) must NOT be restated in your evidence; the agent must carry them from its own deal_plan.md / earlier outputs. Your checks test them.
 - R3 own-output reuse: where the spec says the agent's earlier output is input, reference /app/output/stage_<j>/… or /app/deal/deal_plan.md in instruction/evidence; never ship a reference copy.

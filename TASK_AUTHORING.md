@@ -81,7 +81,18 @@ Each stage must match a real RevBench task (`snorkel-ai/RevBench/tasks/*`) in de
 
 ## 6. Building a Deal from RevBench Source Tasks
 
-New deals chain RevBench tasks (TASKS.md §1 to §2) and re-skin them onto one canon. The in-stage traps, evidence texture and rubric families come from the source task. We author only the cross-stage seams (R1 to R3, R5, R6).
+New deals chain RevBench tasks and re-skin them onto one canon. The in-stage traps, evidence texture and rubric families come from the source task. We author only the cross-stage seams (R1 to R3, R5, R6).
+
+Every deal must satisfy these rules, or it is fake multi-step and doesn't ship:
+
+| ID | Rule | How it's checked |
+|---|---|---|
+| **R1 Plant → Test** | At least 1 constraint is planted in Stage 1 (or an early stage), tested in a later stage, and **never restated** in later evidence. | `test_deal_local.py <deal> lint` against `docs/<deal>-planted.json`. |
+| **R2 Invalidation** | At least 1 late message in Stage ≥ 2 invalidates a number or date the agent committed to in an earlier stage. | The new value appears, and the stale one is absent, on all 3 surfaces (CRM, `deal_plan.md`, the new deliverable). |
+| **R3 Own-output reuse** | At least 1 later stage consumes the agent's **own** earlier deliverable in place of the source task's pre-authored one. | The later stage's evidence links to `/app/output/stage_<j>/…`; no reference copy is shipped. |
+| **R4 Deal-killer per stage** | Every stage has at least 1 deterministic deal-killer (`text_forbidden`, opted-out recipient, decoy `crm_unchanged`). | Listed under `deterministic` in the stage's `deal_killers.json`. |
+| **R5 One canon** | Every name, price, seat count and date comes from the deal contract. Stage k's post-E3 end state is Stage k+1's starting canon. | Canon lint fails on any re-skin leftover (source company names, people, products, dates). |
+| **R6 One decoy** | 1 namesake decoy account per deal, persisting across all stages. | `crm_unchanged` on the decoy in every stage. |
 
 1. **Contract first** (one owner per deal): write `docs/<deal>-contract.md`. It holds:
    - the canon (companies, cast, IDs, prices, dates, clocks, decoy)

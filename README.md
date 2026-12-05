@@ -22,7 +22,7 @@ Unlike multi-step coding benchmarks where bugs are debuggable in later steps, en
 | `tasks/` | Self-contained Harbor `[[steps]]` task folders pushed directly to Valkyrie. |
 | `GRADER.md` | How a stage is graded at runtime: check layers, tiers, scoring, outputs. |
 | `TASK_AUTHORING.md` | Code-vs-rubric split, equivalence rules, and 3-gate deal ship checklist. |
-| `TASKS.md`, `task*.md`, `docs/` | Deal design specs and build briefs. |
+| `task*.md`, `docs/` | Deal design specs and build briefs. |
 
 ## Local Workflow
 

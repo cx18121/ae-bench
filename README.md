@@ -22,7 +22,7 @@ Each model runs in three context modes on the same tasks and grader:
 
 ## Results
 
-We found that the best context mode was **resume**, and the overall best performer across all tasks was Opus 5.5.
+We found that the best context mode was **resume**, and the overall best performer across all tasks was GPT Astra 6.2.
 Go here for full results https://aebench.vercel.app/
 
 ## Run

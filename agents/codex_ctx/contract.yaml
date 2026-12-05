@@ -1,4 +1,4 @@
-name: codex_ctx-v1.0.0
+name: codex_ctx-v1.1.0
 
 install_cmd: "bash setup.sh"
 
@@ -23,6 +23,6 @@ kwargs:
 
 run_cmd: >-
   bash -lc 'set -o pipefail && mkdir -p /logs &&
-  AGENT_OUTPUT_ROOT=/logs /bundle/codex_ctx-v1.0.0/.venv/bin/python3
-  /bundle/codex_ctx-v1.0.0/collect_outputs.py {problem_statement_path}
+  AGENT_OUTPUT_ROOT=/logs /bundle/codex_ctx-v1.1.0/.venv/bin/python3
+  /bundle/codex_ctx-v1.1.0/collect_outputs.py {problem_statement_path}
   --task-id {task_id} --model {model} --context-mode {context_mode}'

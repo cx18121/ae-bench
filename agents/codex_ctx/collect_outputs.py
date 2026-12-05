@@ -258,7 +258,7 @@ def write_summary(
         "metadata": {
             "task_id": task_id,
             "model": model,
-            "agent": "codex_ctx-v1.0.0",
+            "agent": "codex_ctx-v1.1.0",
             "cli_version": get_cli_version(),
             "timestamp": datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S"),
             "output_path": str(OUTPUT_ROOT),
@@ -279,7 +279,10 @@ def main() -> int:
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     prompt_text = task_file.read_text(encoding="utf-8")
 
-    if not os.environ.get("OPENAI_API_KEY"):
+    via_openrouter = args.model.startswith("openrouter/")
+    if via_openrouter and not os.environ.get("OPENROUTER_API_KEY"):
+        raise SystemExit("openrouter/ models require OPENROUTER_API_KEY")
+    if not via_openrouter and not os.environ.get("OPENAI_API_KEY"):
         raise SystemExit("Codex agent requires OPENAI_API_KEY")
 
     configure_mcp(
@@ -291,7 +294,7 @@ def main() -> int:
     if args.context_mode == "specialized":
         prompt_text = specialist_preamble(prompt_text) + prompt_text
     print(f"[context_mode={args.context_mode}] resume_session={resume_session}", flush=True)
-    model = args.model.split("/")[-1]
+    model = args.model.removeprefix("openrouter/") if via_openrouter else args.model.split("/")[-1]
     if resume_session:
         # `exec resume` takes no --sandbox/--cd; set the sandbox via config, cwd via Popen.
         command = [

@@ -1,4 +1,4 @@
-# codex_ctx-v1.0.0
+# codex_ctx-v1.1.0
 
 Codex agent for Valkyrie (from `codex-v1.0.0` in `vals-ai/public-agent-registry`) with a runtime `context_mode` kwarg. Same tasks and grader in every mode.
 
@@ -10,7 +10,10 @@ Codex agent for Valkyrie (from `codex-v1.0.0` in `vals-ai/public-agent-registry`
 
 ```bash
 valk agent push agents/codex_ctx
-valk run start --agent codex_ctx-v1.0.0 --dataset multistep-revenue/smoke \
+valk run start --agent codex_ctx-v1.1.0 --dataset multistep-revenue/smoke \
   --model openai/gpt-5.5 --provider modal -k context_mode resume \
   -s OPENAI_API_KEY openai-api-key
 ```
+
+OpenAI models can also run through OpenRouter: pass `--model openrouter/openai/<model>` with
+`-s OPENROUTER_API_KEY openrouter-api-key` and no OpenAI key. Codex then uses OpenRouter's Responses API.

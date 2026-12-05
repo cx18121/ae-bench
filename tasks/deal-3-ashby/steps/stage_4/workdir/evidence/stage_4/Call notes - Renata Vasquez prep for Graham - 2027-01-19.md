@@ -12,6 +12,8 @@ Notes: Riley
 - Decides in the room. If he's a yes he'll say so, with conditions. If he's a no he'll say that too.
 - He set the FY27 plan on Dec 30. Renata's AP automation line went in, "but not at your number".
   She wouldn't say what he cut it to: "He wants to tell you himself."
+- He re-footed the business case himself. The benefit he's carrying is ours: $455K of missed early-pay
+  discounts last year (US business) x 60% = $273K a year. "That's the number he'll measure you against."
 - Hates surprises after signature: separate one-time fees, true-ups, renewal increases he didn't see
   coming. Two of their renewals came in at 8% this year (Concur, Kyriba).
 

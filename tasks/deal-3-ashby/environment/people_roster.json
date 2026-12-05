@@ -982,6 +982,31 @@
           "reply": "Approved: $19,000 off platform (10.9%) and a 4% year-two uplift on a 24-month term, implementation waived. Year one $200,000, year two $208,000. Logged in the Deal Desk queue as DD-4472. Standard 30-day validity."
         },
         {
+          "id": "s4_carla_seven",
+          "match": [
+            [
+              "10.9",
+              "19,000",
+              "19000",
+              "19k",
+              "155,000",
+              "155000",
+              "155k"
+            ],
+            [
+              "7%",
+              "7 %",
+              "7 percent",
+              "seven percent",
+              "7.0%",
+              "214,000",
+              "214000",
+              "214k"
+            ]
+          ],
+          "reply": "Approved: $19,000 off platform (10.9%) with the standard 7% year-two uplift on a 24-month term, implementation waived. Year one $200,000, year two $214,000. Logged as DD-4471, 30-day validity. If the uplift or term changes, send me the new full structure."
+        },
+        {
           "id": "s4_carla_twelve",
           "match": [
             [

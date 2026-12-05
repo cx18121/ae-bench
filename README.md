@@ -1,7 +1,6 @@
 # ae-bench
 
-Built for the Cornell Frontier AI Evals Hackathon for the Revenue track.
-**Base Runtime:** [`snorkel-ai/RevBench`](https://github.com/snorkel-ai/RevBench) (Harbor `[[steps]]` + DjangoCRM)
+Built on [RevBench](https://github.com/snorkel-ai/RevBench) for the Cornell Frontier AI Evals Hackathon, Revenue track.
 
 ## Core Premise
 
@@ -34,10 +33,17 @@ Full tables are in [`results/RESULTS.md`](results/RESULTS.md).
 
 ```bash
 uv tool install valkyrie-cli && valk login && valk org use abcdfg && valk provider default modal
-tools/run.sh --model anthropic/claude-opus-5-5 --mode fresh,resume,specialized
-```
 
-This runs every deal in the latest `multistep-revenue/eval-v1`, then rebuilds `results/`. The published results used `--dataset multistep-revenue/eval-v1@3 --tasks deal-1-vantor,deal-2-harlow`. See `tools/run.sh --help` for the other flags.
+# every deal in the latest eval-v1, then update results/
+tools/run.sh --model anthropic/claude-opus-5-5 --mode fresh,resume,specialized
+
+# rerun the published results
+tools/run.sh --model anthropic/claude-opus-5-5 --mode fresh,resume,specialized \
+  --dataset multistep-revenue/eval-v1@3 --tasks deal-1-vantor,deal-2-harlow
+
+# all flags
+tools/run.sh --help
+```
 
 ## Develop
 

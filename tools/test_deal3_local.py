@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import os
 import shutil
 import sys
@@ -107,9 +108,21 @@ def load_cases(stage: int | None = None, name: str | None = None) -> list[dict]:
     return [c for c in cases if (stage is None or c["stage"] == stage) and (not name or name.lower() in c["name"].lower())]
 
 
+def _run_deal(*args, **kw):
+    # rb_state.py binds its socket before deleting the packed files, so the
+    # harness's boot assertion can race under load; retry that case only.
+    for attempt in range(3):
+        try:
+            return til.run_deal(*args, **kw)
+        except AssertionError as e:
+            if "packed events not deleted" not in str(e) or attempt == 2:
+                raise
+            time.sleep(0.5)
+
+
 def run_case(case: dict) -> str | None:
     k = case["stage"]
-    reps, _ = til.run_deal(TASK, k, hooks=_hooks_for(case), cascade=True)
+    reps, _ = _run_deal(TASK, k, hooks=_hooks_for(case), cascade=True)
     prior = [r.get("reward") for r in reps[:-1]]
     if any(r != 1.0 for r in prior):
         return f"earlier stages not 1.0: {prior}"
@@ -230,7 +243,7 @@ def main() -> int:
         print(f"{'FAIL' if probs else 'PASS'} lint: {len(probs)} problem(s)")
         failures += bool(probs)
     if args.cmd in ("oracle", "all"):
-        reps, clock = til.run_deal(TASK, args.upto, cascade=not args.no_cascade)
+        reps, clock = _run_deal(TASK, args.upto, cascade=not args.no_cascade)
         show(reps)
         print(f"final clock {clock}")
         if any(r.get("reward") != 1.0 for r in reps):

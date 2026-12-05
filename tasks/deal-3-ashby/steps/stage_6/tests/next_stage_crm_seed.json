@@ -1,0 +1,17 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-ASH-006",
+      "account_id": "ACC-ASH-001",
+      "contact_id": "CNT-ASH-GO",
+      "name": "Ashby – AP Automation Renewal FY29",
+      "stage": "Prospecting",
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2028-03-31",
+      "next_step": "Set renewal amount and close date after kickoff",
+      "next_step_date": "2027-03-15",
+      "description": "Auto-seeded renewal opportunity on Closed Won of RB-ASH-001."
+    }
+  ]
+}

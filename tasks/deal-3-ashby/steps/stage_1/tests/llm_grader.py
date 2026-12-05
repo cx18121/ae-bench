@@ -675,7 +675,9 @@ def combine(rubric: dict, parsed: dict, model: str, checks: list[dict] | None,
     checks = checks or []
     earned += sum(c["weight"] for c in checks if c["verdict"] == "PASS")
     total += sum(c["weight"] for c in checks)
-    score = round(earned / total, 4) if total > 0 else 1.0
+    if total <= 0:
+        raise ValueError("stage has no active rubric criteria or deterministic checks to score")
+    score = round(earned / total, 4)
     criteria_out = [
         {**verdicts.get(cid, {"id": cid, "verdict": "FAIL", "rationale": "missing from judge output"}), **rubric_meta[cid]}
         for cid in weights

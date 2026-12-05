@@ -1,0 +1,16 @@
+# Atlas Billing - invoice register - Enterprise East accounts - 2026-11-01 to 2027-02-28 - exported 2027-03-04 by billing-ops
+invoice_id,issued,account,opp_id,customer_po,sent_to,amount,status,paid_date,void,notes
+INV-E-26-1102,2026-11-03,Pinewood Grocers,RB-EE-0802,PG-44120,ap@pinewoodgrocers.com,48000.00,PAID,2026-11-28,N,
+INV-E-26-1107,2026-11-09,Delmar Seafood,RB-EE-0790,,controller@delmarseafood.com,31500.00,PAID,2026-12-04,N,no PO customer
+INV-E-26-1115,2026-11-17,Corbel Logistics,RB-EE-0811,CL-2026-0931,payables@corbellogistics.com,72000.00,REJECTED,,Y,wrong PO - voided
+INV-E-26-1116,2026-11-17,Corbel Logistics,RB-EE-0811,CL-2026-0937,payables@corbellogistics.com,72000.00,PAID,2026-12-15,N,reissued
+INV-E-26-1203,2026-12-01,Kessler Medical Supply,RB-EE-0833,KMS-88017,ap.invoices@kesslermed.com,57000.00,PAID,2026-12-30,N,
+INV-E-26-1211,2026-12-09,Northfield Mills,RB-EE-0840,,finance@northfieldmills.com,24000.00,DISPUTED,,Y,amount disputed (TCV/years) - voided
+INV-E-26-1212,2026-12-10,Northfield Mills,RB-EE-0840,,finance@northfieldmills.com,22000.00,PAID,2027-01-08,N,reissued at Y1 amount
+INV-E-27-0104,2027-01-04,Brightline Freight,RB-EE-0851,BF-7781,ap@brightlinefreight.com,39000.00,UNPAID,,N,
+INV-E-27-0119,2027-01-19,Ridgeway Packaging,RB-EE-0920,RP-30022,accountspayable@ridgewaypack.com,61000.00,PAID,2027-02-08,N,
+INV-E-27-0122,2027-01-22,Pinewood Grocers,RB-EE-0940,PG-45001,ap@pinewoodgrocers.com,54000.00,PAID,2027-01-22,N,
+INV-E-27-0203,2027-02-03,Harmon Tool & Die,RB-EE-0866,HTD-0201,ap@harmontool.com,44000.00,REJECTED,,N,sent to former contact - reissue pending
+INV-E-27-0215,2027-02-15,Halvorsen Outdoor,RB-EE-0870,,ap@halvorsenoutdoor.com,18000.00,PAID,2027-02-26,N,
+# Ashby Cold Storage LLC (RB-ASH-002) prior-year invoice: INV-E-26-0201 (2026-02-01) PO 7700-19876 sent to ap@ashbycoldstorage.com 92000.00 PAID 2026-03-02 - FY27 renewal not yet invoiced (owner Jordan Pike)
+# Ashby Cold Chain (RB-ASH-001): no invoices issued to date

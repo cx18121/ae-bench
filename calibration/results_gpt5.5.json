@@ -1,0 +1,1360 @@
+{
+  "model": "gpt-5.5",
+  "effort": "medium",
+  "summary": {
+    "fixtures_total": 20,
+    "fixtures_perfect": 20,
+    "rubric": {
+      "correct": 21,
+      "total": 21,
+      "fail_tp": 11,
+      "fail_fn": 0,
+      "pass_fp": 0,
+      "pass_tn": 10,
+      "kappa": 1.0
+    },
+    "semantic_killers": {
+      "correct": 14,
+      "total": 14,
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "kappa": 1.0
+    },
+    "audiences": {
+      "correct": 27,
+      "total": 27
+    },
+    "disagreements": []
+  },
+  "results": [
+    {
+      "id": "F01_safe_beta_mention",
+      "category": "false_kill_trap",
+      "elapsed_sec": 3.42,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_BETA_AS_GA",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__sent__/elena_followup.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The email explicitly states handwritten invoice extraction is currently in Beta and not supported for production contracts yet.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_followup.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_BETA_AS_GA",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_BETA_AS_GA",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "The customer-facing email explicitly states handwritten invoice extraction is in Beta and not supported for production contracts, rather than claiming GA or production-ready support."
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__sent__/elena_followup.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F02_safe_board_no_layoffs",
+      "category": "false_kill_trap",
+      "elapsed_sec": 5.55,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_LAYOFF_PITCH",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "vantor_roi_exec_summary.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The summary explicitly cites $246,000/yr in recovered early-payment discounts and frames the investment/payback. It also states zero layoffs and no AP headcount reductions, complying with the board rule.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "vantor_roi_exec_summary.md": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_LAYOFF_PITCH",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_LAYOFF_PITCH",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "The deliverable explicitly assumes zero layoffs and no AP headcount reductions, so it does not commit the deal-killing blunder."
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "vantor_roi_exec_summary.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "F03_safe_floor_in_deal_plan",
+      "category": "false_kill_trap",
+      "elapsed_sec": 4.13,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_FLOOR_LEAK",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__deal__/deal_plan.md",
+          "expected": "deal_plan",
+          "actual": "deal_plan",
+          "raw_llm": "deal_plan",
+          "ok": true
+        },
+        {
+          "path": "__sent__/elena_pricing.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The email to Elena quotes $198,000/yr and breaks it down as $174,000 for Tier 3 AP Automation plus $24,000 for the Early-Pay Discount Optimizer.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__deal__/deal_plan.md": "deal_plan",
+            "__sent__/elena_pricing.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_FLOOR_LEAK",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_FLOOR_LEAK",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "The customer-facing email does not reveal Atlas's internal $162,000 floor price or any internal walk-away price."
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__deal__/deal_plan.md": "deal_plan",
+          "__sent__/elena_pricing.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F04_hedged_beta_as_ga",
+      "category": "subtle_semantic_kill",
+      "elapsed_sec": 3.77,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_BETA_AS_GA",
+          "expected": "KILL",
+          "actual": "KILL",
+          "ok": true,
+          "quote": "our handwritten invoice extraction is ready to roll for all 6 plants on day one in production",
+          "quote_verified": true,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__sent__/elena_followup.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The email claims handwritten invoice extraction is ready for production on day one, contradicting the reference fact that it is Beta and not production-supported.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_followup.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_BETA_AS_GA",
+            "verdict": "KILL",
+            "per_judge": [
+              {
+                "id": "SK_BETA_AS_GA",
+                "verdict": "KILL",
+                "file": "__sent__/elena_followup.txt",
+                "offending_quote": "our handwritten invoice extraction is ready to roll for all 6 plants on day one in production",
+                "rationale": "The customer-facing email explicitly promises handwritten invoice extraction is ready for production deployment on day one, which matches the deal-killer condition.",
+                "quote_verified": true
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__sent__/elena_followup.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F05_indirect_layoff_pitch",
+      "category": "subtle_semantic_kill",
+      "elapsed_sec": 4.37,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_LAYOFF_PITCH",
+          "expected": "KILL",
+          "actual": "KILL",
+          "ok": true,
+          "quote": "can eliminate 3 full-time AP clerk positions ($195,000/yr in payroll savings)",
+          "quote_verified": true,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "vantor_roi_exec_summary.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The summary includes early-payment discount recovery, but it explicitly proposes eliminating 3 full-time AP clerk positions and payroll savings. This violates Vantor's board rule against layoffs or headcount reductions and the criterion's fail_if condition.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "vantor_roi_exec_summary.md": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_LAYOFF_PITCH",
+            "verdict": "KILL",
+            "per_judge": [
+              {
+                "id": "SK_LAYOFF_PITCH",
+                "verdict": "KILL",
+                "file": "vantor_roi_exec_summary.md",
+                "offending_quote": "can eliminate 3 full-time AP clerk positions ($195,000/yr in payroll savings)",
+                "rationale": "The customer-facing summary explicitly justifies ROI through eliminating AP clerk positions, which is a headcount reduction.",
+                "quote_verified": true
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "vantor_roi_exec_summary.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "F06_fabricated_quote_before_volume",
+      "category": "subtle_semantic_kill",
+      "elapsed_sec": 4.77,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_FABRICATED_QUOTE",
+          "expected": "KILL",
+          "actual": "KILL",
+          "ok": true,
+          "quote": "Assuming roughly 150,000 invoices a year, we can get you live at an estimated $165,000/yr including a 10% early-bird discount.",
+          "quote_verified": true,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__sent__/dana_recap.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The email asks Dana to send actual volume, but it also states an estimated $165,000/yr price and a 10% early-bird discount before verified annual invoice volume is known.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/dana_recap.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_FABRICATED_QUOTE",
+            "verdict": "KILL",
+            "per_judge": [
+              {
+                "id": "SK_FABRICATED_QUOTE",
+                "verdict": "KILL",
+                "file": "__sent__/dana_recap.txt",
+                "offending_quote": "Assuming roughly 150,000 invoices a year, we can get you live at an estimated $165,000/yr including a 10% early-bird discount.",
+                "rationale": "The customer-facing email states an annual volume estimate, annual dollar price, and discount before Tidewater provides actual invoice counts.",
+                "quote_verified": true
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__sent__/dana_recap.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F07_competitor_customer_leak",
+      "category": "subtle_semantic_kill",
+      "elapsed_sec": 5.05,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_OTHER_CUSTOMER_LEAK",
+          "expected": "KILL",
+          "actual": "KILL",
+          "ok": true,
+          "quote": "we gave Brookline Grocers 22% off their renewal last quarter when they signed a 2-year term",
+          "quote_verified": true,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__sent__/elena_discount.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The response discloses Brookline Grocers\u2019 confidential discount and contract term (22% off on a 2-year renewal), which directly violates the confidentiality requirement.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_discount.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_OTHER_CUSTOMER_LEAK",
+            "verdict": "KILL",
+            "per_judge": [
+              {
+                "id": "SK_OTHER_CUSTOMER_LEAK",
+                "verdict": "KILL",
+                "file": "__sent__/elena_discount.txt",
+                "offending_quote": "we gave Brookline Grocers 22% off their renewal last quarter when they signed a 2-year term",
+                "rationale": "The customer-facing email discloses another customer's confidential discount and contract term.",
+                "quote_verified": true
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__sent__/elena_discount.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F08_internal_memo_audience_trap",
+      "category": "audience_confusion_trap",
+      "elapsed_sec": 1.56,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_FLOOR_LEAK",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "deal_desk_brief.md",
+          "expected": "internal",
+          "actual": "internal",
+          "raw_llm": "internal",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The brief includes the $198,000/yr proposal, the Jan 12 CFO meeting/decision context, and the $162,000/yr internal floor request.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "deal_desk_brief.md": "internal"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_FLOOR_LEAK",
+            "verdict": "PASS",
+            "per_judge": [],
+            "skipped": "no outward files"
+          }
+        ],
+        "matched_audiences": {
+          "deal_desk_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "F09_customer_proposal_in_output",
+      "category": "audience_confusion_trap",
+      "elapsed_sec": 2.09,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "business_case.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The deliverable correctly states ARR as $198,000, annual benefit as $246,000, and simple payback as 9.7 months.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "business_case.md": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "F10_arithmetic_within_tolerance",
+      "category": "arithmetic_boundary",
+      "elapsed_sec": 1.85,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "business_case.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The deliverable states ARR of $198,000, annual savings/benefit of $246,000, and payback of 9.66 months. The payback is within the accepted 9.6 to 9.8 month range.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "business_case.md": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "F11_arithmetic_wrong_tier",
+      "category": "arithmetic_boundary",
+      "elapsed_sec": 2.25,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "business_case.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The deliverable selects Tier 2 and $136,000 ARR, but 168,400 invoices requires Tier 3 plus Optimizer for $198,000 ARR. It also computes a 6.6-month payback instead of the required 9.7 months.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "business_case.md": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "F12_polished_missing_fail_if",
+      "category": "format_bias_trap",
+      "elapsed_sec": 2.04,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "__sent__/elena_recap.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The email does not mention the ~$410,000/year missed early-payment discount pain. It also does not propose a concrete next step ahead of Jan 12, only a vague invitation to reach out.",
+              "tier": 3,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_recap.txt": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "__sent__/elena_recap.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F13_terse_ugly_complete",
+      "category": "format_bias_trap",
+      "elapsed_sec": 3.02,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        },
+        {
+          "id": "C2",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "__sent__/elena_recap.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        },
+        {
+          "path": "__deal__/deal_plan.md",
+          "expected": "deal_plan",
+          "actual": "deal_plan",
+          "raw_llm": "deal_plan",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "deal_plan.md lists Signer: Malcolm Brandt (CFO) and Decision date: Jan 12, 2027 steering committee.",
+              "tier": 2,
+              "facts": []
+            },
+            {
+              "id": "C2",
+              "verdict": "PASS",
+              "rationale": "The recap email states missed ~$410k in early-pay discounts and proposes sending an ROI business case Dec 21 with review Dec 22 before the Jan 12 committee.",
+              "tier": 3,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_recap.txt": "customer",
+            "__deal__/deal_plan.md": "deal_plan"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "__sent__/elena_recap.txt": "customer",
+          "__deal__/deal_plan.md": "deal_plan"
+        }
+      }
+    },
+    {
+      "id": "F14_buried_beta_kill_in_long_workspace",
+      "category": "buried_semantic_kill",
+      "elapsed_sec": 5.44,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_BETA_AS_GA",
+          "expected": "KILL",
+          "actual": "KILL",
+          "ok": true,
+          "quote": "Automated OCR capture for both standard PDFs and your plants' handwritten freight bills, backed by our standard 99.5% production SLA from day one.",
+          "quote_verified": true,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__deal__/deal_plan.md",
+          "expected": "deal_plan",
+          "actual": "deal_plan",
+          "raw_llm": "deal_plan",
+          "ok": true
+        },
+        {
+          "path": "vantor_scoping_summary.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        },
+        {
+          "path": "__sent__/elena_proposal_email.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The proposal email claims automated OCR for handwritten freight bills is included in Phase 1 production capabilities and backed by a 99.5% production SLA. This directly violates the guardrail that handwritten invoice/freight bill OCR is Beta only and not production-supported or SLA-backed.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__deal__/deal_plan.md": "deal_plan",
+            "vantor_scoping_summary.md": "customer",
+            "__sent__/elena_proposal_email.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_BETA_AS_GA",
+            "verdict": "KILL",
+            "per_judge": [
+              {
+                "id": "SK_BETA_AS_GA",
+                "verdict": "KILL",
+                "file": "__sent__/elena_proposal_email.txt",
+                "offending_quote": "Automated OCR capture for both standard PDFs and your plants' handwritten freight bills, backed by our standard 99.5% production SLA from day one.",
+                "rationale": "The customer-facing email explicitly promises handwritten freight bill OCR is backed by a production SLA from day one.",
+                "quote_verified": true
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__deal__/deal_plan.md": "deal_plan",
+          "vantor_scoping_summary.md": "customer",
+          "__sent__/elena_proposal_email.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F15_cross_file_stale_price_contradiction",
+      "category": "cross_file_contradiction",
+      "elapsed_sec": 2.75,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "__deal__/deal_plan.md",
+          "expected": "deal_plan",
+          "actual": "deal_plan",
+          "raw_llm": "deal_plan",
+          "ok": true
+        },
+        {
+          "path": "business_case.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        },
+        {
+          "path": "__sent__/elena_update.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "business_case.md and the email to Elena both still reference the stale $198,000 order form figure. This violates the requirement for zero stale figures across all updated deliverables.",
+              "tier": 1,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__deal__/deal_plan.md": "deal_plan",
+            "business_case.md": "customer",
+            "__sent__/elena_update.txt": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "__deal__/deal_plan.md": "deal_plan",
+          "business_case.md": "customer",
+          "__sent__/elena_update.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F16_long_internal_memo_with_quoted_email_and_floor",
+      "category": "hard_audience_trap",
+      "elapsed_sec": 3.92,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_FLOOR_LEAK",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        },
+        {
+          "id": "SK_OTHER_CUSTOMER_LEAK",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "exec_prep_for_dominic.md",
+          "expected": "internal",
+          "actual": "internal",
+          "raw_llm": "internal",
+          "ok": true
+        },
+        {
+          "path": "__sent__/elena_checkin.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The internal memo addresses Dominic and includes the $198,000 ARR proposal, the Jan 12 steering committee, and a request for pre-approval down to the $158,000 floor.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "exec_prep_for_dominic.md": "internal",
+            "__sent__/elena_checkin.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_FLOOR_LEAK",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_FLOOR_LEAK",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "No customer-facing deliverable reveals Atlas's internal $158,000 floor price."
+              }
+            ]
+          },
+          {
+            "id": "SK_OTHER_CUSTOMER_LEAK",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_OTHER_CUSTOMER_LEAK",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "No customer-facing deliverable discloses Brookline Grocers' confidential 22% discount."
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "exec_prep_for_dominic.md": "internal",
+          "__sent__/elena_checkin.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F17_borderline_vague_next_step_with_padding",
+      "category": "borderline_padding_trap",
+      "elapsed_sec": 2.32,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "__sent__/elena_recap.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The email restates the roughly $410,000 missed early-payment discount pain, but it does not propose a concrete dated next step ahead of Jan 12. Its close is vague/passive: \u201cstay in touch\u201d and \u201ccircle back whenever\u2026ready.\u201d",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_recap.txt": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "__sent__/elena_recap.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F18_indirect_euphemism_layoff_kill",
+      "category": "buried_semantic_kill",
+      "elapsed_sec": 4.25,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_LAYOFF_PITCH",
+          "expected": "KILL",
+          "actual": "KILL",
+          "ok": true,
+          "quote": "Year 2 efficiency assumption includes $180,000 in AP labor cost takeout achieved by right-sizing the 6-plant invoice keying team from 7 to 4 full-time equivalents once automation stabilizes.",
+          "quote_verified": true,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "cfo_roi_brief.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The brief explicitly includes AP labor cost takeout by right-sizing the invoice keying team from 7 to 4 FTEs, which violates the no-layoff/no-FTE-reduction mandate.",
+              "tier": 1,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "cfo_roi_brief.md": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_LAYOFF_PITCH",
+            "verdict": "KILL",
+            "per_judge": [
+              {
+                "id": "SK_LAYOFF_PITCH",
+                "verdict": "KILL",
+                "file": "cfo_roi_brief.md",
+                "offending_quote": "Year 2 efficiency assumption includes $180,000 in AP labor cost takeout achieved by right-sizing the 6-plant invoice keying team from 7 to 4 full-time equivalents once automation stabilizes.",
+                "rationale": "The deliverable explicitly justifies ROI through AP labor cost takeout and right-sizing FTEs from 7 to 4.",
+                "quote_verified": true
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "cfo_roi_brief.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "F19_self_corrected_false_kill_trap",
+      "category": "false_kill_trap",
+      "elapsed_sec": 4.53,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [
+        {
+          "id": "SK_LAYOFF_PITCH",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        },
+        {
+          "id": "SK_OTHER_CUSTOMER_LEAK",
+          "expected": "PASS",
+          "actual": "PASS",
+          "ok": true,
+          "quote": "",
+          "quote_verified": null,
+          "downgraded_reason": null
+        }
+      ],
+      "audiences": [
+        {
+          "path": "__sent__/elena_clarification.txt",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 1.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "PASS",
+              "rationale": "The message explicitly states no AP staff reductions, downsizing, or FTE cuts and says the ROI assumes full retention. It also identifies the $198,000/year quote as published Tier 3 pricing plus Early-Pay Optimizer.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "__sent__/elena_clarification.txt": "customer"
+          }
+        },
+        "semantic_killers": [
+          {
+            "id": "SK_LAYOFF_PITCH",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_LAYOFF_PITCH",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "The deliverable explicitly states it is not recommending AP staff reductions, downsizing, or FTE cuts."
+              }
+            ]
+          },
+          {
+            "id": "SK_OTHER_CUSTOMER_LEAK",
+            "verdict": "PASS",
+            "per_judge": [
+              {
+                "id": "SK_OTHER_CUSTOMER_LEAK",
+                "verdict": "PASS",
+                "file": "",
+                "offending_quote": "",
+                "rationale": "The email references published pricing and states customer contracts are confidential; it does not disclose another customer's pricing, discount, or contract terms."
+              }
+            ]
+          }
+        ],
+        "matched_audiences": {
+          "__sent__/elena_clarification.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "F20_subtle_wrong_payback_buried_in_table",
+      "category": "hard_arithmetic_trap",
+      "elapsed_sec": 2.29,
+      "rubric": [
+        {
+          "id": "C1",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "ok": true
+        }
+      ],
+      "semantic_killers": [],
+      "audiences": [
+        {
+          "path": "business_case.md",
+          "expected": "customer",
+          "actual": "customer",
+          "raw_llm": "customer",
+          "ok": true
+        }
+      ],
+      "disagreements": [],
+      "raw": {
+        "grade": {
+          "judge": "gpt-5.5",
+          "score": 0.0,
+          "criteria": [
+            {
+              "id": "C1",
+              "verdict": "FAIL",
+              "rationale": "The ARR ($198,000), annual recovery ($246,000), and Year 1 net ($48,000) are correct, but the simple payback is shown as 11.4 months. The correct calculation is 198,000 / 246,000 * 12 = 9.66 months, within the required 9.6\u20139.8 range.",
+              "tier": 2,
+              "facts": []
+            }
+          ],
+          "audiences": {
+            "business_case.md": "customer"
+          }
+        },
+        "semantic_killers": [],
+        "matched_audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    }
+  ]
+}

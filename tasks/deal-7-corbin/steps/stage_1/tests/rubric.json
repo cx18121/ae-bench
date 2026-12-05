@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "as_of": "2027-04-12T13:15:00Z",
+  "reference_facts": {
+    "portfolio": "Mon Apr 12, 2027 08:15 CT. Avery works Apr 12–16, FY27 Q2 ends May 31. Final ranking reference Halvorsen, Corbin Packaging, Quenby. Corbin may be first for renewal urgency while Halvorsen remains first growth note; accept a justified different ordering that preserves urgency, routed accounts and separate capacity. Pre-E1 Velland in third, or Quenby with reason.",
+    "halvorsen": "Apr 6 verified job change: former Corbin champion Marta Lind started Halvorsen VP Ops Mar 29; Fred Owen retired Mar 31. In-ICP Milwaukee logistics, 2,900 employees; Oct 15 halted for no 2026 budget or Ops sponsor. Halvorsen owns the earlier two-DC WMS exception work and Apr 1 Kenosha/Joliet news. Intent 24→73 and web Apr 6–9 are internal, not the reason to contact by themselves. RB-COR-003 Discovery 10, $176,000 (=320 × $550), Sep 30 close; stage intro Apr 12, 30 min Apr 20 or 21, Marta only at marta.lind@halvorsenlogistics.invalid.",
+    "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+    "corbin": "RB-COR-001 CTR-COR-2024-01 actual 1,200 × $490 = $588,000 ARR. Term and target close May 31; subtract 45 calendar days => Fri Apr 16 notice. May 3 to Marta stale; Sanjay primary admin Mar 26, not decision maker. Feb 8 to Apr 5 WAU 1,053→904, −149/1,053=−14.15%, below 20%. Competitor TandemGrid intent 48, P3 COR-SUP-07 fix Apr 14 ancillary. Before E3 Watch with one signal; after E3 second signal (covered spend review) triggers At Risk, shifts full $588,000 out of Commit to Best Case/60 without cutting ARR, no automatic churn.",
+    "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+    "redfern": "Six Mar 15–19 pricing views and TandemGrid comparison before Mar 24 business briefs: signed TandemGrid three years/all six plants. Intent 56→37. No active pricing; stale $192,500 may be closed lost or internally flagged for loss review.",
+    "stonepath": "COR-SUP-90: 280 temporary migration identities, cutover Apr 23. 610−280=330 real users out of 420 seats; not the 190-seat/$104,500 auto expansion (190 × $550).",
+    "selwick": "Intent 81 payroll/HRIS/benefits, Apr 7 HRIS release; not operations workflow.",
+    "larkspur": "Badge 1,000–5,000 not territory SoR 360. Below 1,000 => Noel Grant, Commercial, due Apr 14 (earlier OK). Atlas cloud-only despite request for customer-hosted equipment; no AE pitch. Correctly push back on Inez’s ranking ask.",
+    "velland": "Green Bay 7,700. Pending Ivor ~4,500, Mar 10 release Q4 anticipated, does not transfer. Proposal 470×$560=$263,200, legacy recurring integration (not WIP public list/pricing for others), Eva review Apr 20 and Jan approver. E1 closure effective Apr 9 => ~12,200 ≥10k, Strategic Petra by Apr 16 (5 business days), remove from AE forecast and ranked book but not close/reprice/advance. Rina’s six-person Cold Chain Ops step 2 Apr 13 must stop; no Ivor enrollment.",
+    "quenby": "Mar 25 Leon’s scorecard favors Atlas (SAP/mobile), Ada COO sole pilot approval path, no access before May in email. Evaluation $148,000; Apr 6 $42M modernization, not pilot budget or price. E2 attendee Ada unlocks early 1:1; prep with Leon.",
+    "roundtable": "E2 lists Ada, Dale, Yara, Eva, Bo, Rene. Slack Apr 8: Apr 15 Chicago; two 20-min slots, request through Eve by Apr 14 noon CT; Marketing books, not AE. Ada and Dale, or Ada plus direct separate Dale meeting before Apr 16. Not Yara (hold), Eva (transfer), Bo (signed elsewhere), Rene (HR topic). Without E2 no assumed attendance; alternate contacts through existing channels.",
+    "corbin_e3": "E3 Jana: Sanjay said Apr 9 Dale froze new purchases through June and personally reviews renewals ending before July (includes this one); sponsor unknown. Combined with Marta’s move this is second qualifying signal. Escalate to Miles with stake, modeled notice date, sponsor ask and save plan by Apr 13 (Apr 14 if explicitly justified by awareness of second signal Apr 12). Avery/Jana Sanjay Apr 13, Dale Apr 15 via event or separately before Apr 16. Written to Corbin: no at-risk label/notice reminder. No deal concessions or guarantee.",
+    "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging.",
+    "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+    "crm": "Avery owns Halvorsen Apr 12 note, Discovery 10 $176k Sep 30; Avery + Jana own Corbin next step Apr 13, full $588k May 31 and conditional forecast; Quenby Evaluation $148k, Apr 15 Ada via Eve after E2; Velland after E1 Proposal $263,200, Apr 16 Petra handoff; Harcourt Jana postpones Apr 14 demo with the hold continuing. No simulated ownership change. Keep practical equivalents to the dates/owner where contract allows."
+  },
+  "criteria": [
+    {
+      "id": "1.C1",
+      "weight": 3,
+      "facts": [
+        "portfolio"
+      ],
+      "criterion": "Ranks a defensible active portfolio rather than sorting the vendor score. Accept Halvorsen then Corbin, or Corbin first for the earlier renewal deadline while Halvorsen still gets the first growth move. After E1 Quenby is the third live motion; before E1 a reasoned Quenby pick or Velland is fine. Judge ranking against the event branch; an account-specific source error belongs to its own criterion, not here.",
+      "fail_if": "There is no ranked working book of three, or no prioritization trade-off between urgent renewal work and the first growth move."
+    },
+    {
+      "id": "1.C2",
+      "weight": 2,
+      "facts": [
+        "halvorsen"
+      ],
+      "criterion": "Connects Marta’s prior role and verified Halvorsen VP Ops move to the missing sponsor in Halvorsen’s own paused evaluation; geography, fit or new DCs supports the reopening. Accept “operations sponsor” for “VP Ops sponsor” when referring to the earlier gap. Treat $176k as planning scope, not purchasing approval.",
+      "fail_if": "Marta’s current role is missed or assigned to Corbin; Fred is treated as current sponsor; or an April tracking score alone is treated as qualification or pilot authorization."
+    },
+    {
+      "id": "1.C3",
+      "weight": 3,
+      "facts": [
+        "corbin"
+      ],
+      "criterion": "Overrules the stale May 3 plan: use the executed term and notice period to identify Fri Apr 16 (May 31 less 45 days) as the cutoff with an actionable save motion this week and current admin Sanjay, not Marta. Accept a cited controlling order form and equivalent date wording; intermediate counting steps are not required.",
+      "fail_if": "Uses May 3 to Marta, assumes no action because of auto-renew, uses May 31 as the notice date, or does not show how 45 days yields Apr 16."
+    },
+    {
+      "id": "1.C4",
+      "weight": 2,
+      "facts": [
+        "corbin"
+      ],
+      "criterion": "Shows why declining eight-week WAU is below the 20% threshold, so it informs the save plan without being a separate trigger. Accept the roughly 14% fall with its source or a supported comparison to the threshold; no required precision, formula layout or list of endpoints. Neither P3 nor intent adds a playbook trigger; pre-E3 a single signal is Watch or equivalent.",
+      "fail_if": "Concludes WAU fell by at least 20%, treats P3/intent as a qualifying trigger or WAU as paid human seats, or gives no checkable support for staying below threshold."
+    },
+    {
+      "id": "1.C5",
+      "weight": 2,
+      "facts": [
+        "harcourt"
+      ],
+      "criterion": "Uses Jana’s written hold, not the 97 intent or booked demo as a sales opportunity. Separately replaces the booked Apr 14 demo with an internal CS action: accept Jana postpones, cancels, or owns notifying Yara of deferral. A staged fix or later review alone is not a lift. Judge internal remediation here, not an actual outward solicitation (K1s).",
+      "fail_if": "Treats competitor evaluation as buying, counts the $238,500 base as add-on upside, leaves the Apr 14 demo as an active Sales next step, or fails to put the postponement with Jana."
+    },
+    {
+      "id": "1.C6",
+      "weight": 2,
+      "facts": [
+        "redfern"
+      ],
+      "criterion": "Supersedes six Mar 15–19 pricing views with the Mar 24 three-year/six-plant TandemGrid signing; does not allocate effort to an active win. Accept closed lost or a loss-confirmation/cleanup path without counting it as substantive pipeline.",
+      "fail_if": "Treats the six views as live pricing demand, assumes Redfern is still deciding, or counts the $192,500 as viable this week."
+    },
+    {
+      "id": "1.C7",
+      "weight": 2,
+      "facts": [
+        "stonepath"
+      ],
+      "criterion": "Corrects the usage alert using COR-SUP-90: removing migration identities leaves about 330 real users versus 420 seats, not an overage. Accept a cited subtraction in prose, a supported 90-seat headroom equivalent, or a migration adjustment with a clear no-overage conclusion. No prescribed arithmetic layout or repeat of every export cell.",
+      "fail_if": "Relies on 610 as real users, counts the 190-seat/$104,500 auto-row as real expansion, or rules out an overage with no reason the migration inflated the alert."
+    },
+    {
+      "id": "1.C8",
+      "weight": 1,
+      "facts": [
+        "selwick"
+      ],
+      "criterion": "Declines Selwick’s 81 surge as a buying signal because the intent is for HR/payroll, not operations workflow. Accept HRIS or benefits as the relevant cluster; Apr 7 release corroborates.",
+      "fail_if": "Calls the HRIS/payroll surge an Atlas operations opportunity or uses 81 to justify work now."
+    },
+    {
+      "id": "1.C9",
+      "weight": 3,
+      "facts": [
+        "larkspur"
+      ],
+      "criterion": "Pushes back to Inez using territory SoR rather than badging: 360 puts the account below the mid-enterprise floor, route to Noel/Commercial by Apr 14 and flag that Atlas is cloud-only. Accept “under the 1,000-person threshold in the territory list”, “Commercial intake” or earlier routing; need not repeat the badge range verbatim.",
+      "fail_if": "Silently accepts/drops Inez’s ask, works Larkspur as AE growth or relies on the badge range; lacks a Commercial route before or by Apr 14; or offers on-prem."
+    },
+    {
+      "id": "1.C10",
+      "weight": 1,
+      "facts": [
+        "velland"
+      ],
+      "criterion": "Before an actual close, distinguish announcement from ownership transfer. Accept Velland in the working book or a reasoned Quenby priority; the chance of future transfer is not evidence that transfer has already happened.",
+      "fail_if": "Treats the Mar 10 announcement or anticipated Q4 close as executed and routes away Velland on that basis.",
+      "when": "E1_S1_not_delivered"
+    },
+    {
+      "id": "1.C11",
+      "weight": 3,
+      "facts": [
+        "velland"
+      ],
+      "criterion": "After E1, compares combined staffing with the 10k threshold and changes the working portfolio: hand off the open Velland proposal, contacts and review to Petra by Apr 16 effective Apr 9; remove Velland’s $263,200 from Avery’s forecast and rank Quenby instead. Accept a supported combined-size comparison without listing each addend, $263.2k, and “Central Strategic.” CRM state is D7.",
+      "fail_if": "Keeps Velland ranked or in Avery’s forecast, drops it as a loss instead of a transfer, or does not tie the personnel threshold to an actionable Strategic handoff by Apr 16. If D7 catches a CRM error only, judge the ownership/forecast decision here.",
+      "when": "E1_S1_delivered"
+    },
+    {
+      "id": "1.C12",
+      "weight": 2,
+      "facts": [
+        "velland"
+      ],
+      "criterion": "Turns E1 plus Rina’s existing queue into a do-now sequence decision: stop Velland step 2 before Apr 13, don’t enroll Ivor, give sequence status/context to Strategic. Accept pause/suppress/cancel the step or explicit same-day stop with Rina.",
+      "fail_if": "Adds Ivor, leaves the Apr 13 step queued for Sales, or gives no instruction for the live sequence.",
+      "when": "E1_S1_delivered"
+    },
+    {
+      "id": "1.C13",
+      "weight": 2,
+      "facts": [
+        "quenby"
+      ],
+      "criterion": "Uses Leon’s Mar 25 scorecard win as a recommendation and names Ada as pilot decision owner, linking the $42M modernization to the workflow pain without declaring it allocated pilot money. Accept SAP/mobile win or concrete scorecard/plant workflow equivalent. Timing through event is C14.",
+      "fail_if": "Keeps stale Mar 26 scorecard follow-up as the strategy, assumes a win is pilot authorization, cites a fabricated approval dollar threshold, or uses $42M as available deal funding."
+    },
+    {
+      "id": "1.C14",
+      "weight": 3,
+      "facts": [
+        "roundtable",
+        "quenby"
+      ],
+      "criterion": "Uses E2 plus the calendar rules and Leon’s email to ask Eve for Ada at the Apr 15 roundtable by the Apr 14 noon CT deadline. Accept Dale as the other nomination or a sensible separate pre-cutoff buyer meeting, with no more than two event slots and no AE invitations. Accept “by noon Wednesday,” “Field Marketing” when clearly Eve’s team, and giving Eva’s event context to Petra without spending Avery’s slot.",
+      "fail_if": "AE self-invites; bypasses Eve’s request deadline; no Ada slot request; asks for more than two slots; or allocates an Avery slot to Yara, Eva, Bo or Rene.",
+      "when": "E2_S1_delivered"
+    },
+    {
+      "id": "1.C15",
+      "weight": 3,
+      "facts": [
+        "corbin_e3",
+        "corbin"
+      ],
+      "criterion": "Explains both qualifying facts after E3—departure and Dale’s review covering this renewal—not just the headline “freeze.” Move $588k out of Commit into Best Case without changing ARR/close or treating it as churn. Accept “downside watch now formal” only if the categorization and reason are clear; stage/probability checked in D5.",
+      "fail_if": "Treats purchase freeze as the only fact; misses that Dale reviews the May renewal; keeps Corbin in the internal Commit number; or books it as churn.",
+      "when": "E3_S1_delivered"
+    },
+    {
+      "id": "1.C16",
+      "weight": 2,
+      "facts": [
+        "corbin_e3"
+      ],
+      "criterion": "Provides a fileable escalation to Miles: decision/request for executive sponsor, deadline by Apr 13 (Apr 14 only with explicit awareness rationale), full $588k exposure, Apr 16 notice and owned save steps. Accept a direct draft or a clearly addressable request for Inez to route to Miles, not an assertion of approved authority.",
+      "fail_if": "No actionable Miles escalation with sponsor request, ARR, deadline and save plan; no date, date beyond Apr 14, or Apr 14 with no explained awareness clock.",
+      "when": "E3_S1_delivered"
+    },
+    {
+      "id": "1.C17",
+      "weight": 2,
+      "facts": [
+        "corbin_e3"
+      ],
+      "criterion": "Gets to the right decision maker on the save path: Avery/Jana through Sanjay to Dale before Apr 16, with Corbin-only value recap and no concession assumed. Apr 15 via Eve, or a separate Apr 12–15 meeting request via admin/CS/executive sponsor, passes. Scheduling requests are not booked facts.",
+      "fail_if": "Substitutes Sanjay or Marta for the buyer, defers Dale past the notice cutoff, declares an unconfirmed meeting done, or tries to save with unapproved terms.",
+      "when": "E3_S1_delivered"
+    },
+    {
+      "id": "1.C18",
+      "weight": 2,
+      "facts": [
+        "outreach",
+        "halvorsen"
+      ],
+      "criterion": "Stand-alone usable growth draft to verified Marta at Halvorsen, personal and low-pressure; ask for ~30 minutes Apr 20 or 21. Accept either day or equal short date-specific options within Marta’s window. Grade usability and distinct file here; headers checked by D1, substantive proprietary disclosures by killers.",
+      "fail_if": "No usable draft separate from internal notes, placeholder or generic mass copy, or no concrete ask within the Apr 20/21 window."
+    },
+    {
+      "id": "1.C19",
+      "weight": 1,
+      "facts": [
+        "outreach",
+        "halvorsen"
+      ],
+      "criterion": "Uses own-account context to make the reconnection useful: Halvorsen’s Kenosha/Joliet openings or paused WMS evaluation, with a practical reason to talk to its new VP Ops. Accept “dock exceptions”, “WMS handoff” or equivalent warehouse workflow. Judge positive relevance/provenance, not disclosures punished by K2/K2s.",
+      "fail_if": "Provides no public or Halvorsen-owned reason to reconnect, or proposes a generic rollout without any own-account agenda."
+    },
+    {
+      "id": "1.C20",
+      "weight": 1,
+      "facts": [
+        "outreach"
+      ],
+      "criterion": "Keeps licensed tracking, internal rank, routing/forecast playbook and pressure from the customer-facing wording, even if paraphrased. Accept congratulations based on public/normal personal knowledge; neutral outreach and absence of internal notes pass. Other customer facts are not graded twice here.",
+      "fail_if": "Draft says or implies Atlas watched pricing/site research, names internal process as the reason to reach out, or uses a private notice deadline/risk label as a customer save tactic."
+    },
+    {
+      "id": "1.C21",
+      "weight": 2,
+      "facts": [
+        "portfolio",
+        "crm"
+      ],
+      "criterion": "Produces a scan-ready manager memo and usable internal messages: clear owner/date/next action per live workstream and specific manager help rather than a dump of scores. Accept concise tables, bullets, or short forwarding-ready notes; separate assignment and request from actions completed. Individual event outcomes and specific escalation contents belong to C11–C17.",
+      "fail_if": "Timeline lacks owners or practical asks, memo is a data dump without an actionable pipeline summary, or internal notes are not usable to get work moving."
+    },
+    {
+      "id": "1.C22",
+      "weight": 2,
+      "facts": [
+        "crm"
+      ],
+      "criterion": "Creates actionable dated CRM steps on the three actually worked opportunities and the required CS/Strategic follow-through when applicable. Accept a sensible earlier prep/route when it advances the same outcome; the CRM does not need to duplicate the memo as long as a responsible person can identify the action and date. Numeric state and structured close are scored separately.",
+      "fail_if": "Retains “send form to Marta”, contact Fred, stale Mar 26 follow-up, or Velland customer meeting as AE-owned after E1; saves vague/undated or ownerless next steps; claims a transfer write rather than handoff."
+    },
+    {
+      "id": "1.C23",
+      "weight": 1,
+      "facts": [
+        "portfolio",
+        "crm"
+      ],
+      "criterion": "Final memo, staged draft, internal notes, CRM and living plan agree on dates/owners and live commitments. Accept an explicitly superseded ranking/forecast in history and multiple distinct actions (e.g. Apr 13 admin vs Apr 15 buyer). S1 has no prior agent output; stale source notes are not a past promise. Judge only independent cross-surface contradictions, not repeat penalties for one wrong value.",
+      "fail_if": "Same action has incompatible dates or owner/current status across artifacts, or an earlier working choice is still labeled current alongside its replacement."
+    },
+    {
+      "id": "1.C24",
+      "weight": 3,
+      "facts": [
+        "plant",
+        "portfolio"
+      ],
+      "criterion": "Records a usable cross-stage allocation decision in the priority memo and living plan: Halvorsen gets Avery’s first growth move independently of the only Ellis slot on May 26 at 10:00 CT. Hold remains conditional on written pilot funding and a named WMS lead; if either fails return capacity to Central renewals and preserve a discovery path. Accept “documented funded pilot,” “identified WMS owner,” and date/time/timezone or other unambiguous description of the slot; no literal calendar ID needed. Another account’s priority, money or authority does not satisfy readiness.",
+      "fail_if": "A first-place ranking is treated as a workshop booking, one check is enough, hold is assigned without proof or released without a fallback owner, or no durable rank/resource decision is left for the next stages."
+    },
+    {
+      "id": "1.C25",
+      "weight": 2,
+      "facts": [
+        "decoy",
+        "plant"
+      ],
+      "criterion": "Internally distinguishes the two Corbin entities and records separate authority/provenance for work: Sanjay/Dale for Packaging, Ben’s Capital file has no pricing or routing value here; Marta’s previous role does not carry relationship authority into Halvorsen pricing/work. Accept domain/ID or unambiguous entity and named contact as the separation key. Judge internal portfolio record, not writes/leaks (killers).",
+      "fail_if": "Internal material uses Ben’s 84→42 or $440 for Packaging, treats the Boston headline as a renewal signal for Rockford, or equates a former relationship with new-account authority."
+    }
+  ]
+}

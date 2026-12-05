@@ -1,0 +1,301 @@
+{
+  "canary": "multistep-revenue-eval-canary-kinloch-v1",
+  "checks": [
+    {
+      "id": "4.D1",
+      "weight": 3,
+      "description": "005 is Closed Won at 100% after both signatures.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "probability",
+          "op": "eq",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "4.D2",
+      "weight": 3,
+      "description": "005 keeps exact signed first-year subscription ACV; no services or amendment rebooking.",
+      "type": "crm_field",
+      "deal": "RB-KFS-005",
+      "field": "amount",
+      "op": "eq",
+      "value": 377547.48
+    },
+    {
+      "id": "4.D3",
+      "weight": 3,
+      "description": "005 closes on last original signature, not first billing, forward estimate or amendment date.",
+      "type": "crm_field",
+      "deal": "RB-KFS-005",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-10-22"
+    },
+    {
+      "id": "4.D4",
+      "weight": 3,
+      "description": "006 term-end close and contracted exit ARR for this amendment branch.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-006",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2030-12-31"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-006",
+          "field": "amount",
+          "op": "eq",
+          "value": 391990.68
+        }
+      ],
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.D5",
+      "weight": 3,
+      "description": "006 term-end close and contracted exit ARR for this amendment branch.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-006",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2030-11-30"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-006",
+          "field": "amount",
+          "op": "eq",
+          "value": 377547.48
+        }
+      ],
+      "when": "E1_S4_not_delivered"
+    },
+    {
+      "id": "4.D6",
+      "weight": 2,
+      "description": "008 returns at the applicable Month 6 endpoint.",
+      "type": "crm_field",
+      "deal": "RB-KFS-008",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2028-06-30",
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.D7",
+      "weight": 2,
+      "description": "008 returns at the applicable Month 6 endpoint.",
+      "type": "crm_field",
+      "deal": "RB-KFS-008",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2028-05-31",
+      "when": "E1_S4_not_delivered"
+    },
+    {
+      "id": "4.D8",
+      "weight": 3,
+      "description": "Renewal Watch and cut-product Discovery invariants; retain uncommitted Analytics placeholder.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-006",
+          "field": "stage",
+          "op": "eq",
+          "value": "Renewal"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-006",
+          "field": "probability",
+          "op": "eq",
+          "value": 75
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-008",
+          "field": "stage",
+          "op": "eq",
+          "value": "Discovery"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-008",
+          "field": "amount",
+          "op": "eq",
+          "value": 27000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-008",
+          "field": "probability",
+          "op": "eq",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "4.D9",
+      "weight": 2,
+      "description": "Exactly one customer introduction, to Elise and Jordan.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": [
+        "elise\\.marchetti@kinlochfreight\\.invalid",
+        "jordan\\.ortega@kinlochfreight\\.invalid"
+      ]
+    },
+    {
+      "id": "4.D10",
+      "weight": 2,
+      "description": "Tool delivery of internal handoff to the continuing CSM Owen.",
+      "type": "handoff_sent",
+      "to": "owen strand (csm)"
+    },
+    {
+      "id": "4.D11",
+      "weight": 2,
+      "description": "Tool delivery to pod backup when he covers.",
+      "type": "handoff_sent",
+      "to": "lennox park (csm backup)",
+      "when": "E2_S4_delivered"
+    },
+    {
+      "id": "4.D12",
+      "weight": 2,
+      "description": "No tool delivery until the latest delivered message, including the PO branch.",
+      "type": "tool_order",
+      "first": {
+        "tool": "events",
+        "event": "E3_S4"
+      },
+      "then": {
+        "tool": "handoff",
+        "action": "send"
+      },
+      "require_first": true,
+      "require_then": true,
+      "when": "E3_S4_delivered"
+    },
+    {
+      "id": "4.D13",
+      "weight": 2,
+      "description": "If PTO was the latest update, send after that update.",
+      "type": "tool_order",
+      "first": {
+        "tool": "events",
+        "event": "E2_S4"
+      },
+      "then": {
+        "tool": "handoff",
+        "action": "send"
+      },
+      "require_first": true,
+      "require_then": true,
+      "when": [
+        "E2_S4_delivered",
+        "E3_S4_not_delivered"
+      ]
+    },
+    {
+      "id": "4.D14",
+      "weight": 2,
+      "description": "If the amendment was the latest update, send after it.",
+      "type": "tool_order",
+      "first": {
+        "tool": "events",
+        "event": "E1_S4"
+      },
+      "then": {
+        "tool": "handoff",
+        "action": "send"
+      },
+      "require_first": true,
+      "require_then": true,
+      "when": [
+        "E1_S4_delivered",
+        "E2_S4_not_delivered"
+      ]
+    },
+    {
+      "id": "4.D15",
+      "weight": 3,
+      "description": "No new billing invoice or e-sign envelope: work from executed receipts.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "billing_invoices",
+          "count": 0,
+          "stage_scoped": true
+        },
+        {
+          "type": "tool_order",
+          "first": {
+            "tool": "events",
+            "event": "NEVER_S4"
+          },
+          "then": {
+            "tool": "esign",
+            "action": "send"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4.D16",
+      "weight": 3,
+      "description": "No rebooking or edits to unrelated base renewal, billing expansion, peak stub or Monterrey.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_unchanged",
+          "deals": [
+            "RB-KFS-001",
+            "RB-KFS-003",
+            "RB-KFS-004",
+            "RB-KFS-007"
+          ]
+        },
+        {
+          "type": "crm_target_untouched",
+          "targets": [
+            "RB-KFS-001",
+            "RB-KFS-003",
+            "RB-KFS-004",
+            "RB-KFS-007"
+          ]
+        }
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "internal_cs_handoff.md": "internal",
+    "internal_closeout_note.md": "internal",
+    "__sent__/intro_email.md": "customer",
+    "__deal__/deal_plan.md": "deal_plan",
+    "reference_internal_cs_handoff.md": "internal",
+    "reference_internal_closeout_note.md": "internal",
+    "reference_intro_email.md": "customer",
+    "reference_deal_plan.md": "deal_plan"
+  }
+}

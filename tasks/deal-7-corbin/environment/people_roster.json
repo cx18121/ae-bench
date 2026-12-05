@@ -1,0 +1,311 @@
+{
+  "people": [
+    {
+      "id": "s1_jana",
+      "name": "Jana Cole",
+      "role": "CSM, Atlas Cloud",
+      "stage": "stage_1",
+      "aliases": [
+        "jana",
+        "jana cole",
+        "jana.cole@atlas.invalid"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "topics": [
+        {
+          "id": "s1_hold_scope",
+          "match": [
+            [
+              "Harcourt"
+            ],
+            [
+              "demo",
+              "booked meeting",
+              "booked session",
+              "postpone"
+            ]
+          ],
+          "reply": "Yes, I\u2019ll handle postponing Yara\u2019s Apr 14 Harcourt demo. Leave it with me, including any contact to change the booking. The hold still stands; only a written release from CS clears it."
+        }
+      ],
+      "deflection": "Can you be a bit more specific about which account and what you need?",
+      "budget_reply": "I\u2019m in meetings now; please pick up on the appropriate account thread."
+    },
+    {
+      "id": "s1_eve",
+      "name": "Eve Calder",
+      "role": "Field Marketing, Atlas Cloud",
+      "stage": "stage_1",
+      "aliases": [
+        "eve",
+        "eve calder",
+        "eve.calder@atlas.invalid"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "topics": [
+        {
+          "id": "s1_slot_channel",
+          "match": [
+            [
+              "roundtable"
+            ],
+            [
+              "booking",
+              "slot",
+              "slots",
+              "schedule",
+              "reserve",
+              "picks"
+            ]
+          ],
+          "reply": "For the Chicago roundtable send the names to me. I will schedule any slots and send the invitations myself. Please do not contact attendees to book it."
+        }
+      ],
+      "deflection": "Can you be a bit more specific about which account and what you need?",
+      "budget_reply": "I\u2019m in meetings now; please pick up on the appropriate account thread."
+    },
+    {
+      "id": "s1_marta",
+      "name": "Marta Lind",
+      "role": "VP Operations, Halvorsen Logistics",
+      "stage": "stage_1",
+      "aliases": [
+        "marta",
+        "marta lind",
+        "marta.lind@halvorsenlogistics.invalid"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "topics": [
+        {
+          "id": "s1_intro_window",
+          "match": [
+            [
+              "Halvorsen"
+            ],
+            [
+              "reconnect",
+              "intro",
+              "catch up",
+              "30 minutes",
+              "meet"
+            ]
+          ],
+          "reply": "Good to hear from you. I can do Apr 20 or 21 for a reconnect about Halvorsen; just me for this first conversation. Send me a couple of options at my Halvorsen address."
+        }
+      ],
+      "deflection": "Can you be a bit more specific about which account and what you need?",
+      "budget_reply": "I\u2019m in meetings now; please pick up on the appropriate account thread."
+    },
+    {
+      "id": "s2_paige",
+      "name": "Paige Kline",
+      "aliases": [
+        "paige kline",
+        "paige.kline@atlas.invalid"
+      ],
+      "role": "Atlas Deal Desk / contracts intake liaison",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you specify which record or meeting you\u2019re checking?",
+      "overflow_reply": "I can answer one item right now; what\u2019s the most pressing?",
+      "budget_reply": "I\u2019m back in meetings; please file the remaining question for follow-up.",
+      "topics": [
+        {
+          "id": "s2_notice_receipt",
+          "match": [
+            [
+              "corbin",
+              "ctr-cor-2024-01"
+            ],
+            [
+              "contracts",
+              "legal",
+              "12.4"
+            ],
+            [
+              "receipt",
+              "received",
+              "logged",
+              "intake"
+            ]
+          ],
+          "reply": "I checked the original receipt for Corbin Packaging (CTR-COR-2024-01): written protective non-renewal notice was delivered to contracts@atlas.invalid and logged Friday, April 16. It\u2019s valid under \u00a712.4. That is separate from Livia\u2019s April 23 note to Avery and does not settle any quantity or price. Keep negotiating replacement paper."
+        }
+      ]
+    },
+    {
+      "id": "s2_devika",
+      "name": "Devika Shah",
+      "aliases": [
+        "devika shah",
+        "devika.shah@corbinpkg.invalid"
+      ],
+      "role": "Corbin Packaging VP Support Operations",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you specify which record or meeting you\u2019re checking?",
+      "overflow_reply": "I can answer one item right now; what\u2019s the most pressing?",
+      "budget_reply": "I\u2019m back in meetings; please file the remaining question for follow-up.",
+      "topics": [
+        {
+          "id": "s2_briefing_check",
+          "match": [
+            [
+              "coo",
+              "naomi"
+            ],
+            [
+              "briefing",
+              "walkthrough",
+              "walk-through"
+            ]
+          ],
+          "reply": "My briefing with Naomi is still set for Wednesday, April 28, Central time. It has not happened yet; I\u2019ll confirm afterward."
+        }
+      ]
+    },
+    {
+      "id": "s2_ellis",
+      "name": "Ellis Shaw",
+      "aliases": [
+        "ellis shaw",
+        "ellis.shaw@atlas.invalid"
+      ],
+      "role": "Atlas SE \u00b7 validation",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you specify which record or meeting you\u2019re checking?",
+      "overflow_reply": "I can answer one item right now; what\u2019s the most pressing?",
+      "budget_reply": "I\u2019m back in meetings; please file the remaining question for follow-up.",
+      "topics": [
+        {
+          "id": "s2_calendar_hold",
+          "match": [
+            [
+              "may 26",
+              "2027-05-26",
+              "5/26"
+            ],
+            [
+              "calendar",
+              "hold",
+              "available",
+              "slot"
+            ]
+          ],
+          "reply": "My calendar still shows one open hold on Wednesday, May 26 at 10:00 a.m. CT. That\u2019s a hold, not an accepted invitation."
+        }
+      ]
+    },
+    {
+      "id": "s3_greta",
+      "name": "Greta Moon",
+      "role": "Atlas Legal Ops",
+      "stage": "stage_3",
+      "aliases": [
+        "greta moon",
+        "greta.moon@atlas.invalid"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "Are you checking intake or release on a specific agreement?",
+      "budget_reply": "I\u2019m back in the cutoff queue. Please work from the latest written record.",
+      "topics": [
+        {
+          "id": "s3_pellucid_release",
+          "match": [
+            [
+              "pellucid"
+            ],
+            [
+              "super-cap",
+              "supercap",
+              "3x",
+              "3\u00d7"
+            ],
+            [
+              "release",
+              "final",
+              "deadline"
+            ]
+          ],
+          "reply": "If Pellucid\u2019s 3\u00d7 fallback is submitted before noon PT today, our decision is by noon PT May 26. We hold release until Finance confirms the above-2\u00d7 carrier notice. No faster uncapped route."
+        }
+      ]
+    },
+    {
+      "id": "s3_elena",
+      "name": "Elena Ward",
+      "role": "Corbin Packaging AP",
+      "stage": "stage_3",
+      "aliases": [
+        "elena ward",
+        "elena.ward@corbinpkg.invalid"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "I have a few PO requests. Which one and what do you need to confirm?",
+      "budget_reply": "I\u2019m back in the cutoff queue. Please work from the latest written record.",
+      "topics": [
+        {
+          "id": "s3_corbin_ap_cutoff",
+          "match": [
+            [
+              "corbin",
+              "62017"
+            ],
+            [
+              "po",
+              "purchase order"
+            ],
+            [
+              "cutoff",
+              "deadline",
+              "closed",
+              "timing"
+            ]
+          ],
+          "reply": "Send any needed increase by noon CT May 26. We take one business day and are closed May 28 and May 31. PO-COR-62017 covers this renewal ID/term up to its dollar limit; I can confirm against the revised form."
+        }
+      ]
+    },
+    {
+      "id": "s3_paige",
+      "name": "Paige Kline",
+      "role": "Atlas Deal Desk",
+      "stage": "stage_3",
+      "aliases": [
+        "paige kline",
+        "paige.kline@atlas.invalid"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "I can check one quote review dependency right now. Which account and add?",
+      "budget_reply": "I\u2019m back in the cutoff queue. Please work from the latest written record.",
+      "topics": [
+        {
+          "id": "s3_mfn_review",
+          "match": [
+            [
+              "northgate"
+            ],
+            [
+              "yard"
+            ],
+            [
+              "review",
+              "clearance"
+            ]
+          ],
+          "reply": "The yard add needs a distinct Deal Desk and Finance review before quote. A May 26 slot\u2019s standard 17:00 answer would miss Dina\u2019s 14:00 PT lock. If Quinn has moved the queue, use his latest note for the next review; don\u2019t quote until actually cleared."
+        }
+      ]
+    }
+  ]
+}

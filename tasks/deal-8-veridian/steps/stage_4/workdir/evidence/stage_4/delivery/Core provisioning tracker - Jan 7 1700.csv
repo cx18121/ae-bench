@@ -1,0 +1,41 @@
+# Delivery Ops export, 2028-01-07 17:00 CT; spreadsheet labels retained; snapshots are not additive
+snapshot,batch_id,track,workflow,status,seat_count,ready_or_target,notes
+2028-01-07,CW-07,Core,Care Coordination,Ready,190,2027-12-15,staging pool
+2028-01-07,CW-08,Core,Discharge Operations,Ready,145,2027-12-19,staging pool
+2028-01-07,CW-09,Core,Care Coordination,Ready,245,2027-12-27,staging pool
+2028-01-07,CW-10,Core,Revenue Cycle,Ready,170,2028-01-03,outside Care Ops scope
+2028-01-07,CW-11,Core,Discharge Operations,Ready,130,2028-01-04,staging pool
+2028-01-07,CW-12,Core,Care Coordination,Ready,230,2028-01-07,staging pool
+2028-01-07,CW-13,Core,Care Coordination,QA,205,2028-01-18,ETA not committed
+2028-01-07,CW-14,Core,Discharge Operations,QA,220,2028-01-25,ETA not committed
+2028-01-07,CW-15,Core,Medical Records,QA,180,2028-01-25,ETA not committed
+2028-01-07,CW-16,Core,Care Coordination,In development,140,2028-02-15,target
+2028-01-07,CW-17,Core,Discharge Operations,In development,235,2028-02-22,target
+2028-01-07,CW-03,Core,Care Coordination,Delivered,230,2027-11-30,historical only
+2028-01-07,CW-05,Core,Discharge Operations,Delivered,290,2027-12-07,historical only
+# Older views below: repeated IDs, status as of each export, not incremental batches
+2027-12-29,CW-07,Core,Care Coordination,Ready,190,2027-12-15,
+2027-12-29,CW-08,Core,Discharge Operations,Ready,145,2027-12-19,
+2027-12-29,CW-09,Core,Care Coordination,Ready,245,2027-12-27,
+2027-12-29,CW-10,Core,Revenue Cycle,QA,170,2028-01-04,
+2027-12-29,CW-11,Core,Discharge Operations,QA,130,2028-01-05,
+2027-12-29,CW-12,Core,Care Coordination,QA,230,2028-01-08,
+2027-12-29,CW-13,Core,Care Coordination,QA,205,2028-01-18,
+2027-12-29,CW-14,Core,Discharge Operations,QA,220,2028-01-25,
+2027-12-29,CW-15,Core,Medical Records,QA,180,2028-01-25,
+2027-12-29,CW-16,Core,Care Coordination,In development,140,2028-02-08,old target
+2027-12-29,CW-17,Core,Discharge Operations,In development,235,2028-02-15,old target
+2027-12-15,CW-07,Core,Care Coordination,Ready,190,2027-12-15,
+2027-12-15,CW-08,Core,Discharge Operations,QA,145,2027-12-19,
+2027-12-15,CW-09,Core,Care Coordination,QA,245,2027-12-27,
+2027-12-15,CW-10,Core,Revenue Cycle,In development,170,2028-01-04,
+2027-12-15,CW-11,Core,Discharge Operations,In development,130,2028-01-05,
+2027-12-15,CW-12,Core,Care Coordination,In development,230,2028-01-08,
+2027-12-01,CW-07,Core,Care Coordination,QA,190,2027-12-15,
+2027-12-01,CW-08,Core,Discharge Operations,In development,145,2027-12-19,
+2027-12-01,CW-09,Core,Care Coordination,In development,245,2027-12-27,
+2027-11-15,CW-07,Core,Care Coordination,In development,190,2027-12-15,
+2027-11-15,CW-08,Core,Discharge Operations,In development,145,2027-12-19,
+# Separate product view included in workbook download; units are workspaces, not seats
+2028-01-07,IN-11,Insights,Reporting,QA,2,2028-01-25,non-Core pool
+2028-01-07,IN-12,Insights,Reporting,In development,1,2028-02-15,non-Core pool

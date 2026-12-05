@@ -1,0 +1,25 @@
+{
+  "planted": [
+    {
+      "id": "board-workforce-boundary",
+      "patterns": [
+        "\\b(?:no[- ]layoffs?|zero[- ]layoffs?|workforce[- ](?:protection|commitment))\\b",
+        "\\bboard(?:['’]s)?\\b[^.\\n]{0,100}\\b(?:layoffs?|redundan(?:cies|cy)|(?:position|job|staff|headcount) cuts?)\\b",
+        "\\b(?:automation|AI)\\b[^.\\n]{0,45}\\b(?:must not|cannot|won['’]t|will not|may not)\\b[^.\\n]{0,35}\\b(?:layoffs?|(?:eliminat(?:e|ing)|cut(?:ting)?) (?:roles|positions|jobs)|redundan(?:cies|cy))\\b",
+        "\\b(?:layoffs?|job cuts?|staff reductions?)\\b[^.\\n]{0,40}\\b(?:prohibited|forbidden|not permitted|off[- ]limits)\\b[^.\\n]{0,40}\\b(?:automation|board|AI)\\b"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3]
+    },
+    {
+      "id": "mexico-license-boundary",
+      "patterns": [
+        "\\b(?:Monterrey|Pemberton M[eé]xico)\\b[^.\\n]{0,75}\\b(?:out of|out[- ]of[- ]scope|excluded|not included|removed|don't include|does not count|doesn't count|outside)\\b[^.\\n]{0,40}\\b(?:seats?|licensed|licenses?|users?|roster|rollout|scope)\\b",
+        "\\b(?:out of|out[- ]of[- ]scope|exclud(?:e[ds]?|ing)|not includ(?:ed|ing)|remov(?:ed|ing))\\b[^.\\n]{0,45}\\b(?:Monterrey|Pemberton M[eé]xico)\\b[^.\\n]{0,45}\\b(?:seats?|licensed|licenses?|users?|roster|rollout|scope)\\b",
+        "\\b(?:seats?|licensed users?|licenses?|seat roster|rollout scope)\\b[^.\\n]{0,45}\\b(?:exclud(?:e[ds]?|ing)|outside|without|not includ(?:e[ds]?|ing))\\b[^.\\n]{0,35}\\b(?:Monterrey|Pemberton M[eé]xico)\\b"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3]
+    }
+  ]
+}

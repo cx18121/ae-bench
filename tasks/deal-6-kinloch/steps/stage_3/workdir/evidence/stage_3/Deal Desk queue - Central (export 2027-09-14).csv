@@ -1,0 +1,7 @@
+# Desk queue / CT / 2027-09-14 12:00 / ingest=manual-paste; displays status at export, not approval instrument
+request_id,submitted_ct,requester,legal_account,account_id,deal_id,offer_key,requested,approver,status,notes
+DD-KFS-0819,2027-08-19 10:44,Taylor Reyes,"Kinloch Freight Systems, Inc.",ACC-KFS-001,RB-KFS-005,aug-dispatch-forward,see packet,Victor Ames,See receipt thread,"August configuration only; packet linked separately"
+DD-JNC-0907,2027-09-07 13:03,Taylor Reyes,Juniper Cartage,ACC-KFS-004,,JNC-ATLAS-R7,scope check,Raj Mehta,Reviewing,"Use team calendar for owner slot; no forward"
+DD-KFS-0911,2027-09-11 09:17,Monica Feld,Kinloch Freight Brokers LLC,ACC-KFS-002,RB-KFS-002,760-seat eval,24% + Net 60,Unassigned,Exported inquiry,"$418,000 prospect budget; prospect marked '$550/user' in booking notes; Lena Brooks (lena.brooks@kinlochfreightbrokers.invalid); separate Wichita paper"
+DD-KFS-0914,2027-09-14 11:40,Monica Feld,"Kinloch Freight Systems, Inc.",ACC-KFS-001,RB-KFS-005,481 EI / 84 new Core / 36 mo locked,14% new lines,Victor Ames,Pending,"Reserve only; no change to hold or terms"
+DD-KFS-0914,,Monica Feld,Kinloch Freight,acct lookup skipped,,same as above,,Victor Ames,,"Duplicate display from paste; see assigned row"

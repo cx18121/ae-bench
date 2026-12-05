@@ -1,0 +1,30 @@
+# Great Lakes | Apr 12–16 priorities
+To: Inez Serrano <inez.serrano@atlas.invalid>
+From: Avery Beck · Apr 12 · Atlas internal
+
+**Decision:** Reopen Halvorsen now, get in front of Corbin Packaging's buyer before Friday, and use Quenby's scorecard win to get a pilot decision. Halvorsen gets today's first growth email; Corbin has the earlier customer deadline. Quenby takes the third slot from Velland. Don't substitute an expo lead to fill the hole.
+
+| Rank | Why this week | Owner / first move |
+|---|---|---|
+| 1 · Halvorsen Logistics | Marta Lind moved from Corbin to Halvorsen on Mar 29 as VP Ops (verified Apr 6); Fred retired Mar 31. In-territory 2,900-employee logistics fit; its two-DC WMS evaluation stalled for lack of 2026 budget and an Ops sponsor. Kenosha/Joliet openings add a reason to reconnect; the move and old discovery are stronger than the 24 → 73 intent change and Apr 6–9 tracking. | Avery, Apr 12: stage the note to Marta at her Halvorsen address for your review. Ask for 30 minutes Apr 20 or 21, Marta only, on her warehouse priorities. Keep Discovery at 10%, $176,000 (320 × $550 planning scope); Sep 30 is an internal close target, not a customer commitment. |
+| 2 · Corbin Packaging | No longer a routine order-form send. Marta left; Sanjay took admin on Mar 26 (COR-SUP-41), not buying authority. Executed CTR-COR-2024-01: May 31 less 45 calendar days = **Fri Apr 16** notice cutoff. Current $588,000 ARR = 1,200 × $490; May 3 to Marta is both late and misrouted. | Avery + Jana: ask Sanjay for an Apr 13 save call on ownership and CFO process. Meet Dale Apr 15 via Eve, before Apr 16. Avery escalates to Miles today (no later than Apr 13). No pricing commitment or notice-clock reminder to the customer. |
+| 3 · Quenby Polymers | Leon's Mar 25 scorecard favors Atlas for the two-plant pilot; it is not approval. Ada owns sign-off; Leon had no access before May. Apr 6 $42M modernization connects scheduling, quality and maintenance to our pilot. Ada's confirmed Thursday. | Avery: ask Eve today for Ada's Apr 15 slot (submit by Apr 14 noon CT); prep with Leon by Apr 14. At the 1:1 ask Ada to confirm the pilot decision process and next milestone. Keep $148,000 at Evaluation. |
+
+**Capacity is not a reward for ranking first.** Avery owns Halvorsen's discovery; Ellis Shaw's one May 26, 10:00 CT validation hold `GL-SE-526` is provisional. Check for written Halvorsen pilot funding and a named WMS lead before assigning Ellis. Neither is confirmed here. No workshop booking or promise to Marta; if either condition fails, release the slot to the Central renewal desk. Capture the funding/ownership check after the intro; keep the relationship moving without SE time if unqualified.
+
+### Forecast and roundtable
+
+- **Corbin Packaging:** Feb 8 → Apr 5 WAU fell from **1,053 to 904**: (904 − 1,053) / 1,053 = **−14.15%**, below the 20% threshold. Weekly identities are not a human-seat sizing basis. Intent 48 with TandemGrid and a P3 dashboard fix in Apr 14 release are context, not triggers. Before Jana's note it was Watch for sponsor departure alone. Her Apr 9 customer readout (learned by me today) confirms Dale's spend review includes this May renewal: second trigger. Remove **$588,000 from Commit**, show it in **Best Case at 60%**, leave ARR and May 31 close intact. Ask Miles for an exec sponsor and go in with Corbin's own value and adoption recap, no unauthorized discounts.
+- **Velland:** Was a live #3 on proposal/intent and the Apr 20 review. Pending deal announcement did not move it; the Apr 9 effective close does. Territory 7,700 + Ivor ~4,500 = **~12,200** (≥10,000). Central Strategic owns it now. Avery's forecast drops **$263,200** of open proposal pipeline (Jun 30 CRM close, not Q2 Commit). Rina pauses before Apr 13 and adds no Ivor names. Handoff to Petra by Apr 16; leave Proposal and ARR intact, no AE review outreach.
+- **Eve's two 20-minute Apr 15 1:1s:** request Ada and Dale by Apr 14 noon CT. Eve books; confirmations pending. For Dale, use a separate direct meeting before Apr 16 if the slot can't be secured. Eva goes to Petra for any decision on Strategic's meeting. No Yara during hold, no Bo after TandemGrid, no Rene for HRIS. No AE invitations.
+
+### What we are not working
+
+- **Larkspur:** I’d route it rather than rank it. Badge 1,000–5,000 is self-report; RoE uses territory SoR **360**, below 1,000, so Noel (Commercial) by Apr 14. Max's on-prem ask isn't a feature we can offer (Atlas cloud-only). Pass the context so Commercial can qualify, not a discovery invite on their behalf.
+- **Harcourt:** intent 97 is competitor/vendor evaluation during Sev-1 COR-SUP-12, not an add-on buy. Jana's Mar 31 hold includes booked demos and event invites. Jana handles postponing Apr 14; no Sales contact unless she lifts in writing. The $55,000 add-on is separate from $238,500 base (530 × $450).
+- **Redfern:** six Mar 15–19 pricing views predate Mar 24 three-year TandemGrid signature covering all six plants; the 56 → 37 intent decline fits. Don't chase pricing; mark as not viable for this week's forecast and review the stale $192,500 row for loss.
+- **Stonepath:** COR-SUP-90 explains the 610 weekly identities; **610 − 280 = 330** real users vs **420** licensed. The 190-seat × $550 = $104,500 auto-opportunity isn't pipeline. Avery checks the Apr 23 cutover with CS before cleanup; no overage outreach.
+- **Selwick:** 81 is payroll/HRIS/benefits, corroborated by Apr 7 HRIS news. Not a Workflow Intelligence Platform signal. **Aster:** new CFO, no buyer action. **Talcott:** Seth left, keep Watch before May QBR; don't transfer his authority to another buyer. Pass Rusk's NV signal to its owning region if pursued.
+- **Corbin Capital Partners:** separate Boston investor, Ben / RB-COR-002; no writes or routing. Its quantities and prices have no standing in the Rockford renewal.
+
+**For Tuesday pipeline:** back the Miles sponsor request and Dale save path; endorse Petra's handoff and Noel's route rather than backfilling the forecast with Stonepath or Larkspur. Keep Quenby's slot on the approval path, and Halvorsen's May hold conditional.

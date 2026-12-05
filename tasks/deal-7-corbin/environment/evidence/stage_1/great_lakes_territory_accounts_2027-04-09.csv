@@ -1,0 +1,14 @@
+# Firmographics SoR, Apr 9, 17:00 CT. Includes one tenant-wide search result outside the book.
+account_id,account,domain,hq_city,hq_state,employees,industry,relationship,crm_owner,export_note
+ACC-COR-001,Corbin Packaging,corbinpkg.invalid,Rockford,IL,1950,Packaging,Customer,Avery Beck,
+ACC-COR-002,Corbin Capital Partners,corbincapital.invalid,Boston,MA,310,Portfolio investing,Customer,Other team,Tenant search result; not Great Lakes
+ACC-COR-003,Halvorsen Logistics,halvorsenlogistics.invalid,Milwaukee,WI,2900,3PL and warehousing,Prospect,Avery Beck,
+ACC-COR-004,Velland Cold Chain,vellandcold.invalid,Green Bay,WI,7700,Cold chain,Prospect,Avery Beck,
+ACC-COR-005,Quenby Polymers,quenbypolymers.invalid,Toledo,OH,3300,Polymer manufacturing,Prospect,Avery Beck,
+ACC-COR-006,Harcourt Fabrication,harcourtfab.invalid,Fort Wayne,IN,2250,Specialty fabrication,Customer,Avery Beck,
+ACC-COR-007,Redfern Foods,redfernfoods.invalid,Grand Rapids,MI,4200,Food production,Prospect,Avery Beck,
+ACC-COR-008,Stonepath Distribution,stonepathdist.invalid,Columbus,OH,1700,Distribution,Customer,Avery Beck,
+ACC-COR-009,Larkspur Marine,larkspurmarine.invalid,Port Huron,MI,360,Marine fabrication,Prospect,Intake queue,Expo intake; segment pending
+ACC-COR-010,Talcott Freight,talcottfreight.invalid,Indianapolis,IN,5300,Freight,Customer,Avery Beck,
+ACC-COR-011,Aster Tooling,astertooling.invalid,Dayton,OH,1300,Precision tooling,Prospect,Avery Beck,
+ACC-COR-012,Selwick Chemicals,selwickchem.invalid,Joliet,IL,2700,Specialty chemicals,Prospect,Avery Beck,

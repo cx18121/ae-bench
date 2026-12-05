@@ -1,0 +1,9 @@
+# Cached pipeline view, CRM export for East forecast. Includes near-name and related account hits.
+# display fields only; use crm-cli for current values. Do not use cached amounts as quote data.
+opportunity_id,account_id,organization,domain,contact_id,owner_stage,probability,amount_usd,close_date,next_activity,next_activity_date
+RB-MRP-001,ACC-MRP-001,Marlowe & Pike,marlowepike.invalid,CNT-MRP-KT,Discovery,10,252000,2027-08-31,Discovery with Kim,2027-07-22
+RB-MRP-002,ACC-MRP-002,MarloW & Pike Brewing Co.,marlowpikebrewing.invalid,CNT-MRP-GM,Proposal,50,43200,2027-09-30,Taproom review with Gus,2027-08-05
+RB-MRP-003,ACC-MRP-003,Gannet Ridge Outfitters,gannetridge.invalid,CNT-MRP-LF,Closed Won,100,180000,2027-06-22,Post-sale queue,
+RB-MRP-004,ACC-MRP-004,Elmglass Housewares,elmglass.invalid,CNT-MRP-BP,Closed Won,100,126000,2027-06-10,Post-sale queue,
+RB-MRP-005,ACC-MRP-001,Marlowe & Pike,marlowepike.invalid,CNT-MRP-KT,Closed Lost,0,303000,2026-08-28,Archive,
+RB-MRP-006,ACC-MRP-005,North Cairn Home,northcairn.invalid,CNT-MRP-NS,Closed Won,100,144000,2027-06-30,Post-sale queue,

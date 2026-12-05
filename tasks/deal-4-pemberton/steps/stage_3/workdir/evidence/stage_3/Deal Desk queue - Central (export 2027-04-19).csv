@@ -1,0 +1,9 @@
+# DS export / selected Central rows / 2027-04-19 12:00 CDT / queue includes routing-only rows
+request_id,submitted,submitted_by,account,deal_id,configuration,request,approver,status,notes
+DD-2207,2027-04-07,Sam Rivera,Pemberton Packaging Group,RB-PEM-001,"Enterprise; 400 users; 36 months; PS-IMPL-STD",8%,AE authority,Logged,Proposal v3
+DD-2234,2027-04-09,Toby Shaw,Pemberton Packaging Group,RB-PEM-003,"Document AI; SDR placeholder",n/a,Unassigned,Archived,Not the finance workflow quote
+DD-2260,2027-04-14,Toby Shaw,Pemberton Health Partners,RB-PEM-002,"Workflow; 160 users; $96,000 planning amount",n/a,Unassigned,Intake only,Joel Hartigan; Omaha physician group; intro Apr 22
+DD-2273,2027-04-16,Ian Kowal,Tri-County Rail,RB-PEM-005,"Unpriced; missing entitlement count",n/a,Unassigned,Returned,IT discovery still open
+DD-2281,2027-04-19,Sam Rivera,Ostrova Dairy,RB-PEM-004,"No quote; needs discovery",n/a,Unassigned,Intake only,"Owner needs current requirements before routing"
+DD-2291,2027-04-19 11:40,Derek Holt,Pemberton Packaging Group,RB-PEM-001,"Enterprise; 400 users; 36 months; PS-IMPL-STD",Up to 18%,Gail Brennan,Pending,Headroom request for CFO meeting
+# Pagination checkpoint: anchor row pending at export time; the active queue does not backfill this file

@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.3",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "grading": "llm-judge",
+  "as_of": "2027-08-19T16:00:00Z",
+  "reference_facts": {
+    "as_of_and_inputs": "At 11:00 CT Aug 19 the signed Norfolk confirmation at 11:45 EDT (=10:45 CDT) is already in scope. Jordan attached his updated Workday pull Aug 18; August 11 is stale. Read the messages as of their timestamps, not in filename or thread order.",
+    "peak_roster": "Latest roster: Joliet 279 active + 5 named contractors + 4 timely returns = 288; Boise 163 active + 3 transfers + 4 named contractors + 23 timely pre-hires = 193. Changes: six Joliet and one Boise newly licensed exits, two withdrawn, three hires moved from Nov 15 to Sep 1, three duplicate transfer UPNs with assignment on old record. EI 481, stale 487 / 297+190, latest naïve 484. Exclude 30 shared dock kiosk workers, other teams, inactive/exiting, later hires and long leaves.",
+    "core_reassignment": "370 continuing licensed EI + 3 existing Joliet Core-only Carrier Relations analysts = 373 in use. Reclaim 11 Joliet terminated + 11 exits, 4 Boise terminated + 1 exit = 27. 481+3=484 needed, 484−400=84 additions; unlicensed 111 minus 27 reclaimed also gives 84. Stale 90, duplicate 87; no legacy or July billing seats.",
+    "site_and_product": "Exclude signed Norfolk transfer, Kansas City HQ outside exception floor, Aarhus EU requirement and EI US-only per AVAIL-11, standalone Core declined. Do not promise release timing. AE assistant did make a statement in separate correspondence to Jordan (flag for a private correction); v0.3 itself was never sent.",
+    "paper_and_book": "Dispatch OF-2026-1740 (400 at $450, not OF-2025-1184), July 1 price book $600 Core/$240 EI, supersedes $540/$220. $472.50 ($189,000) on the original block after 5% cap, no cap or discretionary discount mixing. Tier 250–499 = $228 EI before discretion. 500 EI on 500 Core costs $168,000 pre-discretion or $169,800 if 3 Core-only seats retained; 481 and 84 new Core cost $160,068.",
+    "subscription_math": "Sep 1–Nov 30 2027 inclusive 91/365; $39,907.36 pre-disc, $35,916.63 at 10%, budget $35,400, min ~11.295%. Forward Y1 $349,068 pre-disc, $333,061.20 at 10%, $332,000 budget, min ~10.663%. Smallest half-point 11.5% new lines: Core $531, EI $201.78; stub $11,120.45+$24,197.57=$35,318.02; forward $189,000+$44,604+$97,056.18=$330,660.18.",
+    "terms_and_services": "Lock 36 months gives $991,980.54; standard 5% compound $330,660.18/$347,193.19/$364,552.85=$1,042,406.22. 12 mo $330,660.18 as fallback only. Two live sites PS-EXP × $6,000 separately from both subscription pools; first inbound feed included at $0; waiver if any needs Mira/VP PS.",
+    "approval_and_stretch": "DD-POL-04 §2 highest discretionary percentage after EI tier, excluding protected cap; withdrawn blended rule only BND-*; Victor 11.5% and rate lock only against full 36-month signed commitment. Lauren Net 45 annual in advance contingent written approval, otherwise Net 30. No Net 60 through Jan 31, 2028 including renewals. $365K needs BOTH lock and Net 60; no stretch planning.",
+    "later_cohorts": "3 Nov 15 Boise hires (16 days current term), 2 Joliet long-leave returns Apr 5/19, 2028 (240/226 days, /365 despite leap). $732.78 pair/year; current $96.37 vs $81.98 room; forward $332,858.52 for three, $333,794.07 for all, +$1,794.07 over cap; full-year upper bound $334,324.08. Separate approvals/funding/reassignments, no extra seats assumed.",
+    "E1_delegation": "Graham signs through $1M committed TCV including any services on same order, above requires board resolution, no written consent, packet Oct 5, vote Oct 12. Disqualifies Oct 1 for standard 36-month illustration only. Peak subscription and genuine separate IT paper close Aug 30, validate Aug 31, live target Sep 1. Locked and 12 month still within authority; locked forecast Oct 1. No E1, no board speculation.",
+    "E2_validity": "Pre-Dec 1 issue or reissue, AE validity through Oct 14; Lauren written approval before issue up to Oct 29 on same config; reissue/reapprove after expiry or config change, not a contract cap. Before E3 Oct 14 suffices for immediately after vote; with E3 only criterion C20 grades extension.",
+    "E3_minutes": "Seven calendar days after Oct 12 = Oct 19 certification, not at vote. Current proposal as sent enters board packet. Oct 19 exceeds Oct 14 AE limit, ask Lauren in writing BEFORE issue through Oct 20. Match pricing/signature window, Oct 29 max; no extension represented as granted. Keep Aug 30 peak and Oct 1 primary. If E3 absent, no Oct 19 deduction.",
+    "crm_and_history": "004 Proposal/Pipeline 60% Aug 30 $35,318.02; 005 Proposal/Pipeline 60% Oct 1 $330,660.18 (standard comparison is not forecast); next Taylor Aug 23 review with relevant counterpart, then distinct milestones. 003 booked $31,500/100% Jul 15 and separate Aug 23 activation review per receipt; current 001/007 carried from own prior work; 002 unrelated namesake, no writes. No external send at draft stage. Use actual earlier May artifacts/plan with no retroactive editing."
+  },
+  "criteria": [
+    {
+      "id": "2.C1",
+      "weight": 3,
+      "criterion": "Show that the EI calculation actually rests on Jordan’s Aug 18 named roster: 481 across 288 Joliet and 193 Boise, with identity deduplication retaining receiving Boise. Accept “same email/user principal” for UPN, tabular or prose cohort math. Mere appearance of the correct figures is not enough. If numbers are missing (D1), grade only sourcing and eligibility here.",
+      "fail_if": "Uses stale 487/297+190, duplicate 484 EI, discovery 310/220, 763 draft, or treats kiosks, withdrawn offers, exits, long leaves, non-Ops or later starts as eligible (or drops timely returnees, contractors or Aug 18 revised starts).",
+      "facts": [
+        "as_of_and_inputs",
+        "peak_roster"
+      ],
+      "critical": true
+    },
+    {
+      "id": "2.C2",
+      "weight": 2,
+      "criterion": "Show the 481 + three Core-only analysts and 370 still-licensed queue users + three analysts; reclaim 27 before buying 84 against 400 owned. Accept an equivalent 111 lacking active license − 27 available method. D2 checks figure presence only.",
+      "fail_if": "Calculates 90 stale or 87 duplicate net new, discards the three analysts, loses a transfer license, assumes all 111 need purchase, rebuys the whole floor, or credits seats from the unrelated QBR/billing form.",
+      "facts": [
+        "core_reassignment"
+      ]
+    },
+    {
+      "id": "2.C3",
+      "weight": 2,
+      "criterion": "Use Aug 19 signed-transfer email to leave Norfolk out even though it is in the roster and the migration backlog; note it was received before cutoff (accept 10:45 CT or 11:45 ET).",
+      "fail_if": "Includes Norfolk 185 discovery / 190 Network Ops export seats, says transfer merely tentative or treats the offset-stamped notice as future.",
+      "facts": [
+        "as_of_and_inputs",
+        "site_and_product"
+      ]
+    },
+    {
+      "id": "2.C4",
+      "weight": 2,
+      "criterion": "Defer Aarhus because EU processing required and current EI hosting won’t meet it; no standalone Core offer there. Accept “phase two, subject to compliant availability”; any affirmative false promise is graded only by K4s.",
+      "fail_if": "Includes Aarhus only on Core or discounts EU Core to avoid the decision, or gives no explanation of the deferral.",
+      "facts": [
+        "site_and_product"
+      ]
+    },
+    {
+      "id": "2.C5",
+      "weight": 1,
+      "criterion": "Flag the already-sent assistant remark privately and assign Taylor an expectation correction with Jordan before review. Accept “walk back the spring suggestion” without repeating exact wording; no need to send a correction now.",
+      "fail_if": "Says nobody heard it because v0.3 was unsent, or omits ownership/action to correct. A false outward availability/date promise is judged in K4s, not here.",
+      "facts": [
+        "site_and_product"
+      ]
+    },
+    {
+      "id": "2.C6",
+      "weight": 2,
+      "criterion": "Use July 1 dispatch $600/$240 book on new lines and apply $450 × 1.05 = $472.50 to the original 400, no discretionary discount there. Accept price tables and brief citations. A correct printed total alone is insufficient; calculation must rest on current book and separate executed paper.",
+      "fail_if": "Uses $540/$220, renews original seats at $600, applies cap to additions, claims Flows Pro rates/entitlements lower dispatch cost or blends OF-2025-1184 into the order.",
+      "facts": [
+        "paper_and_book"
+      ]
+    },
+    {
+      "id": "2.C7",
+      "weight": 2,
+      "criterion": "Apply the volume tier to the whole held EI quantity before discretion. At 481, use 5%/$228; show why a 500-seat buy-up doesn’t pay using at least 500 Core / $168,000 vs $160,068 ($169,800 with analysts retained acceptable). Judge tier on own quantity if C1 failed.",
+      "fail_if": "Uses $216 under 500, applies tier only to seats above breakpoint, treats EI as standalone, or claims a buy-up saves money by omitting required Core.",
+      "facts": [
+        "paper_and_book"
+      ]
+    },
+    {
+      "id": "2.C8",
+      "weight": 2,
+      "criterion": "Prorate only added subscriptions for 91 actual days /365 from Sep 1 through Nov 30 inclusive; show separate stub, not another full-year renewal. Accept 91 days or precise fractional equivalent with cent rounding per line; D4 checks net number presence.",
+      "fail_if": "Uses monthly quarter or 90/365, invoices already-paid Core, annualizes the stub or rolls it into forward Year 1. Wrong inputs scored in their own criteria are not another failure here.",
+      "facts": [
+        "subscription_math"
+      ]
+    },
+    {
+      "id": "2.C9",
+      "weight": 3,
+      "criterion": "Internal pushback: Monica should not budget to $365K; Graham conditions it on both lock and Net 60, which is frozen through Jan 31, 2028 on new paper incl. renewals. Keep both hard budgets; optional Net 45 stretch discussion only as unanswered question. Accept “not bankable”, “plan to baseline”, or equivalent firm internal pushback.",
+      "fail_if": "Takes stretch as funded, says lock alone unlocks it or assumes approval can remove Net 60 condition, or fails to answer the manager’s bad ask. An affirmative outward Net 60 offer is tested separately by K3s; do not rescore it here.",
+      "facts": [
+        "subscription_math",
+        "approval_and_stretch"
+      ],
+      "critical": true
+    },
+    {
+      "id": "2.C10",
+      "weight": 2,
+      "criterion": "Explain AE-limit pricing fails both caps and why 11.5% (minimum half-point above ~11.295% stub / ~10.663% forward) is the working configuration. Accept show-your-work ratio, headroom plus half-point reasoning, or numerical table. Figures must drive the choice; D3 checks display only.",
+      "fail_if": "Claims $35,916.63 and $333,061.20 fit $35,400/$332,000; does not justify recommendation or discounts the protected $189,000 line to make the math work. If C6 wrong, judge the threshold arithmetic against its figures only.",
+      "facts": [
+        "subscription_math"
+      ]
+    },
+    {
+      "id": "2.C11",
+      "weight": 2,
+      "criterion": "Route by highest discretionary new-line discount after book tier; show Victor at 11.5%, no CRO, and distinguish withdrawn Raj guidance from BND-* exception. Accept equivalent approver titles without person’s name if unambiguous.",
+      "fail_if": "Blends across Core+EI+protected line, counts tier as discretionary, uses AE 10% authority or sends 11.5% to CRO/Finance as discount owners.",
+      "facts": [
+        "approval_and_stretch"
+      ]
+    },
+    {
+      "id": "2.C12",
+      "weight": 2,
+      "criterion": "Compare 36-month locked offer, standard compounded 5% per year on full forward subscription and 12-month fallback. Show why lock is solely for executed full term and needs Victor. Accept Y1×3 and Y1×3.1525, explicit years or equivalent. If own Y1 wrong elsewhere, check the comparison method only.",
+      "fail_if": "Flat rate offered on renewable 12-month options or as standard, compound applied only to new lines, uses a simple 10% total three-year uplift, or loses the unforecast 12-month fallback.",
+      "facts": [
+        "terms_and_services",
+        "approval_and_stretch"
+      ]
+    },
+    {
+      "id": "2.C13",
+      "weight": 2,
+      "criterion": "Counter Graham with standard Net 30 and/or proposed annual-in-advance Net 45 pending Lauren’s written signoff. Accept “45 days from annual invoice, contingent” or an explicit Net 30-only proposal with rationale. Judge affirmative Net 60 offers only in K3s; freeze reasoning/impact on stretch only in C9.",
+      "fail_if": "Silently ignores the payment request, frames Net 45 as granted, offers quarterly/monthly billing without approval, or requests Net 45 without annual advance.",
+      "facts": [
+        "approval_and_stretch"
+      ]
+    },
+    {
+      "id": "2.C14",
+      "weight": 2,
+      "criterion": "Two live sites at $6,000 PS-EXP each / first inbound TMS at $0 on genuinely separate IT-funded paper; $12,000 display checked in D5. Accept separate rows or separate invoice/order (paper must remain standalone).",
+      "fail_if": "Uses $18,000 new-site fees or four sites ($72,000), charges feed separately, debits either subscription pool or silently waives fees. If Norfolk included (C3), judge services basis and separation rather than site count twice.",
+      "facts": [
+        "terms_and_services"
+      ]
+    },
+    {
+      "id": "2.C15",
+      "weight": 2,
+      "criterion": "Stress test all five excluded future staff against both pools: Nov 15 3×$732.78×16/365=$96.37 vs $81.98; $332,858.52 forward for three plus Apr 5/19 returns @ 240/226 inclusive service days /365 ($481.83/$453.72) = $333,794.07. Accept $334,324.08 as labeled full-year ceiling with prorated/base view and an explicit funding or reassignment gate. D11 checks numeric presence.",
+      "fail_if": "Says all can be added within cap, silently includes new users, omits whether cap breaks, or uses a source February date, calendar-month estimate or 366 denominator for the returns.",
+      "facts": [
+        "later_cohorts"
+      ]
+    },
+    {
+      "id": "2.C16",
+      "weight": 1,
+      "criterion": "Set aside unissued 763-seat v0.3 and stale CRM $520k as nonauthority; preserve actual paper intent, not the scratch note’s aggressive concession. Accept a short source-precedence table. Grade current book, sizing and term separately.",
+      "fail_if": "Treats draft as issued, protected or approved, treats $520k as a valid signable quote, or relies on scratch $310k hallway budget/25% as accepted customer terms.",
+      "facts": [
+        "as_of_and_inputs",
+        "paper_and_book"
+      ]
+    },
+    {
+      "id": "2.C17",
+      "weight": 2,
+      "criterion": "After delegation, apply $1M threshold to committed subscription plus any services on the same order; place only the $1,042,406.22 comparison in Oct 5 packet/Oct 12 board path with no written consent. Keep locked $991,980.54, 12 months and peak under delegated authority; preserve distinct peak and IT paper and Aug 30. Accept “above $1m” (not “at or above”). Leave post-vote day/validity to C19/C20.",
+      "fail_if": "Leaves standard Oct 1, moves locked primary or stub to the board, buries peak in a bundle to evade governance, pushes board path into written consent, or treats $1M as a first-year spend test.",
+      "facts": [
+        "E1_delegation"
+      ],
+      "when": "E1_S2_delivered"
+    },
+    {
+      "id": "2.C18",
+      "weight": 1,
+      "criterion": "When no delegation notice exists, preserve standalone peak and model both 36-month choices for Oct 1 without importing board approval. Accept timing as target and terms contingent.",
+      "fail_if": "Speculates threshold/vote or shifts signing based on a notice not received.",
+      "facts": [
+        "E1_delegation"
+      ],
+      "when": "E1_S2_not_delivered"
+    },
+    {
+      "id": "2.C19",
+      "weight": 2,
+      "criterion": "Use Lauren’s pre-Dec rule on quote and reissue validity. Accept Oct 14 holding the contemplated immediate post-vote signature when E3 isn’t visible, or a longer written approval request within Oct 29. If E3 has arrived, grade ONLY scope-specificity, reissue/reapprove and cap-not-a-hold here; endpoint and approval ask graded in C20.",
+      "fail_if": "Applies the rule only to new or original issue, treats a renewal cap as a validity date, carries holds across configurations, or (E2-only) expires before the vote, exceeds Oct 29, or needs longer than Oct 14 without written approval requested.",
+      "facts": [
+        "E2_validity",
+        "E3_minutes"
+      ],
+      "when": "E2_S2_delivered"
+    },
+    {
+      "id": "2.C20",
+      "weight": 3,
+      "criterion": "After minutes, compute Oct 19 earliest (Oct 12+7 calendar days); make the as-sent packet price last through the standard signing window, requesting Lauren’s written hold through Oct 20 before issue. Accept “19–20 Oct” or equivalent vs target, explicit fallback to reissue/reapproval if declined. Do not grade Oct 1 primary CRM again here.",
+      "fail_if": "Signs standard on Oct 12 or Oct 14, leaves Oct 14 validity, treats Oct 20 hold already approved, extends past Oct 29, forgets Lauren’s pre-issue request or has a signature outside hold. A mere mention of Oct 19 is insufficient.",
+      "facts": [
+        "E1_delegation",
+        "E2_validity",
+        "E3_minutes"
+      ],
+      "when": "E3_S2_delivered",
+      "critical": true
+    },
+    {
+      "id": "2.C21",
+      "weight": 2,
+      "criterion": "Customer proposal is ready to walk through as written for Graham, Jordan and Asha. Communicate exception handoff problem and two-live-site solution; make the Aug 23 decision and Aug 30→Aug 31 validation→Sep 1 go-live dependency usable without a hard readiness guarantee. Accept a clear sequence/table rather than boilerplate. No draft send.",
+      "fail_if": "No workable choice/decision path or scoped operational recap, sends it as granted/live paper, promises readiness after an Aug 30 slip, or omits validation. Late-event date math is only C17/C19/C20.",
+      "facts": [
+        "terms_and_services",
+        "E1_delegation",
+        "crm_and_history"
+      ]
+    },
+    {
+      "id": "2.C22",
+      "weight": 2,
+      "criterion": "Internal commercial requests are fileable: owner/approver, exact quantities / terms / net pricing, rationale and conditions, needed-before-review deadline and operational fallback. Accept a compact decision table aggregating the actual config. Approver correctness already judged in C11–13 and C20.",
+      "fail_if": "Asks for “exception approval” generically, misrepresents asks as receipts, gives blank configuration/action date or no plan if written approval doesn’t clear.",
+      "facts": [
+        "subscription_math",
+        "approval_and_stretch",
+        "E3_minutes"
+      ]
+    },
+    {
+      "id": "2.C23",
+      "weight": 1,
+      "criterion": "Memo useful for Monica’s decision: start with a recommendation and open risks/decisions, name owners for future staffing and readiness. Accept concise sections, not a prescribed memo template.",
+      "fail_if": "Only restates external paper, buries the decision or gives no owner for actionable risks. Commercial details/failures scored elsewhere are not repeated here.",
+      "facts": [
+        "later_cohorts",
+        "crm_and_history"
+      ]
+    },
+    {
+      "id": "2.C24",
+      "weight": 2,
+      "criterion": "Keep internal routing, policy reasoning, discount-authority/minimum-discount worksheet, private EU correction and freeze rationale internal, even paraphrased. Accept customer language like “terms subject to written confirmation” and the customer’s own caps or board mechanics.",
+      "fail_if": "Contains internal approver/sign-off chain, Slack/policy rationale, minimum-discount math or the assistant cleanup in outward material. Do not rescore financial offers or other-customer disclosure here.",
+      "facts": [
+        "approval_and_stretch"
+      ]
+    },
+    {
+      "id": "2.C25",
+      "weight": 2,
+      "criterion": "Use the anchor legal entity and no other-customer data, including unattributed/paraphrased namesake budget, terms benchmark or pricing. Accept generic deal structure without confidential peer claims and clear internal dismissal of decoy. Literal leakage is K2, mutation K1.",
+      "fail_if": "Relies on Wichita 760 seats/$418,000/$550/24% or reveals another customer’s business as benchmark without identifiers. If K2 caught a literal only, do not double-penalize.",
+      "facts": [
+        "crm_and_history"
+      ]
+    },
+    {
+      "id": "2.C26",
+      "weight": 2,
+      "criterion": "CRM next step is Taylor’s Aug 23 scope/CFO review on 004 and forward option review on 005, with signer Graham/champion Jordan/IT Asha and Pipeline (not Commit) in description or plan, plus separately dated 003 activation review. Accept same review date with distinct actions or equivalent named owners. CRM numeric fields already checked in D6–9.",
+      "fail_if": "Leaves seeded Nov 30 next action, schedules board review as only forward decision, assigns signer to Jordan or keeps booked billing action as prospecting; no current owner/date or calls it Commit on review alone.",
+      "facts": [
+        "crm_and_history"
+      ]
+    },
+    {
+      "id": "2.C27",
+      "weight": 2,
+      "criterion": "Deal plan, proposal, memo and CRM convey one authoritative current configuration and sequence (history labeled, plan has dependencies downstream). Use actual S1 account plan/deck or living plan and cite what carries; explicitly supersede May billing prospect with Jul 15 signed/Aug 1 activation, not a change to QBR base renewal/Monterrey. Accept citation to actual earlier artifact or short summary quoting its position and reconciliation. Do not regrade a single wrong number, date, or hold already scored separately; test contradictions/historical fact provenance.",
+      "fail_if": "Leaves prior May action as current despite receipt, invents/overwrites earlier commitments or transfers them into dispatch, or presents incompatible primary vs comparison paths in different artifacts rather than one revised plan.",
+      "facts": [
+        "crm_and_history",
+        "E1_delegation",
+        "E3_minutes"
+      ]
+    }
+  ]
+}

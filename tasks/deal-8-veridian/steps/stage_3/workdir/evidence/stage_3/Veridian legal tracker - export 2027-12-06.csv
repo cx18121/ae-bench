@@ -1,0 +1,14 @@
+# Legal Ops agreement tracker; Veridian Health; exported 2027-12-06 17:40 CT
+item_id,document,clause,customer_position,atlas_position,status,owner,last_update,notes
+VH-01,Mutual NDA,,Signed,,Executed,Legal Ops,2027-10-12,Filed with deal
+VH-02,MSA v8,Limitation of liability,Annual fees,Annual fees,Agreed,Owen Lederer,2027-11-29,Security super-cap captured separately
+VH-03,MSA v8,Governing law,Iowa,Iowa,Agreed,Owen Lederer,2027-11-29,
+VH-04,MSA v8,Assignment,Mutual consent,Standard carve-out,Agreed,Owen Lederer,2027-11-29,See markup
+VH-05,Security Addendum,Notice,24 hours from discovery,72 hours from confirmation,Open,Ian Reyes / Owen Lederer,2027-12-03,Policy CSP-12; check current redline email
+VH-06,Security Addendum,Audit,On-site audit,SOC 2 and questionnaire,Agreed,Owen Lederer,2027-12-03,Annual remote audit accepted
+VH-07,Security Addendum,Residency,US only,US only,Agreed,,2027-11-12,
+VH-08,Security Addendum,Breach liability,2x annual fees,Annual fees,Agreed,Owen Lederer,2027-12-03,2x annual fees accepted
+VH-09,DPA,,Atlas DPA v5,,Agreed,Legal Ops,2027-11-12,
+VH-10,Order Form,Anniversary increase,,5% standard,Not raised by Legal,,,Buyer decision thread separate
+VH-11,Order Form,Payment terms,Net 30,Net 30,Working basis,,2027-11-18,Not issued
+VH-05,Security Addendum,Notice,Template default,72 hours from confirmation,Stub,,2027-11-18,Older draft row retained for compare

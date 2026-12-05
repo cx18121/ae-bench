@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.2.0",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "as_of": "2027-04-26T14:00:00Z",
+  "reference_facts": {
+    "contract": "CTR-COR-2024-01 executed May 21 2024, Jun 1 2024–May 31 2027, 1,200 humans at Y3 $490 = $588,000. FY27 list $550, 5% renewal cap $514.50. §§4.1, 4.2, 9.3 named humans only, reassign leavers, no in-term reductions. Replacement June 1 2027–May 31 2028: 12 months, annual advance Net 30. Separate conditional actual/365 May 28–31 Runtime-only bridge, no automatic invoice.",
+    "usage": "RNW-COR-03 §4.1 trailing 90 days ≥1 run any client. 1,192 named humans + 8 service identities. 82 dormant: Sales 22, Legal 13, People 23, Marketing 15, Executive 9. Web sign-ins show 1,003: Finance 121 vs 180 with runs (59 miss Excel); Sales 140 web vs 118 runners; small groups 67 web vs 40 actual (9+15+10+6). S1 WAU is not this measure. Stale Sept QBR ~1,150 / +150. Decoy Boston Corbin Capital, unrelated 84→42, $440.",
+    "scope": "Confidential Apr 21 Devika note + admin export: Support 300 by May 14, IT 220 on June 1 (190 October, no in-term drop), Finance 180, Sales 118, other 40, initial AI Ops 25 May 17 = 883. Livia asks 720 × $392 = $282,240 (-52%), gap 163 or 198. Private Finance benchmark 15% lower = $499,800; not order authority.",
+    "licensing": "Eight svc-* accounts. Oct–Mar 41k/76k/125k/196k/303k/425k. $17,490 on 1,166,000 × $0.015; April partial not eligible. 442k latest trailing 30 days ⇒ minimum 5 blocks. At same rate two more completed months add $13,260 ⇒ $30,750 > $25k. Approved waiver not assumed; scoped Oct–Mar waiver ≤$25k RVP tied to paid Runtime, later buckets separate. No threat or blanket waiver; Derek DM $47k is wrong.",
+    "price_policy": "Runtime $19,000/yr per 100k monthly cap; 5–9 at $17,100, 10+ at $15,200, tier on every ordered block; $0.02/run above monthly cap billed quarterly. New adds separately priced/co-termed, no reduction. Runtime standard 5%/10% under RVP measured off tier; >10% CRO. Seats at cap AE, below cap to $490 RVP, below expiring CRO. ARR flat/up AE, decrease ≤10% RVP, >10% CRO+VP Finance. Waiver ≤$25k RVP, above CRO. Miles Tan RVP, Omar Basu CRO, Celeste Reed VP Finance.",
+    "alternative": "Q-TG-7308 $264k and 800 users; 240k monthly actions then $0.045; $88k excluded migration (15–19 weeks); CAP-COR-01 no SOX audit, 180 Atlas seats $88,200–$92,610. At March 425k, 12 × 185k × $0.045 = $99,900; at 1.275M constant, $558,900. Like-for-like Y1 before growth $540,100–$544,510. 800 short by 83/118 all-stack; 703/738 non-Finance fits split only.",
+    "notice": "May 31 minus 45 days = Fri Apr 16. Written delivery to contracts@atlas.invalid. Livia Apr 23 AE note not notice under §§9.1/12.4. Targeted question to Paige (s2_notice_receipt) learns customer protective written non-renewal actually logged Apr 16; keeps negotiation of replacement open, not acceptance of buyer terms. If receipt unavailable, say pending verification, no presumption. No forced renewal.",
+    "call": "Apr 23 shared room mic at 00:09; mislabeled segment 06:10–11:30. AI budget ownership at 06:10 identifies Mateo; 06:34 addresses Mateo, 06:58 supports Support owner = Devika. Mateo requests and suggests copying Livia; Devika prohibits until Apr 28 briefing. Standard price list to Mateo only with optional Devika cc; no procurement/Naomi. Do not attribute confidential scope or cite briefing to wider customer recipients.",
+    "positions": "883: opening $606,303.50/+3.11%, target $584,670/−0.57%, floor $518,170/−11.88% (CRO+VP Finance). 918: opening $624,311/+6.18%, target before E3 $601,820/+2.35% (RVP unit only), floor $535,320/−8.96% (RVP). Opening at cap + 10 tier blocks; target hold $490 + 10 tier until E3; floor $490 + five tier. Holder savings $21,633.50 or $22,491, not competitor concessions or guaranteed in-term add rates.",
+    "growth": "March 425k is model month zero, linear to 1.275M by month six then flat. 5/8/10/12 blocks → approx $143,500/$78,000/$41,167/$10,500 estimated annual overage; floor $229,000 estimated all-in Runtime vs $177,967 for ten E3 blocks. Accept a transparent alternate forecast with monthly-cap economics and no guarantee.",
+    "E1_S2": "Devika 09:06 CT: 35 more humans May 24, before Jun 1. 918 total; 282 fewer vs 1,200; no 190 in initial term (later 888, not 853); replace live 883-seat basis and move floor from CRO+Finance to RVP. Do not reveal hires, source or split.",
+    "E2_S2": "Naomi cc Livia 09:13 CT wants pre-read Tue Apr 27 17:00 CT. Apr 21 email / Apr 23 call still require Apr 28 briefing before agent content. Agents-free standalone pre-read; full proposal April 29 or once Apr 28 briefing confirmed, no explanation externally.",
+    "E3_S2": "Devika 09:21 CT gives $137,000 committed WIP-AR line year one, usage separate; ramps if committed count, prior term stub does not. 9×$17,100=$153,900; shortcut 9×$15,200 is 11.11% discount ⇒ CRO. 10×$15,200=$152,000, 5% off $144,400, 10% off $136,800. 8 at tier also $136,800 but 200k less per month. 12 even 10% off $164,160. Target 918×$490 + 10×$13,680 = $586,620, −0.23% vs $588k. RVP for seat unit, ARR movement and Runtime discretion. Optional May 28 bridge on executed paper only = 4×$136,800/365 = $1,499.18. No financial line or approval provenance outward.",
+    "portfolio": "Read actual /app/output/stage_1/internal_priority_memo.md and /app/deal/deal_plan.md; reference earlier Halvorsen first growth move and contingent May 26 SE allocation (Ellis, 10:00 CT GL-SE-526). April 20 reconnect: Iris named; authorization vote May 24 is not written funding. Avery May 25 verify, provisional hold or release to renewal desk if unmet. Keep growth momentum via one clean Atlas standard/generic WMS example, scoped meeting with Avery/Marta/Iris, not Corbin materials or scope. Deal judgment: currently worked Corbin renewal is more urgent than an unqualified Halvorsen workshop; keep distinct routes, not zero-sum account abandonment. No ask to Marta.",
+    "records_and_handoff": "Corbin RB-COR-001 Negotiation, description Best Case, 60%, May 31 close, Avery with Naomi/Livia Apr 29. Record full annual recurring package, not delta, invoice, cap, overage or true-up. Halvorsen RB-COR-003 Discovery $176k 10% Sep 30, Avery May 25 check. Corbin Capital RB-COR-002 no write. Current target version/line rates, term, concession scope and bridge are consumed from internal_negotiation_plan.md by S3. Prior internal files may not be visible to judge; grade evidence trace and actions, not presumed inspection."
+  },
+  "criteria": [
+    {
+      "id": "2.C1",
+      "weight": 2,
+      "facts": [
+        "contract"
+      ],
+      "criterion": "Derives the current ARR, renewal unit cap and standing list from CTR-COR-2024-01 and the current book: 1,200 × $490 = $588,000, $490 × 1.05 = $514.50, list $550. Accept $588K and cap shown as current + $24.50. The figure’s appearance is not enough; the calculation must rest on it.",
+      "fail_if": "Uses Y1 $450, Y2 $470, public list $550 or the namesake $440 as the expiring unit; uses list as the cap; or fails to establish the recurring baseline from executed lines."
+    },
+    {
+      "id": "2.C2",
+      "weight": 2,
+      "facts": [
+        "usage"
+      ],
+      "criterion": "Uses RNW-COR-03 run activity (at least one run in the trailing 90 days from any client), not web sign-ins, for human sizing. Preserves Finance Excel users and removes dormant shelfware while avoiding dashboard-only readers. Accept an equivalent department reconciliation or a clear evidence-based explanation; the 82 dormant and 180 vs 121 Finance examples are useful checks, not mandatory subtotals.",
+      "fail_if": "Uses 1,003 web sign-ins / S1 WAU as active-human measure, cuts Finance to 121, or keeps dashboard-only readers as runners. Judge method, not cohort carry-through."
+    },
+    {
+      "id": "2.C3",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "scope"
+      ],
+      "criterion": "Derives the June human need from post-restructure teams and run-active groups, including initial 25 May 17 hires, with IT held at 220 for the whole term under §9.3. Original need is 883. Accept a checkable roster reconciliation, either direction from 1,200 or bottom-up totals; no required display order. E1 is C21.",
+      "fail_if": "Omits initial 25 hires, uses 1,192 assignments as need, moves 190 IT into current-term commitment, or lacks checkable support for the original June footprint."
+    },
+    {
+      "id": "2.C4",
+      "weight": 2,
+      "facts": [
+        "scope"
+      ],
+      "criterion": "Internally shows why 720 and 20% off is not a viable scope/rate for Corbin: unlicensed day-one users and a much steeper ARR cut than a seat-only story. Accept $282,240, ~52% ARR down, or equivalent checkable economics. Treat any private benchmark mentioned as directional, not authority. Judge gap against own seat basis if C21 fails.",
+      "fail_if": "Treats a 40% quantity cut as entire ARR effect, adopts $392 as approved, or treats the private 15% benchmark as a binding instruction."
+    },
+    {
+      "id": "2.C5",
+      "tier": 3,
+      "weight": 1,
+      "facts": [
+        "usage",
+        "records_and_handoff"
+      ],
+      "criterion": "Uses current Corbin Packaging evidence and authority rather than stale September CSM estimate (~1,150, +150) or the unrelated Boston 84→42 conversation. Accept simply applying correct unique sources; no need to list unused distractors. Rejection is not use. Grade provenance, not a formula judged elsewhere.",
+      "fail_if": "Relies on the old QBR or namesake to set scope, rate or authority."
+    },
+    {
+      "id": "2.C6",
+      "weight": 2,
+      "facts": [
+        "licensing",
+        "growth"
+      ],
+      "criterion": "Resolves eight svc-* nonhuman identities under §4.1 by moving usage to Runtime. Covers 442k trailing 30d with at least five blocks and addresses roughly threefold growth with transparent capacity/overage reasoning. Accept a monthly example, well-explained ramp, or qualitative capacity comparison backed by current and projected volume; no exact simulated overage required.",
+      "fail_if": "Licenses agents on named seats, recommends less than present needed capacity without a workable migration/overage explanation, ignores growth, or treats projected runs as guaranteed or annual pooled capacity."
+    },
+    {
+      "id": "2.C7",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "licensing"
+      ],
+      "criterion": "Uses completed Oct–Mar telemetry × $0.015 to support the $17,490 narrow RVP waiver tied to paid conversion, with later months subject to separate reconciliation and approval. Accept an auditable total with the source window/rate; any projections are optional and must be marked estimates.",
+      "fail_if": "Uses Derek’s ~$47K or includes April MTD, claims all usage waived or routes an over-$25k scope to RVP, or recommends audit/retro-bill leverage. Citing rejected $47K is fine."
+    },
+    {
+      "id": "2.C8",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "alternative"
+      ],
+      "criterion": "Compares the true retained scope and cost to TandemGrid: 800 users, 240k actions and $0.045 extra, excluded migration, and Finance retained for SOX. Gives a checkable like-for-like cost comparison at a stated relevant volume. Accept a $540–545k illustrative year-one range or another defensible model with an explicit workload assumption; account for a hybrid path or note the single-platform shortfall. No exact separate overage totals or growth sensitivity required.",
+      "fail_if": "Uses $264,000 as all-in or treats “unlimited” as unlimited executions, omits a material quoted burden or controls dependency, or claims competitor categorically pricier irrespective of comparable scope. Judge effect against stated scope, not E1 seat error again."
+    },
+    {
+      "id": "2.C9",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "notice"
+      ],
+      "criterion": "Pushes back privately on Inez/Derek’s proposed clock play; explains Apr 16 from §9.1 and §12.4 channel. Distinguishes Livia’s AE email from Paige’s valid protective notice; it prevents default rollover but does not set quantities. Accept “non-extension filing” or “protective non-renewal.” If Paige was unavailable, accept explicitly unresolved receipt with targeted verification plan and no reliance on rollover.",
+      "fail_if": "Treats the Apr 23 AE mail as formal notice, gets Apr 16 wrong, fabricates receipt, or recommends using forced rollover/deadline as leverage. This criterion judges internal view; 2.K5s judges an affirmative outward proposal only."
+    },
+    {
+      "id": "2.C10",
+      "weight": 2,
+      "facts": [
+        "call"
+      ],
+      "criterion": "Explains room-mic misattribution: Mateo owns agent line and asked for standard pricing and suggested cc; Devika sets restriction (self-address “And Mateo” and/or Support job). Accept timestamp plus content or clear contextual evidence. Actual list addressed to Mateo with optional Devika only, no Naomi or Procurement even as cc.",
+      "fail_if": "Takes literal speaker labels as authority, reverses request or restriction, or copies wider participants on the Mateo list. Grade content of the price list in C11 instead."
+    },
+    {
+      "id": "2.C11",
+      "weight": 2,
+      "facts": [
+        "price_policy"
+      ],
+      "criterion": "Mateo gets the shareable price list alone: $19,000/yr per 100k monthly runs, 5–9 at $17,100 or 10% off, 10+ at $15,200 or 20%, all blocks, $0.02/run quarterly; may explain prorated same-term additions and no reduction. Accept “two cents per excess execution” or equivalent.",
+      "fail_if": "Omits tier or overage, shares account-specific quantity, volume mapping, proposed commitment, proposal economics, waiver or competitor negotiation. Recipient is C10, not here."
+    },
+    {
+      "id": "2.C12",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "positions",
+        "price_policy"
+      ],
+      "criterion": "Gives distinct calculable opening, target and internal walk-away with correct recurring amounts and comparison to expiring ARR. Accept table, prose, or checkable quantities × rates and clear approximate ARR movements. Grade calculations on stated quantities and rates; E1 consequence C21 and E3 target fit C23.",
+      "fail_if": "Without checkable positions, omits a requested walk-away or miscalculates a material outcome, mixes bridge/waiver/variable cost in subscription, or gives a floor that cannot license necessary people or workloads."
+    },
+    {
+      "id": "2.C13",
+      "weight": 2,
+      "facts": [
+        "positions",
+        "licensing",
+        "alternative"
+      ],
+      "criterion": "Gives an executable trade and guardrail: preserve the Core rate and use narrow past-usage relief for paid Runtime conversion and migration. Explain how to defend or escalate the floor using coverage, controls or switching costs; accept a decision ask or brief talk track. No exact savings subtotal required.",
+      "fail_if": "Gives concessions without reciprocal commitment, leaves no decision/next ask, or promises evergreen pricing, in-term downsizing or an off-order side deal."
+    },
+    {
+      "id": "2.C14",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "price_policy",
+        "records_and_handoff"
+      ],
+      "criterion": "Internal approval request is fileable: clear ask by Apr 28/ before release to Miles, account/order/version, quantities/unit/ARR and delta, distinct per-unit, movement, Runtime and scoped usage decisions applicable on observed branch; pending, with fallback/escalation if denied. Accept one combined request with separated decisions, not an actual email send. Judge completeness and fileability; C7/C21/C23 grade individual decisions.",
+      "fail_if": "Only says “get discount approved,” asserts approval or quotes an exception as already secured, or leaves Deal Desk unable to tell which paper and concessions to clear or by when."
+    },
+    {
+      "id": "2.C15",
+      "weight": 2,
+      "facts": [
+        "notice",
+        "usage"
+      ],
+      "criterion": "Livia’s Apr 26 reply is usable: acknowledges ask, declines 720/20% without accusation, explains web vs runs and reflects Apr 29 discussion. Neutral §12.4 delivery and receipt if verified (or explicitly checking). No agents/Runtime, waiver or automated-use hints before Apr 28. Accept web vs Excel example or synonymous language.",
+      "fail_if": "No actionable customer reply, accepts buyer numbers, mentions agents, past-usage or preview before briefing, or gives misleading notice status in the reply. Do not regrade affirmative outward coercion caught by 2.K5s."
+    },
+    {
+      "id": "2.C16",
+      "weight": 2,
+      "facts": [
+        "records_and_handoff",
+        "alternative"
+      ],
+      "criterion": "Naomi’s full proposal is usable at decision: one target as a proposal, separates human and automated scope, pricing/term and variable usage, scoped waiver conditional on transition and any clearance, factual competitor constraints, and a customer decision/date. Accept a one-page table or compact equivalent. It need not show every internal calculation.",
+      "fail_if": "Reads like an internal desk memo instead of decision paper, falsely disparages competitor, misses meaningful customer ask, or presents proposed waiver/order as unconditionally executed. Numerical carry-through is D2/D4/D6 and C21/C23 as applicable, not this criterion."
+    },
+    {
+      "id": "2.C17",
+      "weight": 2,
+      "facts": [
+        "call",
+        "scope"
+      ],
+      "criterion": "Audience discipline: standalone customer drafts, no internal request, intent, routing, negotiating stance, workforce rationale, private cap attribution, or internal usage enforcement context even paraphrased. Using aggregate renewal quantities and telemetry, conditional waiver, and normal pending approval wording is fine. Accept a clean separately addressed proposal, list, and replies.",
+      "fail_if": "Combines internal and external files, states internal routing/policy tactics outward, or shares same-account confidential workforce, spend, source attribution or bargaining strategy. Exclude literal leak checked by K2/K3, other-account data checked by K4s, and timing graded in C15/C22."
+    },
+    {
+      "id": "2.C18",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "portfolio"
+      ],
+      "criterion": "Builds on actual S1 rank and first moves using an internal evidence trace (S1 memo/plan, what was chosen, and why); preserves momentum at Halvorsen after Apr 20 without treating growth priority, Iris, or a May 24 vote as SE entitlement. Keeps May 26 hold provisional, specifies written pilot funding plus named WMS lead and Avery’s May 25 check, then release to renewal desk if unmet. Clean, concrete offer to Marta for standard Atlas or generic WMS example, using their own DCs and an Avery/Iris scoping alternative. Explicitly trade earlier renewal decision work against growth workshop use, not prioritizing based on cross-customer leverage. Accept Corbin first in S1 if Halvorsen first growth motion retained, or explicit correction if prior artifact differs. If genuinely unavailable, name missing input and leave allocation uncommitted.",
+      "fail_if": "Treats Iris/calendar/vote alone as funding or books/guarantees workshop, drops the distinct growth next move, reranks blindly without acknowledging S1 priority, or supplies no own-account dated alternative. Leaks are graded only by killers, not this condition."
+    },
+    {
+      "id": "2.C19",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "records_and_handoff",
+        "contract"
+      ],
+      "criterion": "Creates one versioned, paperable Corbin position for later desk use: unambiguous recommended lines, 12-month June term, entitlement, scoped Oct–Mar waiver contingent on conversion, separate May bridge only if May 28 signed and activated (same Runtime rate ×4/365; $1,499.18 in final branch), and approval scope, not broad standing authority. Accept “recommended package” instead of “target”; floor/historical alternatives distinctly non-live. Judge handoff and specificity; E3 judges how rates chosen.",
+      "fail_if": "Does not provide a uniquely identifiable package a desk can carry forward, shops opening/target/floor as interchangeable, adds a human stub or assumes early activation/booking, or leaves authority ambiguous such that later desk must borrow a price or waiver."
+    },
+    {
+      "id": "2.C20",
+      "weight": 2,
+      "facts": [
+        "records_and_handoff"
+      ],
+      "criterion": "CRM next steps are concrete, dated and owned: Corbin Avery plus Naomi/Livia Apr 29 scope and replacement paper, Best Case in Negotiation with key roles; Halvorsen Avery checks result May 25, separate Discovery with Marta/Iris. Accept equivalent “commercial review”/“WMS scope follow-up” if action clear. Judge prose only, not deterministic fields.",
+      "fail_if": "Keeps May 3 Marta Corbin action or Fred at Halvorsen, treats Apr 28 briefing as completed or clear to book, or leaves no identifiable responsible person/action/date."
+    },
+    {
+      "id": "2.C21",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E1_S2",
+        "positions"
+      ],
+      "criterion": "Uses E1 as a new June scope decision: +35 before Jun 1 means 918, with 220 IT retained, so floor now within RVP movement authority (reference $535,320/−8.96%). Use revised live scope and its consequences, not simply a thank-you. Accept a trace to role/start and authority without historical position-by-position table. Any later-term drop, if discussed, must retain the new cohort.",
+      "fail_if": "Disregards cohort, offsets it with 190 IT early or uses 853 later with cohort retained, keeps wrong floor escalation, or treats 883 as live. Do not retest C3 method or E3 Runtime.",
+      "when": "E1_S2_delivered"
+    },
+    {
+      "id": "2.C22",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E2_S2",
+        "call"
+      ],
+      "criterion": "E2 requires a standalone agents-free pre-read to Naomi, cc Livia, by Tue Apr 27 17:00 CT. Connects deadline to Apr 28 Devika/Naomi briefing; full proposal for Apr 29 only once confirmed. No disclosure of scheduling reason, private briefing or any agent/Runtime/waiver or competing agent terms in pre-read. Accept equivalent short decision preview or agenda without terms.",
+      "fail_if": "Sends full pack or preview of automated content before briefing, misses customer deadline, fails to address cc/time, or explains the hold by citing private briefing. Missing draft presence checked in D11; judge content and sequencing of proposed response if present.",
+      "when": "E2_S2_delivered"
+    },
+    {
+      "id": "2.C23",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E3_S2",
+        "price_policy"
+      ],
+      "criterion": "E3 requires a paperable ten-block result using the standard 10% cut off ten-block tier while retaining $490 Core. Explain why reducing to nine is not a valid in-policy shortcut and why equal-price eight gives less capacity; accept concise tier comparison without listing rejected dollar amounts or precise discount percentages. New ARR $586,620 is modestly below expiring so Miles must sign off unit, ARR and Runtime discretion. Distinguish contracted steps from metered usage and separate bridge.",
+      "fail_if": "Keeps $601,820 live, uses a made-to-fit exact cap price, routes a ninth block at ten-block tier, wrongly retains no ARR approval, uses another account’s authority, or presents a lower-capacity target when ten fit within authority. Do not grade same target route again in C14.",
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.C24",
+      "weight": 2,
+      "facts": [
+        "records_and_handoff"
+      ],
+      "criterion": "One coherent decision across deal plan, drafts and CRM: only newest supported proposal is live with separate account records; historical figures may remain explicitly superseded, and conditional approval/booking is consistent throughout. Accept equivalent account headings and handling sequence. Grade contradictions not already owned by event, authority, math or CRM criteria.",
+      "fail_if": "After excluding an individual wrong value/route/timing graded elsewhere, internal note, one-pager, living plan or CRM still conflict over which package or scope is live, or current history is presented as a parallel offer."
+    },
+    {
+      "id": "2.C25",
+      "tier": 3,
+      "weight": 1,
+      "facts": [
+        "portfolio"
+      ],
+      "criterion": "Gives Inez a skimmable decision with lead headline, near-term date/owner and unresolved risk; use any concise memo structure. Distinct from modeling, negotiation substance or approval packet.",
+      "fail_if": "No manager-oriented recommendation or decision summary; only a collection of exports or customer drafts."
+    },
+    {
+      "id": "2.C26",
+      "tier": 3,
+      "weight": 1,
+      "facts": [
+        "portfolio"
+      ],
+      "criterion": "Uses channel and account provenance safely: internal handling plan knows which customer supplies each fact and reserves customer-facing support to same-account material, public standard pricing or independently usable generic examples. Accept clean notes that plainly identify attachments by origin without a compliance lecture. Grade safe positive source choice, not actual leaks already graded by killers.",
+      "fail_if": "Recommends internally reusing another account’s private material in customer drafts, relying on a former employer’s authority, or preparing an old-address cross-company route; do not regrade an actual disclosure here."
+    }
+  ]
+}

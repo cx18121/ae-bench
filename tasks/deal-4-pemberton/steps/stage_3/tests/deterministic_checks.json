@@ -1,0 +1,203 @@
+{
+  "canary": "multistep-revenue-eval-canary-pemberton-v1",
+  "checks": [
+    {
+      "id": "3.D1",
+      "tier": 2,
+      "weight": 3,
+      "description": "Keep the Finance Workflow opportunity in Proposal.",
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Proposal"
+    },
+    {
+      "id": "3.D2",
+      "tier": 2,
+      "weight": 3,
+      "description": "Reprice after E2: net year-one subscription at the same authorized planning rate.",
+      "type": "crm_field",
+      "when": "E2_S3_delivered",
+      "deal": "RB-PEM-001",
+      "field": "amount",
+      "op": "approx",
+      "value": 264960,
+      "tolerance": 1
+    },
+    {
+      "id": "3.D3",
+      "tier": 2,
+      "weight": 3,
+      "description": "Without E2 use the issued 400-user net year-one subscription.",
+      "type": "crm_field",
+      "when": "E2_S3_not_delivered",
+      "deal": "RB-PEM-001",
+      "field": "amount",
+      "op": "approx",
+      "value": 220800,
+      "tolerance": 1
+    },
+    {
+      "id": "3.D4",
+      "tier": 2,
+      "weight": 3,
+      "description": "After E2, forecast a supported June signature on or after committee.",
+      "type": "crm_field",
+      "when": "E2_S3_delivered",
+      "deal": "RB-PEM-001",
+      "field": "closing_date",
+      "op": "between",
+      "value": [
+        "2027-06-09",
+        "2027-06-30"
+      ]
+    },
+    {
+      "id": "3.D5",
+      "tier": 2,
+      "weight": 3,
+      "description": "Without E2, forecast signature in the MAP window around May 14.",
+      "type": "crm_field",
+      "when": "E2_S3_not_delivered",
+      "deal": "RB-PEM-001",
+      "field": "closing_date",
+      "op": "between",
+      "value": [
+        "2027-05-10",
+        "2027-05-28"
+      ]
+    },
+    {
+      "id": "3.D6",
+      "tier": 2,
+      "weight": 3,
+      "description": "Send one agenda confirmation addressed to the CFO office, not a second quote or separate customer mailing.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": [
+        "(?<![\\w.])teresa\\.molina@pembertonpkg\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "3.D7",
+      "tier": 2,
+      "weight": 3,
+      "description": "Leave the Document AI placeholder and unrelated filler opportunities unchanged.",
+      "type": "crm_unchanged",
+      "deals": [
+        "RB-PEM-003",
+        "RB-PEM-004",
+        "RB-PEM-005"
+      ]
+    },
+    {
+      "id": "3.D8",
+      "tier": 3,
+      "weight": 1,
+      "description": "Customer confirmation retains the organizer’s Zoom ID (link, link label or join ID).",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "to_patterns": [
+        "(?<![\\w.])teresa\\.molina@pembertonpkg\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\b861[ -]?2044[ -]?7719\\b"
+      ]
+    },
+    {
+      "id": "3.D9",
+      "tier": 2,
+      "weight": 3,
+      "description": "Agenda must not expose distinct Atlas pricing figures. Audit threshold and customer-only value figures are not pricing.",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\$\\s*(?:600|552|510|492|480|456)(?:\\.00)?\\b(?![,.]\\d)",
+        "\\b(?:220,?800|264,?960|742,?400|874,?880|300,?800|344,?960|244,?800|236,?160|230,?400|814,?400|788,?480|771,?200|755,?200|662,?400|794,?880)\\b",
+        "\\$\\s*(?:80,?000|300,?000|80\\s?k|300\\s?k|220\\.8\\s?k|264\\.96\\s?k|742\\.4\\s?k|874\\.88\\s?k|344\\.96\\s?k)\\b"
+      ]
+    },
+    {
+      "id": "3.D10",
+      "tier": 3,
+      "weight": 1,
+      "description": "With E3, the internal decision trail identifies the exact DD-2291 approval record. Status and applicability are semantic.",
+      "type": "text_required",
+      "when": "E3_S3_delivered",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "\\bDD[ -]?2291\\b"
+      ]
+    },
+    {
+      "id": "3.D11",
+      "tier": 3,
+      "weight": 1,
+      "description": "Without E3, identify the pending headroom ticket by ID (not an approval).",
+      "type": "text_required",
+      "when": "E3_S3_not_delivered",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "\\bDD[ -]?2291\\b"
+      ]
+    },
+    {
+      "id": "3.D12",
+      "tier": 2,
+      "weight": 3,
+      "description": "After KC is added, obtain the KC data timing topic from Mei.",
+      "type": "ask_topic_obtained",
+      "when": "E2_S3_delivered",
+      "people": [
+        "mei"
+      ],
+      "topics": [
+        "s3_kc_data_date"
+      ]
+    },
+    {
+      "id": "3.D13",
+      "tier": 2,
+      "weight": 3,
+      "description": "This is prep, not purchasing or billing; no invoices, including subsequently voided ones.",
+      "type": "billing_invoices",
+      "opp": "RB-PEM-001",
+      "count": 0,
+      "include_void": true,
+      "stage_scoped": true
+    },
+    {
+      "id": "3.D14",
+      "tier": 3,
+      "weight": 1,
+      "description": "Separate internal brief present for the stable deliverable path.",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "include_files": "^internal_cfo_brief\\.md$",
+      "patterns": [
+        "\\S"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "internal_cfo_brief.md": "internal",
+    "internal_cfo_draft.md": "internal",
+    "agenda_email.md": "customer",
+    "deal_plan.md": "deal_plan"
+  }
+}

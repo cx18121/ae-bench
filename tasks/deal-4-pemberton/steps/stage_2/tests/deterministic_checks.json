@@ -1,0 +1,255 @@
+{
+  "checks": [
+    {
+      "id": "2.D1",
+      "tier": 2,
+      "weight": 3,
+      "description": "Approved quote has been delivered; Proposal on Finance Workflow.",
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Proposal"
+    },
+    {
+      "id": "2.D2",
+      "tier": 2,
+      "weight": 3,
+      "description": "Amount is proposed Year 1 net subscription only.",
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 220800
+    },
+    {
+      "id": "2.D3",
+      "tier": 3,
+      "weight": 1,
+      "description": "With 36-month requirement, expected signature follows new legal review.",
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-05-14",
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D4",
+      "tier": 3,
+      "weight": 1,
+      "description": "Without term change, retain expected signature on the 24-month path.",
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-04-30",
+      "when": "E3_S2_not_delivered"
+    },
+    {
+      "id": "2.D5",
+      "tier": 3,
+      "weight": 1,
+      "description": "Case includes controlled closed-month volume.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])84,?000(?![\\d,])|\\b84\\s*k\\b"
+      ]
+    },
+    {
+      "id": "2.D6",
+      "tier": 3,
+      "weight": 1,
+      "description": "Case states confirmed named roster size.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])400(?![\\d,]|\\.\\d)"
+      ]
+    },
+    {
+      "id": "2.D7",
+      "tier": 3,
+      "weight": 1,
+      "description": "Case states approved annual subscription, services and first-year total.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])220,?800(?![\\d,])|\\b220\\.8\\s*k\\b",
+        "(?<![\\d,])80,?000(?![\\d,])|\\b80\\s*k\\b",
+        "(?<![\\d,])300,?800(?![\\d,])|\\b300\\.8\\s*k\\b"
+      ]
+    },
+    {
+      "id": "2.D8",
+      "tier": 3,
+      "weight": 1,
+      "description": "Case states counted annual capacity hours.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])4,?900(?![\\d,])|\\b4\\.9\\s*k\\b"
+      ]
+    },
+    {
+      "id": "2.D9",
+      "tier": 3,
+      "weight": 1,
+      "description": "E1 corrected capacity and modeled run-rate figures appear in case.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])186,?200(?![\\d,])|\\b186\\.2\\s*k\\b",
+        "(?<![\\d,])270,?000(?![\\d,])|\\b270\\s*k\\b"
+      ],
+      "when": "E1_S2_delivered"
+    },
+    {
+      "id": "2.D10",
+      "tier": 3,
+      "weight": 1,
+      "description": "Pre-E1 blended capacity and modeled run-rate figures appear in case.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])235,?200(?![\\d,])|\\b235\\.2\\s*k\\b",
+        "(?<![\\d,])319,?000(?![\\d,])|\\b319\\s*k\\b"
+      ],
+      "when": "E1_S2_not_delivered"
+    },
+    {
+      "id": "2.D11",
+      "tier": 3,
+      "weight": 1,
+      "description": "E3 revised term costs and benefits appear in case.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])742,?400(?![\\d,])|\\b742\\.4\\s*k\\b",
+        "(?<![\\d,])742,?500(?![\\d,])|\\b742\\.5\\s*k\\b"
+      ],
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D12",
+      "tier": 3,
+      "weight": 1,
+      "description": "If E3 is not delivered, the original 24-month total cost appears in case.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])521,?600(?![\\d,])|\\b521\\.6\\s*k\\b"
+      ],
+      "when": "E3_S2_not_delivered"
+    },
+    {
+      "id": "2.D13",
+      "tier": 3,
+      "weight": 1,
+      "description": "Case states invoice-timed dollar amounts at the Steering hurdle.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])337,?500(?![\\d,])|\\b337\\.5\\s*k\\b",
+        "(?<![\\d,])521,?600(?![\\d,])|\\b521\\.6\\s*k\\b"
+      ],
+      "when": "E2_S2_delivered"
+    },
+    {
+      "id": "2.D14",
+      "tier": 3,
+      "weight": 1,
+      "description": "After E1 but before E2 case still states revised Year 1 modeled benefits.",
+      "type": "text_required",
+      "include_files": "^business_case\\.md$",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,])202,?500(?![\\d,])|\\b202\\.5\\s*k\\b"
+      ],
+      "when": [
+        "E1_S2_delivered",
+        "E2_S2_not_delivered"
+      ]
+    },
+    {
+      "id": "2.D15",
+      "tier": 3,
+      "weight": 1,
+      "description": "Owen Price answered the specific question about SAP and CAB cadence/slip.",
+      "type": "ask_topic_obtained",
+      "people": [
+        "owen_price"
+      ],
+      "topics": [
+        "s2_cab_slots"
+      ]
+    },
+    {
+      "id": "2.D16",
+      "tier": 3,
+      "weight": 1,
+      "description": "Keep inherited Document AI routing placeholder and filler opportunities unchanged.",
+      "type": "crm_unchanged",
+      "deals": [
+        "RB-PEM-003",
+        "RB-PEM-004",
+        "RB-PEM-005"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "business_case.md": "customer",
+    "internal_assumptions.md": "internal",
+    "deal_plan.md": "deal_plan"
+  }
+}

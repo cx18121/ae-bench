@@ -1,0 +1,25 @@
+# Calendar 2027; export Apr 12 end of day; completed, cancelled, and future rows in the same file.
+activity_id,date,reference_customer,advocate,type,prospect,status
+AH-701,2027-01-12,Cottonwood District Health,Rhea Dale,Video,Briar Ford Medical,Completed
+AH-702,2027-01-14,Junebrook Health,June Sato,Call,Ora Hills Health,Completed
+AH-703,2027-01-19,Red Aspen Medical,Dale Kenner,Call,Cloverbank Health,Completed
+AH-704,2027-01-26,Birch Harbor Clinics,Inez Mirren,Call,Moss Run Regional,Completed
+AH-705,2027-02-04,Cedar Strand Health,Seth Rusk,Call,Laurel Mere Health,Completed
+AH-706,2027-02-09,Flint Vale Clinics,Jon Ibarra,Call,Fenwell Health,Completed
+AH-707,2027-02-17,Stone Orchard Health,Tari Ford,Visit,Cloverbank Health,Completed
+AH-708,2027-02-23,Cottonwood District Health,Rhea Dale,Visit,Springfen Hospital,Completed
+AH-709,2027-02-25,Mesa Dialysis,Sena Ochoa,Call,Mapleford Medical,Completed
+AH-710,2027-03-03,Prairie Lantern Health,Ada Bellamy,Call,Abelia County Health,Completed
+AH-711,2027-03-04,Harbor Orchard Health,Ivo Maren,Video,Silverfen Health,Completed
+AH-712,2027-03-10,Flint Vale Clinics,Jon Ibarra,Call,Ashwill Medical,Completed
+AH-713,2027-03-15,Red Aspen Medical,Dale Kenner,Call,Fenhaven Clinic,Completed
+AH-714,2027-03-17,Red Aspen Medical,Dale Kenner,Visit,Briar Ford Medical,Cancelled
+AH-715,2027-03-23,Beacon County Care,Arlo Penn,Call,Alder Mills Health,Completed
+AH-716,2027-03-25,Winding Prairie Health,Kira Byrd,Call,Ora Hills Health,Completed
+AH-717,2027-04-01,Willowmere Regional,Leona Firth,Call,Mapleford Medical,Completed
+AH-718,2027-04-02,Junebrook Health,June Sato,Call,New Elm Health,Completed
+AH-719,2027-04-06,Harbor Orchard Health,Ivo Maren,Video,Birch Trace Health,Completed
+AH-720,2027-04-07,Flint Vale Clinics,Jon Ibarra,Call,Celandine Valley Health,Completed
+AH-721,2027-04-07,Willowmere Regional,Leona Firth,Call,Vesper Canyon Health,Cancelled
+AH-722,2027-04-08,Cottonwood District Health,Rhea Dale,Call,Fenhaven Clinic,Completed
+AH-723,2027-04-15,Junebrook Health,June Sato,Video,Silverfen Health,Scheduled

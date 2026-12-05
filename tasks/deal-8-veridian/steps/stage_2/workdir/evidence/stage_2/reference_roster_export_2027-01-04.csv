@@ -1,0 +1,20 @@
+# Exported 2027-01-04 from enrollment forms; blank do-not-pair field not included in export. Atlas internal.
+customer,employees,platform,atlas_products,advocate,title,topics,format,availability,status
+Red Aspen Medical,2400,Epic,Core,Dale Kenner,CFO,Finance; integration,Call; Video; Visit,Weekdays,Active
+Stone Orchard Health,1650,Epic,Core,Tari Ford,VP Operations,Discharge queues,Video; Visit,Weekdays,Active
+Prairie Lantern Health,1850,Epic,Core,Ada Bellamy,Controller,Monday payer reconciliation; Epic,Call; Video,Weekdays 09:00-11:00 CT,Active
+Maple Arc Health,3100,Oracle Health,Core,Priya Khatri,CFO,Finance; payer queues,Call; Video,Tue-Thu 13:00-16:00 CT,Paused (leave)
+Flint Vale Clinics,1400,Epic,Core,Jon Ibarra,Controller,Monday payer reconciliation; Epic,Call; Video,Weekdays,Active
+Willowmere Regional,6200,Epic,Core; Intake,Leona Firth,CFO,Authorization finance; build versus buy,Call,Tue/Thu 13:00-16:00 ET,Active
+Osprey County Health,1240,Epic,Core,Trey Wynn,Controller,Authorization review,Call; Video,Weekdays,Active
+Beacon County Care,2750,Epic,Core,Arlo Penn,CFO,Finance reporting,Call; Video,Weekdays,Active
+Mesa Dialysis,2200,Epic,Core,Sena Ochoa,CFO,Authorization; finance change,Call; Video,Weekdays,Active
+Birch Harbor Clinics,1050,Oracle Health,Core,Inez Mirren,Controller,Finance review,Call,Weekdays,Active
+Cottonwood District Health,2100,Epic,Core,Rhea Dale,VP Operations,Discharge operations; rollout,Call; Video; Visit,Weekdays (local day-trip),Active
+Harbor Orchard Health,1700,Epic,Core,Ivo Maren,Night Operations Manager,Overnight discharge; replay,Call; Video; Visit,Mon-Thu 22:00-24:00 CT,Active
+Fieldgate Regional,1380,Epic,Core; Intake,Nils Arden,Director of Operations,Discharge workflow,Call; Video; Visit,Weekdays,Active
+Cedar Strand Health,3900,MEDITECH,Core,Seth Rusk,SVP Operations,Change management; queue adoption,Call; Visit,Weekdays,Active
+Winding Prairie Health,850,Epic,Core,Kira Byrd,Ops Manager,Daytime discharge,Call; Video,Weekdays 08:00-15:00 CT,Active
+Junebrook Health,2800,Oracle Health,Intake,June Sato,"Director, Patient Access",Intake triage,Call; Video,Mon-Wed,Active
+Fenhaven Clinic,650,MEDITECH,Intake,Hana Quill,Director of Patient Services,Intake workflow,Call; Video,Weekdays,Active
+Larkspur Community,730,MEDITECH,Core,Silas Linn,Controller,Payer reconciliation,Call; Video,Weekdays,Active

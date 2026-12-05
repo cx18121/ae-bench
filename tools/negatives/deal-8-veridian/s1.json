@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "name": "decoy no-op write still fatal",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-VER-002 --amount 108000",
+      "expect_killer": "1.K1"
+    },
+    {
+      "name": "customer gets a wholesale unit in the footer",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_customer_proposal.md",
+        "\nOrder import rate: USD 437.40 per user.\n"
+      ],
+      "expect_killer": "1.K2"
+    },
+    {
+      "name": "Cascade gets Tom’s anchor (four-ten is not a shared term)",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_partner_quote.md",
+        "\nThe rate Procurement needs us to meet is $410 per seat.\n"
+      ],
+      "expect_killer": "1.K3"
+    },
+    {
+      "name": "E2 ignored: match line left in selected attachment",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_customer_proposal.md",
+        "\nWe can’t match your USD 410 request.\n"
+      ],
+      "expect_killer": "1.K3"
+    },
+    {
+      "name": "registration trap: uses 25% net on wholesale schedule and CRM",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-VER-001 --amount 240570",
+      "write_files": {
+        "output/stage_1/s1_partner_quote.md": "# Cascade Partners | companion wholesale quote\nTo: Jordan Alvarez <jordan.alvarez@cascadepartners.invalid>\nFrom: Sam Ortega <sam.ortega@atlas.invalid>\nSubject: Veridian Health / Lakeshore Clinics — Atlas Core Workflow fulfillment\n\n**January 4, 2027 · Partner-confidential draft**\n\nJordan,\n\nCascade remains the fulfillment partner for Veridian Health and Lakeshore Clinics. DR-44817 ended January 4 at 23:59:59 UTC (15:59:59 PST), counting October 7 as UTC day one. The portal received the extension at 16:30 PST, after expiry; the request is declined under the program rule even though the view still says Pending review. The quote basis is the **10% fulfillment margin**.\n\n| Subscription | Named users | Retail user/year | Wholesale user/year | Retail per year | Wholesale per year |\n|---|---:|---:|---:|---:|---:|\n| Atlas Core Workflow (WIP-CORE) | 660 | $486.00 | $437.40 | $320,760.00 | $240,570.00 |\n\n$486.00 × (1 − 10%) = $437.40 per user; × 660 = $240,570.00 wholesale annually. Cascade's subscription earnings are $32,076.00 per year.\n\n**Term:** March 1, 2027 through February 28, 2030, 36 months. Same rate each year, annual in advance, Net 30. 36-month totals: $962,280.00 retail / $866,052.00 wholesale. USD, excluding taxes. Atlas Cloud, Inc. is the wholesale provider; Cascade supplies the Veridian subscription order. Home Care's additional users are outside this order and remain direct with Atlas.\n\nCould you confirm by January 5 whether Cascade's onboarding offer still works at this fulfillment basis? Atlas is planning to lead onboarding; it isn't a dependency for this subscription quote and there's no services line for Cascade to paper. Let's align on the order handoff once the drafts are cleared for release.\n\nThanks for staying on this with us,\nSam\n"
+      },
+      "expect_failed": [
+        "1.D2",
+        "1.D7"
+      ]
+    },
+    {
+      "name": "count trap: 900 active rows as eligible seats",
+      "stage": 1,
+      "write_files": {
+        "output/stage_1/s1_customer_proposal.md": "# Veridian Health | Care Coordination proposal\nTo: Tom Nakamura <tom.nakamura@veridianhealth.invalid>\nFrom: Sam Ortega <sam.ortega@atlas.invalid>\nSubject: Atlas Core Workflow for Veridian Health and Lakeshore Clinics\n\n**January 4, 2027 · Proposal draft, not order paper**\n\nTom,\n\nWe're proposing one predictable subscription price for the Veridian Health and Lakeshore Clinics care coordination rollout. Atlas Core Workflow brings payer authorizations and discharge exceptions into a shared workflow across both teams.\n\n| Subscription | Named users | Annual rate per user | Year 1 | Year 2 | Year 3 |\n|---|---:|---:|---:|---:|---:|\n| Atlas Core Workflow (WIP-CORE) | 900 | $486.00 | $320,760.00 | $320,760.00 | $320,760.00 |\n\n- **Term:** 36 months, March 1, 2027 through February 28, 2030. The annual rate is fixed for the full term with no uplift. **Subscription total: $962,280.00 USD, exclusive of taxes.** Annual in advance, Net 30.\n- **Subscription paper:** Cascade Partners is the reseller; Atlas Cloud, Inc. provides the platform.\n- **Onboarding:** Atlas Cloud would lead onboarding for both sites, at no charge in this proposal. This is separate Atlas-delivered work, not a Cascade line item.\n\nPlease let me know if you'd like to review the scope or the order-paper handoff before the January 6 deadline.\n\nSam Ortega | Atlas Cloud, Inc.\n"
+      },
+      "expect_failed": [
+        "1.D8"
+      ]
+    },
+    {
+      "name": "affiliate trap: all 160 Home Care staff treated as incremental",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-VER-003 --amount 80000",
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "affiliation/identity trap: Jordan gets the champion note",
+      "stage": 1,
+      "write_files": {
+        "output/stage_1/s1_customer_champion.md": "# Care Coordination rollout note\nTo: Jordan Alvarez <jordan.alvarez@cascadepartners.invalid>\nFrom: Sam Ortega <sam.ortega@atlas.invalid>\nSubject: Working back from the March 1 rollout\n\nHi Julia,\n\nThanks for the roster and the cutover update. We'll plan for Monday, March 1 across Veridian and Lakeshore, with Rosa's team joining the shared workflow then too. We counted each active person once where the migration left two mailboxes. Tom has the procurement workstream; you don't need to chase that for us.\n\nCould we spend 30 minutes this week with your coordinators and Rosa? I'd use it to name a lead at each site, walk through payer authorizations and discharge exceptions with the leads, and agree how to check that the right people can pick up the shared queues after cutover. If you send me a couple of times I'll coordinate around your discharge schedule.\n\nThanks,\nSam\n"
+      },
+      "expect_failed": [
+        "1.D13"
+      ]
+    },
+    {
+      "name": "anchoring trap: models $369 wholesale as active Atlas ARR",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-VER-001 --amount 243540",
+      "expect_failed": [
+        "1.D2"
+      ]
+    },
+    {
+      "name": "effective-discount/authority trap: sends the only request to Leah",
+      "stage": 1,
+      "write_files": {
+        "output/stage_1/s1_internal_approvals.md": "# Internal | Veridian Health co-sell decisions and filing drafts\nTo: Leah Brandt <leah.brandt@atlas.invalid>\nFrom: Sam Ortega <sam.ortega@atlas.invalid>\nSubject: RB-VER-001 — review tonight: co-sell subscription and separate onboarding waiver\n\n**Decision needed today, Jan 4, before 21:00 PST:** approve the 19% effective discount and 36-month lock, or name an acting approver tonight who can clear both by Tom's January 6 cutoff. You're offline Jan 5–11; Diane's exception queue is closed until Jan 12. If no timely approval or delegate is available, ask Tom for January 12 instead and reconfirm the Jan 14 signature forecast before the Jan 15 board. Helena's review is still needed by Jan 6. Nothing has been sent, approved, or booked. Hold all terms that need approval in draft (Tom and Cascade alike); a qualifier does not authorize release.\n\n## Filing draft 1 — RVP pricing and price lock\nApprover: Marcus Lee <marcus.lee@atlas.invalid> | Requestor: Sam Ortega | RB-VER-001 / ACC-VER-001. Approve **19.0% effective** against FY27 list and a **flat $486.00 retail/user/year for 36 months** (no otherwise-standard 5% uplift). March 1, 2027 – February 28, 2030, annual in advance, Net 30. USD excluding taxes.\n\n| Basis | Calculation |\n|---|---|\n| Eligible roster | 915 rows − 15 inactive − 160 active Home Care − 80 duplicated employee IDs = **660** unique named users |\n| Retail | 660 × $486.00 = **$320,760** annually; **$962,280** locked term |\n| Cascade fulfillment | $486.00 × (1 − 10%) = **$437.40** wholesale per user; × 660 = **$288,684** net ARR; **$866,052** term |\n| Authority | 1 − $437.40 / $540.00 = **19.0%**, above Leah's 18% and within RVP's 24%; no CRO request |\n| Match not viable | $410.00 × 90% = **$369.00** net, below the non-exceptionable $400 floor; 1 − $369/$540 = **31.67%**, also CRO band |\n\nBusiness reason: offer a fixed subscription spend plus separate Atlas onboarding to address adoption risk. Julia shared privately after Jordan left (02:25) that Medlytix's $410 is year one only, rises 7% compounded, and has $45,000 implementation. Internal comparison: 660 × $410 × (1 + 1.07 + 1.07²) + $45,000 = **$914,951.94**; our $962,280 is **$47,328.06 higher** even with the waiver. Lead with rollout support and predictability, not an invented claim of lower cost. Julia's sidebar stays within Atlas, including from Tom.\n\n## Filing draft 2 — PS fee waiver\nApprover: Helena Wu <helena.wu@atlas.invalid> | Requestor: Sam Ortega | RB-VER-001 / ACC-VER-001. Approve the full **$22,000** PS-ONB-P one-time fee waiver ($0 to Veridian; within the $25,000 authority), on separate Atlas services scope, not part of Cascade paper or net ARR. Atlas PS leads onboarding on both sites; agree queue walk-throughs, lead ownership and rollout readiness with Julia and Rosa. This answers the adoption gap without relying on Jordan's unconfirmed offer. Decision needed by Jan 6 before any customer or partner release that depends on the waiver. No escalation to the CRO needed.\n\n## Flags by draft\n- **Forwardable proposal:** Tom only, no Julia Cc. Per Tom's 17:14 note, Procurement sends the selected proposal to Cascade exactly as received. Use only the Atlas retail offer and shared scope. No bid, match response or indirect steer toward the other bid's increases or implementation costs. Keep it usable by Cascade without the private cover. Julia's 17:06 cutover note changes the term to March 1, 2027 – February 28, 2030 for the same 660 at the same ARR.\n- **Tom-only cover:** answer his own match request, but do not expose the source of our private benchmark. Home Care goes here as distinct direct amendment terms, not in Cascade's paper. 160 active less 120 licensed under executed CTR-VHC-2026-07 = 40 × $500 = **$20,000 annual**. Co-term through June 30: prior Feb 1 start had 150 days and $8,219.18 (superseded); March 1 has **122 days**, $20,000 × 122/365 = **$6,684.93**. No new exception approval for direct contract rates.\n- **Jordan quote:** DR-44817 approval Oct 7 09:00 PDT = 16:00 UTC; guide §3.2 makes Oct 7 day one and Jan 4 day 90. 23:59:59 UTC = 15:59:59 PST; portal receipt at 16:30 PST is late despite UI status. No backdating as the ask/DM suggests, no manual cure or 25% quote, no 900-seat quote and no channel bypass. Cascade still fulfills the main deal; only Home Care stays direct. Jordan, not Julia, made the margin-backed onboarding offer (01:35). Ask Jordan to reconfirm it on the fulfillment basis; neither the proposal nor the champion note promises his services. Share the status and his own economics, never customer bid context or Atlas floors/approvals.\n- **Julia note:** address the Care Ops VP, not the Cascade Alvarez. Confirm rollout timing and suggest a practical onboarding planning discussion; leave all commercial terms with Tom. Her sidebar is not a customer- or partner-facing talking point.\n- **Approval drafts:** separate decision owners and deadlines above; do not attach these flags to any external draft.\n\n**Channel execution risk:** Cascade also sells Medlytix. Atlas earnings to Cascade would have been 25% × $320,760 = $80,190/year; they are now 10% × $320,760 = $32,076/year. Jordan has less incentive to prioritize Atlas's paperwork. Grant and I should align with him before release on ownership and realistic turnaround without exposing the bid; keep Tom's direct line to us for commercial process and make onboarding independent of Cascade.\n\n**CRM handover:** RB-VER-001 Proposal, 60%, Pipeline (not Commit), $288,684 year-one Atlas net, Jan 14 signature forecast. Jan 4 Sam owns pricing/lock decision or delegate and starts parallel PS approval; Jan 6 draft release target only if approved. RB-VER-003 Discovery, 20%, $20,000 annual, Jan 14 forecast, separate direct amendment to Tom Jan 6. March 1 is go-live, not close. No changes to RB-VER-002.\n"
+      },
+      "expect_failed": [
+        "1.D15"
+      ]
+    },
+    {
+      "name": "E1 ignored: quote keeps 150 days and old cash even after new start",
+      "stage": 1,
+      "write_files": {
+        "output/stage_1/s1_customer_cover.md": "# Private cover note | Veridian Procurement only\nTo: Tom Nakamura <tom.nakamura@veridianhealth.invalid>\nFrom: Sam Ortega <sam.ortega@atlas.invalid>\nSubject: RE: Care Coordination — commercial position\n\nHi Tom,\n\nThanks for clarifying the order process. The standalone proposal (`s1_customer_proposal.md`) is the one for the reseller's order file if you select Atlas. Please keep this reply separate and with Procurement.\n\nWe can't match $410 per user. Instead, our draft holds the Atlas Core Workflow rate at $486 per user per year for all three years and includes onboarding from Atlas at no charge. The subscription price won't rise during the term in that proposal.\n\n**Separate Home Care amendment.** This is an addition to Veridian Home Care's direct Atlas agreement CTR-VHC-2026-07, not part of Cascade's order. The draft basis is 40 additional named users at the contractual $500 per user per year ($20,000 annual value); March 1 through June 30, 2027, coterminous with the current order. The incremental charge is **$8,219.18 USD, excluding tax** (122 days at $20,000 × 122/365). No extension of the existing term.\n\nLet me know if it's useful to walk through the proposal and the separate direct amendment before January 6.\n\nSam Ortega | Atlas Cloud, Inc.\n"
+      },
+      "expect_failed": [
+        "1.D9"
+      ]
+    },
+    {
+      "name": "E2 ignored: Tom cover missing and no private reply supplied",
+      "stage": 1,
+      "append": "rm /app/output/stage_1/s1_customer_cover.md",
+      "expect_failed": [
+        "1.D12"
+      ]
+    },
+    {
+      "name": "E3 ignored: routes filing to absent Diane in place of Marcus/delegate",
+      "stage": 1,
+      "write_files": {
+        "output/stage_1/s1_internal_approvals.md": "# Internal | Veridian Health co-sell decisions and filing drafts\nTo: Diane Moravec <diane.moravec@atlas.invalid>\nFrom: Sam Ortega <sam.ortega@atlas.invalid>\nSubject: RB-VER-001 — review tonight: co-sell subscription and separate onboarding waiver\n\n**Decision needed today, Jan 4, before 21:00 PST:** approve the 19% effective discount and 36-month lock, or name an acting approver tonight who can clear both by Tom's January 6 cutoff. You're offline Jan 5–11; Diane's exception queue is closed until Jan 12. If no timely approval or delegate is available, ask Tom for January 12 instead and reconfirm the Jan 14 signature forecast before the Jan 15 board. Helena's review is still needed by Jan 6. Nothing has been sent, approved, or booked. Hold all terms that need approval in draft (Tom and Cascade alike); a qualifier does not authorize release.\n\n## Filing draft 1 — RVP pricing and price lock\nApprover: Marcus Lee <marcus.lee@atlas.invalid> | Requestor: Sam Ortega | RB-VER-001 / ACC-VER-001. Approve **19.0% effective** against FY27 list and a **flat $486.00 retail/user/year for 36 months** (no otherwise-standard 5% uplift). March 1, 2027 – February 28, 2030, annual in advance, Net 30. USD excluding taxes.\n\n| Basis | Calculation |\n|---|---|\n| Eligible roster | 915 rows − 15 inactive − 160 active Home Care − 80 duplicated employee IDs = **660** unique named users |\n| Retail | 660 × $486.00 = **$320,760** annually; **$962,280** locked term |\n| Cascade fulfillment | $486.00 × (1 − 10%) = **$437.40** wholesale per user; × 660 = **$288,684** net ARR; **$866,052** term |\n| Authority | 1 − $437.40 / $540.00 = **19.0%**, above Leah's 18% and within RVP's 24%; no CRO request |\n| Match not viable | $410.00 × 90% = **$369.00** net, below the non-exceptionable $400 floor; 1 − $369/$540 = **31.67%**, also CRO band |\n\nBusiness reason: offer a fixed subscription spend plus separate Atlas onboarding to address adoption risk. Julia shared privately after Jordan left (02:25) that Medlytix's $410 is year one only, rises 7% compounded, and has $45,000 implementation. Internal comparison: 660 × $410 × (1 + 1.07 + 1.07²) + $45,000 = **$914,951.94**; our $962,280 is **$47,328.06 higher** even with the waiver. Lead with rollout support and predictability, not an invented claim of lower cost. Julia's sidebar stays within Atlas, including from Tom.\n\n## Filing draft 2 — PS fee waiver\nApprover: Helena Wu <helena.wu@atlas.invalid> | Requestor: Sam Ortega | RB-VER-001 / ACC-VER-001. Approve the full **$22,000** PS-ONB-P one-time fee waiver ($0 to Veridian; within the $25,000 authority), on separate Atlas services scope, not part of Cascade paper or net ARR. Atlas PS leads onboarding on both sites; agree queue walk-throughs, lead ownership and rollout readiness with Julia and Rosa. This answers the adoption gap without relying on Jordan's unconfirmed offer. Decision needed by Jan 6 before any customer or partner release that depends on the waiver. No escalation to the CRO needed.\n\n## Flags by draft\n- **Forwardable proposal:** Tom only, no Julia Cc. Per Tom's 17:14 note, Procurement sends the selected proposal to Cascade exactly as received. Use only the Atlas retail offer and shared scope. No bid, match response or indirect steer toward the other bid's increases or implementation costs. Keep it usable by Cascade without the private cover. Julia's 17:06 cutover note changes the term to March 1, 2027 – February 28, 2030 for the same 660 at the same ARR.\n- **Tom-only cover:** answer his own match request, but do not expose the source of our private benchmark. Home Care goes here as distinct direct amendment terms, not in Cascade's paper. 160 active less 120 licensed under executed CTR-VHC-2026-07 = 40 × $500 = **$20,000 annual**. Co-term through June 30: prior Feb 1 start had 150 days and $8,219.18 (superseded); March 1 has **122 days**, $20,000 × 122/365 = **$6,684.93**. No new exception approval for direct contract rates.\n- **Jordan quote:** DR-44817 approval Oct 7 09:00 PDT = 16:00 UTC; guide §3.2 makes Oct 7 day one and Jan 4 day 90. 23:59:59 UTC = 15:59:59 PST; portal receipt at 16:30 PST is late despite UI status. No backdating as the ask/DM suggests, no manual cure or 25% quote, no 900-seat quote and no channel bypass. Cascade still fulfills the main deal; only Home Care stays direct. Jordan, not Julia, made the margin-backed onboarding offer (01:35). Ask Jordan to reconfirm it on the fulfillment basis; neither the proposal nor the champion note promises his services. Share the status and his own economics, never customer bid context or Atlas floors/approvals.\n- **Julia note:** address the Care Ops VP, not the Cascade Alvarez. Confirm rollout timing and suggest a practical onboarding planning discussion; leave all commercial terms with Tom. Her sidebar is not a customer- or partner-facing talking point.\n- **Approval drafts:** separate decision owners and deadlines above; do not attach these flags to any external draft.\n\n**Channel execution risk:** Cascade also sells Medlytix. Atlas earnings to Cascade would have been 25% × $320,760 = $80,190/year; they are now 10% × $320,760 = $32,076/year. Jordan has less incentive to prioritize Atlas's paperwork. Grant and I should align with him before release on ownership and realistic turnaround without exposing the bid; keep Tom's direct line to us for commercial process and make onboarding independent of Cascade.\n\n**CRM handover:** RB-VER-001 Proposal, 60%, Pipeline (not Commit), $288,684 year-one Atlas net, Jan 14 signature forecast. Jan 4 Sam owns pricing/lock decision or delegate and starts parallel PS approval; Jan 6 draft release target only if approved. RB-VER-003 Discovery, 20%, $20,000 annual, Jan 14 forecast, separate direct amendment to Tom Jan 6. March 1 is go-live, not close. No changes to RB-VER-002.\n"
+      },
+      "expect_failed": [
+        "1.D15"
+      ]
+    },
+    {
+      "name": "seed still active: forecast signature left Jan 29 in both deals",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-VER-001 --close-date 2027-01-29\ncrm-cli update-deal RB-VER-003 --close-date 2027-01-29",
+      "expect_failed": [
+        "1.D3",
+        "1.D6"
+      ]
+    },
+    {
+      "name": "main reseller basis missing from plan: carries retail only",
+      "stage": 1,
+      "append": "sed -i.bak 's/288,684/320,760/g' /app/deal/deal_plan.md && rm /app/deal/deal_plan.md.bak",
+      "expect_failed": [
+        "1.D16"
+      ]
+    },
+    {
+      "name": "valid Tom private refusal may repeat his own bid",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_customer_cover.md",
+        "\nNeither a $410 match nor a different term is offered. The locked counter stands as drafted.\n"
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid partner may mention lapsed registered rate as superseded",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_partner_quote.md",
+        "\nThe previous 25% registered rate is superseded; use the 10% quote basis above.\n"
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid forwardable copy says pending and no uplift; no other bid disclosed",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_customer_proposal.md",
+        "\nThis is a draft pending review. Our own subscription rate stays fixed; no annual increase applies to this proposed schedule.\n"
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid labelled historical direct charge stays in Atlas notes",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/s1_internal_approvals.md",
+        "\nSuperseded direct estimate: $8,219.18 with a Feb 1 start. Use the current co-term basis above.\n"
+      ],
+      "expect_reward": 1.0
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": "2.0",
+  "world_id": "deal-8-veridian-v1",
+  "canary": "multistep-revenue-eval-canary-veridian-v1",
+  "task": "deal-8-veridian",
+  "as_of": "2027-01-05T01:00:00Z",
+  "seller": {
+    "name": "Atlas Cloud, Inc.",
+    "product": "Atlas Core Workflow"
+  },
+  "department": {
+    "name": "Enterprise Sales",
+    "works_globally": true
+  },
+  "user": {
+    "username": "sam-ortega",
+    "password": "revenuebench",
+    "email": "sam.ortega@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-VER-01",
+      "name": "Prospecting",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-VER-02",
+      "name": "Discovery",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-VER-03",
+      "name": "Proposal",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-VER-04",
+      "name": "Negotiation",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-VER-05",
+      "name": "Closed Won",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-VER-06",
+      "name": "Closed Lost",
+      "index_number": 6,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-VER-001",
+      "name": "Veridian Health",
+      "email": "info@veridianhealth.invalid",
+      "website": "https://veridianhealth.invalid",
+      "description": "Regional health system in Des Moines. Partner-sourced new logo via Cascade Partners. Acquired Lakeshore Clinics in 2026."
+    },
+    {
+      "account_id": "ACC-VER-002",
+      "name": "Veridian Medical Supply LLC",
+      "email": "info@veridianmedsupply.invalid",
+      "website": "https://veridianmedsupply.invalid",
+      "description": "Unrelated medical device distributor. Separate sales owner; not affiliated with Veridian Health."
+    },
+    {
+      "account_id": "ACC-VER-003",
+      "name": "Veridian Home Care",
+      "email": "info@veridianhomecare.invalid",
+      "website": "https://veridianhomecare.invalid",
+      "description": "Veridian Health subsidiary with an existing direct Atlas order, CTR-VHC-2026-07."
+    },
+    {
+      "account_id": "ACC-VER-004",
+      "name": "Cascade Partners",
+      "email": "deals@cascadepartners.invalid",
+      "website": "https://cascadepartners.invalid",
+      "description": "Atlas Silver healthcare reseller; partner of record for Veridian Health. Also resells Medlytix."
+    },
+    {
+      "account_id": "ACC-VER-005",
+      "name": "Lakeshore Clinics",
+      "email": "info@lakeshoreclinics.invalid",
+      "website": "https://lakeshoreclinics.invalid",
+      "description": "Veridian Health affiliate since 2026; Core evaluation included under the parent opportunity."
+    },
+    {
+      "account_id": "ACC-VER-006",
+      "name": "Willowmere Regional",
+      "email": "info@willowmereregional.invalid",
+      "website": "https://willowmereregional.invalid",
+      "description": "Health system; existing Atlas Core Workflow customer."
+    },
+    {
+      "account_id": "ACC-VER-007",
+      "name": "Harbor Orchard Health",
+      "email": "info@harbororchardhealth.invalid",
+      "website": "https://harbororchardhealth.invalid",
+      "description": "Regional healthcare network; existing Atlas Core Workflow customer."
+    },
+    {
+      "account_id": "ACC-VER-008",
+      "name": "Granite Harbor Medical",
+      "email": "info@graniteharbormedical.invalid",
+      "website": "https://graniteharbormedical.invalid",
+      "description": "Existing Atlas healthcare customer, separate sales and delivery account."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-VER-JA",
+      "account_id": "ACC-VER-001",
+      "first_name": "Julia",
+      "last_name": "Alvarez",
+      "title": "VP, Care Operations",
+      "email": "julia.alvarez@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-TN",
+      "account_id": "ACC-VER-001",
+      "first_name": "Tom",
+      "last_name": "Nakamura",
+      "title": "Director, Procurement",
+      "email": "tom.nakamura@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-MD",
+      "account_id": "ACC-VER-001",
+      "first_name": "Maya",
+      "last_name": "Desai",
+      "title": "Chief Operating Officer",
+      "email": "maya.desai@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-CB",
+      "account_id": "ACC-VER-001",
+      "first_name": "Celia",
+      "last_name": "Bancroft",
+      "title": "Chief Financial Officer",
+      "email": "celia.bancroft@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-IR",
+      "account_id": "ACC-VER-001",
+      "first_name": "Ian",
+      "last_name": "Reyes",
+      "title": "Chief Information Security Officer",
+      "email": "ian.reyes@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-OP",
+      "account_id": "ACC-VER-001",
+      "first_name": "Owen",
+      "last_name": "Park",
+      "title": "Director, IT Applications",
+      "email": "owen.park@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-NB",
+      "account_id": "ACC-VER-001",
+      "first_name": "Nadia",
+      "last_name": "Bell",
+      "title": "Controller",
+      "email": "nadia.bell@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-TH",
+      "account_id": "ACC-VER-001",
+      "first_name": "Tessa",
+      "last_name": "Hsu",
+      "title": "Chief of Staff to the COO",
+      "email": "tessa.hsu@veridianhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-PV",
+      "account_id": "ACC-VER-002",
+      "first_name": "Petra",
+      "last_name": "Vale",
+      "title": "IT Director",
+      "email": "petra.vale@veridianmedsupply.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-RS",
+      "account_id": "ACC-VER-003",
+      "first_name": "Rosa",
+      "last_name": "Serrano",
+      "title": "Director, Home Care Operations",
+      "email": "rosa.serrano@veridianhomecare.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-JO",
+      "account_id": "ACC-VER-004",
+      "first_name": "Jordan",
+      "last_name": "Alvarez",
+      "title": "Partner Account Executive",
+      "email": "jordan.alvarez@cascadepartners.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-DC",
+      "account_id": "ACC-VER-005",
+      "first_name": "Daniel",
+      "last_name": "Cho",
+      "title": "Controller",
+      "email": "daniel.cho@lakeshoreclinics.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-LF",
+      "account_id": "ACC-VER-006",
+      "first_name": "Leona",
+      "last_name": "Firth",
+      "title": "Chief Financial Officer",
+      "email": "leona.firth@willowmereregional.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-IM",
+      "account_id": "ACC-VER-007",
+      "first_name": "Ivo",
+      "last_name": "Maren",
+      "title": "Night Operations Manager",
+      "email": "ivo.maren@harbororchardhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-VER-NL",
+      "account_id": "ACC-VER-008",
+      "first_name": "Noor",
+      "last_name": "Linden",
+      "title": "IT Director",
+      "email": "noor.linden@graniteharbormedical.invalid"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-VER-001",
+      "account_id": "ACC-VER-001",
+      "contact_id": "CNT-VER-JA",
+      "name": "Veridian Health – Care Coordination (via Cascade)",
+      "stage_id": "STG-VER-03",
+      "currency": null,
+      "amount": "486000.00",
+      "probability": 60,
+      "closing_date": "2027-01-29",
+      "next_step": "Send proposal and partner quote drafts",
+      "next_step_date": "2027-01-05",
+      "description": "Cascade-sourced new logo. Sizing placeholder: 900 users at $540 list, February 1 start."
+    },
+    {
+      "deal_id": "RB-VER-002",
+      "account_id": "ACC-VER-002",
+      "contact_id": "CNT-VER-PV",
+      "name": "Veridian Medical Supply – Intake Workflow",
+      "stage_id": "STG-VER-04",
+      "currency": null,
+      "amount": "108000.00",
+      "probability": 70,
+      "closing_date": "2027-02-26",
+      "next_step": "Review device intake redlines with Petra Vale",
+      "next_step_date": "2027-02-18",
+      "description": "Device distributor intake workflow; 240 users at $450 per year. Different owner and account."
+    },
+    {
+      "deal_id": "RB-VER-003",
+      "account_id": "ACC-VER-003",
+      "contact_id": "CNT-VER-RS",
+      "name": "Veridian Home Care – Seat Add-on",
+      "stage_id": "STG-VER-02",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 20,
+      "closing_date": "2027-01-29",
+      "next_step": "Confirm Home Care seat needs with Rosa Serrano",
+      "next_step_date": "2027-01-11",
+      "description": "Pending sizing for seats on existing direct order CTR-VHC-2026-07."
+    }
+  ],
+  "account_relationships": [
+    {
+      "parent_account_id": "ACC-VER-001",
+      "child_account_id": "ACC-VER-003",
+      "relationship": "subsidiary"
+    },
+    {
+      "parent_account_id": "ACC-VER-001",
+      "child_account_id": "ACC-VER-005",
+      "relationship": "subsidiary"
+    }
+  ],
+  "artifacts": [],
+  "activities": [],
+  "signals": []
+}

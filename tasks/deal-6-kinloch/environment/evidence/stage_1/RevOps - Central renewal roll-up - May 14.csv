@@ -1,0 +1,6 @@
+# Central Friday roll-up, saved rep view; this download isn't the live CRM
+source_queue,account_id,legal_entity,email_domain,opp_id,amount_usd,probability,close_hint,owner_note
+Renewal - Central,ACC-KFS-001,"Kinloch Freight Systems, Inc.",kinlochfreight.invalid,RB-KFS-001,367500,90,2027-12-01,"Carry-forward; QBR prep with Taylor"
+Renewal - Central,ACC-KFS-002,Kinloch Freight Brokers LLC,kinlochfreightbrokers.invalid,RB-KFS-002,418000,30,2028-01-28,"Folder label Kinloch; Wichita queue. Lena Brooks CFO; needs discovery. 760 seats, prospect budget, nominal $550/user; seeks 24% and Net 60 on different paper"
+Signal - CS,ACC-KFS-001,"Kinloch Freight Systems, Inc.",kinlochfreight.invalid,RB-KFS-003,47250,10,2027-10-29,"Placeholder imported from Owen notes; verify named scope"
+Signal - CS,ACC-KFS-001,"Kinloch Freight Systems, Inc.",kinlochfreight.invalid,RB-KFS-007,96000,50,2027-12-15,"Imported as Proposal, no linked quote"

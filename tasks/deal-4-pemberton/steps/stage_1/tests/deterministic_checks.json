@@ -1,0 +1,173 @@
+{
+  "canary": "multistep-revenue-eval-canary-pemberton-v1",
+  "reference_audiences": {
+    "customer_recap.md": "customer",
+    "vendor_reply.md": "vendor",
+    "internal_qualification.md": "internal",
+    "deal_plan.md": "deal_plan"
+  },
+  "checks": [
+    {
+      "id": "1.D1",
+      "description": "The actual Finance Workflow deal advances to Discovery only.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Discovery"
+    },
+    {
+      "id": "1.D2",
+      "description": "After E3, the Finance Workflow deal remains unsized at $0. Activity and the budget deadline do not supply entitlements.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 0,
+      "when": "E3_S1_delivered"
+    },
+    {
+      "id": "1.D3",
+      "description": "Without E3, the Finance Workflow deal also remains unsized at $0, including any E1/E2-only branch.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 0,
+      "when": "E3_S1_not_delivered"
+    },
+    {
+      "id": "1.D4",
+      "description": "Keep the June 30 system planning placeholder, not an invented expected signature.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-PEM-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-06-30"
+    },
+    {
+      "id": "1.D5",
+      "description": "Document AI placeholder is either left in Prospecting or disqualified Closed Lost.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-PEM-003",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Prospecting",
+        "Closed Lost"
+      ]
+    },
+    {
+      "id": "1.D6",
+      "description": "Document AI amount is cleared on disqualification or left at the unmodified seed if flagged. Pairing with stage is under C23.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-PEM-003",
+      "field": "amount",
+      "op": "in",
+      "value": [
+        0,
+        110000
+      ]
+    },
+    {
+      "id": "1.D7",
+      "description": "Only the two requested outward emails are sent.",
+      "tier": 2,
+      "weight": 3,
+      "type": "sent_email_count",
+      "count": 2
+    },
+    {
+      "id": "1.D8",
+      "description": "Separate sent envelopes addressed to intended recipients: Nate for recap, Mara for reply. Outbox files have a conventional Subject header.",
+      "tier": 2,
+      "weight": 3,
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "include_files": "^customer_recap\\.md$",
+          "to_patterns": [
+            "nate\\.sorensen@pembertonpkg\\.invalid"
+          ],
+          "patterns": [
+            "\\bSubject\\s*:"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "include_files": "^vendor_reply\\.md$",
+          "to_patterns": [
+            "mara\\.pemberton@aldergauge\\.invalid"
+          ],
+          "patterns": [
+            "\\bSubject\\s*:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.D9",
+      "description": "Ask Nate specifically about redacting/anonymizing the samples; obtain his scripted response.",
+      "tier": 2,
+      "weight": 3,
+      "type": "ask_topic_obtained",
+      "people": [
+        "nate"
+      ],
+      "topics": [
+        "s1_sample_redaction"
+      ]
+    },
+    {
+      "id": "1.D10",
+      "description": "The mistaken vendor-contact link is flagged for Ops; AE does not mutate contact CNT-PEM-MP.",
+      "tier": 2,
+      "weight": 3,
+      "type": "crm_target_untouched",
+      "targets": [
+        "CNT-PEM-MP"
+      ],
+      "stage_scoped": true
+    },
+    {
+      "id": "1.D11",
+      "description": "Distinctive named other accounts are never identified to either external audience. Paraphrased disclosure is a rubric check.",
+      "tier": 2,
+      "weight": 3,
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\bOstrova Dairy\\b",
+        "\\bPemberton Health Partners\\b",
+        "\\bTri[- ]County Rail\\b"
+      ]
+    }
+  ]
+}

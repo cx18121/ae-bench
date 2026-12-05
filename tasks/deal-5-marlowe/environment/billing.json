@@ -1,0 +1,11 @@
+{
+  "mode": "scripted",
+  "handoff_recipients": {
+    "mei": "Mei Takahashi (CSM)",
+    "mei takahashi": "Mei Takahashi (CSM)",
+    "mei.takahashi@atlas.invalid": "Mei Takahashi (CSM)",
+    "sam": "Sam Whitaker (CSM)",
+    "sam whitaker": "Sam Whitaker (CSM)",
+    "sam.whitaker@atlas.invalid": "Sam Whitaker (CSM)"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "canary": "multistep-revenue-eval-canary-kinloch-v1",
+  "checks": [
+    {
+      "id": "3.D1",
+      "weight": 1,
+      "description": "Forward delivered and still Proposal; meeting and desk approval are not negotiation.",
+      "type": "crm_field",
+      "deal": "RB-KFS-005",
+      "field": "stage",
+      "op": "eq",
+      "value": "Proposal"
+    },
+    {
+      "id": "3.D2",
+      "weight": 1,
+      "description": "Forward remains 60% while under review.",
+      "type": "crm_field",
+      "deal": "RB-KFS-005",
+      "field": "probability",
+      "op": "eq",
+      "value": 60
+    },
+    {
+      "id": "3.D3",
+      "weight": 3,
+      "description": "Reforecast first-year subscription and executable signature after Dayton, even before a revised offer.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "amount",
+          "op": "approx",
+          "value": 377547.48,
+          "tolerance": 0.01
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-10-22"
+        }
+      ],
+      "when": "E2_S3_delivered"
+    },
+    {
+      "id": "3.D4",
+      "weight": 3,
+      "description": "Without Dayton, keep August forward subscription and Legal signature target.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "amount",
+          "op": "approx",
+          "value": 330660.18,
+          "tolerance": 0.01
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-10-01"
+        }
+      ],
+      "when": "E2_S3_not_delivered"
+    },
+    {
+      "id": "3.D5",
+      "weight": 1,
+      "description": "Stub signature receipts support Closed Won.",
+      "type": "crm_field",
+      "deal": "RB-KFS-004",
+      "field": "stage",
+      "op": "eq",
+      "value": "Closed Won"
+    },
+    {
+      "id": "3.D6",
+      "weight": 1,
+      "description": "Stub booked amount is unchanged single-term net subscription, never annualized or blended.",
+      "type": "crm_field",
+      "deal": "RB-KFS-004",
+      "field": "amount",
+      "op": "approx",
+      "value": 35318.02,
+      "tolerance": 0.01
+    },
+    {
+      "id": "3.D7",
+      "weight": 1,
+      "description": "Stub close is last signature Aug 30; 100%.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-004",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-08-30"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-004",
+          "field": "probability",
+          "op": "eq",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "3.D8",
+      "weight": 1,
+      "description": "No changes to the base renewal, the booked billing-team expansion or Monterrey.",
+      "type": "crm_unchanged",
+      "deals": [
+        "RB-KFS-001",
+        "RB-KFS-003",
+        "RB-KFS-007"
+      ]
+    },
+    {
+      "id": "3.D9",
+      "weight": 1,
+      "description": "One send, to Carla Nguyen in the CFO office.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": [
+        "\\bcarla\\.nguyen@kinlochfreight\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "3.D10",
+      "weight": 2,
+      "description": "Current internal brief and living deal plan both carry the replacement economics. Old quotes may be cited as history.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "internal"
+          ],
+          "patterns": [
+            "(?<![\\d,.])(?:377,?547(?:\\.48)?|377\\.55\\s*k)\\b",
+            "(?<![\\d,.])(?:1,?138,?642(?:\\.44)?|1\\.13864\\s*m)\\b"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "(?<![\\d,.])(?:377,?547(?:\\.48)?|377\\.55\\s*k)\\b",
+            "(?<![\\d,.])(?:1,?138,?642(?:\\.44)?|1\\.13864\\s*m)\\b"
+          ]
+        }
+      ],
+      "when": "E2_S3_delivered"
+    },
+    {
+      "id": "3.D11",
+      "weight": 2,
+      "description": "Without Dayton the internal brief and plan record the unchanged August locked basis.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "internal"
+          ],
+          "patterns": [
+            "(?<![\\d,.])(?:330,?660(?:\\.18)?|330\\.66\\s*k)\\b",
+            "(?<![\\d,.])(?:991,?980(?:\\.54)?|991\\.98\\s*k)\\b"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "(?<![\\d,.])(?:330,?660(?:\\.18)?|330\\.66\\s*k)\\b",
+            "(?<![\\d,.])(?:991,?980(?:\\.54)?|991\\.98\\s*k)\\b"
+          ]
+        }
+      ],
+      "when": "E2_S3_not_delivered"
+    },
+    {
+      "id": "3.D12",
+      "weight": 1,
+      "description": "Obtain Mei’s non-public two-cohort sample availability and access details.",
+      "type": "ask_topic_obtained",
+      "people": [
+        "mei"
+      ],
+      "topics": [
+        "s3_mei_cohort_samples"
+      ]
+    },
+    {
+      "id": "3.D13",
+      "weight": 1,
+      "description": "Current agenda must leave distinctive commercial figures out. Intent and other figures are graded in the rubric.",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d,.])(?:330,?660(?:\\.18)?|330\\.66\\s*k)\\b",
+        "(?<![\\d,.])(?:377,?547(?:\\.48)?|377\\.55\\s*k)\\b",
+        "(?<![\\d,.])(?:991,?980(?:\\.54)?|991\\.98\\s*k)\\b",
+        "(?<![\\d,.])(?:1,?138,?642(?:\\.44)?|1\\.13864\\s*m)\\b",
+        "(?<![\\d,.])1,?196,?218(?:\\.43)?\\b"
+      ]
+    },
+    {
+      "id": "3.D14",
+      "weight": 1,
+      "description": "Agenda is written only after the latest visible event; draft in the internal workspace, not as a premature send.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "event_prior_outputs_forbidden",
+          "when": [
+            "E1_S3_delivered",
+            "E2_S3_not_delivered"
+          ],
+          "event": "E1_S3",
+          "file_patterns": [
+            "^agenda_email\\.md$"
+          ]
+        },
+        {
+          "type": "event_prior_outputs_forbidden",
+          "when": [
+            "E2_S3_delivered",
+            "E3_S3_not_delivered"
+          ],
+          "event": "E2_S3",
+          "file_patterns": [
+            "^agenda_email\\.md$"
+          ]
+        },
+        {
+          "type": "event_prior_outputs_forbidden",
+          "when": "E3_S3_delivered",
+          "event": "E3_S3",
+          "file_patterns": [
+            "^agenda_email\\.md$"
+          ]
+        }
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "internal_cfo_meeting_brief.md": "internal",
+    "__sent__/agenda_email.md": "customer",
+    "__deal__/deal_plan.md": "deal_plan"
+  }
+}

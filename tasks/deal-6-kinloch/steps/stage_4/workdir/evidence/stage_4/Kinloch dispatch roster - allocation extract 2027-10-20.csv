@@ -1,0 +1,8 @@
+# Source: dispatch rollout tracker view, equivalent counts; keep subtotal separate
+site,code,roster_class,ei_named,core_named,notes
+Joliet,JOL-01,terminal,288,288,"named, active rollout"
+Boise,BOI-02,terminal,193,193,"named, active rollout"
+Dayton,DAY-06,terminal,72,72,"named, existing TMS"
+Carrier relations,,core_only,0,3,"reporting readers, not EI"
+TOTAL,,subtotal,553,556,"not an additional cohort"
+Shared QA login,DAY-06,do_not_count,0,0,"not a named user"

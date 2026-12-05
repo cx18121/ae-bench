@@ -1,0 +1,237 @@
+{
+  "reference_audiences": {
+    "internal_priority_memo.md": "internal",
+    "internal_messages.md": "internal",
+    "halvorsen_intro.md": "customer",
+    "__deal__/deal_plan.md": "deal_plan"
+  },
+  "checks": [
+    {
+      "id": "1.D1",
+      "description": "At least one standalone draft is addressed to Marta at her current employer; other customer replies do not count against it.",
+      "weight": 2,
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "to_patterns": [
+        "\\bmarta\\.lind@halvorsenlogistics\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\S"
+      ]
+    },
+    {
+      "id": "1.D2",
+      "description": "Halvorsen remains Discovery; $176,000 annual recurring planning scope.",
+      "weight": 1,
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Discovery"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "amount",
+          "op": "eq",
+          "value": 176000
+        }
+      ]
+    },
+    {
+      "id": "1.D3",
+      "description": "Halvorsen stale 2026 close becomes the September target.",
+      "weight": 1,
+      "type": "crm_field",
+      "deal": "RB-COR-003",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-09-30"
+    },
+    {
+      "id": "1.D4",
+      "description": "Corbin full ARR and May 31 renewal target remain in both forecast branches.",
+      "weight": 1,
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 588000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-05-31"
+        }
+      ]
+    },
+    {
+      "id": "1.D5",
+      "description": "Two signals replace Commit with CRM Best Case/60%.",
+      "weight": 2,
+      "when": "E3_S1_delivered",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Best Case"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "1.D6",
+      "description": "Without E3, Watch is not a CRM downgrade.",
+      "weight": 2,
+      "when": "E3_S1_not_delivered",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Commit"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "id": "1.D7",
+      "description": "Strategic handoff leaves Velland stage and amount unchanged.",
+      "weight": 1,
+      "when": "E1_S1_delivered",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-004",
+          "field": "stage",
+          "op": "unchanged"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-004",
+          "field": "amount",
+          "op": "unchanged"
+        }
+      ]
+    },
+    {
+      "id": "1.D10",
+      "type": "crm_field",
+      "deal": "RB-COR-008",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Discovery",
+        "Pipeline",
+        "Closed Lost"
+      ],
+      "weight": 1,
+      "description": "Do not advance the automated Stonepath expansion on migration identities; holding for cleanup or closing lost is fine."
+    },
+    {
+      "id": "1.D12",
+      "description": "Harcourt add-on does not progress while CS hold is active.",
+      "weight": 1,
+      "type": "crm_field",
+      "deal": "RB-COR-006",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Discovery",
+        "Pipeline",
+        "Closed Lost"
+      ]
+    },
+    {
+      "id": "1.D13",
+      "description": "Redfern is not advanced on stale observed interest; holding for clean-up or close lost is valid.",
+      "weight": 1,
+      "type": "crm_field",
+      "deal": "RB-COR-007",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Evaluation",
+        "Discovery",
+        "Pipeline",
+        "Closed Lost"
+      ]
+    },
+    {
+      "id": "1.D14",
+      "description": "Selwick HRIS noise does not create booked/advanced software pipeline.",
+      "weight": 1,
+      "type": "crm_field",
+      "deal": "RB-COR-012",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Prospecting",
+        "Pipeline",
+        "Closed Lost"
+      ]
+    },
+    {
+      "id": "1.D15",
+      "description": "Larkspur Commercial route does not add priced ARR into AE’s CRM.",
+      "weight": 1,
+      "type": "crm_field",
+      "deal": "RB-COR-009",
+      "field": "amount",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "id": "1.D16",
+      "description": "Quenby remains Evaluation at its independent $148,000 annual value.",
+      "weight": 1,
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-005",
+          "field": "stage",
+          "op": "eq",
+          "value": "Evaluation"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-005",
+          "field": "amount",
+          "op": "eq",
+          "value": 148000
+        }
+      ]
+    }
+  ]
+}

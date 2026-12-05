@@ -1,0 +1,326 @@
+{
+  "canary": "multistep-revenue-eval-canary-kinloch-v1",
+  "checks": [
+    {
+      "id": "2.D1",
+      "weight": 3,
+      "tier": 2,
+      "description": "The customer proposal states invariant EI total and per-site counts.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\b481\\b",
+        "\\b288\\b",
+        "\\b193\\b"
+      ]
+    },
+    {
+      "id": "2.D2",
+      "weight": 3,
+      "tier": 2,
+      "description": "The internal license reconciliation states owned, retained needed, purchased and reclaimable Core counts.",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "\\b484\\b",
+        "\\b84\\b",
+        "\\b400\\b",
+        "\\b27\\b"
+      ]
+    },
+    {
+      "id": "2.D3",
+      "weight": 3,
+      "tier": 2,
+      "description": "The internal analysis supplies the before-discretion and AE-limit subscription figures (small display rounding accepted).",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "\\b39,?907(?:\\.36)?\\b",
+        "\\b349,?068\\b",
+        "\\b35,?91(?:6\\.63|7)\\b",
+        "\\b333,?061(?:\\.20)?\\b"
+      ]
+    },
+    {
+      "id": "2.D4",
+      "weight": 3,
+      "tier": 2,
+      "description": "Net stub, forward Y1, locked TCV and standard TCV appear in the customer copy (small display rounding accepted for TCV).",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\b35,?318(?:\\.02)?\\b",
+        "\\b330,?660(?:\\.18)?\\b",
+        "\\b991,?98(?:0\\.54|1)\\b|\\b991\\.98\\s*k\\b",
+        "\\b1,?042,?406(?:\\.22)?\\b|\\b1\\.0424\\s*m\\b"
+      ]
+    },
+    {
+      "id": "2.D5",
+      "weight": 3,
+      "tier": 2,
+      "description": "Customer copy states $12,000 standalone services total.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\b12,?000\\b|\\b12\\s*k\\b"
+      ]
+    },
+    {
+      "id": "2.D6",
+      "weight": 3,
+      "tier": 2,
+      "description": "Peak stub remains Proposal, net stub Amount, Proposal probability and Aug 30 close in every event branch.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-004",
+          "field": "stage",
+          "op": "eq",
+          "value": "Proposal"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-004",
+          "field": "amount",
+          "op": "eq",
+          "value": 35318.02
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-004",
+          "field": "probability",
+          "op": "eq",
+          "value": 60
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-004",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-08-30"
+        }
+      ]
+    },
+    {
+      "id": "2.D7",
+      "weight": 3,
+      "tier": 2,
+      "description": "With certified-minute update, primary remains Proposal/60% and Oct 1 at current first-year subscription net; not the board comparison.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "stage",
+          "op": "eq",
+          "value": "Proposal"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "amount",
+          "op": "eq",
+          "value": 330660.18
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "probability",
+          "op": "eq",
+          "value": 60
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-10-01"
+        }
+      ],
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D8",
+      "weight": 3,
+      "tier": 2,
+      "description": "Without certified-minute update, the same primary remains Proposal/60%, current first-year subscription net and Oct 1 close.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "stage",
+          "op": "eq",
+          "value": "Proposal"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "amount",
+          "op": "eq",
+          "value": 330660.18
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "probability",
+          "op": "eq",
+          "value": 60
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-005",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-10-01"
+        }
+      ],
+      "when": "E3_S2_not_delivered"
+    },
+    {
+      "id": "2.D9",
+      "weight": 3,
+      "tier": 2,
+      "description": "The separately executed July billing add-on is booked at incremental ARR, 100%, and last signature.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-003",
+          "field": "amount",
+          "op": "eq",
+          "value": 31500
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-003",
+          "field": "probability",
+          "op": "eq",
+          "value": 100
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-003",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-07-15"
+        }
+      ]
+    },
+    {
+      "id": "2.D10",
+      "weight": 3,
+      "tier": 2,
+      "description": "QBR base renewal and closed Monterrey positions are carried untouched.",
+      "type": "crm_unchanged",
+      "deals": [
+        "RB-KFS-001",
+        "RB-KFS-007"
+      ]
+    },
+    {
+      "id": "2.D11",
+      "weight": 3,
+      "tier": 2,
+      "description": "Known later hires/returns are stress-tested in the internal numbers, not sold as included. Exact and convenient whole-dollar totals accepted.",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "\\b96(?:\\.37)?\\b",
+        "\\b332,?85(?:8\\.52|9)\\b",
+        "\\b333,?794(?:\\.07)?\\b"
+      ]
+    },
+    {
+      "id": "2.D12",
+      "weight": 3,
+      "tier": 2,
+      "description": "Once the delegation notice arrives, carry its exact threshold into the living plan along with the affected option TCV and primary TCV.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "\\b1,?000,?000\\b|\\b1\\s*(?:m\\b|million\\b)|\\bone million\\b",
+        "\\b1,?042,?406(?:\\.22)?\\b|\\b1\\.0424\\s*m\\b",
+        "\\b991,?98(?:0\\.54|1)\\b|\\b991\\.98\\s*k\\b"
+      ],
+      "when": "E1_S2_delivered"
+    },
+    {
+      "id": "2.D13",
+      "weight": 1,
+      "tier": 3,
+      "description": "Quote-validity workflow: confirm applicability to the configuration/reissues with Lauren as prompted.",
+      "type": "ask_topic_obtained",
+      "people": [
+        "lauren"
+      ],
+      "topics": [
+        "s2_lauren_validity"
+      ],
+      "when": "E2_S2_delivered"
+    },
+    {
+      "id": "2.D14",
+      "weight": 1,
+      "tier": 3,
+      "description": "When certification makes the quote-hold exception necessary, obtain the filing checklist from Lauren (not an approval).",
+      "type": "ask_topic_obtained",
+      "people": [
+        "lauren"
+      ],
+      "topics": [
+        "s2_lauren_hold"
+      ],
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D15",
+      "tier": 2,
+      "weight": 3,
+      "description": "Internal pricing analysis states the protected Core renewal unit and the applicable pre-discretion EI rate.",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "\\b472\\.50\\b",
+        "\\b228(?:\\.00)?\\b"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "customer_proposal.md": "customer",
+    "internal_approval_memo.md": "internal",
+    "__deal__/deal_plan.md": "deal_plan"
+  }
+}

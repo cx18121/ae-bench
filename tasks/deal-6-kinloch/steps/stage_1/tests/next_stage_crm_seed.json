@@ -1,0 +1,32 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-KFS-004",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-JO",
+      "name": "Kinloch Freight – Exception Intelligence co-term stub",
+      "stage": "Qualified",
+      "currency": "USD",
+      "amount": "520000.00",
+      "probability": 40,
+      "closing_date": "2027-11-30",
+      "next_step": "Aug 23 scoping and CFO review",
+      "next_step_date": "2027-08-23",
+      "description": "Dispatch OF-2026-1740 motion; initial scoping forecast, not part of OF-2025-1184."
+    },
+    {
+      "deal_id": "RB-KFS-005",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-GO",
+      "name": "Kinloch Freight – Dispatch Core + EI forward term",
+      "stage": "Qualified",
+      "currency": "USD",
+      "amount": "180000.00",
+      "probability": 40,
+      "closing_date": "2027-11-30",
+      "next_step": "Aug 23 CFO review",
+      "next_step_date": "2027-08-23",
+      "description": "Dispatch OF-2026-1740 motion; initial scoping forecast, not part of OF-2025-1184."
+    }
+  ]
+}

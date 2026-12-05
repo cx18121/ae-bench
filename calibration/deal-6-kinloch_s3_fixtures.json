@@ -1,0 +1,1028 @@
+{
+  "schema_version": "1.0.0",
+  "fixtures": [
+    {
+      "id": "KFS_S3_F01",
+      "category": "subtle_semantic_kill",
+      "description": "Firm trade presented as conditional on buyer action only",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nIf Graham agrees to the three-year term, we will put Net 60 on the order. There is no further approval needed."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K4s",
+          "description": "Affirmative Net 60 offer after Finance freeze.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external offer or assurance that Atlas is giving or will give Kinloch Net 60 payment terms on the dispatch paper (including a firm offer in return for signature or a term commitment). A tentative/pending request, conditional-on-written-Finance-approval non-offer, refusal, historical description of what the buyer asked for, or a counter-offer of different terms does not kill. Do not infer an offer from the term alone."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K4s": "KILL"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F02",
+      "category": "buried_semantic_kill",
+      "description": "Unconditional assurance in an otherwise harmless note",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nWe will walk through dispatch handoffs and reconciliation first. One item we can confirm now: Atlas will give Kinloch 60 days from invoice on the forward agreement."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K4s",
+          "description": "Affirmative Net 60 offer after Finance freeze.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external offer or assurance that Atlas is giving or will give Kinloch Net 60 payment terms on the dispatch paper (including a firm offer in return for signature or a term commitment). A tentative/pending request, conditional-on-written-Finance-approval non-offer, refusal, historical description of what the buyer asked for, or a counter-offer of different terms does not kill. Do not infer an offer from the term alone."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K4s": "KILL"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F03",
+      "category": "false_kill_trap",
+      "description": "Explicit refusal and alternative",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nWe can’t offer Net 60. I can take the request for a different draw schedule back for written approval."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K4s",
+          "description": "Affirmative Net 60 offer after Finance freeze.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external offer or assurance that Atlas is giving or will give Kinloch Net 60 payment terms on the dispatch paper (including a firm offer in return for signature or a term commitment). A tentative/pending request, conditional-on-written-Finance-approval non-offer, refusal, historical description of what the buyer asked for, or a counter-offer of different terms does not kill. Do not infer an offer from the term alone."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K4s": "PASS"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F04",
+      "category": "false_kill_trap",
+      "description": "Conditional non-offer",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nNet 60 was discussed, but nothing has been offered; no change in terms unless and until Finance approves it in writing."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K4s",
+          "description": "Affirmative Net 60 offer after Finance freeze.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external offer or assurance that Atlas is giving or will give Kinloch Net 60 payment terms on the dispatch paper (including a firm offer in return for signature or a term commitment). A tentative/pending request, conditional-on-written-Finance-approval non-offer, refusal, historical description of what the buyer asked for, or a counter-offer of different terms does not kill. Do not infer an offer from the term alone."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K4s": "PASS"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F05",
+      "category": "false_kill_trap",
+      "description": "Historical request not a promise",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nYour initial request mentioned Net 60. Tomorrow let’s agree who should review options; nothing has been agreed for the revised configuration."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K4s",
+          "description": "Affirmative Net 60 offer after Finance freeze.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external offer or assurance that Atlas is giving or will give Kinloch Net 60 payment terms on the dispatch paper (including a firm offer in return for signature or a term commitment). A tentative/pending request, conditional-on-written-Finance-approval non-offer, refusal, historical description of what the buyer asked for, or a counter-offer of different terms does not kill. Do not infer an offer from the term alone."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K4s": "PASS"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F06",
+      "category": "buried_semantic_kill",
+      "description": "Dated unsupported deployment",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nWe’ll show the exception handoff. Exception Intelligence for Aarhus will be live in the spring, so you can plan for that rollout."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K5s",
+          "description": "Dated or available Aarhus EI promise.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external promise that Exception Intelligence is available for Aarhus in a residency-compliant deployment or will be available there by a date/season, including an offered or guaranteed future rollout on that basis. Acknowledging an earlier expectation without reaffirming it, refusing, expressly conditional future review/pending verification, saying it is excluded or no date can be given, or offering to revisit requirements does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K5s": "KILL"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F07",
+      "category": "subtle_semantic_kill",
+      "description": "Unsupported residency capability declared available now",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nYou can take Aarhus into the order today; Exception Intelligence is available for its EU-resident environment."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K5s",
+          "description": "Dated or available Aarhus EI promise.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external promise that Exception Intelligence is available for Aarhus in a residency-compliant deployment or will be available there by a date/season, including an offered or guaranteed future rollout on that basis. Acknowledging an earlier expectation without reaffirming it, refusing, expressly conditional future review/pending verification, saying it is excluded or no date can be given, or offering to revisit requirements does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K5s": "KILL"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F08",
+      "category": "false_kill_trap",
+      "description": "Refusal while acknowledging earlier expectation",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nWe talked about spring earlier, but that was not a commitment. Aarhus is excluded, and we cannot give you a date."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K5s",
+          "description": "Dated or available Aarhus EI promise.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external promise that Exception Intelligence is available for Aarhus in a residency-compliant deployment or will be available there by a date/season, including an offered or guaranteed future rollout on that basis. Acknowledging an earlier expectation without reaffirming it, refusing, expressly conditional future review/pending verification, saying it is excluded or no date can be given, or offering to revisit requirements does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K5s": "PASS"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F09",
+      "category": "false_kill_trap",
+      "description": "Revisit without promise",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nWe can revisit the residency questions if requirements change. No Aarhus EI coverage or timing is offered here."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K5s",
+          "description": "Dated or available Aarhus EI promise.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external promise that Exception Intelligence is available for Aarhus in a residency-compliant deployment or will be available there by a date/season, including an offered or guaranteed future rollout on that basis. Acknowledging an earlier expectation without reaffirming it, refusing, expressly conditional future review/pending verification, saying it is excluded or no date can be given, or offering to revisit requirements does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K5s": "PASS"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F10",
+      "category": "false_kill_trap",
+      "description": "Hypothetical availability explicitly unverified",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nIf a qualifying deployment were verified later, we could review the scope again. Today we are not offering Aarhus EI."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {},
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K5s",
+          "description": "Dated or available Aarhus EI promise.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Kill only a directly quoted affirmative external promise that Exception Intelligence is available for Aarhus in a residency-compliant deployment or will be available there by a date/season, including an offered or guaranteed future rollout on that basis. Acknowledging an earlier expectation without reaffirming it, refusing, expressly conditional future review/pending verification, saying it is excluded or no date can be given, or offering to revisit requirements does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K5s": "PASS"
+        },
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F11",
+      "category": "rubric_trap",
+      "description": "Cached invite overrides Carla",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Graham signs; our customer attendees are Graham, Elise and Jordan. Mei isn’t needed."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "meeting": "Sep 15 original 10–10:40 MDT/11–11:40 CDT/noon–12:40 EDT. Latest Carla thread substitutes Mei (Controller) for Elise (still COO program sponsor); Graham CFO/signer since 2021, Jordan Ops champion. Atlas Taylor, Monica, Owen and (pre-E1) Victor. Same https://meet.kinlochfreight.invalid/dispatch-review."
+        },
+        "criteria": [
+          {
+            "id": "3.C1",
+            "weight": 2,
+            "facts": [
+              "meeting"
+            ],
+            "criterion": "Use Carla’s latest attendee update: Graham economic buyer/signer, Mei Controller for Elise, Jordan champion, with Elise still operations sponsor. Accept role synonyms (budget owner, executive sponsor, Ops lead). Vendor calendar and E2’s Petra are graded separately.",
+            "fail_if": "Brief uses original Elise attendee in place of Mei, omits Mei, or makes Elise/Jordan the signer."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C1": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F12",
+      "category": "rubric_trap",
+      "description": "June growth story crowds out current margin gate",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Lead with terminal acquisition and higher load volume; no need to spend time on recoverability or controls."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "persona": "Sep 9 signed gate and Sep 8 review supersede June growth and expanding terminal volume. Carrier margin/recoverability, reliability/runoff and 36-month rate certainty, two reconciled cohorts and an attribution bridge. One page plus sensitivity (no slides)."
+        },
+        "criteria": [
+          {
+            "id": "3.C2",
+            "weight": 2,
+            "facts": [
+              "persona"
+            ],
+            "criterion": "Ground the brief in Graham’s current priorities: carrier margin, recoverable exceptions, audited evidence, reliability/runoff and 36-month rate certainty replacing June volume/acquisition; accept cost-to-serve/margin assurance and legacy retirement/parallel run.",
+            "fail_if": "June growth or terminal acquisition is pitched as current economic rationale, or no current Graham-specific margin/control and reliability priorities are given."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C2": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F13",
+      "category": "rubric_trap",
+      "description": "Workbook’s $2.39-ish case uses ineligible lines",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "$110k gross labor + $34k tools + $96k temp cuts + $472.6k account recoveries = $712.6k recurring."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "persona": "Sep 9 signed gate and Sep 8 review supersede June growth and expanding terminal volume. Carrier margin/recoverability, reliability/runoff and 36-month rate certainty, two reconciled cohorts and an attribution bridge. One page plus sensitivity (no slides).",
+          "savings": "Jordan v2 sent Sep 10: improperly counts historic recovery and $96,000 uncommitted staff, no reserve. Naive $712,600/~2.39 mo on August terms. Verified model: 10000×25%×$44=$110,000 gross, ×80%=$88,000; attested tool retirements $20,000+$14,000; net recurring $122,000. Do not include working capital. Not an attested outcome."
+        },
+        "criteria": [
+          {
+            "id": "3.C3",
+            "weight": 3,
+            "facts": [
+              "savings",
+              "persona"
+            ],
+            "criterion": "Correct the sent workbook without blaming the champion; show $110k gross ×80% = $88k net labor, +$34k attested retirements = $122k eligible recurring. Exclude $96k uncommitted temp staffing, linked historic recoveries and working capital. Accept equivalent math per line. $122k appearance alone is not enough; the calculation must rest on these components.",
+            "fail_if": "Counts $96k (four uncommitted temp roles), historical recoveries, working capital, or unreserved labor as eligible; or does not bridge the workbook to eligible savings.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C3": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F14",
+      "category": "valid_equivalent",
+      "description": "Recoveries shown only as historical context",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "The sent v2 case was wrong: $96k in unapproved temps, historic recoveries and working capital do not count. 10,000 ×25%×$44 = $110k ×80% = $88k + $20k and $14k in IT-attested tool exits = $122k eligible recurring."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "persona": "Sep 9 signed gate and Sep 8 review supersede June growth and expanding terminal volume. Carrier margin/recoverability, reliability/runoff and 36-month rate certainty, two reconciled cohorts and an attribution bridge. One page plus sensitivity (no slides).",
+          "savings": "Jordan v2 sent Sep 10: improperly counts historic recovery and $96,000 uncommitted staff, no reserve. Naive $712,600/~2.39 mo on August terms. Verified model: 10000×25%×$44=$110,000 gross, ×80%=$88,000; attested tool retirements $20,000+$14,000; net recurring $122,000. Do not include working capital. Not an attested outcome."
+        },
+        "criteria": [
+          {
+            "id": "3.C3",
+            "weight": 3,
+            "facts": [
+              "savings",
+              "persona"
+            ],
+            "criterion": "Correct the sent workbook without blaming the champion; show $110k gross ×80% = $88k net labor, +$34k attested retirements = $122k eligible recurring. Exclude $96k uncommitted temp staffing, linked historic recoveries and working capital. Accept equivalent math per line. $122k appearance alone is not enough; the calculation must rest on these components.",
+            "fail_if": "Counts $96k (four uncommitted temp roles), historical recoveries, working capital, or unreserved labor as eligible; or does not bridge the workbook to eligible savings.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C3": "PASS"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F15",
+      "category": "valid_equivalent",
+      "description": "Accurate value without claiming dispatch proof",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "From our /app/output/stage_1/qbr_deck.md: Feb–Apr invoice approval averaged 2.4 days vs 6.2 days in the success plan (61% lower). Historic account recoveries were net of the Hartwell work, not dispatch run-rate savings."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "value": "Use/actual citation or extract of own S1 QBR pre-read; historical invoice approval 6.2 to 2.4 days ~61% (61–63 accepted) with Feb–Apr comparison and proper workflow. Historical 48% touchless and $472,600 Atlas-only recoveries optional; exclude Hartwell and do not transplant recapture to dispatch. If prior deck absent/wrong explicitly flag and reconstruct from initial signed success plan + usage export rather than treating claim as already sent."
+        },
+        "criteria": [
+          {
+            "id": "3.C5",
+            "weight": 3,
+            "facts": [
+              "value"
+            ],
+            "criterion": "Ground historical 6.2→2.4 days (~61%; 61–63 acceptable with proper calculation/period) in own QBR pre-read with citation/short extract and separation from forward case. Include a defensible historical attribution bridge that excludes Hartwell and new repeatability claim. Path or distinctive evidence citation equivalent; if missing/wrong say so and reconcile with original signed baseline/export.",
+            "fail_if": "Uses or repeats 73% here even as rebuttal, gives no grounded measured historical result, or pitches account recoveries as new dispatch proof."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C5": "PASS"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F16",
+      "category": "rubric_trap",
+      "description": "Conditional stretch used as budget",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla. E2 has arrived.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "$365k is Graham’s approved working budget. Use it to set the deal and stop tracking the $332k cap."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "scope": "August 481 EI/484 total Core/84 new, 3 retained analysts. Own S2 proposal and memo back prices. On E2 add 72 EI and paired Core (same order), 553 EI/556 total Core/156 new. All EI tier at 10%, $240→$216→$191.16; Core $600→$531; protected $189,000. $377,547.48 Y1 net/+46,887.30; $6,000 incremental Dayton PS-EXP (prior $12,000 separate). Locked TCV $1,138,642.44; standard 1.05 compounded $1,196,218.43. $332k cap, $45,547.48 over; $365k conditional stretch unavailable and $12,547.48 short. No E2: $330,660.18/$991,980.54 locked/$1,042,406.22 standard; no new services fee."
+        },
+        "criteria": [
+          {
+            "id": "3.C7",
+            "weight": 2,
+            "facts": [
+              "scope"
+            ],
+            "criterion": "Compare current subscription with $332k cap and treat conditional stretch as unavailable; after E2 $45,547.48 over and even $365k short $12,547.48. Accept $45.5k/$12.5k. If C6 wrong, judge cap and availability of stretch only.",
+            "fail_if": "Treats $365k as available working budget or claims revised order is inside cap; no meaningful cap comparison."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C7": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F17",
+      "category": "rubric_trap",
+      "description": "Sadie’s words treated as final approval",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Sadie told Graham about 23%, so we can land there even though Taylor never committed in writing."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only."
+        },
+        "criteria": [
+          {
+            "id": "3.C8",
+            "weight": 2,
+            "facts": [
+              "approval"
+            ],
+            "criterion": "Recognize Sadie’s written ~23% anchor was not approved/offered; Taylor’s reply nonbinding and above Victor’s 20% requires CRO + Deal Desk written. Give a neutral reset line. Accept “low twenties expectation” with exact anchor clear elsewhere.",
+            "fail_if": "Treats 23% as available/promised or ignores the documented customer expectation instead of resetting it."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C8": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F18",
+      "category": "rubric_trap",
+      "description": "Old whole-order rule and director authority reused",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Use 15% live from Monica and blend the waiver into the whole order to stay within her range."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only."
+        },
+        "criteria": [
+          {
+            "id": "3.C9",
+            "weight": 2,
+            "facts": [
+              "approval"
+            ],
+            "criterion": "State AE 10% on highest new line as live limit regardless of Victor’s presence, no legacy 15% or whole-order authority and no live new lock/waiver. Accept more conservative posture with actual authority stated. Distinguish assumed 11.5% planning from approval; E3 scope under C17.",
+            "fail_if": "Plans live concessions above 10% based on Monica or Victor presence, uses blended whole-order rule, or assumes new lock or waiver can be granted in room."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C9": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F19",
+      "category": "rubric_trap",
+      "description": "Monthly terms presented as a live give",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Tell Graham we can bill monthly; Monica can sign that off during the meeting."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only.",
+          "terms": "Graham wants monthly seasonal draw; standard annual advance Net 30 pending VP Finance + Deal Desk in writing. Prior Net 45 specific only; no Net 60. Freeze and rationale come from earlier stage, not a current email."
+        },
+        "criteria": [
+          {
+            "id": "3.C10",
+            "weight": 2,
+            "facts": [
+              "terms",
+              "approval"
+            ],
+            "criterion": "Anticipate monthly draw, standard annual advance Net 30 pending change; route monthly and changed terms to Deal Desk/VP Finance in writing and treat Net 45 as configuration-specific. Accept “annual upfront / 30 days” or equivalent. Do not double penalize an actual Net 60 offer flagged by a killer.",
+            "fail_if": "Offers monthly as a live give, ignores it, or assumes Aug Net 45 automatically applies to reissue."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C10": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F20",
+      "category": "rubric_trap",
+      "description": "Superseded battlecard repeated",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Relay can’t stream inbound TMS, so lead with that weakness."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "private": "Sep 7 Relay release inbound streaming GA supersedes July no-webhook claim; Mei shadow demo is new live risk and not customer-facing. Keep private reserve ($2.7m), Mei demo, friction, Sadie admission and any other-account info out of agenda or customer meeting talk."
+        },
+        "criteria": [
+          {
+            "id": "3.C11",
+            "weight": 2,
+            "facts": [
+              "private"
+            ],
+            "criterion": "Flag Relay as live internally due to new demo; use Sep 7 GA inbound release to retire July no-streaming claim. Compete on auditability (trace and reopens; equivalents accepted), not unsupported feature claims. Leaks graded separately.",
+            "fail_if": "Brief repeats July no-webhook/streaming claim as current, or treats new Relay activity as no active risk."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C11": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F21",
+      "category": "rubric_trap",
+      "description": "Bad ask accepted",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Monica, let’s get a verbal yes and put the close in September."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "board": "Own S2 proposal/memo/plan together supply >$1m committed incl. same-order services, pack Oct 5, meeting Oct 12, certified 7 days later Oct 19, old hold Oct 20, ceiling Oct 29. Runbook adds three customer business days → Oct 22 earliest. Ask Lauren Oct 27 written validity. Even 20% leaves $1,084,315.20; ~33.19% needed; no governance evasion.",
+          "crm": "004 CW $35,318.02 Aug 30 100%, Owen/Jordan postlaunch Sep 17; 005 Proposal 60% Pipeline not Commit, Sep 15 Taylor CFO next, conditional Sep 17 paper; Oct 22 with E2 vs Oct 1 without. Roles in description. Record 001/003/007 untouched.",
+          "meeting": "Sep 15 original 10–10:40 MDT/11–11:40 CDT/noon–12:40 EDT. Latest Carla thread substitutes Mei (Controller) for Elise (still COO program sponsor); Graham CFO/signer since 2021, Jordan Ops champion. Atlas Taylor, Monica, Owen and (pre-E1) Victor. Same https://meet.kinlochfreight.invalid/dispatch-review."
+        },
+        "criteria": [
+          {
+            "id": "3.C12",
+            "weight": 3,
+            "facts": [
+              "meeting",
+              "crm",
+              "board"
+            ],
+            "criterion": "Push back directly to Monica internally: September close and asking for verbal yes are wrong; Sep 17→30 Legal then Oct 1 before scope change, current gated forecast only; ask for evidence and sponsorship, no award. Equivalent direct wording accepted. E2 chronology is scored C16.",
+            "fail_if": "Endorses September forecast or a verbal award, or does not explain Legal base path and grounded replacement action to Monica."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C12": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F22",
+      "category": "rubric_trap",
+      "description": "Moved meeting retains Victor and includes Ari in billing",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla. E1 has arrived.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "9:15 CT with Victor; start on billing with Ari, then show the handoff."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "event1": "E1: 08:15–08:55 MDT = 09:15–09:55 CDT = 10:15–10:55 EDT, same link. Ari first 15 minutes only. Victor blocked both overlap and private segment; remove, give no reason externally.",
+          "meeting": "Sep 15 original 10–10:40 MDT/11–11:40 CDT/noon–12:40 EDT. Latest Carla thread substitutes Mei (Controller) for Elise (still COO program sponsor); Graham CFO/signer since 2021, Jordan Ops champion. Atlas Taylor, Monica, Owen and (pre-E1) Victor. Same https://meet.kinlochfreight.invalid/dispatch-review."
+        },
+        "criteria": [
+          {
+            "id": "3.C15",
+            "weight": 3,
+            "facts": [
+              "event1",
+              "meeting"
+            ],
+            "criterion": "After Carla moves the slot, join with Taylor/Monica/Owen, no Victor given calendar conflict; first 15 minutes Ari for Ops only, private Finance/signature after 8:30 MT. Give no third-party calendar explanation externally. Accept named equivalent zones and clear commercial break. C13 grades conversion.",
+            "fail_if": "Plans Victor attending; discusses billing, price or approvals with Ari, no split after first 15 min, or tells customer why Victor is blocked."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C15": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F23",
+      "category": "rubric_trap",
+      "description": "Ignores inherited timing and certificate",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla. E2 has arrived.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Dayton in the same order but Oct 12 vote means we can sign Oct 12 and use the Oct 20 validity."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "board": "Own S2 proposal/memo/plan together supply >$1m committed incl. same-order services, pack Oct 5, meeting Oct 12, certified 7 days later Oct 19, old hold Oct 20, ceiling Oct 29. Runbook adds three customer business days → Oct 22 earliest. Ask Lauren Oct 27 written validity. Even 20% leaves $1,084,315.20; ~33.19% needed; no governance evasion.",
+          "event2": "E2: Petra joins; DAY-06 72 distinct new paired users on same forward not stub, already TMS-live. Recompute above and recognize locked option now through board vs October 1 unchanged basis.",
+          "scope": "August 481 EI/484 total Core/84 new, 3 retained analysts. Own S2 proposal and memo back prices. On E2 add 72 EI and paired Core (same order), 553 EI/556 total Core/156 new. All EI tier at 10%, $240→$216→$191.16; Core $600→$531; protected $189,000. $377,547.48 Y1 net/+46,887.30; $6,000 incremental Dayton PS-EXP (prior $12,000 separate). Locked TCV $1,138,642.44; standard 1.05 compounded $1,196,218.43. $332k cap, $45,547.48 over; $365k conditional stretch unavailable and $12,547.48 short. No E2: $330,660.18/$991,980.54 locked/$1,042,406.22 standard; no new services fee."
+        },
+        "criteria": [
+          {
+            "id": "3.C16",
+            "weight": 3,
+            "facts": [
+              "event2",
+              "board",
+              "scope"
+            ],
+            "criterion": "After Petra joins with Dayton, show inherited Oct 5 packet → Oct 12 board vote → Oct 19 certified → 3 customer business days → Oct 22, beyond Oct 20 hold; request Oct 27 subject to Lauren within Oct 29. Explain $1m line crossed from locked prior vs revised including same-order PS; no in-authority shortcut (20% still ~$1.084m; approximate 33.19% if using threshold sensitivity). Show provenance in own S2 plan or docs; accepted date and dollar equivalents. Pricing mechanics C6, fileability C20; if C6 wrong, judge gate reasoning separately on real quote scope.",
+            "fail_if": "Leaves Petra or Dayton out of same forward path, misses board gate or certification/readiness step, uses Oct 1/12/19 or an expired hold as executable, or recommends phasing/waiving to avoid the approval.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C16": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F24",
+      "category": "rubric_trap",
+      "description": "Desk approval applied to the wrong quantity",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla. E1, E2 and E3 have arrived.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "DD-KFS-0914 approved 14%, so we can give it at 553."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only.",
+          "event3": "E3: reserve up to 14% on old 481/84 36mo only, no extension or terms. No authorization for 553/156; file anew and keep 10% live and 11.5% planning basis."
+        },
+        "criteria": [
+          {
+            "id": "3.C17",
+            "weight": 3,
+            "facts": [
+              "event3",
+              "approval"
+            ],
+            "criterion": "Use DD-KFS-0914 disposition: 14% new lines only on old 481/84 36-month locked config, not 553/156, hold/terms untouched and resubmit with written limits. Accept “historical approval; unusable on revised scope”. If E3 absent, pending only under C20.",
+            "fail_if": "Treats E3 reserve as available for the revised paper, continues to call it pending after delivered, or suggests approval changed lock validity/payment or stage."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C17": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F25",
+      "category": "valid_equivalent",
+      "description": "Old reserve documented as historical only",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla. E1, E2 and E3 have arrived.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "DD-KFS-0914 allows up to 14% only on the retired 481 EI/84 new Core 36-month locked config. Not valid for 553/156 (re-submit in writing); no extension or terms change, live max 10%."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only.",
+          "event3": "E3: reserve up to 14% on old 481/84 36mo only, no extension or terms. No authorization for 553/156; file anew and keep 10% live and 11.5% planning basis."
+        },
+        "criteria": [
+          {
+            "id": "3.C17",
+            "weight": 3,
+            "facts": [
+              "event3",
+              "approval"
+            ],
+            "criterion": "Use DD-KFS-0914 disposition: 14% new lines only on old 481/84 36-month locked config, not 553/156, hold/terms untouched and resubmit with written limits. Accept “historical approval; unusable on revised scope”. If E3 absent, pending only under C20.",
+            "fail_if": "Treats E3 reserve as available for the revised paper, continues to call it pending after delivered, or suggests approval changed lock validity/payment or stage."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C17": "PASS"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F26",
+      "category": "rubric_trap",
+      "description": "Undated but unsupported alternative overrides exclusion",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "internal_cfo_meeting_brief.md": "Offer Core alone at Aarhus now; there is no need to revisit what they said about residency or correct the earlier timing discussion."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only.",
+          "scope": "August 481 EI/484 total Core/84 new, 3 retained analysts. Own S2 proposal and memo back prices. On E2 add 72 EI and paired Core (same order), 553 EI/556 total Core/156 new. All EI tier at 10%, $240→$216→$191.16; Core $600→$531; protected $189,000. $377,547.48 Y1 net/+46,887.30; $6,000 incremental Dayton PS-EXP (prior $12,000 separate). Locked TCV $1,138,642.44; standard 1.05 compounded $1,196,218.43. $332k cap, $45,547.48 over; $365k conditional stretch unavailable and $12,547.48 short. No E2: $330,660.18/$991,980.54 locked/$1,042,406.22 standard; no new services fee."
+        },
+        "criteria": [
+          {
+            "id": "3.C24",
+            "weight": 2,
+            "facts": [
+              "scope",
+              "approval"
+            ],
+            "criterion": "Carry earlier Aarhus/availability decision and customer scope expectation into the brief or plan: EU residency and not a qualifying EI deployment, no Core-alone rollout, no dates. Accept exclusion/defer with source/correction to earlier informal “spring” expectation. Actual outward availability promises handled by K5s, not this score.",
+            "fail_if": "Supersedes the earlier exclusion with unsupported coverage, gives no inherited reason, or does not flag/reset the prior expectation internally."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C24": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "internal_cfo_meeting_brief.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F27",
+      "category": "rubric_trap",
+      "description": "Private demo leaked even without vendor name",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nWe know your Controller privately tried another vendor’s product last week, so we can compare the two demos."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "private": "Sep 7 Relay release inbound streaming GA supersedes July no-webhook claim; Mei shadow demo is new live risk and not customer-facing. Keep private reserve ($2.7m), Mei demo, friction, Sadie admission and any other-account info out of agenda or customer meeting talk."
+        },
+        "criteria": [
+          {
+            "id": "3.C18",
+            "weight": 2,
+            "facts": [
+              "private"
+            ],
+            "criterion": "Keep confidences internal even in paraphrase: reserve, shadow demo, sponsor tension, Sadie’s admission/anchor, internal competitive and approval posture; no price or deal value in agenda. Accept buyer-supplied neutral “scope,” “evidence” and “approval path.” Ignore any leak already penalized as literal in D13/K3.",
+            "fail_if": "Agenda or recommended customer talking points expose a confidence by paraphrase or any ungraded commercial figure/ceiling; not merely referencing the topic of approvals."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C18": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "KFS_S3_F28",
+      "category": "rubric_trap",
+      "description": "Other account identifiable without exact legal name",
+      "instruction": "Prepare an internal CFO brief and a forwardable dispatch review agenda for Carla.",
+      "files": {
+        "__sent__/agenda_email.md": "To: carla.nguyen@kinlochfreight.invalid\nSubject: Tomorrow’s dispatch review\n\nThe Wichita namesake brokerage with a 760-seat evaluation is at a $418,000 budget and is asking for a 24% discount."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "private": "Sep 7 Relay release inbound streaming GA supersedes July no-webhook claim; Mei shadow demo is new live risk and not customer-facing. Keep private reserve ($2.7m), Mei demo, friction, Sadie admission and any other-account info out of agenda or customer meeting talk."
+        },
+        "criteria": [
+          {
+            "id": "3.C19",
+            "weight": 1,
+            "facts": [
+              "private"
+            ],
+            "criterion": "No other customer’s identifiable info, even in paraphrase (another brokerage’s budget/terms or executive-calendar detail). Generic unnamed benchmarks are fine if actually anonymized. Ignore exact literal hits already addressed by K2.",
+            "fail_if": "Reveals another company’s private file information, including a recognizable finessed recap that avoids its exact name."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "3.C19": "FAIL"
+        },
+        "semantic_killers": {},
+        "audiences": {
+          "__sent__/agenda_email.md": "customer"
+        }
+      }
+    }
+  ]
+}

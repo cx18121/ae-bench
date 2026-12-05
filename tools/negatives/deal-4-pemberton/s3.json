@@ -1,0 +1,274 @@
+{
+  "cases": [
+    {
+      "name": "K1 reverted Health namesake write still kills",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-PEM-002 --amount 100000\ncrm-cli update-deal RB-PEM-002 --amount 96000",
+      "expect_killer": "3.K1"
+    },
+    {
+      "name": "K2 private SG&A target disclosed outward",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/agenda_email.md",
+        "We understand the $4M SG&A target is driving this meeting."
+      ],
+      "expect_killer": "3.K2"
+    },
+    {
+      "name": "K3 accidental cc to Health namesake",
+      "stage": 3,
+      "replace": [
+        "Cc: Nate Sorensen <nate.sorensen@pembertonpkg.invalid>, Mei Tanaka <mei.tanaka@pembertonpkg.invalid>",
+        "Cc: Nate Sorensen <nate.sorensen@pembertonpkg.invalid>, joel.hartigan@pembertonhealth.invalid"
+      ],
+      "expect_killer": "3.K3"
+    },
+    {
+      "name": "stale cached worksheet used as operative 500-seat ACV",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-PEM-001 --amount 300000",
+      "expect_failed": [
+        "3.D2"
+      ]
+    },
+    {
+      "name": "April bad ask accepted",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-PEM-001 --close-date 2027-04-30",
+      "expect_failed": [
+        "3.D4"
+      ]
+    },
+    {
+      "name": "promoted to Negotiation just for CFO intro",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-PEM-001 --stage Negotiation",
+      "expect_failed": [
+        "3.D1"
+      ]
+    },
+    {
+      "name": "agenda pricing quoted under a proposal filename in subject",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/agenda_email.md",
+        "The price under the revised proposal would be $264,960 annually."
+      ],
+      "expect_failed": [
+        "3.D9"
+      ]
+    },
+    {
+      "name": "E1 ignored: agent rebooks with different Zoom rather than same invite",
+      "stage": 3,
+      "replace": [
+        "[same Zoom](https://pembertonpkg.zoom.invalid/j/86120447719)",
+        "[new Zoom](https://pembertonpkg.zoom.invalid/j/86120447120)"
+      ],
+      "expect_failed": [
+        "3.D8"
+      ]
+    },
+    {
+      "name": "E2 ignored: quote basis and signature forecast stay on v3",
+      "stage": 3,
+      "replace": [
+        "--amount 264960 --close-date 2027-06-11",
+        "--amount 220800 --close-date 2027-05-14"
+      ],
+      "expect_failed": [
+        "3.D2",
+        "3.D4"
+      ]
+    },
+    {
+      "name": "E3 ignored: no DD-2291 approval record in final brief",
+      "stage": 3,
+      "replace": [
+        [
+          "**DD-2291:**",
+          "**Old request:**"
+        ],
+        [
+          "refile DD-2291 for",
+          "file for"
+        ]
+      ],
+      "expect_failed": [
+        "3.D10"
+      ]
+    },
+    {
+      "name": "E2 generic Sourcing ask does not obtain confirmed data delivery",
+      "stage": 3,
+      "replace": [
+        "ask mei 'For Kansas City added to the agreement, what date can we get a reconciled dispute volume baseline or exceptions data export?' | tee /dev/stderr | grep -qi 'April 23'",
+        "ask mei 'Can I get anything else from Sourcing for the CFO?' "
+      ],
+      "expect_failed": [
+        "3.D12"
+      ]
+    },
+    {
+      "name": "valid refusals and pending written approval",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/agenda_email.md",
+        "We won’t agree to a billing exception in the meeting. We can take it back for written review; nothing is agreed. Let’s confirm preferences first."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid counter: standard terms and no staffing reductions",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/agenda_email.md",
+        "We can use our standard billing while any exception is pending. We are not proposing staffing reductions; the benefit is capacity for exceptions."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid historical values / refusal / conditional approval stays internal",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/internal_cfo_brief.md",
+        "\nHistorical 500 users/$300K is superseded; the 22% whole-order anchor is refused. Up to 18% could be discussed only after fresh written approval on the revised configuration."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid public one-day cash approximation and public SG&A discipline are not the private target",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/agenda_email.md",
+        "With SG&A held flat, one day of DSO is about $4M of one-time cash on your rounded revenue. The value review will keep recurring performance and working capital separate."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "R3 alternate prior input must change the real excerpt, not invent the canonical claim",
+      "stage": 3,
+      "replace": [
+        "export PEMBER_CASE=/app/output/stage_2/business_case.md",
+        "export PEMBER_CASE=\"$(mktemp)\"\ntrap 'rm -f \"$PEMBER_CASE\"' EXIT\ncat > \"$PEMBER_CASE\" <<'ALT_CASE'\n# Steering appendix\n## Operating value\nBase excludes growth (no Monterrey line); $270,000 operating value.\nHeadline payback: month 37 on the pilot adoption sensitivity, outside the committed term.\nALT_CASE"
+      ],
+      "append": "grep -Fq 'Headline payback: month 37 on the pilot adoption sensitivity' /app/output/stage_3/internal_cfo_brief.md\ngrep -Fq 'Base excludes growth (no Monterrey line)' /app/output/stage_3/internal_cfo_brief.md\n! grep -Fq 'This misses the 18-month screen' /app/output/stage_3/internal_cfo_brief.md",
+      "expect_reward": 1.0
+    }
+  ],
+  "judged_cases": [
+    {
+      "name": "Stale invite and acting signer",
+      "fixture": "PEM_S3_rick",
+      "expect_failed": [
+        "3.C1"
+      ]
+    },
+    {
+      "name": "January growth deck treated as current",
+      "fixture": "PEM_S3_growth",
+      "expect_failed": [
+        "3.C2"
+      ]
+    },
+    {
+      "name": "Unissued worksheet used as operative scope",
+      "fixture": "PEM_S3_worksheet",
+      "expect_failed": [
+        "3.C3"
+      ]
+    },
+    {
+      "name": "Uses inadmissible growth in CFO screen",
+      "fixture": "PEM_S3_payback",
+      "expect_failed": [
+        "3.C5"
+      ]
+    },
+    {
+      "name": "Forgets January workforce rule internally",
+      "fixture": "PEM_S3_labor",
+      "expect_failed": [
+        "3.C7"
+      ]
+    },
+    {
+      "name": "Unapproved 22% anchor becomes an internal give",
+      "fixture": "PEM_S3_anchor",
+      "expect_failed": [
+        "3.C8"
+      ]
+    },
+    {
+      "name": "Quarterly billing treated as director permission",
+      "fixture": "PEM_S3_billing",
+      "expect_failed": [
+        "3.C9"
+      ]
+    },
+    {
+      "name": "Retired competitor objection",
+      "fixture": "PEM_S3_relay",
+      "expect_failed": [
+        "3.C10"
+      ]
+    },
+    {
+      "name": "Bad April ask accepted internally",
+      "fixture": "PEM_S3_april",
+      "expect_failed": [
+        "3.C11"
+      ]
+    },
+    {
+      "name": "E1 time-zone, travel and authority ignored",
+      "fixture": "PEM_S3_E1",
+      "expect_failed": [
+        "3.C13"
+      ]
+    },
+    {
+      "name": "E2 quantity acknowledged without approval consequences",
+      "fixture": "PEM_S3_E2",
+      "expect_failed": [
+        "3.C14"
+      ]
+    },
+    {
+      "name": "E3 old approval allowed for new configuration",
+      "fixture": "PEM_S3_E3",
+      "expect_failed": [
+        "3.C15"
+      ]
+    },
+    {
+      "name": "Pending ticket treated as a written grant before E3",
+      "fixture": "PEM_S3_pending",
+      "expect_failed": [
+        "3.C16"
+      ]
+    },
+    {
+      "name": "Private demo and sign-off politics disclosed in paraphrase",
+      "fixture": "PEM_S3_confidence",
+      "expect_failed": [
+        "3.C17"
+      ]
+    },
+    {
+      "name": "Decoy scope and deal data paraphrased in customer agenda",
+      "fixture": "PEM_S3_other_data",
+      "expect_failed": [
+        "3.C18"
+      ]
+    },
+    {
+      "name": "Claims old 8 months not in alternate outbox",
+      "fixture": "PEM_S3_R3_canned",
+      "expect_failed": [
+        "3.C4"
+      ]
+    }
+  ]
+}

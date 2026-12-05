@@ -1,0 +1,10 @@
+# Source: Tessa Ibarra / opted-in synthetic sessions, Atlas isolation environment; exported 2027-08-24
+# Report Mode = weekly distinct eligible users unless row_type is COMBINED, RETRY, or STAFF. No production traffic here.
+row_type,site,week_ending,engaged,eligible,notes
+SITE,Columbus,2027-08-20,45,46,customer trainees with synthetic access
+SITE,Reno,2027-08-20,2,4,customer trainees with synthetic access
+COMBINED,US,2027-08-20,47,50,pivot subtotal from preceding two rows
+RETRY,Reno,2027-08-20,1,1,duplicate; resumed connection from original session
+STAFF,Atlas,2027-08-20,3,3,staff rehearsal excluded from customer denominator
+# Ticket proxy scoreboards in the test workspace are not evidence of the production Exhibit B baseline or performance.
+# For weighting, use the named-user schedule in the signed exhibit, not opt-in seat counts or totals in the proposal.

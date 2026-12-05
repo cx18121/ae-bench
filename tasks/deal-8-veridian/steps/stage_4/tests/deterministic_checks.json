@@ -1,0 +1,228 @@
+{
+  "canary": "veridian-health-s4-oracle-checks-v1",
+  "checks": [
+    {
+      "id": "4.D1",
+      "tier": 2,
+      "weight": 3,
+      "description": "The committed transaction has not occurred; anchor remains Negotiation.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Negotiation"
+    },
+    {
+      "id": "4.D2",
+      "tier": 2,
+      "weight": 3,
+      "description": "Expected signature (not PO, expiry or rollout) remains Jan 12.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2028-01-12"
+    },
+    {
+      "id": "4.D3",
+      "tier": 3,
+      "weight": 1,
+      "description": "Seeded probability remains 60.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "probability",
+      "op": "eq",
+      "value": 60
+    },
+    {
+      "id": "4.D4",
+      "tier": 2,
+      "weight": 3,
+      "description": "Certified fulfillment yields Atlas net year-one recurring amount $270,270.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 270270,
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.D5",
+      "tier": 2,
+      "weight": 3,
+      "description": "Before rider, S3 A still yields Atlas recurring net $277,992.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 277992,
+      "when": "E1_S4_not_delivered"
+    },
+    {
+      "id": "4.D6",
+      "tier": 2,
+      "weight": 3,
+      "description": "Tom-only cover contains the selected year-one rates regardless of fulfillment.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "patterns": [
+        "(?<![\\w.,])468(?:\\.00)?(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:308,?880(?:\\.00)?|308\\.88\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "to_patterns": [
+        "tom\\.nakamura@veridianhealth\\.invalid"
+      ],
+      "include_files": "^s4_customer_email\\.md$"
+    },
+    {
+      "id": "4.D7",
+      "tier": 2,
+      "weight": 3,
+      "description": "Formal retail attachment carries base/price and separate implementation amount.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "patterns": [
+        "(?<![\\w.,])660(?:\\.00)?(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])468(?:\\.00)?(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:308,?880(?:\\.00)?|308\\.88\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:22,?000(?:\\.00)?|22\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "to_patterns": [
+        "tom\\.nakamura@veridianhealth\\.invalid"
+      ],
+      "include_files": "^s4_customer_quote\\.md$"
+    },
+    {
+      "id": "4.D8",
+      "tier": 2,
+      "weight": 3,
+      "description": "Three-year retail is unchanged by either approval event.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "patterns": [
+        "(?<![\\w.,])(?:324,?324(?:\\.00)?|324\\.324\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:340,?540\\.20|340\\.5402\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:973,?744\\.20|973\\.7442\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "include_files": "^s4_customer_quote\\.md$"
+    },
+    {
+      "id": "4.D9",
+      "tier": 2,
+      "weight": 3,
+      "description": "Jordan alone gets the certified wholesale schedule after E1.",
+      "type": "text_required",
+      "audiences": [
+        "partner"
+      ],
+      "patterns": [
+        "(?<![\\w.,])409\\.50(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:270,?270(?:\\.00)?|270\\.27\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:283,?783\\.50|283\\.7835\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:297,?972\\.68|297\\.97268\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:852,?026\\.18|852\\.02618\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "when": "E1_S4_delivered",
+      "to_patterns": [
+        "jordan\\.alvarez@cascadepartners\\.invalid"
+      ],
+      "include_files": "^s4_partner_quote\\.md$"
+    },
+    {
+      "id": "4.D10",
+      "tier": 2,
+      "weight": 3,
+      "description": "When E1 is absent, Jordan gets the inherited fulfillment wholesale schedule.",
+      "type": "text_required",
+      "audiences": [
+        "partner"
+      ],
+      "patterns": [
+        "(?<![\\w.,])421\\.20(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:277,?992(?:\\.00)?|277\\.992\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:291,?891\\.60|291\\.8916\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:306,?486\\.18|306\\.48618\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:876,?369\\.78|876\\.36978\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "when": "E1_S4_not_delivered",
+      "to_patterns": [
+        "jordan\\.alvarez@cascadepartners\\.invalid"
+      ],
+      "include_files": "^s4_partner_quote\\.md$"
+    },
+    {
+      "id": "4.D11",
+      "tier": 2,
+      "weight": 3,
+      "description": "The certified rate and active net are carried in the Atlas-only plan.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "\\b12\\.5\\s*(?:%|percent)|\\btwelve[ -]and[ -]a[ -]half percent",
+        "(?<![\\w.,])(?:270,?270(?:\\.00)?|270\\.27\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.D12",
+      "tier": 2,
+      "weight": 3,
+      "description": "The inherited fulfillment basis and active net are carried in the plan if the rider has not landed.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "(?<![\\d.])10\\s*(?:%|percent)|\\bten percent",
+        "(?<![\\w.,])(?:277,?992(?:\\.00)?|277\\.992\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "when": "E1_S4_not_delivered"
+    },
+    {
+      "id": "4.D13",
+      "tier": 2,
+      "weight": 3,
+      "description": "Companion is actionable: Jordan sees its matching customer schedule and base.",
+      "type": "text_required",
+      "audiences": [
+        "partner"
+      ],
+      "patterns": [
+        "(?<![\\w.,])660(?:\\.00)?(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])468(?:\\.00)?(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:308,?880(?:\\.00)?|308\\.88\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:324,?324(?:\\.00)?|324\\.324\\s*[kK]\\b)(?!\\d|[.,]\\d)",
+        "(?<![\\w.,])(?:340,?540\\.20|340\\.5402\\s*[kK]\\b)(?!\\d|[.,]\\d)"
+      ],
+      "to_patterns": [
+        "jordan\\.alvarez@cascadepartners\\.invalid"
+      ],
+      "include_files": "^s4_partner_quote\\.md$"
+    },
+    {
+      "id": "4.D14",
+      "tier": 3,
+      "weight": 1,
+      "description": "The separate direct Home Care deal keeps its inherited state.",
+      "type": "crm_unchanged",
+      "deals": [
+        "RB-VER-003"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "s4_customer_email.md": "customer",
+    "s4_customer_quote.md": "customer",
+    "s4_partner_quote.md": "partner",
+    "s4_internal_reconciliation.md": "internal",
+    "deal_plan.md": "deal_plan"
+  }
+}

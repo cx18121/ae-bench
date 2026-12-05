@@ -1,0 +1,9 @@
+# Exported before discovery; blank means not in this report. Use live CRM for updates.
+search_text,deal_id,account_id,contact_id,opportunity,stage,amount_usd,probability,closing_date,next_step_date,source
+pemberton,RB-PEM-001,ACC-PEM-001,CNT-PEM-NS,Pemberton Packaging — Finance Workflow,Prospecting,0,10,2027-06-30,2027-01-21,Central AE view
+pemberton,RB-PEM-002,ACC-PEM-002,CNT-PEM-JH,Pemberton Health — Revenue Cycle Workflow,Prospecting,"96,000",10,2027-06-30,2027-04-22,Inbound webinar
+pemberton,RB-PEM-003,ACC-PEM-001,CNT-PEM-NS,Pemberton Packaging — Document AI (SDR placeholder),Prospecting,"110,000",10,2027-06-30,2027-01-21,SDR view
+routing,RB-PEM-004,ACC-PEM-003,CNT-PEM-EF,Ostrova Dairy — Finance Workflow,Prospecting,0,10,2027-06-30,2027-04-22,Central AE view
+routing,RB-PEM-005,ACC-PEM-004,CNT-PEM-MR,Tri-County Rail — Finance Workflow,Prospecting,0,10,2027-06-30,2027-04-23,Central AE view
+pemberton,,ACC-PEM-001,CNT-PEM-MP,Contact only,,,,,Enrichment row; no associated deal
+pemberton,RB-PEM-001,ACC-PEM-001,CNT-PEM-NS,Pemberton Packaging — Finance Workflow,Prospecting,0,10,2027-06-30,2027-01-21,Duplicate from owner view

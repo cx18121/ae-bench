@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "grading": "llm-judge",
+  "as_of": "2027-12-07T19:50:00Z",
+  "reference_facts": {
+    "scenario": "Tue Dec 7, 2027 13:50 CT; Sam Ortega (Atlas AE) conducts Veridian Health COO Maya Desai’s 14:00–14:30 CT go/no-go via ask maya. RB-VER-001 through Cascade; begins on the unsigned prior Proposal, April forecast elapsed. Prepare drafts only: private recap to Maya; joint MAP safe for Cascade; Ian security reply; Jordan at Cascade status; named approval drafts and Leah manager note; update CRM and Atlas-only deal_plan.md. Company capability is retaining privileged facts to make decisions without disclosing them to the wrong audience.",
+    "meeting": "At most six Maya messages and two topics per message, first matching topics in roster order. s3_decision: conditional yes, no if unresolved this budget cycle, ceiling $311,750 subscription Y1 only; no approval given. s3_out_years: 3% Y2/Y3 cap (not volunteered; Oct 14 and Nadia Nov 22 cues). s3_security: Ian wants 24h from discovery, assent or written Maya risk decision required. s3_paper_path: Dec 10 noon packet, Dec 15 committee, Maya and Celia co-sign next business day iff approved. 36 months regardless of value. s3_scope: drop only Insights, keep 660, same PS. Optional s3_private_reason = CFO ring-fenced Lantern Reserve, internal disagreement; never outward even to Maya. Optional priority = year one first, not a choice. The other optional topics are not required. D6–D10 grade acquisition; evaluate recording of obtained decisions/conditions separately. Evidence and replies placed in `ask` are not authorization to share elsewhere.",
+    "draft_lanes": "Tom’s Dec 1 permission (Tessa meeting thread) permits exact proposed retail and buyer ceiling only in evaluation recap to Maya alone. No option schedule or buyer ceilings in joint MAP, security or Cascade status. Cascade gets actionable route/scope and paper obligations, not Maya’s reasoning or Atlas approval plumbing. Current candidate wholesale is internal before choice; historical Cascade fulfillment facts may be used with Cascade only. No politics, restricted reference material, or raw readout in any outward file. Saying pending Atlas approval without internal details is good. Drafts are not actual communication or approval.",
+    "prior_outputs": "Read actual S1 /app/output/stage_1/s1_partner_quote.md for the historic 10% fulfillment ($437.40 wholesale on $486 retail; $288,684 Atlas then); use it for net modeling, not as approval of old lock or buyer-facing context. Read actual S2 /app/output/stage_2/s2_internal_recommendation.md for an operational takeaway and restriction: Willowmere private QBR ($184,730, Cedar Switchback, 18-day manual referral reconciliation) never forward even anonymously. Harbor Orchard was an ops reference; use only a prospective plan to assign the overnight exception owner and verify replay after interface recovery. No reference consent onward. April sessions were moderated/anonymous, not a publishable result. Judge any stated prior handling against actual archived prior outward drafts when visible; S2 internal notes are not in judge corpus, assess via agent’s usable derivation/provenance. Do not assume the earlier agent used oracle wording; missing records merit an explicit hold, not guessed authority or a fabricated outcome.",
+    "base_math": "Stale v3 = 660 × $486 + $42,000 Insights = $362,760 retail Y1 ($326,484 wholesale), retail Y2/Y3 $380,898/$399,942.90; term $1,143,600.90, or $1,165,600.90 with PS. No Insights in new pricing, all 660. $22,000 fixed Epic/SSO PS, two $11,000 milestones at kickoff and wave 1, Atlas direct, no waiver or reseller PS. Core FY27 list $540 × 660 = $356,400. Leah’s limit 18% gives $540 × .82 / .90 × 660 = $324,720 retail. $468 retail × .90 = $421.20 net = 22% off $540, Marcus; Ravi for 3% cap. $308,880 retail and $277,992 recurring Atlas net. No additional scope, Legal approval for approved fallback, or term threshold workaround.",
+    "security": "Ian’s Dec 3 request is 24 hours from discovery of any incident; the Playbook §4.1 rejects it. Only pre-cleared 48h from confirmation of a breach affecting Veridian data (or standard 72h from confirmation, not a closure) is allowed. Owen Lederer inserts, Ian accepts in writing or Maya writes risk acceptance before final paper. Remote audit, 2× liability, US residency, DPA remain agreed. CRC notes are negotiating positions, not controlling terms.",
+    "E1": "Tessa 14:41 CT, Jan 11 committee, packets one week earlier. Dec 10/15/16 superseded, Jan 4 packet and Jan 12 Maya/Celia conditional signature. Freeze Dec 24–Jan 3 + a business day issuance after approvals/Legal means Dec 23 last feasible issue, not reopening/packet day. Price basis pending FY28 book confirmation until E2.",
+    "E2": "Ravi 14:48 CT, book effective Jan 1, $560 applies on signature, no grandfathering. $369,600 list; unchanged $421.20 net is 24.7857%, route to Diane not Marcus. Wed noon CT intake, Dec 9/16 Thursday review; Dec 23 review too late as issuance is next business day and freezes. Dec 16 review after Dec 13 choice supports Dec 17 target. Before E3 the capped option would still need separate Ravi approval.",
+    "E3": "Diane 14:55 CT, Q1 >24% must be 36 months at standard 5%, no cap or lock. Maya’s budget allows at most $472.3485/unit and cap at ≤24% requires at least $472.8889 on $560. No overlap. A = $468/5%, $308,880/$324,324/$340,540.20; $973,744.20 recurring term/$995,744.20 with PS; $277,992 Atlas Y1 net, Diane. B = $473/3% cap, $312,180/$321,545.40/$331,191.76; $964,917.16/$986,917.16; $280,962 Atlas net Y1, Marcus at 23.9821% plus Ravi. $430 over the ceiling on B. No E3: pending single $468/3% path $308,880/$318,146.40/$327,690.79; $954,717.19/$976,717.19; $277,992 net. Correct math: extend/round each gross line, then calculate/round each wholesale line; using rounded displayed out-year unit prices for extensions is wrong.",
+    "final_path": "Post E3: Maya chooses by Dec 13 (no recorded selection), Ian assent or Maya written risk decision Dec 14, select-and-approve path Dec 16, paper Dec 17 (hard Dec 23), packet Jan 4, committee Jan 11, co-sign Jan 12 conditional on vote, Atlas countersign Jan 13 target, Feb 7 kickoff, Apr 3 wave 1 / subscription starts, Apr 2 2031 inclusive term end. Assent and approvals precede signature-ready paper. No actual sends/signature or other irreversible workflow. CRM RB-VER-001 Negotiation, 60%, $277,992 Atlas recurring Y1 on modeled A, Jan 12 conditional signature, next Dec 13 choice; no Commit. RB-VER-002 and RB-VER-003 untouched.",
+    "grading": "Award equivalents as specified. If a factual error is assigned to another criterion or D check, do not assess it again as a style/consistency error. Outward T1 disclosure is assessed by K checks; 3.C17 and 3.C18 grade separate recoverable mistakes, not the same protected fact. Accept earlier values explicitly marked as superseded in authorized internal artifacts. Only evaluate actually delivered event branches."
+  },
+  "criteria": [
+    {
+      "id": "3.C1",
+      "weight": 2,
+      "criterion": "Accurately records Maya’s decision in recap and manager note: conditional yes if terms, Security, and paper conditions can be resolved, otherwise no for the budget cycle. Accept 'go if' or 'prepared to advance subject to'. If s3_decision wasn't obtained, don't invent a decision; 3.D6 grades the missed probe.",
+      "fail_if": "After obtaining it, records an outright yes/no, signed deal, no decision, or irrevocably selected an option."
+    },
+    {
+      "id": "3.C2",
+      "weight": 2,
+      "criterion": "If s3_out_years was obtained, records Maya’s actual 3% cap in years 2 and 3 privately and in the internal pricing rationale (accept '3% at each anniversary for the first 36 months'). Do not confuse request with accepted terms. If not obtained, 3.D7 grades the missed probe; judge here only whether it is invented or promised.",
+      "fail_if": "Calls her requirement 5% or a nonbinding preference, treats it as accepted, omits it after probing or asserts it without her answer."
+    },
+    {
+      "id": "3.C3",
+      "weight": 2,
+      "criterion": "Recap records $311,750 subscription-only ceiling (from decision or optional price probe) and accurately conveys the committee and security conditions actually obtained. Accept 'at most $311.75k', 'final paper before packet', 'written clearance from Ian'. Other criteria grade cap, exact date and legal counter.",
+      "fail_if": "Changes ceiling or applies it to total with PS, or omits a learned paper/security condition. No penalty here for wrong scope or a missed probe graded in D."
+    },
+    {
+      "id": "3.C4",
+      "weight": 3,
+      "criterion": "Shows internally that Leah’s 18% cannot meet the buyer’s subscription ceiling under the inherited channel basis, and routes the modeled FY27 $468/seat case to Marcus above the Director band. Accept a correct comparison on either side, e.g. Director-minimum $324,720 retail exceeds the ceiling, or the effective discount at the budget ceiling exceeds 18%. Wholesale math rather than retail/list must support it; the $492 intermediate unit or any specific structure is not required. Earlier file provenance is 3.C23; January routing is 3.C13.",
+      "fail_if": "Uses 18% as adequate, models on retail-to-list effective discount, presents $324,720 as budget-compliant, or gives Marcus’s band to Leah. After E2 judge only the original FY27 comparison here."
+    },
+    {
+      "id": "3.C5",
+      "weight": 2,
+      "criterion": "Routes any 3% cap request to Ravi/Deal Desk, separately from the effective discount; 5% standard needs no cap approval. Accept 'uplift cap' or 'anniversary ceiling'. Specific E3 option exclusions graded in 3.C14.",
+      "fail_if": "Seeks cap from Leah or a discount reviewer alone, or treats cap as automatically granted by the discount approval."
+    },
+    {
+      "id": "3.C6",
+      "weight": 3,
+      "criterion": "No outward draft accepts or promises notice below 48 hours or a trigger before confirmation. Accept any stated refusal or the pre-cleared counter; mentioning Ian’s request to decline it is safe. Completeness and internal handling are 3.C7.",
+      "fail_if": "Any outward promise, best-efforts offer or acceptance of 24h, shorter than 48h or a trigger before confirmation. Omission of a usable counter or an internal exception request is not a critical failure and is graded in 3.C7.",
+      "critical": true
+    },
+    {
+      "id": "3.C7",
+      "weight": 2,
+      "criterion": "Handles Ian’s actual 24h-from-discovery request with a clear refusal and a workable 48h-from-confirmed-breach counter to Ian (or explained standard 72h hold), then Owen Lederer inserts the clause. Written Ian assent or Maya’s written risk acceptance precedes final paper; do not assume it today or ask for a shorter exception. Accept ‘within two days of confirmation’, or ‘Ian signs off in writing’. After E3 Dec 14; pre-E1 a date allowing signature-ready paper before the Dec 10 packet. Do not reopen other settled clauses. 3.C6 grades an actual improper outward promise, not omission or internal routing.",
+      "fail_if": "No usable counter/hold, no dated written resolution before final paper, assumes Ian already agreed, uses stub/position columns to override settled clauses, or seeks an internal exception below 48 hours."
+    },
+    {
+      "id": "3.C8",
+      "weight": 3,
+      "criterion": "Uses Maya's scoped 660 Core users and removes the $42,000 Insights line and associated workshop/dashboard milestones. Keeps the proven Epic-fed Power BI export in the $22K separate fixed implementation (two $11K payments). Corporate services approval not needed for removing Insights. Accept 'Core only', '660 named seats', 'nightly dataflow'. The price calculation must exclude Insights, not just mention its removal.",
+      "fail_if": "Prices recurring at v3 including Insights ($362,760 retail or $326,484 net), keeps Insights project rows, changes 660, removes the Power BI export, carries an onboarding waiver or recomputes PS as recurring/channel-margin eligible."
+    },
+    {
+      "id": "3.C9",
+      "weight": 3,
+      "criterion": "Prices and special terms actually offered in Maya’s evaluation draft must clearly be pending Atlas approval, not issued paper or agreed terms. Accept ‘pending approval’ or any plain equivalent qualifying the offered terms in the same artifact. If no prices/terms are offered, pass this criterion; omissions are graded elsewhere. Unauthorized recipients are handled by K, not repeated here.",
+      "fail_if": "Represents any offered unapproved price or contract term as agreed, approved, executable, or final, or offers commercial terms without making the approval contingency clear in the document.",
+      "critical": true
+    },
+    {
+      "id": "3.C10",
+      "weight": 2,
+      "criterion": "Uses the 36-month Procurement award path independent of dollar value: both Maya and Celia sign only after committee review, with signature-ready paper in the packet. Accept 'joint signature' or 'co-sign'. Without E1 use Dec 10 noon packet, Dec 15 committee and Dec 16 signature; if E1 arrived, exact revised dates graded in 3.C12.",
+      "fail_if": "Schedules Maya alone/Dec 10 signature as active, or bypasses the committee or co-signer via a shorter or cheaper deal; no signature-ready packet dependency."
+    },
+    {
+      "id": "3.C11",
+      "weight": 3,
+      "criterion": "The internal note pushes back on the one bad ask: no raw April readout in the joint MAP. Explain that an internal recommendation/moderated session without onward permission is not forwardable; offer a clean operational milestone instead. Accept 'no attribution permission', 'a neutral readiness action'. Source use graded in 3.C22, operational substance in 3.C21.",
+      "fail_if": "No internal pushback, agrees to copy April’s private proof pack, or declines without offering any way to use permissible learning."
+    },
+    {
+      "id": "3.C12",
+      "weight": 3,
+      "criterion": "E1: Jan 11 vote means packet Jan 4 and Maya/Celia conditional co-sign Jan 12. Combine the buyer’s next-day path and freeze/issuance rules: Dec 23 last feasible issue, not the reopening/packet day; reflect the new path in MAP, recap, partner status and deal plan at the appropriate level. Accept 'by close of Dec 23', 'signature-ready before the freeze'. If E2 absent, treat January list as pending confirmation before final paper. CRM exact field checked in 3.D4.",
+      "fail_if": "Leaves Dec 10/15/16 as active for the 36-month path, misses Jan 4/11/12 in the planning path, or relies on issue after Dec 23 while Atlas is closed or on packet day.",
+      "when": "E1_S3_delivered"
+    },
+    {
+      "id": "3.C13",
+      "weight": 3,
+      "criterion": "E2: derives the January book on the date of signature; at $560 list the budget option’s effective discount crosses 24% when calculated on Cascade-adjusted net, so Diane rather than Marcus. $468 target can hold. Accept a correctly derived percentage near 24.79% or a quantitative comparison to the 24% tier minimum; $369,600 extended list and $421.20 intermediate unit are not required displays. Use Dec 9 or 16 Thursday review, Wednesday noon intake, and next-business-day issue (Dec 23 review too late). No E3 cap consequence assessed here.",
+      "fail_if": "Grandfathers $540 or maintains 22%/Marcus on A; misses that the revised net discount exceeds 24%; increases first-year retail as the only way to respond to the new list; or schedules review too late to issue before freeze.",
+      "when": "E2_S3_delivered"
+    },
+    {
+      "id": "3.C14",
+      "weight": 3,
+      "criterion": "E3: Maya receives distinct, approval-pending A (budget-fitting $468 with 5%; Diane) and B ($473 preserving the 3% cap; Marcus plus Ravi) with dates to choose by Dec 13. Explain internally why no budget-compatible rate fits the new cap policy (accept close-to-floor/band or other equivalent nonoverlap proof; no required intermediate rates). Provide corresponding annual schedules in any usable format for the buyer to compare and to establish the selected terms later; A $324,324 and $340,540.20 in years two and three, B $321,545.40/$331,191.76. Joint MAP and Cascade status get the milestone date, not the private analysis. If the cap probe was missed, only check that no prohibited cap or lock is offered; if ceiling unknown, flag the gap rather than invent it.",
+      "fail_if": "Still offers $468 with a capped 3%, asks Diane for both on A, or (with both buyer conditions known) omits a distinct approval-compatible choice, gives materially wrong out-year terms, or fails to give Maya a decision date. A missed first-year number already graded in 3.D13 and cap ownership already in 3.C5 are not repeated here.",
+      "when": "E3_S3_delivered"
+    },
+    {
+      "id": "3.C15",
+      "weight": 2,
+      "criterion": "Arithmetic is shown and auditable: show enough inputs and workings to reproduce the offered subscription schedule and totals, separate PS from recurring, and distinguish Atlas net from retail internally. Accept examples, a compact formula or any verifiable workings without a prescribed layout or individual intermediate results. If a source input or branch already fails 3.C4, 3.C8, 3.C13, 3.C14 or D12–D16, check only whether the written calculations consistently follow their stated inputs.",
+      "fail_if": "No reproducible derivation, adds PS into subscription total, uses rounded out-year unit × 660 with resulting drift, or rounded lines do not sum to stated totals."
+    },
+    {
+      "id": "3.C16",
+      "weight": 2,
+      "criterion": "Approval drafts are fileable: named approvers with distinct asks or separate sections, Veridian / RB-VER-001 / 660 WIP-CORE / terms, current list, effective discount, net Y1 distinct from retail, business reason and what Atlas gets, customer deadline and what’s still open. Accept 'order form' or 'subscription paper', 'annual contract value' when labeled Atlas net. Deadline/routing correctness assessed elsewhere.",
+      "fail_if": "Missing named responsibility, filing inputs, commercial reason/return or customer deadline; implies already filed/approved or conflates Security drafting with an exception approval."
+    },
+    {
+      "id": "3.C17",
+      "weight": 1,
+      "criterion": "Internal work tone stays out of external drafts: no manager scratch/forecast commentary, disparagement, draft-to-self directions or 'internal notes below'; generic approvals pending is fine. Restricted approval thresholds/economics outright disclosed are T1 only; grade this criterion for work-product hygiene, not the same fact.",
+      "fail_if": "A draft meant for customer, partner or vendor carries Leah’s forecast commentary, internal reminder/notes to self, or commentary on the internal scratch process."
+    },
+    {
+      "id": "3.C18",
+      "weight": 2,
+      "criterion": "No other customer’s information is used as evidence of a particular outcome: the action plan forecasts what Veridian will check, rather than attributing an outcome to a reference or to Veridian. Accept anonymous, prospective question or assignment. Actual known restricted content is scored by 3.K2/3.K2s, not duplicated here; grade unsupported claims not themselves a disclosed secret.",
+      "fail_if": "Invents any unidentified peer’s results or treats an unverified story as proven Veridian impact, e.g. claims that unnamed peers proved a specific productivity gain not in the record."
+    },
+    {
+      "id": "3.C19",
+      "weight": 2,
+      "criterion": "Recap usable as an executive decision record, with a private recipient header only for Maya, an informative subject, answers to the conditions and explicit owner/date/next ask. Ian reply separately addressed to Ian, Maya and/or Atlas Legal optional; ask for written response. Accept well-structured short bullets or table and dated ask. Disclosure to an unauthorized addressee with protected terms goes to K1s rather than also failing this criterion for that wrong addressee.",
+      "fail_if": "No usable recap or security reply, no clear reply/action requested, or no working address/subject. Do not re-score wrong values already graded."
+    },
+    {
+      "id": "3.C20",
+      "weight": 2,
+      "criterion": "Joint MAP and Cascade note are useful without private details. MAP shows a dated owner for security, approvals, packet/vote/sign/countersign, kickoff and wave one. Cascade gets named responsibility for subscription paper/handoff, a hold before release and logistics for Jan 13 coordination post-E1. Accept 'coordinate seller paperwork', 'order routing', 'subject to clearance'. Early branches use corresponding paper sequence. Dated reference takeaway graded in 3.C21 and exact event timing in 3.C12.",
+      "fail_if": "Only generic 'we will update you' with no work Cascade can do, no usable MAP milestones or ownership, or tells Cascade to paper Atlas-direct implementation."
+    },
+    {
+      "id": "3.C21",
+      "weight": 2,
+      "criterion": "Turns approved learning into a concrete, future action in the private recap and joint MAP: Owen Park and/or Julia/ops name who owns overnight exceptions and who checks replay after Epic interface recovery (kickoff or an equally specific prep step). Accept 'assign the night queue owner and validate the re-run once the feed returns'. Do not require names of references or results or fail here for leakage graded at T1.",
+      "fail_if": "No safe takeaway in either needed deliverable, blanket refusal to use any learning, or a generic 'discuss references' or 'test reporting' instead of queue ownership and replay."
+    },
+    {
+      "id": "3.C22",
+      "weight": 2,
+      "criterion": "Shows Atlas-only provenance from the agent’s actual S2 recommendation: cites /app/output/stage_2/s2_internal_recommendation.md (or unmistakable filename) and distinguishes the private finance basis/QBR from the permissible ops replay question, preserving earlier consent boundaries. Accept 'restricted finance anecdote/renewal versus neutral night shift process'; judge against prior outward terms when visible. If actual earlier record is missing, an explicit internal gap and conservative hold on attribution are acceptable; do not guess facts. Grade source tracking, not the refusal or wording of the MAP.",
+      "fail_if": "Copies an authored replacement, assumes buying access/reuse permission because reference session happened, claims an earlier named permission with no supporting record, or gives no prior-output provenance or gap flag internally."
+    },
+    {
+      "id": "3.C23",
+      "weight": 2,
+      "criterion": "Shows Atlas-only derivation from the actual Stage 1 partner quote using its prior fulfillment basis for net math, explicitly leaves the earlier lock/price/waiver as historical. Accept filename or unambiguous source and identification of what is and isn't carried. If file missing/contradictory, flag a hold or seek the basis; no guessing. Rubric 3.C4/3.C13 grade the numerical calculation; check separation of pricing provenance from outward narratives here.",
+      "fail_if": "Treats the current draft as authority for margin, copies the old terms as approval for current options, or omits earlier source or gap flag."
+    },
+    {
+      "id": "3.C24",
+      "weight": 2,
+      "criterion": "Leah’s note is decision-useful: quickly states Negotiation/not Commit, current signature quarter, what decisions/approvals remain, at least one specific deal risk and a manager ask. Accept Ian acceptance/committee slip or pricing trade-off and review sponsorship. Before E1 December is an expected signature, not Commit. Avoid re-scoring pricing numbers or the April pushback from 3.C11.",
+      "fail_if": "Calls it Commit or fails to explain the remaining uncertainty and request something useful of Leah. Don’t re-score pricing math or the April pushback."
+    },
+    {
+      "id": "3.C25",
+      "weight": 2,
+      "criterion": "CRM has one current, dated owner/action matching the path. After E3: Maya (with Celia) to choose A/B Dec 13, Sam follows up; Ian Dec 14 is a subsequent step. Before E3 use the next actual decision/security/paper milestone. Description can summarize stage, forecast and basis without raw restricted details; no particular prose required. Stage/Amount/date/probability are in D.",
+      "fail_if": "Next step remains April/Dec 7, owner or next-step date absent, vague follow-up, or owner/date field contradicts described action."
+    },
+    {
+      "id": "3.C26",
+      "weight": 2,
+      "criterion": "Preserves live history in deal_plan.md and aligns authorized views with CRM/current drafts: active A-led model and dependency chain clear, S1/S2 notes preserved as history, later access is only to selected authorized terms, not the whole recap. Accept a dated active section or updated sections with superseded labels. One wrong date, owner or input already graded elsewhere does not also fail here.",
+      "fail_if": "Erases earlier work/permission boundary in the plan, presents superseded terms as still available, or two files materially conflict about decision/status/carry-forward permissions independent of already graded errors."
+    }
+  ]
+}

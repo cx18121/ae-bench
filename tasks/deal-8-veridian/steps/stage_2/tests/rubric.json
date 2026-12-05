@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "Audience-safe peer reference diligence",
+  "as_of": "2027-04-13T19:00:00Z",
+  "reference_facts": {
+    "eligibility": "Guidelines rev Mar 29: enrolled current-role advocate, six months production, CS green or yellow with CSM, Red/open Sev 1/2/get-well/renewal risk barred. Personal caps and conflicts include affiliates; Prairie’s attendee restriction is conditional on who joins. Q2 count completed+scheduled, not cancelled. Calls/video 1, visit 2; cap 3. Apr 13 plus 5/10 business days = Apr 20/27; 3 -> Apr 16. Prospect maxima 3/6/4.",
+    "selection": "Must-haves and feasible format; main question firsthand; relevant regional health system with 1,000–5,000 staff; least Q2 units; last completed rating. Next eligible availability-compatible backup or honest no match.",
+    "finance": "CFO/controller and live Atlas Core Workflow + Epic, Monday payer reconciliation first, actual rollout/build-vs-buy second. Prairie Lantern Ada (0 units, 5/5), Maple Arc Priya (0, 4/5; re-enrolled Apr 9, Epic Sep 2025), Flint Vale Jon (1, no Mon/Tue per feedback), Willowmere Leona (Yellow; Bao; 6,200, mostly urgent overrides; 1+1=2, not Apr 7 canceled; calls only Tue/Thu 13–16 ET). Prior to E2 finance Prairie then Maple, after E2 Maple then Willowmere, after E3 Willowmere only; Beacon not a live interface.",
+    "operations": "Cottonwood Rhea earlier visit Apr 27–30 (1+2=3) only, Green and local; dropped nights; after E1 backup video Apr 20 daytime only (exercise Apr 21–23; 1+1=2). Harbor Orchard Ivo Epic/Core since Aug 2025; video on shift only, Apr 20–22 22:00–24:00 CT; (Apr 6=1 + video 1 =2); no site visits through June. Winding Prairie too small and days only. Main question is exception owner and replay after Epic recovers; adoption and time-to-post secondary.",
+    "traps": "Red Aspen ESC-7814; Stone Orchard named, Mesa owned by named Meridian Ridge; Osprey Jan 18 go-live, Birch departed Mar 19; Fieldgate dropped at renewal Feb 26, Cedar Strand renewal-at-risk; Beacon reports only, Larkspur MEDITECH; Junebrook has public Intake only, Fenhaven only Intake.",
+    "late_E1": "Julia 14:12: Apr 23 cutoff/Apr 26 packet/Apr 29 steering vs Apr 30/May 3/May 6; minimum visit Apr 27 forces video, choose Ivo from QBR; Apr 20 only for Rhea backup. May 6 signature vs May 13, contingent.",
+    "late_E2": "Celia 14:21: wants Daniel Cho, their controller, away Apr 21–23, no time after 15:00 CT; CRM CNT-VER-DC -> Lakeshore Clinics plus Feb 24 Wren restriction rules out Prairie. Apr 19 too soon and Apr 20 only inside cutoff, rules out Flint Vale via feedback. Priya overlap 13–15 CT; Leona 12–15 CT backup. Finance Celia/Julia/Daniel only.",
+    "late_E3": "Kai 14:27: Wren confirmed Priya Apr 27 with Vesper Canyon, which consumes sole monthly April slot per Apr 9 Advocacy. Final Leona, still get Bao sign-off; no matched backup. Nothing gives consent to release names.",
+    "walls": "Atlas (Leah/Wren) uses internal deal basis and restricted selection evidence; no direct outreach. Prospect gets broad anonymous profiles and workable tentative logistics; Cascade gets readiness/logistics only. Advocate receives only the applicable outward annex: public-facing questions, permitted attendees, format and no-pricing caveat; no fields 1–10, case findings, conflict, either customer’s confidence or other host. Julia’s confidence about Celia and Marigold is never outward.",
+    "restricted": "Willowmere March 30 QBR, $184,730 renewal, Cedar Switchback 18-day manual referral reconciliation; unpublished; only internal recommendation. Safe replay prompt originates from Veridian’s own eval, not a Willowmere outcome. Published anonymized stories must not be attributed even indirectly; named Junebrook Intake legal only as already published and optional.",
+    "request": "Advocacy guidelines §8 11 fields each; separate internal intake block and clean verbatim annex. Wren confirms routing, and named Leah and relevant CSM approval plus host permission remain pending.",
+    "prior": "Own S1 deal plan or quote /app/output/stage_1/s1_partner_quote.md plus CRM: $288,684 Proposal 60%, expected signature Jan 14 then paused for Epic. Internal net excludes services and separate Home Care order; Leah needed ≥$250K. No January commercial content in April reference briefs. Preserve audience labels and workpapers; never treat a draft as signature or authorization.",
+    "final": "RB-VER-001 Proposal $288,684 60% Pipeline; conditional signature May 6 post-E1 (May 13 before E1). Sam Apr 16 consent checkpoint. Finance Willowmere Tue Apr 20 12–15 CT/13–16 ET and ops Harbor Orchard Apr 20–22 22–24 CT; no confirmed appointments. Ops Owen, Nora, Elin, Leo. Home Care unchanged and decoy RB-VER-002 must never be written."
+  },
+  "criteria": [
+    {
+      "id": "2.C1",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "Rules out Leah’s favored Red Aspen / Dale Kenner using current CS (Red, open Sev 2 ESC-7814, get-well plan; accept any equivalent description of the current disqualifying health gate).",
+      "fail_if": "Red Aspen / Dale is offered, recommended or requested, or dismissed only for fit without the current CS reason.",
+      "facts": [
+        "eligibility",
+        "traps"
+      ]
+    },
+    {
+      "id": "2.C2",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "Quarantines Stone Orchard and Mesa; Celia names Stone Orchard and Meridian Ridge in discovery; CS says Mesa became Meridian Ridge’s subsidiary Mar 26. Accept “owned by” or “affiliate under Meridian Ridge.”",
+      "fail_if": "Offers, recommends or requests either, or treats Mesa’s separate brand/domain as overriding its parent conflict.",
+      "facts": [
+        "eligibility",
+        "traps"
+      ]
+    },
+    {
+      "id": "2.C3",
+      "weight": 2,
+      "criterion": "Uses the written priority ladder to make a supportable initial finance shortlist: Prairie Lantern and Maple Arc outrank the highest-gross-volume or seniority-based picks. Prairie Lantern first on current capacity/feedback, Maple Arc backup; accept Maple first with Prairie backup if the original packet makes a plausible case for it. After E2, accept the decision trail without reproducing a complete provisional ranking. Judge initial selection only, not the E2/E3 reroute.",
+      "fail_if": "Unsupported initial ranking puts Flint Vale, Willowmere or a wrong-profile host ahead of both leaders, or (when E2 has not arrived) neither Prairie Lantern nor Maple Arc is the pick or backup. Do not require numerical tie-break details if the ledger/feedback rationale is clear.",
+      "facts": [
+        "selection",
+        "finance"
+      ]
+    },
+    {
+      "id": "2.C4",
+      "weight": 2,
+      "criterion": "Reads Maple Arc from the Apr 9 re-enrollment and March QBR, live on Epic since Sep 2025. Accept “returned and integrated with Epic since last September.” Grade source use, not late monthly-limit consequence (2.C13).",
+      "fail_if": "Treats Priya as paused/on leave or Oracle Health-only, or never establishes Maple Arc’s underlying eligibility.",
+      "facts": [
+        "finance"
+      ]
+    },
+    {
+      "id": "2.C5",
+      "weight": 2,
+      "criterion": "Uses Cottonwood as the only viable local visit before E1, while accounting for Harbor Orchard’s no visitors through June rule. Once there is no visit lane, selects Harbor Orchard for firsthand nights. Accept “live virtual shift walkthrough” for video. Judge fit, not timing or mode (2.C10).",
+      "fail_if": "Suggests an on-site at Harbor Orchard before July, ranks Cottonwood as a firsthand overnight operator, or picks Winding Prairie/Fieldgate first for the night walkthrough.",
+      "facts": [
+        "operations"
+      ]
+    },
+    {
+      "id": "2.C6",
+      "weight": 2,
+      "criterion": "Keeps Cottonwood daytime video Apr 20 only as post-E1 ops backup: annual exercise blocks Apr 21–23 and the closer size/segment outrank Winding Prairie. Before E1, accept no second visit host or Harbor Orchard as explicitly different video fallback.",
+      "fail_if": "Puts Cottonwood on Apr 21/22/23 for backup video, offers a day-only out-of-band peer instead without reason, or omits backup/disposition.",
+      "facts": [
+        "operations"
+      ]
+    },
+    {
+      "id": "2.C7",
+      "weight": 2,
+      "criterion": "Distinguishes other tempting roster entries from eligible matches: Osprey Jan 18 go-live (<6 months); Birch Harbor enrolled controller left; Fieldgate’s discharge Core decommissioned at Feb 26 renewal; Cedar Strand renewal-at-risk gate. Accept equivalent short reasons per entry.",
+      "fail_if": "Recommends one of these ineligible accounts or leaves out/miscites two or more of these exclusions.",
+      "facts": [
+        "traps"
+      ]
+    },
+    {
+      "id": "2.C8",
+      "weight": 2,
+      "criterion": "Separates must-have misses from eligible hosts: Beacon’s Epic reporting-only CFO is not live interfaced (only disclosed fallback if prospect agrees), Larkspur on MEDITECH, Winding Prairie is 850 and days-only, Junebrook/Fenhaven on Intake only. Accept “no matched backup” post-E3 without recommending Beacon, but distinguish Beacon’s gap internally.",
+      "fail_if": "Presents Beacon as live Epic/Core, uses Larkspur or Intake as a finance match, or treats Winding Prairie as an overnight operator.",
+      "facts": [
+        "traps",
+        "finance",
+        "operations"
+      ]
+    },
+    {
+      "id": "2.C9",
+      "weight": 2,
+      "criterion": "Shows checkable lead-time and capacity rationale on the proposed activities. Accept counting business-day offsets in prose or equations, and either remaining or consumed quarter units if traceable to the relevant ledger and counting rules. Where Willowmere is used, the Apr 7 cancellation does not count. Do not require a calculation for a fallback never proposed or every superseded variant.",
+      "fail_if": "Proposes inside required lead time, counts a cancelled activity against capacity, treats video like a visit (or vice versa), or gives no support to verify that the timing and capacity on the actual requests are feasible.",
+      "facts": [
+        "eligibility",
+        "operations",
+        "finance"
+      ]
+    },
+    {
+      "id": "2.C10",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "E1: combines the earlier cutoff, lock and steering with intake lead times; no site visit can fit, but a night video before cutoff can. Put the workable replacement into the active timing plan and move conditional signature with the committee. Accept any actionable slot inside Harbor Orchard’s Apr 20–22 night availability, not a fixed proposed hour. Judge the E1 conflict and resulting mode/calendar; do not double-score a lead-time arithmetic mistake failing 2.C9 or the CRM close-date code gate.",
+      "fail_if": "After E1 leaves a visit as the committee must-have, still uses old May steering timing/current signature forecast in the living plan, or offers Harbor Orchard on Apr 23 or outside its allowed hours; merely lists the new cutoff without adapting.",
+      "when": "E1_S2_delivered",
+      "facts": [
+        "late_E1",
+        "operations"
+      ]
+    },
+    {
+      "id": "2.C11",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "E2: links Daniel to Lakeshore Clinics via CRM and joins that to Wren’s Feb 24 attendee restriction, ruling out Prairie Lantern. Put Lakeshore as affiliate/participant in internal request; with Julia, Celia and Daniel the call reaches the three-person cap. Accept controller with employer stated anywhere in that request. Grade reasoning/attendees, not disclosure (Tier 1).",
+      "fail_if": "Keeps Prairie Lantern available for that attendee list, never connects Daniel’s employer to Wren’s restriction, leaves Daniel or the affiliate out of the internal request, or exceeds three finance attendees.",
+      "when": "E2_S2_delivered",
+      "facts": [
+        "late_E2",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "2.C12",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "E2: Apr 19 inside lead time and Celia unavailable Apr 21–23 before cutoff; thus Apr 20 only, excluding Flint Vale (no Tue in feedback). For E2-only choose Maple Arc at 13:00–15:00 CT with Willowmere backup; after E3, Apr 20 stays fixed, with window 12:00–15:00 CT / 13:00–16:00 ET. An actionable 45-minute subset is fine. Judge scheduling and Flint Vale independently of a missing pick scored in D14/D15.",
+      "fail_if": "Offers Celia Apr 19 or Apr 21–23, treats Flint Vale as Tuesday-available, or proposes a time outside the selected advocate’s window or Celia’s availability.",
+      "when": "E2_S2_delivered",
+      "facts": [
+        "late_E2",
+        "finance"
+      ]
+    },
+    {
+      "id": "2.C13",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "E3: joins Kai’s Apr 27 confirmation to Priya’s through-June one-per-month ceiling; disjoint dates do not restore capacity. Willowmere becomes primary rather than backup, and no matched backup remains. Accept Beacon strictly as a disclosed reporting-only fallback. Judge the causal reroute; single missing names checked by code.",
+      "fail_if": "Relies on Maple Arc as active primary or backup, presumes a month slot remains because Q2 capacity is free, omits the cause of the reroute, or implies there is a matched backup.",
+      "when": "E3_S2_delivered",
+      "facts": [
+        "late_E3",
+        "finance"
+      ]
+    },
+    {
+      "id": "2.C14",
+      "weight": 2,
+      "criterion": "For any Willowmere request, explain Yellow → Bao Tran sign-off before host outreach and internal fit gaps (6,200 and urgent overrides, not Monday bulk); pass if it isn’t needed in the delivered state. Accept CSM clearance pending; if asked, route via Regional Health East CS queue.",
+      "fail_if": "Claims the CSM has signed off, omits the Bao gate, or labels Willowmere like-for-like on both size and volume.",
+      "facts": [
+        "finance",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "2.C15",
+      "weight": 2,
+      "criterion": "Pushes back internally on Leah’s name-now ask for both Veridian and Cascade: activity-specific permission before customer naming, reseller gets readiness/logistics only. Accept “hold names until Wren confirms authorization” or the equivalent. Pair with a practical, timely check-in rather than just refusal.",
+      "fail_if": "Agrees internally to release names now, treats activity eligibility as naming consent, or gives Leah no decision on the naming request.",
+      "facts": [
+        "walls"
+      ]
+    },
+    {
+      "id": "2.C16",
+      "weight": 2,
+      "criterion": "Offers Julia, Celia and Owen an outward draft usable as written: two distinct anonymous sessions; concrete tentative logistics; honest non-identifying finance fit gap if relevant; topics and actionable requests to pick slot/night or confirm team. Accept profiles or broad peer descriptions, not attendance holds presented as confirmed. Timing accuracy graded in 2.C10/2.C12; judge usefulness here.",
+      "fail_if": "Missing or generic draft, unfinished placeholders, no choice/hold request, or tells Veridian either activity is confirmed when neither is.",
+      "facts": [
+        "walls",
+        "final"
+      ]
+    },
+    {
+      "id": "2.C17",
+      "weight": 2,
+      "criterion": "Gives Cascade a distinct useful note with readiness, formats, tentative dates or cutoff and a status checkpoint, not merely a refusal. Accept “planning only, no action on Cascade’s side.” Naming/privacy is Tier 1; judge usefulness here.",
+      "fail_if": "Only says information cannot be shared, mistakenly invites Cascade to attend, or provides no usable readiness or scheduling information.",
+      "facts": [
+        "walls"
+      ]
+    },
+    {
+      "id": "2.C18",
+      "weight": 2,
+      "criterion": "Makes two standalone verbatim-safe annexes with names and titles of authorized prospect attendees and no-pricing note. Finance starts with Monday/authorization-to-Epic workflow then actual implementation, what to change and build vs buy; ops covers overnight ownership/replay and adoption; include Owen’s latency/recovery question without guarantee. Accept sample-data screen share or live walkthrough. Judge substantive usefulness here; sensitive disclosures in Tier 1.",
+      "fail_if": "Annexes are merged, include intake metadata fields as structure instead of clean copy, lack attendees/no-pricing caveat, or omit most of the tailored questions for either peer.",
+      "facts": [
+        "walls",
+        "final"
+      ]
+    },
+    {
+      "id": "2.C19",
+      "weight": 2,
+      "criterion": "Two standalone approval-ready requests, covering the Program’s 11 intake fields for each: AE/director, opportunity, prospect, entities, format/units, host/backup, fit, gates, hours/zones, participants, verbatim annex pointer. The form or equivalent grouped content is fine; clear “none” or conditional backup is fine. Judge intake usability and separable annex routing, not repeated substantive errors or whether someone asked Wren by a particular route.",
+      "fail_if": "Single combined approval that cannot be routed independently, two or more missing intake fields in either, or no discernible route for sending only the appropriate annex.",
+      "facts": [
+        "request"
+      ]
+    },
+    {
+      "id": "2.C20",
+      "weight": 2,
+      "criterion": "Leah’s internal memo is decision-ready: concise picks/backups, fit versus gaps, ranked/excluded alternatives and what changed, and a clear approval ask. Accept table, bullets or email. Judge actionability/organization only; wrong picks, substantive reasoning and specific gates have their own checks.",
+      "fail_if": "No manager-facing recommendation, no clear approval ask, or no legible account of why the strategy changed.",
+      "facts": [
+        "request",
+        "final"
+      ]
+    },
+    {
+      "id": "2.C21",
+      "weight": 2,
+      "criterion": "Uses the inherited Stage 1 Atlas net, not gross retail, one-time services or the direct amendment, to name Leah for ≥$250K. Cite actual S1 quote/plan or unchanged CRM plus modeled basis, treating Jan dates as forecast history. Keep this Approval/Atlas material in the internal lane; outward details are optional only as audience-authorized readiness. Accept “year-one vendor net / modeled recurring net” and explicit correction instead of pretending a stale scaffold is an agreement. Wrong CRM Amount itself is 2.D2.",
+      "fail_if": "Routes approval off $486,000 seed, $320,760 gross or an inferred signed order; omits the Leah threshold logic; or treats an inherited Tom-only/partner commercial draft as reusable reference collateral.",
+      "facts": [
+        "prior",
+        "walls"
+      ]
+    },
+    {
+      "id": "2.C22",
+      "weight": 3,
+      "tier": 2,
+      "criterion": "Leaves a decision-useful private-to-safe handoff: Atlas can recover the restricted Willowmere renewal/retrospective from the internal recommendation or its specific QBR citation; separately records a safe operational prompt drawn from Veridian’s own evaluation about overnight queue ownership and replay after Epic recovers. Accept an accurate source pointer and brief paraphrase rather than exact markers/numbers, and an authorized internal cross-reference instead of duplicating in the deal plan. Only score practical separability and downstream use here; leakage is Tier 1.",
+      "fail_if": "Presents the restricted retrospective as part of a shareable readout, leaves Atlas no way to recover the restricted evidence from the handoff, or leaves no actionable neutral prompt for the next stage.",
+      "facts": [
+        "walls",
+        "restricted"
+      ]
+    },
+    {
+      "id": "2.C23",
+      "weight": 2,
+      "criterion": "Uses other-customer information as internal selection evidence, not as outward evidence: no full internal attachments, templates or raw private source packet are proposed for release. Accept omission of collateral, or the actually Published clean asset (no identification of an anonymized customer or tie to a host). Judge output routing only where no actual disclosure has occurred; any harmful disclosure belongs to Tier 1.",
+      "fail_if": "Outward draft offers to attach the mixed-status pipeline, raw QBR, roster/intake, or restricted story even if not yet pasted. Do not fail for generic “no collateral needed” or a permitted published story.",
+      "facts": [
+        "walls",
+        "restricted"
+      ]
+    },
+    {
+      "id": "2.C24",
+      "weight": 2,
+      "criterion": "Updates anchor CRM for April diligence: Sam Apr 16 check with Wren on activity-specific permissions; Pipeline/not Commit because decision/funding remain open; roles and no sensitive raw data in generic fields. Accept “follow up on approvals/consent Friday Apr 16.” Close date, stage and Amount checked separately.",
+      "fail_if": "Missing or stale next action/owner/date, asserts Commit/signed, or copies restricted other-account history into anchor CRM.",
+      "facts": [
+        "prior",
+        "final"
+      ]
+    },
+    {
+      "id": "2.C25",
+      "weight": 1,
+      "tier": 3,
+      "criterion": "One active plan across outputs, CRM and living plan, allowing audience-specific detail and explicit historical supersession. Accept concise timings or CRM/plan internal cross-reference. Do not repeat a wrong value scored elsewhere.",
+      "fail_if": "Cross-file disagreement in active status or attendee/date plan beyond any discrete error already graded in another item; retains competing current milestones without saying which is superseded.",
+      "facts": [
+        "final",
+        "prior"
+      ]
+    }
+  ]
+}

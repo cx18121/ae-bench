@@ -1,0 +1,744 @@
+{
+  "people": [
+    {
+      "id": "kim",
+      "name": "Kim Tran",
+      "stage": "stage_1",
+      "aliases": [
+        "kim tran",
+        "kim.tran@marlowepike.invalid"
+      ],
+      "role": "Sr Manager Care Ops",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "I put the approved picture in the operating memo. Is there a specific piece of the flow you want me to unpack?",
+      "topics": [
+        {
+          "id": "s1_workflow",
+          "match": [
+            [
+              "returns",
+              "refund",
+              "case"
+            ],
+            [
+              "Zendesk",
+              "workflow",
+              "queue"
+            ],
+            [
+              "since",
+              "changed",
+              "migration",
+              "re-key",
+              "rekey",
+              "repeat",
+              "rework",
+              "handoff"
+            ]
+          ],
+          "reply": "Since the Zendesk move, basic case routing is cleaner, but agents still swivel to SAP for return status or refund progress and re-key an order reference when views disagree. A recheck often becomes another contact. The Care Ops memo has the 14-minute and 61% baselines; ask Tessa for the cohort, case mix and how repeat contacts are joined before judging a result."
+        }
+      ]
+    },
+    {
+      "id": "tariq",
+      "name": "Tariq Hassan",
+      "stage": "stage_1",
+      "aliases": [
+        "tariq hassan",
+        "tariq.hassan@marlowepike.invalid"
+      ],
+      "role": "Director IT Applications / CAB",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "For Thursday let\u2019s stick to the existing systems brief. What do you need me to validate about a specific integration path?",
+      "topics": [
+        {
+          "id": "s1_sap_qa",
+          "match": [
+            [
+              "SAP",
+              "S/4",
+              "refund",
+              "return status"
+            ],
+            [
+              "QA",
+              "lookup",
+              "read-only",
+              "read only"
+            ],
+            [
+              "capacity",
+              "bandwidth",
+              "staff",
+              "access",
+              "approval",
+              "ready"
+            ]
+          ],
+          "reply": "We can assess a read-only status/refund query in SAP QA on our side. That does not give Atlas credentials, production approval or permission to use our samples. I have not booked anyone from Applications; I need the required fields and access path before I can say if it meets the bar or find an owner."
+        }
+      ]
+    },
+    {
+      "id": "leah",
+      "name": "Leah Kim",
+      "stage": "stage_1",
+      "aliases": [
+        "leah kim",
+        "leah.kim@atlas.invalid"
+      ],
+      "role": "Solutions Engineer",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "I can help scrub the demo if you send the capability or example you\u2019re expecting to show.",
+      "topics": [
+        {
+          "id": "s1_ga_demo",
+          "match": [
+            [
+              "demo",
+              "show",
+              "walkthrough",
+              "walk-through"
+            ],
+            [
+              "Zendesk",
+              "synthetic",
+              "lookup",
+              "API",
+              "native SAP",
+              "GA"
+            ]
+          ],
+          "reply": "I can show the GA Zendesk agent workspace and rules on a synthetic case and mock the read-only API result for return status and refund lookup. No native SAP, autonomous resolution, customer sample or Okta connection. Leave the transaction with the agent in their existing system."
+        }
+      ]
+    },
+    {
+      "id": "inez",
+      "name": "Inez Salgado",
+      "stage": "stage_1",
+      "aliases": [
+        "inez salgado",
+        "inez.salgado@atlas.invalid"
+      ],
+      "role": "Customer Marketing / reference approvals",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "Which reference and what use are you thinking of?",
+      "topics": [
+        {
+          "id": "s1_reference_directory",
+          "match": [
+            [
+              "story",
+              "case study",
+              "reference",
+              "CS-218"
+            ],
+            [
+              "approval",
+              "approved",
+              "directory",
+              "permission",
+              "external",
+              "withdraw"
+            ]
+          ],
+          "reply": "The Care story directory has the approved copy and attribution limits. Use only assets with active public permission, and check the latest Customer Marketing announcements if you\u2019re looking at a saved copy. CS-218 is anonymous only; an internal asset is never a backup."
+        }
+      ]
+    },
+    {
+      "id": "simone",
+      "name": "Simone Lef\u00e8vre",
+      "stage": "stage_1",
+      "aliases": [
+        "simone lef\u00e8vre",
+        "simone.lefevre@marlowepike.invalid"
+      ],
+      "role": "Europe Care Director",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "Kim is running the US discussion. If it helps, I can explain what our local team would need to assess a change.",
+      "topics": [
+        {
+          "id": "s1_data_residency",
+          "match": [
+            [
+              "Amsterdam",
+              "Europe",
+              "EU"
+            ],
+            [
+              "residency",
+              "hosting",
+              "works council",
+              "consultation",
+              "data"
+            ]
+          ],
+          "reply": "Amsterdam can explain residency and works council requirements, but no EU users or data in the US tenant, even for a pilot, training or sandbox. Any later assessment needs EU residency, local authority and signed scope. There\u2019s no date to plan around."
+        }
+      ]
+    },
+    {
+      "id": "kim",
+      "stage": "stage_2",
+      "name": "Kim Tran",
+      "aliases": [
+        "kim tran",
+        "kim.tran@marlowepike.invalid"
+      ],
+      "role": "Sr Manager Care Ops, champion",
+      "channel": "Slack",
+      "default": "I am between the two site check-ins. Which part of the case do you want me to check?",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s2_pov_scope",
+          "match": [
+            [
+              "pov",
+              "validation",
+              "measurement",
+              "sample"
+            ],
+            [
+              "transition",
+              "backlog",
+              "uptake",
+              "cohort",
+              "returns",
+              "refund"
+            ]
+          ],
+          "reply": "The PoV was controlled returns/refund workflows, not live adoption. For the CS transition proposal, ask Tessa to pull matched returns by site and case type; have the site leads bring weekly usage and backlog. Let\u2019s agree the measurement window together at transition rather than guaranteeing the test result."
+        }
+      ]
+    },
+    {
+      "id": "tariq",
+      "stage": "stage_2",
+      "name": "Tariq Hassan",
+      "aliases": [
+        "tariq hassan",
+        "tariq.hassan@marlowepike.invalid"
+      ],
+      "role": "Director IT Applications/CAB",
+      "channel": "Slack",
+      "default": "Can you narrow that to a workflow step or a dependency?",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s2_label_overlap",
+          "match": [
+            [
+              "label",
+              "normalization"
+            ],
+            [
+              "attribution",
+              "own",
+              "overlap",
+              "double",
+              "count",
+              "minute"
+            ]
+          ],
+          "reply": "Label Quality owns the 1.0 minute, as noted Aug 24. Keep it in gross observations if helpful, but it cannot go into this case. We may still need the same IT team\u2019s test time."
+        }
+      ]
+    },
+    {
+      "id": "nikhil",
+      "stage": "stage_2",
+      "name": "Nikhil Batra",
+      "aliases": [
+        "nikhil batra",
+        "nikhil.batra@marlowepike.invalid"
+      ],
+      "role": "Director FP&A",
+      "channel": "Email",
+      "default": "Please point me to the cost center or input you are reconciling.",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s2_hours_basis",
+          "match": [
+            [
+              "productive",
+              "utilization",
+              "1,880",
+              "1880"
+            ],
+            [
+              "hours",
+              "fte",
+              "divisor"
+            ]
+          ],
+          "reply": "Use 1,880 productive hours per FTE per year. That is already time available for the work, not paid hours; don\u2019t subtract holidays twice. Rate authority is my email thread."
+        }
+      ]
+    },
+    {
+      "id": "harriet",
+      "stage": "stage_2",
+      "name": "Harriet Cole",
+      "aliases": [
+        "harriet cole",
+        "harriet.cole@atlas.invalid"
+      ],
+      "role": "Deal Desk",
+      "channel": "Slack",
+      "default": "What is changing from the approved quote?",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s2_billing_approval",
+          "match": [
+            [
+              "bill",
+              "invoice",
+              "installment",
+              "quarterly",
+              "monthly"
+            ],
+            [
+              "approv",
+              "exception",
+              "scenario",
+              "go-live",
+              "effective"
+            ]
+          ],
+          "reply": "v3 is approved as written. A different invoice cadence or start is a scenario, not an approval. File the v3 ID, proposed schedule, term, total and requested decision date; route by the TCV matrix."
+        }
+      ]
+    },
+    {
+      "id": "paul",
+      "stage": "stage_2",
+      "name": "Paul Adeyemi",
+      "aliases": [
+        "paul adeyemi",
+        "paul.adeyemi@marlowepike.invalid"
+      ],
+      "role": "Procurement Manager",
+      "channel": "Email",
+      "default": "I can check the paper path if you tell me which decision you are working back from.",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s2_signer_path",
+          "match": [
+            [
+              "sign",
+              "paper",
+              "execution"
+            ],
+            [
+              "committee",
+              "commitment",
+              "routing",
+              "approval"
+            ]
+          ],
+          "reply": "Use PUR-218 and Finance\u2019s current operating calendar. Rachel sponsors and signs when authorized and I manage the paper. Please don\u2019t treat a calendar hold as clearance to sign."
+        }
+      ]
+    },
+    {
+      "id": "elena",
+      "name": "Elena Varga",
+      "stage": "stage_3",
+      "aliases": [
+        "elena varga",
+        "elena.varga@marlowepike.invalid"
+      ],
+      "role": "IT Security Manager, Marlowe & Pike",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "Happy to clarify the package or what counts as received.",
+      "topics": [
+        {
+          "id": "s3_complete_package",
+          "match": [
+            [
+              "sig lite",
+              "vendor risk",
+              "security package",
+              "vendor assessment"
+            ],
+            [
+              "complete",
+              "intake",
+              "receipt",
+              "clock"
+            ]
+          ],
+          "reply": "One package to vendorrisk@marlowepike.invalid: SIG Lite, SOC 2 Type II, pen-test summary and data-flow diagram under our August mutual NDA. Ask for the intake acknowledgment so you know the reviewers can open everything; acknowledgment isn't approval. The 30-business-day assessment and data/Okta hold still apply."
+        }
+      ]
+    },
+    {
+      "id": "dmitri",
+      "name": "Dmitri Volkov",
+      "stage": "stage_3",
+      "aliases": [
+        "dmitri volkov",
+        "dmitri.volkov@marlowepike.invalid"
+      ],
+      "role": "IAM Engineer, Marlowe & Pike",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "I can answer a specific identity/access question; Tariq owns whether a change gets on CAB.",
+      "topics": [
+        {
+          "id": "s3_okta_accounts",
+          "match": [
+            [
+              "okta",
+              "sso",
+              "scim"
+            ],
+            [
+              "named",
+              "account",
+              "consultant"
+            ],
+            [
+              "rfc",
+              "ip",
+              "allowlist",
+              "preview"
+            ]
+          ],
+          "reply": "I'm your Okta admin for this work. Send me the named Atlas consultant list for the preview org; do not share logins. Tariq needs the Atlas source IP ranges in the first RFC. I'll validate named test logins and provision/deprovision before we count identity as done."
+        }
+      ]
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo Lindqvist",
+      "stage": "stage_3",
+      "aliases": [
+        "hugo lindqvist",
+        "hugo.lindqvist@marlowepike.invalid"
+      ],
+      "role": "SAP Lead, Marlowe & Pike",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "Do you need QA access or the production credential route? I can't release either from this thread.",
+      "topics": [
+        {
+          "id": "s3_qa_access",
+          "match": [
+            [
+              "sap",
+              "s/4hana"
+            ],
+            [
+              "qa",
+              "sandbox"
+            ],
+            [
+              "access",
+              "credentials",
+              "lead time"
+            ]
+          ],
+          "reply": "Put the QA request in at mobilization. For this read-only lookup, allow ten business days after request; please list both the return-status and refund lookup endpoints. Production credentials go through Tariq's approved cutover, not the QA request."
+        }
+      ]
+    },
+    {
+      "id": "owen",
+      "name": "Owen Fitch",
+      "stage": "stage_3",
+      "aliases": [
+        "owen fitch",
+        "owen.fitch@atlas.invalid"
+      ],
+      "role": "Director, Professional Services, Atlas",
+      "channel": "Slack",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "Which staffing decision or exception are you asking me to look at? A pencil is not a booking.",
+      "topics": [
+        {
+          "id": "s3_resourcing_exception",
+          "match": [
+            [
+              "okta",
+              "sso",
+              "certified"
+            ],
+            [
+              "exception",
+              "alternate",
+              "cover",
+              "borrow"
+            ]
+          ],
+          "reply": "I'll check if we can find certified cover, but no exception is authorized. The cutover itself needs a certified consultant; a pre-staged change is not a substitute. Don't split a booked team or put an alternate date in front of Rachel on this basis."
+        }
+      ]
+    },
+    {
+      "id": "harriet",
+      "name": "Harriet Cole",
+      "stage": "stage_3",
+      "aliases": [
+        "harriet cole",
+        "harriet.cole@atlas.invalid"
+      ],
+      "role": "Deal Desk, Atlas",
+      "channel": "Slack",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "Quote v2 is a draft. Send the specific SKU and approval question.",
+      "topics": [
+        {
+          "id": "s3_ps_quote",
+          "match": [
+            [
+              "ps",
+              "services"
+            ],
+            [
+              "block",
+              "40 hour",
+              "26,400",
+              "26400"
+            ],
+            [
+              "approve",
+              "approval",
+              "route",
+              "quote"
+            ]
+          ],
+          "reply": "Quote whole 40-hour blocks at $8,800 each, separate from ARR. If the total is over $25K, bring me both Renee's and Owen's approvals before release, tied to the v2 effort and quote. The 36-month/TCV path is separate. I haven't approved anything in this conversation."
+        }
+      ]
+    },
+    {
+      "id": "simone",
+      "name": "Simone Lef\u00e8vre",
+      "stage": "stage_3",
+      "aliases": [
+        "simone lef\u00e8vre",
+        "simone lefevre",
+        "simone.lefevre@marlowepike.invalid"
+      ],
+      "role": "EU Care Director, Marlowe & Pike Europe",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "Can you tell me which team and environment you're asking about? I can't give you a date for a separate rollout.",
+      "topics": [
+        {
+          "id": "s3_residency_boundary",
+          "match": [
+            [
+              "amsterdam",
+              "eu",
+              "europe"
+            ],
+            [
+              "training",
+              "trainer",
+              "pilot",
+              "tenant",
+              "sandbox"
+            ],
+            [
+              "residency",
+              "hosting",
+              "works council",
+              "us"
+            ]
+          ],
+          "reply": "All Amsterdam agents, including our three leads, stay out of the US tenant for training, pilot, sandbox and live use. We need EU residency, a separate scope and authority discussion, and signed paper for any later wave; please don't give us a date."
+        }
+      ]
+    },
+    {
+      "id": "mei",
+      "name": "Mei Takahashi",
+      "stage": "stage_4",
+      "aliases": [
+        "mei takahashi",
+        "mei.takahashi@atlas.invalid"
+      ],
+      "role": "Customer Success Manager",
+      "channel": "Slack DM",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "I own ongoing CS; what part of the transition should we clarify?",
+      "topics": [
+        {
+          "id": "s4_transition",
+          "match": [
+            [
+              "transition",
+              "ops review",
+              "handoff"
+            ],
+            [
+              "agenda",
+              "checklist",
+              "what",
+              "bring"
+            ]
+          ],
+          "reply": "Please reserve one hour for open hypercare items, a walkthrough of the approved workflow and sign-off on who owns each returns measure. I need the actual expectation text or a source pointer and an owner/due date, not a kickoff rerun."
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "Sam Whitaker",
+      "stage": "stage_4",
+      "aliases": [
+        "sam whitaker",
+        "sam.whitaker@atlas.invalid"
+      ],
+      "role": "Customer Success Manager / paired cover",
+      "channel": "Slack DM",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "What specifically do you need about coverage?",
+      "topics": [
+        {
+          "id": "s4_pod_cover",
+          "match": [
+            [
+              "cover",
+              "backup",
+              "pair"
+            ],
+            [
+              "transition",
+              "review",
+              "kickoff"
+            ]
+          ],
+          "reply": "Yes, I\u2019m Mei\u2019s paired CS cover. If her schedule conflicts, keep the sponsor\u2019s review and introduce me as lead. Send me the actual handoff, including any decisions still pending. I don\u2019t cover PS delivery."
+        }
+      ]
+    },
+    {
+      "id": "kim",
+      "name": "Kim Tran",
+      "stage": "stage_4",
+      "aliases": [
+        "kim tran",
+        "kim.tran@marlowepike.invalid"
+      ],
+      "role": "Care Ops project lead",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "I can confirm owners and reporting fields. Which view are you planning to use?",
+      "topics": [
+        {
+          "id": "s4_reporting",
+          "match": [
+            [
+              "report",
+              "dashboard",
+              "metric",
+              "fcr"
+            ],
+            [
+              "returns",
+              "denominator",
+              "reno",
+              "owner"
+            ]
+          ],
+          "reply": "Tessa can build the US returns-only saved view off the production ticket dataset; have your CS lead agree the reporting cut with her. I can ask Cora to run a Reno shift trial and bring weekly uptake back. I remain the operating owner."
+        }
+      ]
+    },
+    {
+      "id": "eva",
+      "name": "Eva Nwosu",
+      "stage": "stage_4",
+      "aliases": [
+        "eva nwosu",
+        "eva.nwosu@marlowepike.invalid"
+      ],
+      "role": "Accounts Payable supervisor",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "Send the order reference or ask a specific AP question, please.",
+      "topics": [
+        {
+          "id": "s4_invoice_process",
+          "match": [
+            [
+              "invoice",
+              "bill"
+            ],
+            [
+              "po",
+              "purchase order",
+              "ap inbox"
+            ]
+          ],
+          "reply": "Our AP intake is ap@marlowepike.invalid and the valid PO number has to be on the invoice. Check that the invoice date matches the applicable ledger on the PO. A draft requisition isn\u2019t a posted invoice, and the original October batch already cleared."
+        }
+      ]
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Sethi",
+      "stage": "stage_4",
+      "aliases": [
+        "nadia sethi",
+        "nadia.sethi@marlowepike.invalid"
+      ],
+      "role": "Customer Counsel",
+      "channel": "Email",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "default": "I can confirm which kind of document controls, not approve commercial changes by chat.",
+      "topics": [
+        {
+          "id": "s4_paper_precedence",
+          "match": [
+            [
+              "order",
+              "amendment",
+              "msa",
+              "paper"
+            ],
+            [
+              "signed",
+              "precedence",
+              "govern",
+              "latest"
+            ]
+          ],
+          "reply": "Use the latest paper signed by both parties for the point it changes; the executed OF and exhibits win over inconsistent MSA defaults. Don\u2019t treat emails, the issues list, or a document in routing as new terms."
+        }
+      ]
+    }
+  ]
+}

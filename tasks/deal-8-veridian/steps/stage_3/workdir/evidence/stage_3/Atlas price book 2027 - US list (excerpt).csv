@@ -1,0 +1,9 @@
+# US list export; snapshot FY27; USD; internal. Tax not calculated.
+sku,product,unit,list_price_usd,catalog_status,notes
+WIP-CORE,Atlas Core Workflow,named user per year,540.00,Current,"Workflow subscription; quote under controlling book on signature"
+WIP-INS,Atlas Insights,organization per year,,Quote required,"Refer to quoted value on dated draft, not a blended user price"
+PS-ONB-P,Onboarding,fixed fee,22000.00,Historical,"Packages before Epic design review; not Epic/SSO implementation"
+PS-IMPL-P,Epic and SSO Implementation,fixed fee,22000.00,Scoped,"See statement of work; nightly Power BI export in scope"
+WIP-CORE,Atlas Core Workflow,named user per year,,Suppressed,"Same SKU; prior upload validation row, no price"
+WIP-INS,Atlas Insights,organization per year,,Metadata,"Subscription, not Services; related onboarding included in that line"
+# End of excerpt; discounts, waivers and channel basis are maintained outside this export.

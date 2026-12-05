@@ -1,0 +1,12 @@
+{
+  "mode": "scripted",
+  "schedule": [],
+  "handoff_recipients": {
+    "owen": "Owen Strand (CSM)",
+    "owen strand": "Owen Strand (CSM)",
+    "owen.strand@atlas.invalid": "Owen Strand (CSM)",
+    "lennox": "Lennox Park (CSM backup)",
+    "lennox park": "Lennox Park (CSM backup)",
+    "lennox.park@atlas.invalid": "Lennox Park (CSM backup)"
+  }
+}

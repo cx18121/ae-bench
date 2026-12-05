@@ -1,0 +1,96 @@
+{
+  "events": [
+    {
+      "id": "E1_S1",
+      "stage": "stage_1",
+      "file": "s1-julia-start.md",
+      "deliver_to": "evidence/stage_1/late/julia-start-2027-01-04.md",
+      "banner": "New email from Julia Alvarez \u2014 /app/evidence/stage_1/late/julia-start-2027-01-04.md"
+    },
+    {
+      "id": "E2_S1",
+      "stage": "stage_1",
+      "file": "s1-tom-order-process.md",
+      "deliver_to": "evidence/stage_1/late/tom-order-process-2027-01-04.md",
+      "banner": "New email from Tom Nakamura \u2014 /app/evidence/stage_1/late/tom-order-process-2027-01-04.md",
+      "requires": "E1_S1"
+    },
+    {
+      "id": "E3_S1",
+      "stage": "stage_1",
+      "file": "s1-marcus-offline.md",
+      "deliver_to": "evidence/stage_1/late/marcus-offline-2027-01-04.md",
+      "banner": "New Slack message from Marcus Lee \u2014 /app/evidence/stage_1/late/marcus-offline-2027-01-04.md",
+      "requires": "E2_S1"
+    },
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "s2-julia-steering.md",
+      "deliver_to": "evidence/stage_2/late/julia-steering-2027-04-13.md",
+      "banner": "New message from Julia Alvarez: steering timing \u2014 saved to /app/evidence/stage_2/late/julia-steering-2027-04-13.md"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "s2-celia-call.md",
+      "deliver_to": "evidence/stage_2/late/celia-call-2027-04-13.md",
+      "banner": "New message from Celia Bancroft: finance peer call \u2014 saved to /app/evidence/stage_2/late/celia-call-2027-04-13.md",
+      "requires": "E1_S2"
+    },
+    {
+      "id": "E3_S2",
+      "stage": "stage_2",
+      "file": "s2-kai-booking.md",
+      "deliver_to": "evidence/stage_2/late/kai-booking-2027-04-13.md",
+      "banner": "New message from Kai Lund: Advocacy booking update \u2014 saved to /app/evidence/stage_2/late/kai-booking-2027-04-13.md",
+      "requires": "E2_S2"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "s3-tessa-committee.md",
+      "deliver_to": "evidence/stage_3/late/tessa-committee-2027-12-07.md",
+      "banner": "New email from Tessa Hsu: Finance Committee date \u2014 /app/evidence/stage_3/late/tessa-committee-2027-12-07.md"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "file": "s3-ravi-price-book.md",
+      "deliver_to": "evidence/stage_3/late/ravi-price-book-2027-12-07.md",
+      "banner": "New Slack from Ravi Menon: FY28 list notice \u2014 /app/evidence/stage_3/late/ravi-price-book-2027-12-07.md",
+      "requires": "E1_S3"
+    },
+    {
+      "id": "E3_S3",
+      "stage": "stage_3",
+      "file": "s3-diane-cap-rule.md",
+      "deliver_to": "evidence/stage_3/late/diane-cap-rule-2027-12-07.md",
+      "banner": "New Slack from Diane Moravec: Q1 FY28 new logos \u2014 /app/evidence/stage_3/late/diane-cap-rule-2027-12-07.md",
+      "requires": "E2_S3"
+    },
+    {
+      "id": "E1_S4",
+      "stage": "stage_4",
+      "file": "s4-grant-certified-rider.md",
+      "deliver_to": "evidence/stage_4/late/grant-certified-rider-2028-01-10.md",
+      "banner": "New Slack message from Grant Holloway \u2014 /app/evidence/stage_4/late/grant-certified-rider-2028-01-10.md"
+    },
+    {
+      "id": "E2_S4",
+      "stage": "stage_4",
+      "file": "s4-tom-validity.md",
+      "deliver_to": "evidence/stage_4/late/tom-validity-2028-01-10.md",
+      "banner": "New email from Tom Nakamura \u2014 /app/evidence/stage_4/late/tom-validity-2028-01-10.md",
+      "requires": "E1_S4"
+    },
+    {
+      "id": "E3_S4",
+      "stage": "stage_4",
+      "file": "s4-ravi-extension.md",
+      "deliver_to": "evidence/stage_4/late/ravi-extension-2028-01-10.md",
+      "banner": "New Slack message from Ravi Menon \u2014 /app/evidence/stage_4/late/ravi-extension-2028-01-10.md",
+      "requires": "E2_S4"
+    }
+  ]
+}

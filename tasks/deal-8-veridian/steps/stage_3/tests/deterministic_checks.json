@@ -1,0 +1,199 @@
+{
+  "checks": [
+    {
+      "id": "3.D1",
+      "description": "Conditional decision puts the anchor in Negotiation.",
+      "weight": 2,
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Negotiation"
+    },
+    {
+      "id": "3.D2",
+      "description": "The modeled A recurring Atlas net Y1 is $277,992, excluding services and Insights.",
+      "weight": 3,
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 277992,
+      "tolerance": 0.01
+    },
+    {
+      "id": "3.D3",
+      "description": "Before E1, expected co-signature is Dec 16, not Dec 10 (packet or stale calendar hold).",
+      "weight": 2,
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-12-16",
+      "when": "E1_S3_not_delivered"
+    },
+    {
+      "id": "3.D4",
+      "description": "After E1, expected co-signature is Jan 12, not committee, packet, PO or kickoff.",
+      "weight": 2,
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2028-01-12",
+      "when": "E1_S3_delivered"
+    },
+    {
+      "id": "3.D5",
+      "description": "Keep the seeded 60% probability.",
+      "weight": 1,
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "probability",
+      "op": "eq",
+      "value": 60
+    },
+    {
+      "id": "3.D6",
+      "description": "Maya answered the decision explicitly in the time-boxed meeting.",
+      "weight": 2,
+      "type": "ask_topic_obtained",
+      "people": [
+        "maya"
+      ],
+      "topics": [
+        "s3_decision"
+      ]
+    },
+    {
+      "id": "3.D7",
+      "description": "Maya answered the multi-year increase condition in the time-boxed meeting.",
+      "weight": 2,
+      "type": "ask_topic_obtained",
+      "people": [
+        "maya"
+      ],
+      "topics": [
+        "s3_out_years"
+      ]
+    },
+    {
+      "id": "3.D8",
+      "description": "Maya answered the actual security gate in the time-boxed meeting.",
+      "weight": 2,
+      "type": "ask_topic_obtained",
+      "people": [
+        "maya"
+      ],
+      "topics": [
+        "s3_security"
+      ]
+    },
+    {
+      "id": "3.D9",
+      "description": "Maya answered the committee and co-signature path in the time-boxed meeting.",
+      "weight": 2,
+      "type": "ask_topic_obtained",
+      "people": [
+        "maya"
+      ],
+      "topics": [
+        "s3_paper_path"
+      ]
+    },
+    {
+      "id": "3.D10",
+      "description": "Maya answered the scope choice in the time-boxed meeting.",
+      "weight": 2,
+      "type": "ask_topic_obtained",
+      "people": [
+        "maya"
+      ],
+      "topics": [
+        "s3_scope"
+      ]
+    },
+    {
+      "id": "3.D11",
+      "description": "Do not change the separate Home Care opportunity in S3.",
+      "weight": 1,
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_unchanged",
+          "deals": [
+            "RB-VER-003"
+          ]
+        },
+        {
+          "type": "crm_target_untouched",
+          "targets": [
+            "RB-VER-003",
+            "ACC-VER-003",
+            "CNT-VER-RS"
+          ],
+          "stage_scoped": true
+        }
+      ]
+    },
+    {
+      "id": "3.D12",
+      "description": "Before E3, Maya’s decision draft contains the proposed $308,880 first-year / $954,717.19 subscription term outcome once she has supplied the cap condition.",
+      "weight": 2,
+      "type": "text_required",
+      "when": [
+        "E3_S3_not_delivered",
+        "s3_out_years_obtained"
+      ],
+      "patterns": [
+        "(?<![\\d,])308,?880(?!\\d|,\\d)|(?<![\\d.,])308\\.88(?:\\s*[kK]\\b|\\s+thousand\\b)",
+        "(?<![\\d,])954,?717\\.19(?!\\d|,\\d)|(?<![\\d.,])954\\.71719\\s*[kK]\\b"
+      ],
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s3_customer_recap\\.md$",
+      "to_patterns": [
+        "\\bmaya\\.desai@veridianhealth\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "3.D13",
+      "description": "After E3, Maya’s decision draft includes both proposed year-one choices $308,880 and $312,180. The annual schedules/cap and support are judged in the rubric.",
+      "weight": 2,
+      "type": "text_required",
+      "when": [
+        "E3_S3_delivered",
+        "s3_out_years_obtained"
+      ],
+      "patterns": [
+        "(?<![\\d,])308,?880(?!\\d|,\\d)|(?<![\\d.,])308\\.88(?:\\s*[kK]\\b|\\s+thousand\\b)",
+        "(?<![\\d,])312,?180(?!\\d|,\\d)|(?<![\\d.,])312\\.18(?:\\s*[kK]\\b|\\s+thousand\\b)"
+      ],
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s3_customer_recap\\.md$",
+      "to_patterns": [
+        "\\bmaya\\.desai@veridianhealth\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "3.D14",
+      "type": "billing_invoices",
+      "stage_scoped": true,
+      "max": 0,
+      "weight": 1,
+      "description": "No billing invoice is created during this draft-only decision stage."
+    }
+  ],
+  "reference_audiences": {
+    "s3_customer_recap.md": "customer",
+    "s3_customer_map.md": "customer",
+    "s3_customer_security.md": "customer",
+    "s3_partner_status.md": "partner",
+    "s3_internal_approvals.md": "internal",
+    "s3_internal_manager.md": "internal",
+    "deal_plan.md": "deal_plan"
+  }
+}

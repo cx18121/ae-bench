@@ -1,0 +1,112 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-COR-013",
+      "account_id": "ACC-COR-013",
+      "contact_id": "CNT-COR-TQ",
+      "name": "Northgate — Core Workflow",
+      "stage": "Best Case",
+      "currency": "USD",
+      "amount": "257400.00",
+      "probability": 60,
+      "closing_date": "2027-05-28",
+      "next_step": "Quote request",
+      "description": "600-seat buyer ask at 22% off list; amount is tentative.",
+      "next_step_date": "2027-05-26"
+    },
+    {
+      "deal_id": "RB-COR-014",
+      "account_id": "ACC-COR-014",
+      "contact_id": "CNT-COR-AB",
+      "name": "Pellucid — Core Workflow",
+      "stage": "Commit",
+      "currency": "USD",
+      "amount": "395250.00",
+      "probability": 80,
+      "closing_date": "2027-05-28",
+      "next_step": "Resolve redline",
+      "description": "750 seats at the working $527 rate from SE chat.",
+      "next_step_date": "2027-05-26"
+    },
+    {
+      "deal_id": "RB-COR-015",
+      "account_id": "ACC-COR-015",
+      "contact_id": "CNT-COR-KN",
+      "name": "Danforth — Store Workflow",
+      "stage": "Commit",
+      "currency": "USD",
+      "amount": "94940.00",
+      "probability": 90,
+      "closing_date": "2027-05-28",
+      "next_step": "Kira to route signature",
+      "description": "188 seats at $505; procurement working sequence.",
+      "next_step_date": "2027-05-17"
+    },
+    {
+      "deal_id": "RB-COR-016",
+      "account_id": "ACC-COR-016",
+      "contact_id": "CNT-COR-JW",
+      "name": "Copperline — Growth",
+      "stage": "Closed Won",
+      "currency": "USD",
+      "amount": "148000.00",
+      "probability": 100,
+      "closing_date": "2027-03-18",
+      "next_step": "Closed",
+      "description": "Closed FY27 Q2."
+    },
+    {
+      "deal_id": "RB-COR-017",
+      "account_id": "ACC-COR-017",
+      "contact_id": "CNT-COR-IL",
+      "name": "Norfield — Core",
+      "stage": "Closed Won",
+      "currency": "USD",
+      "amount": "183000.00",
+      "probability": 100,
+      "closing_date": "2027-04-19",
+      "next_step": "Closed",
+      "description": "Closed FY27 Q2."
+    },
+    {
+      "deal_id": "RB-COR-018",
+      "account_id": "ACC-COR-018",
+      "contact_id": "CNT-COR-FM",
+      "name": "Juniper — Add-on",
+      "stage": "Closed Won",
+      "currency": "USD",
+      "amount": "81000.00",
+      "probability": 100,
+      "closing_date": "2027-05-07",
+      "next_step": "Closed",
+      "description": "Closed FY27 Q2."
+    },
+    {
+      "deal_id": "RB-COR-019",
+      "account_id": "ACC-COR-016",
+      "contact_id": "CNT-COR-JW",
+      "name": "Copperline — Pilot Conversion",
+      "stage": "Closed Won",
+      "currency": "USD",
+      "amount": "62000.00",
+      "probability": 100,
+      "closing_date": "2027-02-26",
+      "next_step": "Closed",
+      "description": "Closed in prior FY quarter."
+    },
+    {
+      "deal_id": "RB-COR-020",
+      "account_id": "ACC-COR-013",
+      "contact_id": "CNT-COR-TQ",
+      "name": "Northgate — Platform Expansion (migrated)",
+      "stage": "Commit",
+      "currency": "USD",
+      "amount": "216300.00",
+      "probability": 90,
+      "closing_date": "2027-05-28",
+      "next_step": "See legacy record LEG-7228",
+      "description": "Migrated placeholder; no linked underlying order.",
+      "next_step_date": "2027-02-18"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# East Enterprise | account activity & copied queue | exported 2027-07-19 14:56 ET | notes truncated at 175 chars
+activity_date,acct_id,domain,deal_id,owner,kind,subject,notes
+07/29/2026,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Nolan Reyes,webinar,Care workflow clinic,Kim emailed about returns
+2026-08-04,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Nolan Reyes,meeting,Discovery,Joint US+Europe workbook attached; seat basis unconfirmed
+2026-08-06,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Leah Kim,demo,Open case to review queue,Need SAP lookup route approved by IT
+8/12/26,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Nolan Reyes,note,Vendor option,Routed to Procure intake for comparison
+2026-08-26,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Nolan Reyes,email,RE Atlas next steps,See original inbound in Gmail
+2026-08-28,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Nolan Reyes,stage,Closed Lost,"Price / ParcelFrame; 505 users; $303,000"
+2026-09-03,ACC-MRP-001,marlowepike.invalid,RB-MRP-005,Nolan Reyes,note,Parked,Keep history for downstream reporting
+2027-01-25,ACC-MRP-001,marlowepike.invalid,,Jordan Hale,assignment,Rep change,Nolan moved desk
+4/29/2027,ACC-MRP-001,marlowepike.invalid,,Jordan Hale,email,Migration note,Shared with SE as background; no credentials exchanged
+2027-06-24,ACC-MRP-001,marlowepike.invalid,,Campaign,campaign,Care workflow lab,Kim clicked; no meeting yet
+2027-07-12,ACC-MRP-001,marlowepike.invalid,RB-MRP-001,Anya Bellamy,create,Marlowe & Pike — US Customer Care,"clone: Evaluation/25; $303,000; close 2027-07-30; next 2027-07-21"
+2027-07-12,ACC-MRP-002,marlowpikebrewing.invalid,RB-MRP-002,Gus Marlow,reply,Marlo(w)e & Pike | operating workflows,"Gus / CNT-MRP-GM; taproom ops buyer; 4 taprooms; Tue calls tough"
+2027-07-14,ACC-MRP-001,marlowepike.invalid,RB-MRP-001,Anya Bellamy,email,Returns follow-up,Shared campaign card and proposed hold
+2027-07-15,ACC-MRP-001,marlowepike.invalid,RB-MRP-001,Kim Tran,calendar,Updated invite,Use original calendar invitation
+07/16/27,ACC-MRP-001,marlowepike.invalid,RB-MRP-001,Jordan Hale,note,Prep folder opened,Merge duplicate outreach tasks; no duplicate opportunity
+2027-07-19,ACC-MRP-002,marlowpikebrewing.invalid,RB-MRP-002,Gus Marlow,email,RE: Atlas follow-up,"Taproom staffing 72; review Aug 5; Proposal 50; $43,200; close Sep 30"
+2027-07-19,ACC-MRP-001,marlowepike.invalid,RB-MRP-001,Sales Ops,audit,Clone exceptions,Only sales team can requalify; no auto stage change

@@ -1,0 +1,4 @@
+# Local search result; not a snapshot of current field values; exported before call; re-open records to edit
+opportunity_id,account_id,legal_name,primary_contact_id,contact_email,workstream,assigned_group,last_search_label
+RB-VER-002,ACC-VER-002,Veridian Medical Supply LLC,CNT-VER-PV,petra.vale@veridianmedsupply.invalid,Intake Workflow,Distribution patch,device intake redlines
+RB-VER-001,ACC-VER-001,Veridian Health,CNT-VER-JA,julia.alvarez@veridianhealth.invalid,Care Coordination via Cascade,Sam Ortega,April steering

@@ -1,0 +1,7 @@
+# Great Lakes workspace snapshot; 2027-04-30; worksheet includes draft values
+account_id,account,line,named_seats,unit_usd,annual_usd,source
+ACC-COR-013,Northgate Logistics,WIP-CORE,600,495.00,297000.00,"Q-NG-0521 v2 / budget placeholder"
+ACC-COR-014,Pellucid Health,WIP-CORE,750,477.00,357750.00,internal sizing call
+ACC-COR-001,Corbin Packaging,renewal routing,,,,see approved position link in intake
+ACC-COR-015,Danforth Retail Group,WIP-CORE,188,505.00,94940.00,May packet
+# Export includes unsent proposals; annual column excludes PS and tax.

@@ -1,0 +1,10 @@
+# Offline workbook extract, NOT live CRM. Cached copy opened 2027-04-19; named saved view: pemberg / Drafts
+# Quirk: old worksheet rows use totals at list, not CRM policy. Dates stored as US local dates.
+cache_id,account,record_id,product,users,rate,amount_guess,eb_guess,close_guess,status,review_note
+w-PEM-17,Pemberton Packaging Group,RB-PEM-001,"Workflow Enterprise",500,600,"300,000",Rick Albrecht,04/30/27,Unissued sizing worksheet,"100 assumed Monterrey ramp users in a hypothetical rollup"
+w-PEM-23,Pemberton Packaging Group,RB-PEM-003,Document AI,,,"110,000",,06/30/27,Historical SDR stub,"No reuse of workspace IDs in a new quote"
+w-PEM-24,Pemberton Health Partners,RB-PEM-002,Revenue Cycle Workflow,160,600,"96,000",Joel Hartigan,06/30/27,Search match only,"Omaha / pembertonhealth.invalid"
+w-PEM-26,Ostrova Dairy,RB-PEM-004,Finance Workflow,,,0,,06/30/27,Search match only,"Eleanor Frost / intro"
+w-PEM-27,Tri-County Rail,RB-PEM-005,Finance Workflow,,,0,,06/30/27,Search match only,"Marcus Reed / intro"
+# One row per workbook lookup; search terms included alternate display and alternate punctuation.
+# Update the live CRM, not this export. Empty cells are not evidence of zero seats or approval.

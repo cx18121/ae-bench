@@ -1,0 +1,8 @@
+# Support delta export, assignments and severity from incident system; snapshot Apr 11 23:00 CT.
+ticket,customer,opened,priority,status,subject,latest_update
+COR-SUP-12,Harcourt Fabrication,2027-03-30,Sev-1,Open — exec escalation,Scheduled reports fail across plants,Apr 9: staging passed. Executive review Apr 20; Jana Cole owns.
+COR-SUP-90,Stonepath Distribution,2027-03-29,P3,Open,"Bulk import, legacy data","Mar 29, Jae Park: We created 280 temporary migration identities for parallel batching. Deactivate after Fri Apr 23 cutover. Apr 8: batches proceeding."
+COR-SUP-41,Corbin Packaging,2027-03-22,P4,Resolved,Transfer primary admin,Mar 26: completed transfer to Sanjay Patel (IT) as requested.
+COR-SUP-33,Talcott Freight,2027-03-19,P4,Resolved,SSO certificate rotation,Mar 23: replacement verified.
+COR-SUP-07,Corbin Packaging,2027-03-29,P3,Open,Belvidere exception dashboard,Apr 6: fix scheduled in Apr 14 release.
+COR-SUP-20,Stonepath Distribution,2027-04-02,P4,Pending customer,Export file naming,Apr 5: request answered; no production issue.

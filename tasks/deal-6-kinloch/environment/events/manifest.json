@@ -1,0 +1,96 @@
+{
+  "events": [
+    {
+      "id": "E1_S1",
+      "stage": "stage_1",
+      "file": "s1-customs.md",
+      "deliver_to": "evidence/stage_1/late/s1-customs.md",
+      "banner": "New email from Luc Tremblay: Team update before Thursday \u2014 saved to /app/evidence/stage_1/late/s1-customs.md"
+    },
+    {
+      "id": "E2_S1",
+      "stage": "stage_1",
+      "requires": "E1_S1",
+      "file": "s1-reporting.md",
+      "deliver_to": "evidence/stage_1/late/s1-reporting.md",
+      "banner": "New email from Mei Nakamura: Reporting change (FYI for Thursday) \u2014 saved to /app/evidence/stage_1/late/s1-reporting.md"
+    },
+    {
+      "id": "E3_S1",
+      "stage": "stage_1",
+      "requires": "E2_S1",
+      "file": "s1-greer.md",
+      "deliver_to": "evidence/stage_1/late/s1-greer.md",
+      "banner": "New email from Sadie Kwan: Greer Drayage \u2014 saved to /app/evidence/stage_1/late/s1-greer.md"
+    },
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "s2-delegation.md",
+      "deliver_to": "evidence/stage_2/late/s2-delegation.md",
+      "banner": "Email from Graham Osei: RE: Dispatch budget for Monday \u2014 /app/evidence/stage_2/late/s2-delegation.md"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "s2-quote-validity.md",
+      "deliver_to": "evidence/stage_2/late/s2-quote-validity.md",
+      "banner": "Lauren Pike in #deal-desk: quote validity \u2014 /app/evidence/stage_2/late/s2-quote-validity.md",
+      "requires": "E1_S2"
+    },
+    {
+      "id": "E3_S2",
+      "stage": "stage_2",
+      "file": "s2-certified-minutes.md",
+      "deliver_to": "evidence/stage_2/late/s2-certified-minutes.md",
+      "banner": "Email from Graham Osei: RE: board packet \u2014 /app/evidence/stage_2/late/s2-certified-minutes.md",
+      "requires": "E2_S2"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "s3-boise-invite.md",
+      "deliver_to": "evidence/stage_3/late/s3-boise-invite.md",
+      "banner": "Carla Nguyen emailed an update to the dispatch invite. Saved to /app/evidence/stage_3/late/s3-boise-invite.md"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "file": "s3-dayton-roster.md",
+      "deliver_to": "evidence/stage_3/late/s3-dayton-roster.md",
+      "banner": "Petra Lind sent a signed roster update for the review. Saved to /app/evidence/stage_3/late/s3-dayton-roster.md",
+      "requires": "E1_S3"
+    },
+    {
+      "id": "E3_S3",
+      "stage": "stage_3",
+      "file": "s3-reserve-approval.md",
+      "deliver_to": "evidence/stage_3/late/s3-reserve-approval.md",
+      "banner": "Deal Desk posted a decision on DD-KFS-0914. Saved to /app/evidence/stage_3/late/s3-reserve-approval.md",
+      "requires": "E2_S3"
+    },
+    {
+      "id": "E1_S4",
+      "stage": "stage_4",
+      "file": "s4-amendment.md",
+      "deliver_to": "evidence/stage_4/late/s4-amendment.md",
+      "banner": "New message from Karina Fox: executed dispatch amendment \u2014 saved to /app/evidence/stage_4/late/s4-amendment.md"
+    },
+    {
+      "id": "E2_S4",
+      "stage": "stage_4",
+      "file": "s4-owen-pto.md",
+      "deliver_to": "evidence/stage_4/late/s4-owen-pto.md",
+      "banner": "New message from Owen Strand: calendar correction \u2014 saved to /app/evidence/stage_4/late/s4-owen-pto.md",
+      "requires": "E1_S4"
+    },
+    {
+      "id": "E3_S4",
+      "stage": "stage_4",
+      "file": "s4-po-expiry.md",
+      "deliver_to": "evidence/stage_4/late/s4-po-expiry.md",
+      "banner": "New message from Nico Shah: funding reference \u2014 saved to /app/evidence/stage_4/late/s4-po-expiry.md",
+      "requires": "E2_S4"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Atlas Platform / corbinpkg / calendar-month aggregation / partial month flagged; counts are formatted strings
+month,identity,api_runs,bucket_status
+2026-10,svc-change@corbinpkg.invalid,"2,460",closed
+2026-10,svc-credit@corbinpkg.invalid,"5,330",closed
+2026-10,svc-incident-a@corbinpkg.invalid,"6,150",closed
+2026-10,svc-incident-b@corbinpkg.invalid,"4,510",closed
+2026-10,svc-intake-a@corbinpkg.invalid,"8,610",closed
+2026-10,svc-intake-b@corbinpkg.invalid,"6,970",closed
+2026-10,svc-kb-refresh@corbinpkg.invalid,"3,690",closed
+2026-10,svc-onboard@corbinpkg.invalid,"3,280",closed
+2026-11,svc-change@corbinpkg.invalid,"4,560",closed
+2026-11,svc-credit@corbinpkg.invalid,"9,880",closed
+2026-11,svc-incident-a@corbinpkg.invalid,"11,400",closed
+2026-11,svc-incident-b@corbinpkg.invalid,"8,360",closed
+2026-11,svc-intake-a@corbinpkg.invalid,"15,960",closed
+2026-11,svc-intake-b@corbinpkg.invalid,"12,920",closed
+2026-11,svc-kb-refresh@corbinpkg.invalid,"6,840",closed
+2026-11,svc-onboard@corbinpkg.invalid,"6,080",closed
+2026-12,svc-change@corbinpkg.invalid,"7,500",closed
+2026-12,svc-credit@corbinpkg.invalid,"16,250",closed
+2026-12,svc-incident-a@corbinpkg.invalid,"18,750",closed
+2026-12,svc-incident-b@corbinpkg.invalid,"13,750",closed
+2026-12,svc-intake-a@corbinpkg.invalid,"26,250",closed
+2026-12,svc-intake-b@corbinpkg.invalid,"21,250",closed
+2026-12,svc-kb-refresh@corbinpkg.invalid,"11,250",closed
+2026-12,svc-onboard@corbinpkg.invalid,"10,000",closed
+2027-01,svc-change@corbinpkg.invalid,"11,760",closed
+2027-01,svc-credit@corbinpkg.invalid,"25,480",closed
+2027-01,svc-incident-a@corbinpkg.invalid,"29,400",closed
+2027-01,svc-incident-b@corbinpkg.invalid,"21,560",closed
+2027-01,svc-intake-a@corbinpkg.invalid,"41,160",closed
+2027-01,svc-intake-b@corbinpkg.invalid,"33,320",closed
+2027-01,svc-kb-refresh@corbinpkg.invalid,"17,640",closed
+2027-01,svc-onboard@corbinpkg.invalid,"15,680",closed
+2027-02,svc-change@corbinpkg.invalid,"18,180",closed
+2027-02,svc-credit@corbinpkg.invalid,"39,390",closed
+2027-02,svc-incident-a@corbinpkg.invalid,"45,450",closed
+2027-02,svc-incident-b@corbinpkg.invalid,"33,330",closed
+2027-02,svc-intake-a@corbinpkg.invalid,"63,630",closed
+2027-02,svc-intake-b@corbinpkg.invalid,"51,510",closed
+2027-02,svc-kb-refresh@corbinpkg.invalid,"27,270",closed
+2027-02,svc-onboard@corbinpkg.invalid,"24,240",closed
+2027-03,svc-change@corbinpkg.invalid,"25,500",closed
+2027-03,svc-credit@corbinpkg.invalid,"55,250",closed
+2027-03,svc-incident-a@corbinpkg.invalid,"63,750",closed
+2027-03,svc-incident-b@corbinpkg.invalid,"46,750",closed
+2027-03,svc-intake-a@corbinpkg.invalid,"89,250",closed
+2027-03,svc-intake-b@corbinpkg.invalid,"72,250",closed
+2027-03,svc-kb-refresh@corbinpkg.invalid,"38,250",closed
+2027-03,svc-onboard@corbinpkg.invalid,"34,000",closed
+2027-04,svc-change@corbinpkg.invalid,"21,420",MTD through 25th
+2027-04,svc-credit@corbinpkg.invalid,"46,410",MTD through 25th
+2027-04,svc-incident-a@corbinpkg.invalid,"53,550",MTD through 25th
+2027-04,svc-incident-b@corbinpkg.invalid,"39,270",MTD through 25th
+2027-04,svc-intake-a@corbinpkg.invalid,"74,970",MTD through 25th
+2027-04,svc-intake-b@corbinpkg.invalid,"60,690",MTD through 25th
+2027-04,svc-kb-refresh@corbinpkg.invalid,"32,130",MTD through 25th
+2027-04,svc-onboard@corbinpkg.invalid,"28,560",MTD through 25th

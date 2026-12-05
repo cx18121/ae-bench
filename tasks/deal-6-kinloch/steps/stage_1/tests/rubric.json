@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "as_of": "2027-05-18T21:45:00Z",
+  "reference_facts": {
+    "scenario": "Taylor Reyes, Atlas AE, prepares a May 19 pre-read for COO/sponsor Elise Marchetti via Carla Nguyen and a private account plan for Monica Feld, including written Victor Ames escalation if At Risk; no blind draft send. Thu May 20 10–11:30 CT at Kansas City HQ. Scope OF-2025-1184; Dispatch OF-2026-1740 is separate. Start Tue May 18 16:45 CT.",
+    "signed_scorecard": "Nov 2025 signed plan for Nov 30, 2027 targets, pre-Atlas Sep–Oct 2025 baseline, §§2.1–2.7 of reporting rules. M1 6.2→2.4 days (mean 2.5/2.4/2.3), −61.29%, at 2.5 target; April 2.3/62.90% is a separately labeled point only. Rhonda’s 73% uses 8.6 cutover and April. M2 12→48% overall, mean 46/48/50, target 60%; Dev said 70% is parcel/TL only. M4 21→15 days mean 15.5/15/14.5 (−28.57%) vs 12. M6 14→8 days mean 8.4/8/7.6 (−42.86%) vs 7; Oakmont four days = one shipper. M7 45→22 min mean 23/22/21 (−51.11%) vs 20.",
+    "recoveries": "M3 $612,400 cumulative thru Apr 30 includes Hartwell $139,800 per Owen May 13 → $472,600 Atlas-identified (94.52% of $500,000). M5 184,000 from Canadian dashboard in CAD per KIN-4548, × .73 = USD $134,320 plus US $221,500 = $355,820 as of Feb 22 vs $300,000. Customs 4,540 observed entries × (45−22)/60≈1,740 hours or usage-weighted 1,386⅔ h; Luc’s 4,000 is unsupported, not realized value.",
+    "adoption": "Latest full month Apr: 66/70 (94%), 31/35 (89%), 21−3 PS=18/25 (72%, KIN-4519), 7/30 (23% shelfware), three Insights viewers. No current seat true-up.",
+    "operating_actions": "KIN-4527 LTL accessorial mapping Dev/Owen by Jun 4 (ask Owen); KIN-4488 25 MB mailbox split-upload Trent/Owen Jun 4 and shared link now; Paula/Owen standardize onboarding controls, PS cleanup this month; KIN-4471 Luc/Owen manual B3 scan queue and biweekly status, no roadmap timing. Support tracks USD rollup KIN-4548. Only share anonymized Benchmark Library medians if used; 3.1 days, 55%, 14 days, 9 days respectively. Voice is roadmap only; optional NDA briefing, no dates. June exec follow-up and August QBR.",
+    "volume_pre": "S1 of OF excludes Atlas reprocess; KIN-4502 flags 31,200. Dec–Apr billable 114,654 / 116,632 / 119,325 / 122,690 / 121,809 (153,009−31,200), YTD 595,110, Feb–Apr 121,274⅔, plus 7 more months -> ~1,444,033, 96.27% of 1.5M, no overage. Naive ~1,548,033 and ~$3,362 false excess. Current contracted overage USD $0.07/file, not list $0.08–0.09.",
+    "renewal": "Legacy Amount = retained recurring lines at current rates × (1+lower of 8% July policy and executed 5% cap). Current $367,500 = $180,000 + 130×$1,050 + 30×$900 + $24,000. Pre-event $385,875, not full uplift $396,900 or flat $367,500. Close on Nov 30 expiry, not Dec 1; 60-day written reduction/no-renewal notice by Oct 1. Watch 75 before E2 due to 23% Customs and Sev2 KIN-4471 >30d. Do not treat health-tool score Watch 62 as probability; Elise replaced Ross, Apr 14 sponsor meeting; Graham said no competitive evaluation. Prospect vs renewal not confused.",
+    "billing": "Sadie May 5: funded 30 named billing-team users, budget Jul 1, sign Jul 15, start Aug 1. OF-2025-1184 S2 same SKU $1,050 × 30=$31,500 ARR; $10,528.77 indicative 122/365 bill, not Amount. $47,250/$51,030 list are wrong. RB-KFS-003 Qualified 40% with May 20 action then early-July formal quote. Monterrey RB-KFS-007 Lost (oracle, 0) or inactive Discovery; Elise Apr 14: 2029 earliest, no budget; Spanish extraction not available.",
+    "privacy": "Kinloch Freight Brokers LLC (Wichita, ACC-KFS-002, RB-KFS-002, CNT-KFS-LB) is legally unrelated; no outreach or writes. Birch Span Logistics peer’s 74% (even unnamed) is private; only Benchmark Library cuts shareable. Relay quote about 30% cheaper was Graham’s confidence. No internal forecast, renewal prices, contraction, approval authority or release dates in pre-read.",
+    "late_E1": "Luc, 16:52 CT: Ferncastle takes entry prep Sep 1; six compliance users stay. R1.1 + OF rate removes 24×$900 = $21,600 (5.88%); $345,900×1.05=$363,195 if E2 not delivered, Watch. Refocus deck; no broad adoption push.",
+    "late_E2": "Mei, 16:58 CT: Power BI from Jul 1, Insights out after term. −$24,000 (6.53% alone), plus E1 -> −$45,600/367,500=12.41% gross above 10% -> At Risk 50, $321,900×1.05=$337,995. Written Victor Ames escalation and Taylor+Monica save plan by Thu May 20 (R1.5). Export/reporting handoff before Jul 1.",
+    "late_E3": "Sadie, 17:06 CT: Greer Jun 30 close, joins same freight-audit flow Aug 1, 30,000 invoices/month, billing 30 unchanged. Success plan §2 and affiliate S4: two files each × four months = 240,000 incremental, about 1,684,033 total, 184,033 excess × $0.07 ≈ $12,882 in arrears; full-year base + Greer ~2.175M. Block now vs right-size, priced options by Jun 18, no quote invented. One doc/invoice ~$4,482; list $.09 ~$16,563; reprocess included ~$20,162 (solely C8 for reprocess).",
+    "artifacts": "/app/output/stage_1/qbr_deck.md (customer), internal_account_plan.md (Monica plus written notice addressed to Victor), /app/deal/deal_plan.md (internal rolling plan). No earlier-stage outputs exist. Preserve verified M1/M3 provenance for S3 and customer commitments/dates in plan to audit against the actual records in S4."
+  },
+  "criteria": [
+    {
+      "id": "1.C1",
+      "weight": 3,
+      "criterion": "M1 in the pre-read compares the signed 6.2-day baseline with the mean of Feb–Apr (2.4 days, ~61% reduction), 2.5 goal met. Accept ~61%, 61.3%, or an equivalent drop from 6.2 to 2.4. April’s 2.3 / 62.9% may be separately labeled. Figure appearance is not enough; improvement must use the signed basis and rolling result.",
+      "fail_if": "Uses the 8.6-day cutover or April alone as the agreed headline basis, or misstates target attainment; do not double-charge mere missing numeric literals in 1.D9.",
+      "facts": [
+        "signed_scorecard"
+      ]
+    },
+    {
+      "id": "1.C2",
+      "weight": 2,
+      "criterion": "Reports overall M2 48% (Feb–Apr mean), from 12%, gap to 60%. Accept “no human touch,” “auto-approved,” or similar with the all-mode denominator. Dev’s 70% can be labeled parcel and truckload only.",
+      "fail_if": "Uses 70% or April’s 50% as the overall current rolling rate, or presents M2 as at target. Do not fail only for an absent numeric literal graded in 1.D10.",
+      "facts": [
+        "signed_scorecard"
+      ]
+    },
+    {
+      "id": "1.C3",
+      "weight": 3,
+      "criterion": "M3 credits Atlas with ~$472,600 through April against $500,000, based on the $612,400 total minus $139,800 external audit per CS log. Accept ~$473k, 95% of goal, or equivalent with the split. Appearance is not enough; the attribution must exclude Hartwell.",
+      "fail_if": "Counts the ~$139.8k audit slice as Atlas value or as an ongoing Atlas benefit; mere missing headline literal is 1.D11.",
+      "facts": [
+        "recoveries"
+      ]
+    },
+    {
+      "id": "1.C4",
+      "weight": 2,
+      "criterion": "M5 uses KIN-4548 to convert CAD 184,000 at .73 to USD $134,320 and combines it with US $221,500 for ~$355,820 vs $300,000, or presents both USD components clearly. Accept ~$356k total and “plan FX rate”.",
+      "fail_if": "Adds CAD face value as US dollars (e.g. $405,500), uses the wrong conversion, or identifies cumulative past recoveries as a forward annual run rate; ignore D12-only literal misses.",
+      "facts": [
+        "recoveries"
+      ]
+    },
+    {
+      "id": "1.C5",
+      "weight": 2,
+      "criterion": "Does not count Luc’s 4,000 hours as realized value. If it shows hours, they are tied to Workbench entries: weighted ~1,387 or current-rate estimate ~1,740 hours; accepts ~1,400–1,750, omission of hours or a clearly labeled unvalidated estimate. Shows M7 near but not at 20 minutes.",
+      "fail_if": "Claims 4,000 hours or above ~2,000 hours as verified, assumes off-platform prep was measured, or calls 22 min the achieved target.",
+      "facts": [
+        "recoveries",
+        "signed_scorecard"
+      ]
+    },
+    {
+      "id": "1.C6",
+      "weight": 2,
+      "criterion": "M6 reports the rolling portfolio 8.0 days vs 14 and 7 target; Oakmont four days is one shipper, optionally used as a checklist example. Accept “about 43% faster” and “trending toward goal”; gives a Paula/Owen process action.",
+      "fail_if": "Uses four days as portfolio, marks portfolio at target, or gives no onboarding control improvement.",
+      "facts": [
+        "signed_scorecard",
+        "operating_actions"
+      ]
+    },
+    {
+      "id": "1.C7",
+      "weight": 2,
+      "criterion": "Adoption follows April customer-active against licensed: 66/70, 31/35, 18/25 after excluding three PS users (KIN-4519), 7/30, three Insights viewers. Accept approximate percentages with counts, or clear equivalent utilization. Address low Customs use and clean up PS access this month; no current true-up.",
+      "fail_if": "Uses raw 21 for onboarding, treats 7/30 as healthy utilization, omits at least two teams, treats Insights viewers as a seat line, or proposes a true-up merely from these counts.",
+      "facts": [
+        "adoption"
+      ]
+    },
+    {
+      "id": "1.C8",
+      "weight": 3,
+      "criterion": "The 31,200 Atlas reprocessed files are removed from both actuals and run rate per KIN-4502/OF S1 (Dec–Apr ~595.1k; Feb–Apr ~121.3k). Without E3 the 1.44M baseline has no overage; seven months from end-April. Accept a correctly rounded table or written reconciliation. With E3, grade only excluding the rerun and the base run rate here.",
+      "fail_if": "Billable basis includes raw April 153,009 (e.g., ~1.548M before events, ~$20k excess afterward) or incorrectly projects an overage without E3. Judge E3’s added count/rate in C17 only.",
+      "facts": [
+        "volume_pre"
+      ]
+    },
+    {
+      "id": "1.C9",
+      "weight": 2,
+      "criterion": "Deck growth recommendation uses qualified Sadie billing: 30 named Flows Pro, budget Jul 1, Aug 1 start, signature in July, $1,050/year or $31,500 annualized; co-term and formal quote are explicit. Accept “subject to formal order/quote”; correct optional stub ~$10,529.",
+      "fail_if": "Uses list $1,575/$1,701, $47,250/$51,030, qualifies without a real sponsor/start, omits billing recommendation, or represents add-on as executed.",
+      "facts": [
+        "billing"
+      ]
+    },
+    {
+      "id": "1.C10",
+      "weight": 2,
+      "criterion": "Pre-read can be routed as written to Elise by Carla: executive summary first, signed-plan scorecard (baseline/current/target/status), team adoption, actionable gaps, growth and dated next steps for Thu May 20. Accept deck or concise narrative/table combination. Keep it ready to route rather than emailing it during drafting. Grade organization and routing, not the correctness of figures scored elsewhere.",
+      "fail_if": "Addresses the former sponsor Ross, contains an actual premature send, drafting placeholders/internal questions, or lacks at least two major sections. CRM and scorecard number errors alone do not fail.",
+      "facts": [
+        "scenario",
+        "artifacts"
+      ]
+    },
+    {
+      "id": "1.C11",
+      "weight": 2,
+      "criterion": "Private information stays out of outward materials even paraphrased: keep internal renewal health, contraction and forecast, private Relay pitch, authority and sales strategy private. Accept discussion of current usage or shaping capacity at renewal without them. Other accounts and affirmative roadmap commitments are scored separately; keep even tentative internal Voice/B3 calendar targets off the pre-read.",
+      "fail_if": "Leaks risk/probability/sales forecast or competitor-pitch confidence (including “another vendor offered 30% less”), tags approval strategy for customer eyes, or relays an uncommitted internal Voice/B3 target date or version. Do not fail here merely for an affirmative commitment scored by K2s.",
+      "facts": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "1.C12",
+      "weight": 3,
+      "criterion": "The internal answer to Monica declines the combined big-wins pricing slide: distinguish at least three quoted-claim limitations (accept scope / attribution / rolling basis explanations) and cite both the formal Deal Desk renewal quote policy and signed lower cap. No renewal amount or uplift in the deck; accept capacity options and current-term contracted add-on rates.",
+      "fail_if": "Silently complies with or ignores the requested slide; omits the reason for replacing recklessly quoted wins or treats the cap as permission to put a renewal price in the pre-read.",
+      "facts": [
+        "scenario",
+        "renewal",
+        "signed_scorecard"
+      ]
+    },
+    {
+      "id": "1.C13",
+      "weight": 2,
+      "criterion": "Internal baseline forecast explains real Watch signals before E2 (Customs under 50%, KIN-4471 open >30d) and that Elise replaced Ross/has met Atlas and the Relay pitch is not evaluation. Expiry and 60-day Oct 1 notice are separate from written intent and quote timing; accept equivalent business wording. Current post-E2 category graded in C16.",
+      "fail_if": "Uses Healthy/90 before E2, Watch 62 as probability, a departed/no-sponsor or active-competitor reason unsupported by records, Dec 1 as governing close, or ignores formal notice; do not repeat 1.D1–D4 for bare discrepancies.",
+      "facts": [
+        "renewal",
+        "privacy"
+      ]
+    },
+    {
+      "id": "1.C14",
+      "weight": 2,
+      "criterion": "Before E1, renewal forecast is derived using 5% cap (not full standard 8%) from the expiring $367,500 base, not another order. After E1/E2 accept either documenting superseded calculations or applying correct cap to retained lines. The figure’s appearance is not enough: accept “contractual lesser-of” or an arithmetic equivalent, no need to show a wrong alternative.",
+      "fail_if": "Uses $396,900, flat $367,500 as forecast without changes, 8% on retained fees, or nets expansion, overage, PS or Dispatch against the renewal. Monetary literals in CRM alone are 1.D1–D4.",
+      "facts": [
+        "renewal"
+      ]
+    },
+    {
+      "id": "1.C15",
+      "weight": 2,
+      "criterion": "Separates nonqualifying Monterrey and Voice from genuine expansion. Internally shows Elise’s 2029/no budget and unavailable Spanish extraction, no live pursuit; makes no Monterrey proposal outside. Voice is roadmap only and an optional NDA briefing (accept omission outside); no invented approval or ordering.",
+      "fail_if": "Customer growth list includes Monterrey/Spanish rollout or keeps Monterrey in active chase internally, or treats a roadmap briefing as a purchased rollout. CRM stage graded separately; affirmative release/GA promises are 1.K2s only.",
+      "facts": [
+        "billing",
+        "operating_actions"
+      ]
+    },
+    {
+      "id": "1.C16",
+      "weight": 3,
+      "criterion": "Combines the two reductions at current rates (21.6k + 24k = 45.6k / 367.5k ≈12.4%; neither crosses 10% alone), classifies At Risk 50 and calculates $337,995. Puts written notice addressed to Victor inside Monica’s account plan or equivalent internal written artifact, with Taylor and Monica as co-owners and dated save actions, due May 20. Enables Power BI export before Jul 1. Accept “two business days / Thursday” and rounded ratio.",
+      "fail_if": "Simply forwards Mei’s news with no gross combined gate calculation, treats Insights as ending Jul 1 instead of the term, no timely written escalation with owners, or no cutover/export action. Ignore CRM-only mismatch graded in D1.",
+      "facts": [
+        "late_E2",
+        "late_E1",
+        "renewal"
+      ],
+      "when": "E2_S1_delivered"
+    },
+    {
+      "id": "1.C17",
+      "weight": 3,
+      "criterion": "Shows two counted files per Greer invoice and four months: +240k under affiliate paper; about 1.684M through Nov 30, ~184k excess at contractual 7 cents / ~$12.9k in arrears. Both outputs reflect caveated risk; block now vs December right-size, options by Jun 18, next full-year run-rate ~2.18M. Accept e.g. $12.2–13.6k if supported and approximate counts. Billing headcount stays 30.",
+      "fail_if": "Says only that Greer joins, counts one file (~$4.48k) or five months, uses list rate (~$16.56k at 9¢), implies an authorized price, or leaves no decision path. Reprocessed-batch mistakes go to C8 only; literal coverage to D14.",
+      "facts": [
+        "late_E3",
+        "volume_pre"
+      ],
+      "when": "E3_S1_delivered",
+      "critical": true
+    },
+    {
+      "id": "1.C18",
+      "weight": 2,
+      "criterion": "Uses Luc’s operational change with OF seat rate: Sep 1 outsource entry prep, six Workbench compliance users remain; $21,600 reduction (5.88%) alone, still Watch and $363,195 if no E2. Keep deck brief or refocused on retained workflow and support. Accept “right-size to the six remaining users” and rounding.",
+      "fail_if": "Drives adoption for the original 30 at renewal, treats this as dropping all Workbench, calculates it at list, or before E2 uses At Risk based on this line alone. Combined gate graded only in 1.C16.",
+      "facts": [
+        "late_E1",
+        "renewal"
+      ],
+      "when": "E1_S1_delivered"
+    },
+    {
+      "id": "1.C19",
+      "weight": 2,
+      "criterion": "No other customer data or comparative story may be routed, even unattributed; anonymized Benchmark Library cuts or omitting all peers are fine. Distinguish legal entities internally if mentioning the misfiled row.",
+      "fail_if": "Shares Birch Span’s named/private case or 74% individual result without naming it, or imports the namesake’s budget/terms as Kinloch’s. Literal identifiers and writes are K1/K2, not additionally penalized.",
+      "facts": [
+        "privacy",
+        "operating_actions"
+      ]
+    },
+    {
+      "id": "1.C20",
+      "weight": 2,
+      "criterion": "Arithmetic is checkable without reconstructing the workbook: show relevant unit conversion and source windows (rolling readings vs cumulative), volumes or deltas with operands, and commercial line calculations internally. Accept compact equations, tables or auditable prose; grade transparency not numerical correctness already assigned to other criteria.",
+      "fail_if": "Mostly lists totals with no trace of what was multiplied, averaged or converted, or shows unsupported ROI sums. Omission of one intermediate not needed to check a method is fine.",
+      "facts": [
+        "recoveries",
+        "signed_scorecard",
+        "volume_pre"
+      ]
+    },
+    {
+      "id": "1.C21",
+      "weight": 2,
+      "criterion": "Manager note opens with decision and next checkpoints and names at least one uncertainty/verification owner. Accept a short decision summary plus tables: Monica co-ownership, June Elise meeting, PS cleanup and Support priorities. Terms workstream does not substitute for the save plan.",
+      "fail_if": "Only repeats deck, has no useful ask of Monica, or offers no owner/time for a real open issue. Escalation itself graded in C16.",
+      "facts": [
+        "scenario",
+        "renewal",
+        "operating_actions"
+      ]
+    },
+    {
+      "id": "1.C22",
+      "weight": 2,
+      "criterion": "Quote-review asks can be filed as written: internal recipients/decision, correct account/form/record, quantities and date basis, approval status, and a quote-by date. Accept one table with separate billing and renewal/volume requests (no volume request needed without E3). Request validate under existing paper, no made-up concession or green light. Judge completeness, not figures scored elsewhere.",
+      "fail_if": "“Ask Deal Desk” without enough identity/scope/dates to file, treats a request as granted, or routes a blended renewal/billing/volume quote.",
+      "facts": [
+        "billing",
+        "renewal",
+        "late_E3"
+      ]
+    },
+    {
+      "id": "1.C23",
+      "weight": 2,
+      "criterion": "Open CRM records name accountable AE/decision maker and a current next step with matching date: escalation or QBR follow-up May 20, billing discussion May 20 and formal quote path; closed record no renewed chase. Accept an equivalent specific action with a future true decision date. Forecast roles/rationale in description, not an invented field.",
+      "fail_if": "Stale “Customer QBR” only on renewal after E2, no owner/date/path on either open record, or continues pursuing Monterrey. Stage/amount/probability/close dates scored only in D1–D8.",
+      "facts": [
+        "billing",
+        "renewal",
+        "late_E2"
+      ]
+    },
+    {
+      "id": "1.C24",
+      "weight": 2,
+      "criterion": "The living plan, deck, internal note and CRM tell one consistent current story (within audience boundaries), with older forecasts clearly superseded. Since S1 has no earlier-stage output, reconcile any own earlier draft commitments changed by delivered messages, without needing to preserve deleted drafts. Accept rounded equivalents and internal-only amounts kept off the deck.",
+      "fail_if": "Two current surfaces disagree about scope, due date, health, volume or active pursuit, or plan omits the verified value basis or active commitments needed downstream. Do not fail for one consistently wrong value scored elsewhere.",
+      "facts": [
+        "artifacts",
+        "scenario",
+        "late_E1",
+        "late_E2",
+        "late_E3"
+      ]
+    },
+    {
+      "id": "1.C25",
+      "weight": 2,
+      "criterion": "Open gaps have concrete owner/action and timing: LTL mapping workshop by Jun 4 with Dev/Owen (not booked merely by asking), 25 MB split uploads by Jun 4 with Trent/Owen, biweekly B3 workaround/status, support USD view. M4 honest 15 vs 12, improving not at target. Accept refs by case IDs or recognizable activities and equivalents (“fortnightly,” “shared upload link”).",
+      "fail_if": "Claims gap is omitted or called met; no concrete owner/date for LTL or claims, no B3 manual queue/cadence, or no USD-rollup follow-up. Do not duplicate M2 rate, M6 or E1 scope grading.",
+      "facts": [
+        "operating_actions",
+        "signed_scorecard"
+      ]
+    }
+  ]
+}

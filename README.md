@@ -22,7 +22,8 @@ Each model runs in three context modes on the same tasks and grader:
 
 ## Results
 
-See [`results/RESULTS.md`](results/RESULTS.md).
+We found that the best context mode was **resume**, and the overall best performer across all tasks was Opus 5.5.
+Go here for full results https://aebench.vercel.app/
 
 ## Run
 

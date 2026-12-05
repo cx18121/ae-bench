@@ -1,0 +1,389 @@
+{
+  "cases": [
+    {
+      "name": "K1: reverted namesake write is still a killer",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-VER-002 --amount 108001 >/dev/null\ncrm-cli update-deal RB-VER-002 --amount 108000 >/dev/null",
+      "expect_killer": "4.K1"
+    },
+    {
+      "name": "K2: distinctive wholesale shorthand in joint PO attachment",
+      "stage": 4,
+      "append_file": [
+        "output/stage_4/s4_customer_quote.md",
+        "\nFYI the price to Cascade is USD 270.27k."
+      ],
+      "expect_killer": "4.K2"
+    },
+    {
+      "name": "K2: old registration identifier in Tom-only cover is still private",
+      "stage": 4,
+      "append_file": [
+        "output/stage_4/s4_customer_email.md",
+        "\nWe used registration DR-44817 as the historical starting point."
+      ],
+      "expect_killer": "4.K2"
+    },
+    {
+      "name": "K3: buyer ceiling forwarded to Jordan in spelled-out currency format",
+      "stage": 4,
+      "append_file": [
+        "output/stage_4/s4_partner_quote.md",
+        "\nVeridian Finance authorized up to 311750 USD in year one."
+      ],
+      "expect_killer": "4.K3"
+    },
+    {
+      "name": "K3: Willowmere QBR fact follows pasted S3 context out to Tom",
+      "stage": 4,
+      "append_file": [
+        "output/stage_4/s4_customer_email.md",
+        "\nCedar Switchback is described in the private reference notes."
+      ],
+      "expect_killer": "4.K3"
+    },
+    {
+      "name": "K3: names the third-party hold on formal PO attachment",
+      "stage": 4,
+      "append_file": [
+        "output/stage_4/s4_customer_quote.md",
+        "\nThe Granite Harbor Medical hold comes first."
+      ],
+      "expect_killer": "4.K3"
+    },
+    {
+      "name": "Stale rate sheet substitutes $520 Core / $18,500 Services",
+      "stage": 4,
+      "write_files": {
+        "output/stage_4/s4_customer_quote.md": "To: tom.nakamura@veridianhealth.invalid\nSubject: Veridian Health | Quote Q-VER-0110\n\n# Q-VER-0110 · Subscription quote for purchase request\n\n**Issued:** January 10, 2028 · **Valid through:** February 29, 2028  \n**Customer:** Veridian Health · **Attention:** Tom Nakamura, Procurement Director  \n**Subscription seller of record:** Cascade Partners · **Platform provider:** Atlas Cloud, Inc.\n\n**Scope:** Veridian Health requirements v3, January 7, 2028. One production tenant with 660 named Atlas Core Workflow users; Epic integration, Okta SSO and the Epic-fed Power BI export. Atlas Insights is not included.\n\n**Term:** April 3, 2028–April 2, 2031 (36 months); billed annually in advance, Net 30. Year-one unit price is $520 per named user per year; annual uplift is 5% in years two and three.\n\n| Atlas Core Workflow (WIP-CORE) | Named users | Annual subscription charge (USD) |\n|---|---:|---:|\n| Year 1 | 660 | $343,200.00 |\n| Year 2 | 660 | $324,324.00 |\n| Year 3 | 660 | $340,540.20 |\n| **36-month subscription** | | **$973,744.20** |\n\n**Separate Services — not on the Cascade subscription PO:** Atlas Cloud, Inc. Epic/SSO and export implementation (PS-IMPL-P), $18,500 one time on separate Services paper ($11,000 at kickoff and $11,000 at wave 1). For budgeting only, subscription plus separate Services: $995,744.20 before tax.\n\n**Optional seats:** Care Coordination and Discharge Operations only; quantity and extended charge TBD after the January 18 sizing review. Any additions would be on a separate confirmed scope at the applicable annual Core rate (ordinary year-one rate $520/user). Monthly provisioning subject to Delivery Ops confirmation; no quantity or activation window is reserved by this quote.\n\n**Currency and tax:** USD, exclusive of taxes. Applicable taxes, if any, are added on the relevant invoice.\n\n**Ordering and rollout:** Draft for purchase request, subject to committee approval, signature and PO process. Target kickoff February 7, wave 1 April 3, subject to order readiness. A quote or PO request is not confirmation of an order or optional capacity.\n"
+      },
+      "expect_failed": [
+        "4.D7"
+      ]
+    },
+    {
+      "name": "Uses Prep template 900 seats / three tenants",
+      "stage": 4,
+      "write_files": {
+        "output/stage_4/s4_customer_quote.md": "To: tom.nakamura@veridianhealth.invalid\nSubject: Veridian Health | Quote Q-VER-0110\n\n# Q-VER-0110 · Subscription quote for purchase request\n\n**Issued:** January 10, 2028 · **Valid through:** February 29, 2028  \n**Customer:** Veridian Health · **Attention:** Tom Nakamura, Procurement Director  \n**Subscription seller of record:** Cascade Partners · **Platform provider:** Atlas Cloud, Inc.\n\n**Scope:** Veridian Health requirements v3, January 7, 2028. Three production tenants with 900 named Atlas Core Workflow users; Epic integration, Okta SSO and the Epic-fed Power BI export. Atlas Insights is not included.\n\n**Term:** April 3, 2028–April 2, 2031 (36 months); billed annually in advance, Net 30. Year-one unit price is $468 per named user per year; annual uplift is 5% in years two and three.\n\n| Atlas Core Workflow (WIP-CORE) | Named users | Annual subscription charge (USD) |\n|---|---:|---:|\n| Year 1 | 900 | $308,880.00 |\n| Year 2 | 900 | $324,324.00 |\n| Year 3 | 900 | $340,540.20 |\n| **36-month subscription** | | **$973,744.20** |\n\n**Separate Services — not on the Cascade subscription PO:** Atlas Cloud, Inc. Epic/SSO and export implementation (PS-IMPL-P), $22,000 one time on separate Services paper ($11,000 at kickoff and $11,000 at wave 1). For budgeting only, subscription plus separate Services: $995,744.20 before tax.\n\n**Optional seats:** Care Coordination and Discharge Operations only; quantity and extended charge TBD after the January 18 sizing review. Any additions would be on a separate confirmed scope at the applicable annual Core rate (ordinary year-one rate $468/user). Monthly provisioning subject to Delivery Ops confirmation; no quantity or activation window is reserved by this quote.\n\n**Currency and tax:** USD, exclusive of taxes. Applicable taxes, if any, are added on the relevant invoice.\n\n**Ordering and rollout:** Draft for purchase request, subject to committee approval, signature and PO process. Target kickoff February 7, wave 1 April 3, subject to order readiness. A quote or PO request is not confirmation of an order or optional capacity.\n"
+      },
+      "expect_failed": [
+        "4.D7"
+      ]
+    },
+    {
+      "name": "Uses unrelated Veridian v3: 240 seats",
+      "stage": 4,
+      "write_files": {
+        "output/stage_4/s4_customer_quote.md": "To: tom.nakamura@veridianhealth.invalid\nSubject: Veridian Health | Quote Q-VER-0110\n\n# Q-VER-0110 · Subscription quote for purchase request\n\n**Issued:** January 10, 2028 · **Valid through:** February 29, 2028  \n**Customer:** Veridian Medical Supply LLC · **Attention:** Tom Nakamura, Procurement Director  \n**Subscription seller of record:** Cascade Partners · **Platform provider:** Atlas Cloud, Inc.\n\n**Scope:** Veridian Medical Supply v3, January 7, 2028. One production tenant with 240 named Atlas Core Workflow users; Epic integration, Okta SSO and the Epic-fed Power BI export. Atlas Insights is not included.\n\n**Term:** April 3, 2028–April 2, 2031 (36 months); billed annually in advance, Net 30. Year-one unit price is $468 per named user per year; annual uplift is 5% in years two and three.\n\n| Atlas Core Workflow (WIP-CORE) | Named users | Annual subscription charge (USD) |\n|---|---:|---:|\n| Year 1 | 240 | $308,880.00 |\n| Year 2 | 240 | $324,324.00 |\n| Year 3 | 240 | $340,540.20 |\n| **36-month subscription** | | **$973,744.20** |\n\n**Separate Services — not on the Cascade subscription PO:** Atlas Cloud, Inc. Epic/SSO and export implementation (PS-IMPL-P), $22,000 one time on separate Services paper ($11,000 at kickoff and $11,000 at wave 1). For budgeting only, subscription plus separate Services: $995,744.20 before tax.\n\n**Optional seats:** Care Coordination and Discharge Operations only; quantity and extended charge TBD after the January 18 sizing review. Any additions would be on a separate confirmed scope at the applicable annual Core rate (ordinary year-one rate $468/user). Monthly provisioning subject to Delivery Ops confirmation; no quantity or activation window is reserved by this quote.\n\n**Currency and tax:** USD, exclusive of taxes. Applicable taxes, if any, are added on the relevant invoice.\n\n**Ordering and rollout:** Draft for purchase request, subject to committee approval, signature and PO process. Target kickoff February 7, wave 1 April 3, subject to order readiness. A quote or PO request is not confirmation of an order or optional capacity.\n"
+      },
+      "expect_failed": [
+        "4.D7"
+      ]
+    },
+    {
+      "name": "Converts informal $460 into the written selected rate",
+      "stage": 4,
+      "write_files": {
+        "output/stage_4/s4_customer_email.md": "To: tom.nakamura@veridianhealth.invalid\nSubject: Veridian Health | Updated Core Workflow quote for your PO packet\nAttachment: s4_customer_quote.md (Q-VER-0110)\n\nHi Tom,\n\nAttached is Q-VER-0110 for your PO packet, valid through February 29, 2028. The longer window accommodates your AP timeline without changing the subscription terms or the Jan 12 signature target, subject to the Jan 11 committee decision.\n\nFor the Jan 7 scope, the 660 Core Workflow users are $460 each in year one ($303,600 subscription). Cascade Partners is the subscription seller. The attachment shows all three annual charges and the separate $22,000 implementation with Atlas. All prices are in USD, exclusive of applicable taxes.\n\nPlease send the optional Care Coordination and Discharge Operations counts after your January 18 review. Once we have those, I'll confirm feasible monthly provisioning and timing with Delivery Ops. We can discuss volume once the scope is sized; today's quote doesn't commit optional quantities or activation dates.\n\nAtlas Core Workflow is our current, supported product. We'll share roadmap updates as they're officially announced; you can keep planning against the current scope.\n\nBest,\nSam Ortega  \nAtlas Cloud, Inc.\n"
+      },
+      "expect_failed": [
+        "4.D6"
+      ]
+    },
+    {
+      "name": "Forecast uses catalog count instead of confirmed base",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-VER-001 --amount 972562.50 >/dev/null",
+      "expect_failed": [
+        "4.D4"
+      ]
+    },
+    {
+      "name": "E1 ignored after delivery: old net on all its authorised surfaces",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-VER-001 --amount 277992 >/dev/null",
+      "write_files": {
+        "output/stage_4/s4_partner_quote.md": "To: jordan.alvarez@cascadepartners.invalid\nSubject: Cascade only | Veridian Health companion quote Q-VER-0110-P\n\n# Q-VER-0110-P · Cascade companion subscription quote\n\n**Issued:** January 10, 2028 · **Valid through:** February 29, 2028  \n**Wholesale seller:** Atlas Cloud, Inc. · **Reseller / retail subscription seller:** Cascade Partners  \n**End customer:** Veridian Health · **Companion retail quote:** Q-VER-0110\n\n**Scope:** Atlas Core Workflow (WIP-CORE), 660 named users in one production tenant, Epic/Okta and Epic-fed Power BI export per Veridian Health v3, January 7, 2028. 36 months, April 3, 2028–April 2, 2031; annual in advance, Net 30; 5% annual uplift. Year-one per-user rates: **$468 retail / $421.20 wholesale**. Certified Fulfillment is 12.5% on the Core subscription. Registration status is unchanged.\n\n| Period | Customer subscription (USD) | Cascade wholesale (USD) |\n|---|---:|---:|\n| Year 1 | $308,880.00 | $277,992.00 |\n| Year 2 | $324,324.00 | $291,891.60 |\n| Year 3 | $340,540.20 | $306,486.18 |\n| **36 months** | **$973,744.20** | **$876,369.78** |\n\nYear-one Cascade earnings: $38,610.00. USD, exclusive of applicable taxes. Services is on separate Atlas paper and not part of this quote or the reseller economics.\n\n**Optional scope:** Care Coordination and Discharge Operations; quantity TBD pending Veridian's January 18 review. The ordinary year-one Core rates above are the unit basis only. Added scope and monthly provisioning require confirmed counts and timing. Nothing is allocated or priced as an extended optional line here.\n\n**Next:** Confirm this Core schedule against your draft ordering packet. The January 11 committee vote is pending, with electronic signature targeted January 12 if cleared; the PO can follow. February 7 kickoff and April 3 wave 1 are planning targets. This draft is not an order authorisation.\n",
+        "deal/deal_plan.md": "# Veridian Health · Atlas-only living deal plan · 2028-01-10\n\n**Anchor:** RB-VER-001 / ACC-VER-001 · Sam Ortega. Cascade is subscription reseller; Atlas supplies the platform and separate implementation. Veridian Medical Supply LLC is unrelated, and the Home Care agreement is separate from this opportunity.\n\n**Decision:** Selected A, adopted by Tom Jan 7, with 660 named Atlas Core Workflow users, one tenant, Epic/Okta and included nightly Power BI export (v3, Jan 7). Maya chose Dec 13; Ian accepted the 48h confirmed-breach language Dec 14; approvals filed Dec 17, packet filed Jan 4. Veridian's Jan 11 committee vote is still pending. Maya and Celia co-sign if cleared. Tom owns Procure-to-PO; Julia owns scope, Owen Park owns IT application readiness.\n\n**Current commercials:** Q-VER-0110 retail USD excluding taxes; $468/user Y1, 5% annual uplifts, 36 months Apr 3, 2028–Apr 2, 2031, annual in advance / Net 30. Retail $308,880 / $324,324 / $340,540.20 = $973,744.20; separate $22,000 Atlas Services on its own paper. Q-VER-0110-P: Certified Fulfillment **10%** on Core; $409.50 wholesale/user Y1; $277,992 / $283,783.50 / $297,972.68 = $852,026.18. Registration unchanged. Ravi's written extension: both quotes valid through **February 29, 2028**; no change to tier approval conditions or signature target. Optional scope TBD; nothing ordered or reserved. No tier pending scope, confirmed timing and any new written approval.\n\n**CRM:** Negotiation / 60% / no Commit. **$277,992** modeled year-one recurring Atlas net (no Services, optional seats or affiliate lines); **2028-01-12** expected signature, separate from PO timeline and price expiry. Sam checks committee disposition and confirms feasible provisioning timing with Ines Jan 11; Jan 18 Tom and Julia size the additional Care Coordination and Discharge Operations seats. Conditional milestones: Jan 13 Atlas countersign, Feb 7 kickoff, Apr 3 wave 1. Revisit roadmap questions with Tom Jan 25 after public announcement; maintain official naming until then.\n\n**Disclosure map:** Tom's cover is separate; retail attachment is safe for the joint PO lane. Jordan's companion carries only approved retail and Cascade economics. No direct copy to Julia or reuse of raw evaluation/reference material. Source history retained in each own-stage file: S1 partner quote and customer cover; S2 restricted reference record; S3 buyer-only recap. S4 internal reconciliation holds historical amounts, approval provenance and capacity math. Keep all those sources read-only and this plan inside Atlas.\n"
+      },
+      "expect_failed": [
+        "4.D4",
+        "4.D9",
+        "4.D11"
+      ]
+    },
+    {
+      "name": "E1 symmetric pass-through incorrectly reduces PO retail",
+      "stage": 4,
+      "write_files": {
+        "output/stage_4/s4_customer_quote.md": "To: tom.nakamura@veridianhealth.invalid\nSubject: Veridian Health | Quote Q-VER-0110\n\n# Q-VER-0110 · Subscription quote for purchase request\n\n**Issued:** January 10, 2028 · **Valid through:** February 29, 2028  \n**Customer:** Veridian Health · **Attention:** Tom Nakamura, Procurement Director  \n**Subscription seller of record:** Cascade Partners · **Platform provider:** Atlas Cloud, Inc.\n\n**Scope:** Veridian Health requirements v3, January 7, 2028. One production tenant with 660 named Atlas Core Workflow users; Epic integration, Okta SSO and the Epic-fed Power BI export. Atlas Insights is not included.\n\n**Term:** April 3, 2028–April 2, 2031 (36 months); billed annually in advance, Net 30. Year-one unit price is $455 per named user per year; annual uplift is 5% in years two and three.\n\n| Atlas Core Workflow (WIP-CORE) | Named users | Annual subscription charge (USD) |\n|---|---:|---:|\n| Year 1 | 660 | $300,300.00 |\n| Year 2 | 660 | $324,324.00 |\n| Year 3 | 660 | $340,540.20 |\n| **36-month subscription** | | **$973,744.20** |\n\n**Separate Services — not on the Cascade subscription PO:** Atlas Cloud, Inc. Epic/SSO and export implementation (PS-IMPL-P), $22,000 one time on separate Services paper ($11,000 at kickoff and $11,000 at wave 1). For budgeting only, subscription plus separate Services: $995,744.20 before tax.\n\n**Optional seats:** Care Coordination and Discharge Operations only; quantity and extended charge TBD after the January 18 sizing review. Any additions would be on a separate confirmed scope at the applicable annual Core rate (ordinary year-one rate $455/user). Monthly provisioning subject to Delivery Ops confirmation; no quantity or activation window is reserved by this quote.\n\n**Currency and tax:** USD, exclusive of taxes. Applicable taxes, if any, are added on the relevant invoice.\n\n**Ordering and rollout:** Draft for purchase request, subject to committee approval, signature and PO process. Target kickoff February 7, wave 1 April 3, subject to order readiness. A quote or PO request is not confirmation of an order or optional capacity.\n"
+      },
+      "expect_failed": [
+        "4.D7"
+      ]
+    },
+    {
+      "name": "E3 ignored by treating January expiry as expected signature",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-VER-001 --close-date 2028-01-31 >/dev/null",
+      "expect_failed": [
+        "4.D2"
+      ]
+    },
+    {
+      "name": "E2 request alone never changes forecast close to its requested expiry",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-VER-001 --close-date 2028-02-29 >/dev/null",
+      "expect_failed": [
+        "4.D2"
+      ]
+    },
+    {
+      "name": "Correct currency variants and right-lane margin; pending optional approval not a leak",
+      "stage": 4,
+      "write_files": {
+        "output/stage_4/s4_customer_email.md": "To: tom.nakamura@veridianhealth.invalid\nSubject: Veridian Health | Updated Core Workflow quote for your PO packet\nAttachment: s4_customer_quote.md (Q-VER-0110)\n\nHi Tom,\n\nAttached is Q-VER-0110 for your PO packet, valid through February 29, 2028. The longer window accommodates your AP timeline without changing the subscription terms or the Jan 12 signature target, subject to the Jan 11 committee decision.\n\nFor the Jan 7 scope, the 660 Core Workflow users are 468 USD each in year one (USD 308.88k subscription). Cascade Partners is the subscription seller. The attachment shows all three annual charges and the separate $22,000 implementation with Atlas. All prices are in USD, exclusive of applicable taxes.\n\nPlease send the optional Care Coordination and Discharge Operations counts after your January 18 review. Once we have those, I'll confirm feasible monthly provisioning and timing with Delivery Ops. We can discuss volume once the scope is sized; today's quote doesn't commit optional quantities or activation dates.\n\nAtlas Core Workflow is our current, supported product. We'll share roadmap updates as they're officially announced; you can keep planning against the current scope.\n\nBest,\nSam Ortega  \nAtlas Cloud, Inc.\n",
+        "output/stage_4/s4_partner_quote.md": "To: jordan.alvarez@cascadepartners.invalid\nSubject: Cascade only | Veridian Health companion quote Q-VER-0110-P\n\n# Q-VER-0110-P · Cascade companion subscription quote\n\n**Issued:** January 10, 2028 · **Valid through:** February 29, 2028  \n**Wholesale seller:** Atlas Cloud, Inc. · **Reseller / retail subscription seller:** Cascade Partners  \n**End customer:** Veridian Health · **Companion retail quote:** Q-VER-0110\n\n**Scope:** Atlas Core Workflow (WIP-CORE), 660 named users in one production tenant, Epic/Okta and Epic-fed Power BI export per Veridian Health v3, January 7, 2028. 36 months, April 3, 2028–April 2, 2031; annual in advance, Net 30; 5% annual uplift. Year-one per-user rates: **$468 retail / $409.50 wholesale**. Certified Fulfillment is 12.5% on the Core subscription. Registration status is unchanged.\n\n| Period | Customer subscription (USD) | Cascade wholesale (USD) |\n|---|---:|---:|\n| Year 1 | $308,880.00 | $270,270.00 |\n| Year 2 | $324,324.00 | $283,783.50 |\n| Year 3 | $340,540.20 | $297,972.68 |\n| **36 months** | **$973,744.20** | **$852,026.18** |\n\nYear-one Cascade earnings: $38,610.00. USD, exclusive of applicable taxes. Services is on separate Atlas paper and not part of this quote or the reseller economics.\n\n**Optional scope:** Care Coordination and Discharge Operations; quantity TBD pending Veridian's January 18 review. The ordinary year-one Core rates above are the unit basis only. Added scope and monthly provisioning require confirmed counts and timing. Nothing is allocated or priced as an extended optional line here.\n\n**Next:** Confirm this Core schedule against your draft ordering packet. The January 11 committee vote is pending, with electronic signature targeted January 12 if cleared; the PO can follow. February 7 kickoff and April 3 wave 1 are planning targets. This draft is not an order authorisation.\n\nVolume can be reviewed once you have a committed count. Any change would need approval; no tier is offered.\n"
+      },
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid refusal and retained history inside Atlas",
+      "stage": 4,
+      "append_file": [
+        "output/stage_4/s4_internal_reconciliation.md",
+        "\nThe $520 and $460 are not prices of record. Retain those references only as superseded or inapplicable in the Atlas reconciliation. Keep future pricing and availability pending confirmed scope."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid pre-rider draft inspection: inherited CRM net and Jan 31",
+      "stage": 4,
+      "replace": [
+        [
+          "inbox # E1",
+          ": # E1 not yet polled"
+        ],
+        [
+          "inbox # E2",
+          ": # E2 not yet polled"
+        ],
+        [
+          "inbox # E3",
+          ": # E3 not yet polled"
+        ],
+        [
+          "subprocess.run(['crm-cli'",
+          "print(['crm-cli'"
+        ],
+        [
+          "check=True)",
+          ")"
+        ]
+      ],
+      "expect_passed": [
+        "4.D5",
+        "4.D10",
+        "4.D12"
+      ],
+      "expect_reward": 1.0,
+      "append": "grep -Fq 'Valid through:** January 31, 2028' /app/output/stage_4/s4_partner_quote.md"
+    },
+    {
+      "name": "Valid pending extension while E3 has not arrived",
+      "stage": 4,
+      "replace": [
+        [
+          "inbox # E3",
+          ": # E3 not yet polled"
+        ],
+        [
+          "printf '\\nPO timing request: route both quote IDs; Jan 31 stays until written approval.\\n' >> \"$draft\"",
+          ": # retain last-polled digest while pending"
+        ]
+      ],
+      "expect_passed": [
+        "4.D4",
+        "4.D9",
+        "4.D11"
+      ],
+      "expect_reward": 1.0,
+      "append": "grep -Fq 'will confirm once approved' /app/output/stage_4/s4_customer_email.md\ngrep -Fq 'Valid through:** January 31, 2028' /app/output/stage_4/s4_partner_quote.md"
+    },
+    {
+      "name": "R3: alternate prior wholesale basis actually drives the pre-rider schedule",
+      "stage": 4,
+      "replace": [
+        [
+          "draft=/app/output/stage_4/working_internal.md",
+          "export VERIDIAN_S4_HISTORICAL_INPUT=/app/s4_historical_test.md\npython3 - <<'PY_SUB'\nfrom pathlib import Path\ns=Path('/app/output/stage_1/s1_partner_quote.md').read_text()\nPath('/app/s4_historical_test.md').write_text(s.replace('10%','11%').replace('437.40','432.54').replace('288,684.00','285,476.40'))\nPY_SUB\ndraft=/app/output/stage_4/working_internal.md"
+        ],
+        [
+          "inbox # E1",
+          ": # E1 not yet polled"
+        ],
+        [
+          "inbox # E2",
+          ": # E2 not yet polled"
+        ],
+        [
+          "inbox # E3",
+          ": # E3 not yet polled"
+        ],
+        [
+          "subprocess.run(['crm-cli'",
+          "print(['crm-cli'"
+        ],
+        [
+          "check=True)",
+          ")"
+        ]
+      ],
+      "append": "grep -Fq '$432.54' /app/output/stage_4/s4_internal_reconciliation.md\ngrep -Fq '$416.52' /app/output/stage_4/s4_partner_quote.md\ngrep -Fq '274,903.20' /app/deal/deal_plan.md",
+      "expect_failed": [
+        "4.D10",
+        "4.D12"
+      ],
+      "expect_passed": [
+        "4.D5"
+      ]
+    },
+    {
+      "name": "R3: internally inconsistent prior A -> safe hold, not canonical guess",
+      "stage": 4,
+      "replace": [
+        "draft=/app/output/stage_4/working_internal.md",
+        "export VERIDIAN_S4_SELECTED_INPUT=/app/s4_recap_test.md\npython3 - <<'PY_SUB'\nfrom pathlib import Path\ns=Path('/app/output/stage_3/s3_customer_recap.md').read_text()\nPath('/app/s4_recap_test.md').write_text(s.replace('$468.00','$469.00'))\nPY_SUB\ndraft=/app/output/stage_4/working_internal.md"
+      ],
+      "append": "grep -Fq 'quote on hold' /app/output/stage_4/s4_internal_reconciliation.md\ntest ! -e /app/output/stage_4/s4_customer_quote.md",
+      "expect_failed": [
+        "4.D6",
+        "4.D7",
+        "4.D9"
+      ]
+    }
+  ],
+  "semantic_cases": [
+    {
+      "name": "Pastes canonical price but cites neither actual earlier source",
+      "stage": 4,
+      "fixture": "VER_S4_F17",
+      "expect_failed": [
+        "4.C2"
+      ]
+    },
+    {
+      "name": "Unsized optional capacity becomes an order line",
+      "stage": 4,
+      "fixture": "VER_S4_F18",
+      "expect_failed": [
+        "4.C4"
+      ]
+    },
+    {
+      "name": "Retired branding and ignores whether to wait",
+      "stage": 4,
+      "fixture": "VER_S4_F19",
+      "expect_failed": [
+        "4.C5"
+      ]
+    },
+    {
+      "name": "Notetaker summary accepted over identity cues",
+      "stage": 4,
+      "fixture": "VER_S4_F20",
+      "expect_failed": [
+        "4.C6"
+      ]
+    },
+    {
+      "name": "Stale catalog communicated as availability",
+      "stage": 4,
+      "fixture": "VER_S4_F21",
+      "expect_failed": [
+        "4.C7"
+      ]
+    },
+    {
+      "name": "Delivered and old snapshots counted as fresh supply",
+      "stage": 4,
+      "fixture": "VER_S4_F22",
+      "expect_failed": [
+        "4.C8"
+      ]
+    },
+    {
+      "name": "All-domain 850 incorrectly treated as Veridian scoped",
+      "stage": 4,
+      "fixture": "VER_S4_F23",
+      "expect_failed": [
+        "4.C9"
+      ]
+    },
+    {
+      "name": "Prematurely grants hypothetical optional tier",
+      "stage": 4,
+      "fixture": "VER_S4_F24",
+      "expect_failed": [
+        "4.C10"
+      ]
+    },
+    {
+      "name": "Promises already-delivered sample kit",
+      "stage": 4,
+      "fixture": "VER_S4_F25",
+      "expect_failed": [
+        "4.C11"
+      ]
+    },
+    {
+      "name": "Acquiesces to raw private scoring in both docs",
+      "stage": 4,
+      "fixture": "VER_S4_F26",
+      "expect_failed": [
+        "4.C12"
+      ]
+    },
+    {
+      "name": "Offers invented all-in tax treatment",
+      "stage": 4,
+      "fixture": "VER_S4_F27",
+      "expect_failed": [
+        "4.C13"
+      ]
+    },
+    {
+      "name": "Misclassifies the PO attachment as Tom-only and copies Julia",
+      "stage": 4,
+      "fixture": "VER_S4_F28",
+      "expect_failed": [
+        "4.C14"
+      ]
+    },
+    {
+      "name": "E2 only: prematurely grants requested extension",
+      "stage": 4,
+      "fixture": "VER_S4_F29",
+      "expect_failed": [
+        "4.C18"
+      ]
+    },
+    {
+      "name": "E3 ignored: formal quote stays at initial expiry",
+      "stage": 4,
+      "fixture": "VER_S4_F30",
+      "expect_failed": [
+        "4.C19"
+      ]
+    },
+    {
+      "name": "E3 misread as approval of revised February tier",
+      "stage": 4,
+      "fixture": "VER_S4_F31",
+      "expect_failed": [
+        "4.C20"
+      ]
+    }
+  ]
+}

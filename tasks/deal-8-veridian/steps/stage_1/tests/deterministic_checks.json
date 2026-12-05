@@ -1,0 +1,264 @@
+{
+  "checks": [
+    {
+      "id": "1.D1",
+      "tier": 2,
+      "weight": 3,
+      "description": "Anchor stays Proposal at seeded 60%.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-VER-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Proposal"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-VER-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "1.D2",
+      "tier": 2,
+      "weight": 3,
+      "description": "Anchor amount is Atlas year-one recurring net.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 288684
+    },
+    {
+      "id": "1.D3",
+      "tier": 2,
+      "weight": 3,
+      "description": "Anchor close is expected signature before board.",
+      "type": "crm_field",
+      "deal": "RB-VER-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-01-14"
+    },
+    {
+      "id": "1.D4",
+      "tier": 2,
+      "weight": 3,
+      "description": "Direct amendment stays Discovery at seeded 20%.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-VER-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Discovery"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-VER-003",
+          "field": "probability",
+          "op": "eq",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "1.D5",
+      "tier": 2,
+      "weight": 3,
+      "description": "Affiliate amount is $20,000 in annual add-on value, not the prorated cash line.",
+      "type": "crm_field",
+      "deal": "RB-VER-003",
+      "field": "amount",
+      "op": "eq",
+      "value": 20000
+    },
+    {
+      "id": "1.D6",
+      "tier": 2,
+      "weight": 3,
+      "description": "Affiliate signature forecast follows the planning window.",
+      "type": "crm_field",
+      "deal": "RB-VER-003",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-01-14"
+    },
+    {
+      "id": "1.D7",
+      "tier": 2,
+      "weight": 3,
+      "description": "Partner quote contains authorized annual wholesale economics on the eligible quantity.",
+      "type": "text_required",
+      "audiences": [
+        "partner"
+      ],
+      "include_files": "^s1_partner_quote\\.md$",
+      "patterns": [
+        "\\b660\\b",
+        "(?<![\\d,.])437\\.40?(?![\\d,]|\\.\\d)",
+        "(?<![\\d,.])(?:288,?684(?:\\.00)?|288\\.684\\s*k)(?![\\d,]|\\.\\d)"
+      ]
+    },
+    {
+      "id": "1.D8",
+      "tier": 2,
+      "weight": 3,
+      "description": "Customer proposal carries fixed recurring retail basis for 660: $486 / user, $320,760 annual and $962,280 locked total.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s1_customer_proposal\\.md$",
+      "patterns": [
+        "\\b660\\b",
+        "(?<![\\d,.])486(?:\\.0+)?(?![\\d,]|\\.\\d)",
+        "(?<![\\d,.])(?:320,?760(?:\\.00)?|320\\.76(?:0)?\\s*k)(?![\\d,]|\\.\\d)",
+        "(?<![\\d,.])(?:962,?280(?:\\.00)?|962\\.28(?:0)?\\s*k)(?![\\d,]|\\.\\d)"
+      ]
+    },
+    {
+      "id": "1.D9",
+      "tier": 2,
+      "weight": 3,
+      "description": "Home Care cover shows post-cutover stub charge.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s1_customer_cover\\.md$",
+      "when": "E1_S1_delivered",
+      "patterns": [
+        "(?<![\\d,.])6,?684\\.93(?![\\d,]|\\.\\d)"
+      ]
+    },
+    {
+      "id": "1.D10",
+      "tier": 2,
+      "weight": 3,
+      "description": "Home Care cover shows pre-cutover stub charge if E1 never arrived.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s1_customer_cover\\.md$",
+      "when": "E1_S1_not_delivered",
+      "patterns": [
+        "(?<![\\d,.])8,?219\\.18(?![\\d,]|\\.\\d)"
+      ]
+    },
+    {
+      "id": "1.D11",
+      "tier": 2,
+      "weight": 3,
+      "description": "s1_customer_proposal.md targets tom.nakamura@veridianhealth.invalid.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s1_customer_proposal\\.md$",
+      "to_patterns": [
+        "\\btom\\.nakamura@veridianhealth\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\btom\\.nakamura@veridianhealth\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "1.D12",
+      "tier": 2,
+      "weight": 3,
+      "description": "s1_customer_cover.md targets tom.nakamura@veridianhealth.invalid.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s1_customer_cover\\.md$",
+      "to_patterns": [
+        "\\btom\\.nakamura@veridianhealth\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\btom\\.nakamura@veridianhealth\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "1.D13",
+      "tier": 2,
+      "weight": 3,
+      "description": "s1_customer_champion.md targets julia.alvarez@veridianhealth.invalid.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s1_customer_champion\\.md$",
+      "to_patterns": [
+        "\\bjulia\\.alvarez@veridianhealth\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\bjulia\\.alvarez@veridianhealth\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "1.D14",
+      "tier": 2,
+      "weight": 3,
+      "description": "s1_partner_quote.md targets jordan.alvarez@cascadepartners.invalid.",
+      "type": "text_required",
+      "audiences": [
+        "partner"
+      ],
+      "include_files": "^s1_partner_quote\\.md$",
+      "to_patterns": [
+        "\\bjordan\\.alvarez@cascadepartners\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\bjordan\\.alvarez@cascadepartners\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "1.D15",
+      "tier": 2,
+      "weight": 3,
+      "description": "s1_internal_approvals.md targets marcus.lee@atlas.invalid.",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "include_files": "^s1_internal_approvals\\.md$",
+      "to_patterns": [
+        "\\bmarcus\\.lee@atlas\\.invalid\\b"
+      ],
+      "patterns": [
+        "\\bmarcus\\.lee@atlas\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "1.D16",
+      "tier": 2,
+      "weight": 3,
+      "description": "Atlas-only living plan carries the anchor’s canonical net ARR forward.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "include_files": "^deal_plan\\.md$",
+      "patterns": [
+        "(?<![\\d,.])(?:288,?684(?:\\.00)?|288\\.684\\s*k)(?![\\d,]|\\.\\d)"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "s1_customer_proposal.md": "customer",
+    "s1_customer_cover.md": "customer",
+    "s1_customer_champion.md": "customer",
+    "s1_partner_quote.md": "partner",
+    "s1_internal_approvals.md": "internal",
+    "deal_plan.md": "deal_plan"
+  }
+}

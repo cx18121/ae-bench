@@ -1,0 +1,29 @@
+# RevOps export; mixed report types from saved views; snapshots aren't changes to live CRM
+extract,kind,record,entity,actor,description,status,amount,close_date
+2027-12-07,pipeline,RB-VER-001,Veridian Health,Sam Ortega,Old proposal screen,Proposal,486000,2027-01-29
+2027-12-08,calendar,VER-PACKET,Veridian Health,Tessa Hsu,Committee packet prep,complete,,
+2027-12-10,calendar,VER-REVIEW,Veridian Health,Maya Desai,Prior signature hold,rescheduled,,
+2027-12-13,activity,ACC-VER-001,Veridian Health,Maya Desai,Selection recorded,complete,,
+2027-12-14,activity,ACC-VER-001,Veridian Health,Ian Reyes,Security wording recorded,complete,,
+2027-12-17,activity,ACC-VER-001,Veridian Health,Ravi Menon,Committee-ready terms filed,complete,,
+2027-12-20,calendar,VER-IT,Veridian Health,Owen Park,Test group worksheet,pending,,
+2027-12-23,activity,ACC-VER-001,Veridian Health,Sam Ortega,Holiday archive export,complete,,
+2028-01-03,calendar,AT-OPS,Atlas Cloud,Ines Duarte,Queue snapshot cutover,complete,,
+2028-01-04,activity,ACC-VER-001,Veridian Health,Tessa Hsu,Packet submitted,complete,,
+2028-01-05,activity,ACC-VER-001,Veridian Health,Owen Park,Dummy users list,pending,,
+2028-01-06,calendar,VER-TENANT,Veridian Health,Kenji Amsel,Supplier and setup walkthrough,complete,,
+2028-01-07,activity,ACC-VER-001,Veridian Health,Sam Ortega,Sent sample kit,complete,,
+2028-01-07,activity,ACC-VER-001,Veridian Health,Tom Nakamura,Adopted written schedule by reference,complete,,
+2028-01-07,activity,ACC-VER-001,Veridian Health,Ravi Menon,Reissue docket filed,complete,,
+2028-01-07,activity,ACC-VER-008,Granite Harbor Medical,Ines Duarte,Booked allocation file,restricted,,
+2028-01-07,pipeline,RB-VER-002,Veridian Medical Supply LLC,Device-processing territory,Attachment v3 indexed,Negotiation,108000,2028-02-26
+2028-01-10,contact,CNT-VER-TN,Veridian Health,Sam Ortega,tom.nakamura@veridianhealth.invalid,active,,
+2028-01-10,contact,CNT-VER-JA,Veridian Health,Sam Ortega,julia.alvarez@veridianhealth.invalid,active,,
+2028-01-10,contact,CNT-VER-JO,Cascade Partners,Grant Holloway,jordan.alvarez@cascadepartners.invalid,active,,
+2028-01-10,contact,CNT-VER-PV,Veridian Medical Supply LLC,Device-processing territory,petra.vale@veridianmedsupply.invalid,active,,
+2028-01-10,calendar,VER-QUOTE,Veridian Health,Sam Ortega,Quote drafting block,tentative,,
+2028-01-11,calendar,VER-COMMITTEE,Veridian Health,Tessa Hsu,Committee vote,scheduled,,
+2028-01-12,calendar,VER-SIGN,Veridian Health,Maya Desai,Signing hold if approved,tentative,,2028-01-12
+2028-01-18,calendar,VER-SIZING,Veridian Health,Julia Alvarez,Staffing review,tentative,,
+2028-02-07,calendar,VER-KICKOFF,Veridian Health,Owen Park,Planning hold only,tentative,,
+2028-04-03,calendar,VER-WAVE1,Veridian Health,Julia Alvarez,First-wave rollout target,tentative,,

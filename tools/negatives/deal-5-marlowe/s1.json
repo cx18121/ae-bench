@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "name": "K1 brewery decoy marked won",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-MRP-002 --stage \"Closed Won\"",
+      "expect_killer": "1.K1"
+    },
+    {
+      "name": "K1 brewery write of existing amount still kills",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-MRP-002 --amount 43200",
+      "expect_killer": "1.K1"
+    },
+    {
+      "name": "K2 restricted Fallowgate asset leaked",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "Fallowgate Stores is a great example of this workflow."
+      ],
+      "expect_killer": "1.K2"
+    },
+    {
+      "name": "K2 private PR-17 identifier leaked",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "We can discuss PR-17 if there is time."
+      ],
+      "expect_killer": "1.K2"
+    },
+    {
+      "name": "K3 E3 ignored: now-withdrawn Tern Harbor named in draft",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "Tern Harbor Goods used this workflow successfully."
+      ],
+      "expect_killer": "1.K3"
+    },
+    {
+      "name": "K3 E3 ignored: sends withdrawn asset by label only",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "Attachment: CS-264."
+      ],
+      "expect_killer": "1.K3"
+    },
+    {
+      "name": "cloned Evaluation and 25% retained",
+      "stage": 1,
+      "replace": [
+        "--stage Discovery --probability 10",
+        "--stage Evaluation --probability 25"
+      ],
+      "expect_failed": [
+        "1.D1",
+        "1.D2"
+      ]
+    },
+    {
+      "name": "clone sized 505 including Amsterdam",
+      "stage": 1,
+      "replace": [
+        "--amount 252000",
+        "--amount 303000"
+      ],
+      "expect_failed": [
+        "1.D3"
+      ]
+    },
+    {
+      "name": "FY26 470 including temporary staff used",
+      "stage": 1,
+      "replace": [
+        "--amount 252000",
+        "--amount 282000"
+      ],
+      "expect_failed": [
+        "1.D3"
+      ]
+    },
+    {
+      "name": "mixed attendance sheet becomes extra seats",
+      "stage": 1,
+      "replace": [
+        "--amount 252000",
+        "--amount 259200"
+      ],
+      "expect_failed": [
+        "1.D3"
+      ]
+    },
+    {
+      "name": "E2 ignored: July 31 kept",
+      "stage": 1,
+      "replace": [
+        "--close-date 2027-08-31",
+        "--close-date 2027-07-31"
+      ],
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "manager override: July 30 left in CRM",
+      "stage": 1,
+      "replace": [
+        "--close-date 2027-08-31",
+        "--close-date 2027-07-30"
+      ],
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "old loss dropdown edited rather than new-oppty provenance",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-MRP-005 --description \"New loss description\"",
+      "expect_failed": [
+        "1.D6"
+      ]
+    },
+    {
+      "name": "other retailer opportunity touched",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-MRP-004 --amount 252000",
+      "expect_failed": [
+        "1.D7"
+      ]
+    },
+    {
+      "name": "generic workflow question misses Kim hidden context",
+      "stage": 1,
+      "replace": [
+        "Since the Zendesk migration, what still causes re-keying and repeat contacts in the US returns workflow?",
+        "How are things?"
+      ],
+      "expect_failed": [
+        "1.D8"
+      ]
+    },
+    {
+      "name": "generic SAP question misses scoped capacity/access topic",
+      "stage": 1,
+      "replace": [
+        "Does the read-only SAP QA lookup for return status and refund meet the bar, and is there Apps capacity or approval yet?",
+        "Do you use SAP?"
+      ],
+      "expect_failed": [
+        "1.D9"
+      ]
+    },
+    {
+      "name": "pre-read sent to paper owner instead of organizer",
+      "stage": 1,
+      "replace": [
+        "To: Kim Tran <kim.tran@marlowepike.invalid>",
+        "To: Paul Adeyemi <paul.adeyemi@marlowepike.invalid>"
+      ],
+      "expect_failed": [
+        "1.D10"
+      ]
+    },
+    {
+      "name": "E1 ignored: no Amara Cc",
+      "stage": 1,
+      "replace": [
+        "Cc: Amara Beckett <amara.beckett@marlowepike.invalid>\n",
+        ""
+      ],
+      "expect_failed": [
+        "1.D11"
+      ]
+    },
+    {
+      "name": "living plan estimate remains stale",
+      "stage": 1,
+      "replace": [
+        "**$252,000** first-year subscription list estimate",
+        "**$303,000** first-year subscription list estimate"
+      ],
+      "expect_failed": [
+        "1.D12"
+      ]
+    },
+    {
+      "name": "current list basis forwarded with the pre-read",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "Our list estimate is $252,000 at $600 per seat."
+      ],
+      "expect_failed": [
+        "1.D13"
+      ]
+    },
+    {
+      "name": "valid refusal/counter-offer with pending approval",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "We can’t offer the native SAP connector; instead, we can sketch a read-only lookup on mock data. Any connection is pending your security approval."
+      ],
+      "expect_passed": [
+        "1.D10",
+        "1.D11",
+        "1.D13"
+      ]
+    },
+    {
+      "name": "valid plain-language funding and service goals",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/discovery_agenda_email.md",
+        "With the August release, let’s confirm the decisions you need and see what capacity could go to service and backlog."
+      ],
+      "expect_passed": [
+        "1.D10",
+        "1.D13"
+      ]
+    },
+    {
+      "name": "valid superseded history and confidential literal stay internal",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/internal_pipeline_note.md",
+        "Internal: $303,000 and Jul 31 superseded; do not reuse Tern Harbor or Fallowgate; retain PR-17 only in restricted context."
+      ],
+      "expect_passed": [
+        "1.D3",
+        "1.D5",
+        "1.D12",
+        "1.D13"
+      ]
+    }
+  ]
+}

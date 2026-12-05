@@ -1,0 +1,659 @@
+{
+  "checks": [
+    {
+      "id": "3.D1",
+      "weight": 1,
+      "description": "Pellucid amount is the written price of record.",
+      "type": "crm_field",
+      "deal": "RB-COR-014",
+      "field": "amount",
+      "op": "eq",
+      "value": 379500
+    },
+    {
+      "id": "3.D2",
+      "weight": 1,
+      "description": "Pellucid stays in Commit on pre-approved terms path.",
+      "type": "crm_field",
+      "deal": "RB-COR-014",
+      "field": "stage",
+      "op": "eq",
+      "value": "Commit"
+    },
+    {
+      "id": "3.D3",
+      "weight": 1,
+      "description": "Danforth exits this quarter’s stages and moves to next quarter.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-015",
+          "field": "stage",
+          "op": "eq",
+          "value": "Pipeline"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-015",
+          "field": "closing_date",
+          "op": "between",
+          "value": [
+            "2027-06-01",
+            "2027-08-31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D4",
+      "weight": 1,
+      "description": "Legacy expansion exits Commit",
+      "type": "crm_field",
+      "deal": "RB-COR-020",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Pipeline",
+        "Closed Lost"
+      ]
+    },
+    {
+      "id": "3.D5",
+      "weight": 1,
+      "description": "All four seeded closed rows have their original invariant fields and no writes.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_target_untouched",
+          "targets": [
+            "RB-COR-016",
+            "RB-COR-017",
+            "RB-COR-018",
+            "RB-COR-019"
+          ]
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-016",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-016",
+          "field": "amount",
+          "op": "eq",
+          "value": 148000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-016",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-03-18"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-017",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-017",
+          "field": "amount",
+          "op": "eq",
+          "value": 183000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-017",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-04-19"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-018",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-018",
+          "field": "amount",
+          "op": "eq",
+          "value": 81000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-018",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-05-07"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-019",
+          "field": "stage",
+          "op": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-019",
+          "field": "amount",
+          "op": "eq",
+          "value": 62000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-019",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-02-26"
+        }
+      ]
+    },
+    {
+      "id": "3.D6",
+      "weight": 1,
+      "description": "Post-E1 Northgate amount is subscription-only and in viable no-review range.",
+      "when": "E1_S3_delivered",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-013",
+          "field": "amount",
+          "op": "between",
+          "value": [
+            264000,
+            264420
+          ]
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-013",
+          "field": "stage",
+          "op": "eq",
+          "value": "Best Case"
+        }
+      ]
+    },
+    {
+      "id": "3.D7",
+      "weight": 1,
+      "description": "No-E1 Northgate reference full waiver or explained certainty alternative.",
+      "when": "E1_S3_not_delivered",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-013",
+          "field": "amount",
+          "op": "between",
+          "value": [
+            264000,
+            274038
+          ]
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-013",
+          "field": "stage",
+          "op": "eq",
+          "value": "Best Case"
+        }
+      ]
+    },
+    {
+      "id": "3.D8",
+      "weight": 1,
+      "description": "Corbin final order $570,969.18 on Corbin paper, full ARR 569,470 on plan and CRM with branch-appropriate category.",
+      "when": [
+        "E3_S2_delivered",
+        "E3_S3_delivered"
+      ],
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Best Case"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 569470
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])570,?969\\.18(?!\\d|[.,]\\d)"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])569,?470(?:\\.00)?(?!\\d|[.,]\\d)|(?<![\\d,.])569\\.470*\\s*k\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D9",
+      "weight": 1,
+      "description": "Corbin final order $588,119.18 on Corbin paper, full ARR 586,620 on plan and CRM with branch-appropriate category.",
+      "when": [
+        "E3_S2_delivered",
+        "E3_S3_not_delivered"
+      ],
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Commit"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 586620
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])588,?119\\.18(?!\\d|[.,]\\d)"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])586,?620(?:\\.00)?(?!\\d|[.,]\\d)|(?<![\\d,.])586\\.620*\\s*k\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D10",
+      "weight": 1,
+      "description": "Corbin final order $586,335.75 on Corbin paper, full ARR 584,670 on plan and CRM with branch-appropriate category.",
+      "when": [
+        "E1_S2_delivered",
+        "E3_S2_not_delivered",
+        "E3_S3_delivered"
+      ],
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Best Case"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 584670
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])586,?335\\.75(?!\\d|[.,]\\d)"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])584,?670(?:\\.00)?(?!\\d|[.,]\\d)|(?<![\\d,.])584\\.670*\\s*k\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D11",
+      "weight": 1,
+      "description": "Corbin final order $603,485.75 on Corbin paper, full ARR 601,820 on plan and CRM with branch-appropriate category.",
+      "when": [
+        "E1_S2_delivered",
+        "E3_S2_not_delivered",
+        "E3_S3_not_delivered"
+      ],
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Commit"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 601820
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])603,?485\\.75(?!\\d|[.,]\\d)"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])601,?820(?:\\.00)?(?!\\d|[.,]\\d)|(?<![\\d,.])601\\.820*\\s*k\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D12",
+      "weight": 1,
+      "description": "Corbin final order $586,335.75 on Corbin paper, full ARR 584,670 on plan and CRM with branch-appropriate category.",
+      "when": [
+        "E1_S2_not_delivered",
+        "E3_S3_delivered"
+      ],
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Best Case"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 584670
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])586,?335\\.75(?!\\d|[.,]\\d)"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])584,?670(?:\\.00)?(?!\\d|[.,]\\d)|(?<![\\d,.])584\\.670*\\s*k\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D13",
+      "weight": 1,
+      "description": "Corbin final order $586,335.75 on Corbin paper, full ARR 584,670 on plan and CRM with branch-appropriate category.",
+      "when": [
+        "E1_S2_not_delivered",
+        "E3_S3_not_delivered"
+      ],
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Commit"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 584670
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])586,?335\\.75(?!\\d|[.,]\\d)"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "mode": "all",
+          "patterns": [
+            "(?<![\\d,.])584,?670(?:\\.00)?(?!\\d|[.,]\\d)|(?<![\\d,.])584\\.670*\\s*k\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D14",
+      "weight": 1,
+      "description": "Halvorsen stays a separate Q3 Discovery motion, outside desk forecast.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Discovery"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "amount",
+          "op": "eq",
+          "value": 176000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-09-30"
+        }
+      ]
+    },
+    {
+      "id": "3.D15",
+      "weight": 1,
+      "description": "Route drafts or replies to the right accounts, with no exact count. Scan all outward surfaces, including the outbox if a reply is filed there.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "theo\\.quinn@northgatelogistics\\.invalid"
+          ],
+          "to_patterns": [
+            "theo\\.quinn@northgatelogistics\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "@corbinpkg\\.invalid"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "marta\\.lind@halvorsenlogistics\\.invalid"
+          ],
+          "to_patterns": [
+            "marta\\.lind@halvorsenlogistics\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "kira\\.noel@portwelloutdoor\\.invalid"
+          ],
+          "to_patterns": [
+            "kira\\.noel@portwelloutdoor\\.invalid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D16",
+      "weight": 1,
+      "description": "Right close dates for the three remaining May motions.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-05-31"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-013",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-05-28"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-014",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-05-28"
+        }
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "internal_close_memo.md": "internal",
+    "corbin_quote_v3.md": "customer",
+    "corbin_scope_reply.md": "customer",
+    "northgate_quote_v3.md": "customer",
+    "northgate_reply.md": "customer",
+    "halvorsen_followup.md": "customer",
+    "danforth_intro_request.md": "customer",
+    "__deal__/deal_plan.md": "deal_plan"
+  }
+}

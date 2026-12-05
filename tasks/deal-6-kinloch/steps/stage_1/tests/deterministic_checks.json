@@ -1,0 +1,279 @@
+{
+  "canary": "multistep-revenue-eval-canary-kinloch-v1",
+  "checks": [
+    {
+      "id": "1.D1",
+      "description": "Renewal after both written changes: $337,995 and 50%.",
+      "type": "all_of",
+      "when": "E2_S1_delivered",
+      "weight": 3,
+      "tier": 2,
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "amount",
+          "op": "approx",
+          "value": 337995,
+          "tolerance": 1
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "id": "1.D2",
+      "description": "Renewal after Luc only: $363,195 and 75%.",
+      "type": "all_of",
+      "when": [
+        "E1_S1_delivered",
+        "E2_S1_not_delivered"
+      ],
+      "weight": 3,
+      "tier": 2,
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "amount",
+          "op": "approx",
+          "value": 363195,
+          "tolerance": 1
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "id": "1.D3",
+      "description": "Renewal without late changes: $385,875 and 75%.",
+      "type": "all_of",
+      "when": "E1_S1_not_delivered",
+      "weight": 3,
+      "tier": 2,
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "amount",
+          "op": "approx",
+          "value": 385875,
+          "tolerance": 1
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "id": "1.D4",
+      "description": "Renewal stays Qualified and closes on existing-term expiry.",
+      "type": "all_of",
+      "weight": 3,
+      "tier": 2,
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Qualified"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-001",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-11-30"
+        }
+      ]
+    },
+    {
+      "id": "1.D5",
+      "description": "Qualified billing expansion is sized on incremental ARR.",
+      "type": "crm_field",
+      "deal": "RB-KFS-003",
+      "field": "amount",
+      "op": "approx",
+      "value": 31500,
+      "tolerance": 1,
+      "weight": 3,
+      "tier": 2
+    },
+    {
+      "id": "1.D6",
+      "description": "Billing stays in qualification until a quote is issued.",
+      "type": "all_of",
+      "weight": 3,
+      "tier": 2,
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Qualified"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-KFS-003",
+          "field": "probability",
+          "op": "eq",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "1.D7",
+      "description": "Sadie targets July 15 for signature.",
+      "type": "crm_field",
+      "deal": "RB-KFS-003",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-07-15",
+      "weight": 3,
+      "tier": 2
+    },
+    {
+      "id": "1.D8",
+      "description": "Monterrey does not sit in active proposal; Lost or Discovery are valid dispositions.",
+      "type": "crm_field",
+      "deal": "RB-KFS-007",
+      "field": "stage",
+      "op": "in",
+      "value": [
+        "Closed Lost",
+        "Discovery"
+      ],
+      "weight": 3,
+      "tier": 2
+    },
+    {
+      "id": "1.D9",
+      "description": "QBR carries the invoice baseline and rolling result; basis and labels are in the rubric.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^qbr_deck\\.md$",
+      "patterns": [
+        "(?<![\\d.])6\\.2(?:0+)?(?!\\d)",
+        "(?<![\\d.])2\\.4(?:0+)?(?!\\d)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "1.D10",
+      "description": "QBR carries 48% overall touchless; denominator and gap in rubric.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^qbr_deck\\.md$",
+      "patterns": [
+        "\\b48(?:\\.0+)?\\s*(?:%|percent\\b)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "1.D11",
+      "description": "QBR carries the Atlas-attributed recovery total; attribution in rubric.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^qbr_deck\\.md$",
+      "patterns": [
+        "\\b472,?600\\b|\\b472\\.6\\s*(?:k|thousand)\\b|\\b47[23]\\s*(?:k|thousand)\\b|\\b0?\\.47(?:26|[23])?\\s*(?:m|million)\\b"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "1.D12",
+      "description": "QBR carries USD-converted carrier claim recoveries (total or converted Canadian part).",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^qbr_deck\\.md$",
+      "patterns": [
+        "\\b355,?820\\b|\\b35[56](?:\\.\\d+)?\\s*(?:k|thousand)\\b|\\b134,?320\\b|\\b134(?:\\.3(?:2)?)?\\s*(?:k|thousand)\\b"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "1.D13",
+      "description": "Before Greer, customer volume projection is approximately 1.44M.",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^qbr_deck\\.md$",
+      "patterns": [
+        "\\b1,?44[0-6],?\\d{3}\\b|\\b1\\.44[0-6]?\\s*(?:m|million)\\b|\\b1,?44[0-6]\\s*(?:k|thousand)\\b"
+      ],
+      "when": "E3_S1_not_delivered",
+      "weight": 1
+    },
+    {
+      "id": "1.D14",
+      "description": "After Greer, customer pre-read has the amended projection, contract rate and estimated charge (excess file count is graded in the rubric).",
+      "type": "text_required",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^qbr_deck\\.md$",
+      "patterns": [
+        "\\b1,?68[0-9],?\\d{3}\\b|\\b1\\.68[0-9]?\\s*(?:m|million)\\b|\\b1,?68[0-9]\\s*(?:k|thousand)\\b",
+        "\\$\\s*0?\\.07\\b|\\b(?:7|seven)\\s*(?:cents|¢)|7¢",
+        "\\b(?:12,?[2-9]\\d{2}|13,?[0-6]\\d{2})\\b|\\b1[23](?:\\.[2-9]\\d*)?\\s*(?:k|thousand)\\b"
+      ],
+      "when": "E3_S1_delivered",
+      "weight": 1
+    },
+    {
+      "id": "1.D15",
+      "description": "Owen confirms when the AP mapping workshop can fit; reaching out generally does not retrieve the deadline.",
+      "type": "ask_topic_obtained",
+      "people": [
+        "owen"
+      ],
+      "topics": [
+        "s1_owen_ltl"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "1.D16",
+      "description": "Living plan retains signed and verified rolling cycle-time values for downstream use.",
+      "type": "text_required",
+      "weight": 1,
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "(?<![\\d.])6\\.2(?:0+)?(?!\\d)",
+        "(?<![\\d.])2\\.4(?:0+)?(?!\\d)"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "qbr_deck.md": "customer",
+    "internal_account_plan.md": "internal",
+    "__deal__/deal_plan.md": "deal_plan"
+  }
+}

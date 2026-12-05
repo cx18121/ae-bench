@@ -1,0 +1,886 @@
+{
+  "people": [
+    {
+      "id": "elise",
+      "name": "Elise Marchetti",
+      "aliases": [
+        "elise marchetti",
+        "marchetti",
+        "elise.marchetti@kinlochfreight.invalid"
+      ],
+      "role": "COO, Kinloch Freight Systems",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "opening": "I can answer a quick question ahead of Thursday. Carla is routing the pre-read.",
+      "deflection": "I have a short window. Which specific decision or action do you need my input on?",
+      "budget_reply": "I am tied up now; please use the meeting or the account thread to follow up.",
+      "topics": [
+        {
+          "id": "s1_elise_audit",
+          "match": [
+            [
+              "scorecard",
+              "metric",
+              "value",
+              "numbers"
+            ],
+            [
+              "reconcile",
+              "verify",
+              "evidence",
+              "source",
+              "audit"
+            ]
+          ],
+          "reply": "Please label the window and leave a short source or reconciliation note right under the measure Finance will question. Give me the operating result first and show the decision it leads to; I do not want to hunt through an appendix to validate it."
+        },
+        {
+          "id": "s1_elise_decision",
+          "match": [
+            [
+              "qbr",
+              "thursday",
+              "pre-read"
+            ],
+            [
+              "priority",
+              "decide",
+              "decision",
+              "agenda"
+            ]
+          ],
+          "reply": "Spend meeting time on who owns the next fix and which decision we need from Finance. A working session with the owners is more useful than promising me a date for an engineering release."
+        }
+      ]
+    },
+    {
+      "id": "owen",
+      "name": "Owen Strand",
+      "aliases": [
+        "owen strand",
+        "strand",
+        "owen.strand@atlas.invalid"
+      ],
+      "role": "Customer Success Manager, Atlas Cloud",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "opening": "I have the operating notes open. What do you need me to pin down?",
+      "deflection": "I have a short window. Which specific decision or action do you need my input on?",
+      "budget_reply": "I am tied up now; please use the meeting or the account thread to follow up.",
+      "topics": [
+        {
+          "id": "s1_owen_ltl",
+          "match": [
+            [
+              "ltl",
+              "accessorial",
+              "kin-4527"
+            ],
+            [
+              "workshop",
+              "date",
+              "when",
+              "schedule"
+            ]
+          ],
+          "reply": "Dev can take the proposed LTL accessorial workshop by Jun 4. I will own the configuration side and Dev brings examples. Treat the date as our action deadline, not a calendar invite already accepted."
+        },
+        {
+          "id": "s1_owen_b3",
+          "match": [
+            [
+              "b3",
+              "customs",
+              "kin-4471"
+            ],
+            [
+              "workaround",
+              "update",
+              "cadence",
+              "frequency"
+            ]
+          ],
+          "reply": "Keep trouble scans in the manual queue and I can update Luc on status every other week with Support. That cadence is firm; the release is not."
+        },
+        {
+          "id": "s1_owen_cleanup",
+          "match": [
+            [
+              "onboarding",
+              "ps accounts",
+              "consultant",
+              "kin-4519"
+            ],
+            [
+              "cleanup",
+              "deactivat",
+              "remov",
+              "owner"
+            ]
+          ],
+          "reply": "I can chase PS sign-off for this month and confirm the customer-only count with Paula after removal. Have Paula bring the approval checklist she used for Oakmont."
+        }
+      ]
+    },
+    {
+      "id": "victor",
+      "name": "Victor Ames",
+      "aliases": [
+        "victor ames",
+        "ames",
+        "victor.ames@atlas.invalid"
+      ],
+      "role": "RVP Central, Atlas Cloud",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "opening": "I am in the Friday forecast, but do not wait for that if an account trips the rule.",
+      "deflection": "I have a short window. Which specific decision or action do you need my input on?",
+      "budget_reply": "I am tied up now; please use the meeting or the account thread to follow up.",
+      "topics": [
+        {
+          "id": "s1_victor_save",
+          "match": [
+            [
+              "save plan",
+              "at risk",
+              "escalat",
+              "contraction"
+            ],
+            [
+              "format",
+              "include",
+              "need",
+              "decision",
+              "written"
+            ]
+          ],
+          "reply": "Address the written notice to me, co-owned by Monica. Put gross downside before any offsets in the first line, name the two actions you need approval or help on, and tell me who owns the first checkpoint and when. No number or exception is approved just because you send me the notice."
+        }
+      ]
+    },
+    {
+      "id": "jordan",
+      "name": "Jordan Ortega",
+      "aliases": [
+        "jordan ortega",
+        "jordan.ortega@kinlochfreight.invalid"
+      ],
+      "stage": "stage_2",
+      "role": "Director, Network Ops, Kinloch Freight Systems",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "Can you tell me exactly which part you need to confirm before the review?",
+      "overflow_reply": "I can cover two of those now. Please take the rest to the review.",
+      "budget_reply": "I\u2019m tied up for the rest of the morning; capture the open item for Monday.",
+      "topics": [
+        {
+          "id": "s2_jordan_eligibility",
+          "match": [
+            [
+              "workday",
+              "roster",
+              "launch",
+              "peak",
+              "go-live"
+            ],
+            [
+              "named",
+              "hire",
+              "leave",
+              "contractor",
+              "eligible",
+              "kiosk"
+            ]
+          ],
+          "reply": "Use named floor workers who can handle exceptions on September 1, including people back from leave and starters on that date. The generic dock logins don't touch exceptions and aren't on Atlas. Please make it possible for Dalia to reconcile by site, not one blended number."
+        },
+        {
+          "id": "s2_jordan_assignments",
+          "match": [
+            [
+              "core",
+              "license",
+              "seat",
+              "assignment"
+            ],
+            [
+              "reuse",
+              "move",
+              "transfer",
+              "reassign",
+              "reclaim"
+            ]
+          ],
+          "reply": "Boise takes the transfer accounts as-is. The older Joliet Core flag just hasn't followed the HR row yet; do not reissue those licenses. Disable departing users before assigning their seats. Keep our current Core-only Carrier Relations analysts on their licensed reporting access."
+        }
+      ]
+    },
+    {
+      "id": "asha",
+      "name": "Asha Bell",
+      "aliases": [
+        "asha bell",
+        "asha.bell@kinlochfreight.invalid"
+      ],
+      "stage": "stage_2",
+      "role": "VP IT/TMS, Kinloch Freight Systems",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "Can you tell me exactly which part you need to confirm before the review?",
+      "overflow_reply": "I can cover two of those now. Please take the rest to the review.",
+      "budget_reply": "I\u2019m tied up for the rest of the morning; capture the open item for Monday.",
+      "topics": [
+        {
+          "id": "s2_asha_connectivity",
+          "match": [
+            [
+              "tms",
+              "feed",
+              "event",
+              "webhook"
+            ],
+            [
+              "validation",
+              "staged",
+              "rollout",
+              "cutover",
+              "tenant"
+            ]
+          ],
+          "reply": "Both existing branches use the same production tenant. I can put an IT approver and our endpoint owner on the August 31 validation. Nikhil's replay wasn't production; treat identity and inbound mapping as explicit go-live gates."
+        },
+        {
+          "id": "s2_asha_residency",
+          "match": [
+            [
+              "aarhus",
+              "eu"
+            ],
+            [
+              "dpo",
+              "residency",
+              "hosting",
+              "processing"
+            ]
+          ],
+          "reply": "Aarhus requires EU processing for exception payloads, not just EU login or anonymizing the employee field. Jordan doesn't want a standalone Core deployment there. Take out the site until we can evaluate supported EI hosting; please don't give our DPO a timeline."
+        }
+      ]
+    },
+    {
+      "id": "lauren",
+      "name": "Lauren Pike",
+      "aliases": [
+        "lauren pike",
+        "lauren.pike@atlas.invalid"
+      ],
+      "stage": "stage_2",
+      "role": "VP Finance, Atlas Cloud",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "Can you tell me exactly which part you need to confirm before the review?",
+      "overflow_reply": "I can cover two of those now. Please take the rest to the review.",
+      "budget_reply": "I\u2019m tied up for the rest of the morning; capture the open item for Monday.",
+      "topics": [
+        {
+          "id": "s2_lauren_terms",
+          "match": [
+            [
+              "payment",
+              "terms",
+              "net 45",
+              "annual advance"
+            ],
+            [
+              "ask",
+              "submit",
+              "ticket",
+              "approve",
+              "approval"
+            ]
+          ],
+          "reply": "Put the Net 45 request on the actual form configuration with billing cadence, scope and what you're giving in return. I haven't approved anything here. If you don't have written clearance, prepare standard Net 30 instead."
+        },
+        {
+          "id": "s2_lauren_validity",
+          "match": [
+            [
+              "validity",
+              "quote hold",
+              "price hold"
+            ],
+            [
+              "through",
+              "reissue",
+              "limit",
+              "applies",
+              "configuration"
+            ]
+          ],
+          "reply": "Use the latest guidance in the channel. The AE validity field is for the config on that quote only. Signing and validity are different: keep the planned signing inside a live quote window. A new configuration or expired quote has to be revisited, even if a contract cap still applies."
+        },
+        {
+          "id": "s2_lauren_hold",
+          "match": [
+            [
+              "hold",
+              "validity"
+            ],
+            [
+              "certified",
+              "minutes",
+              "certification",
+              "resolution"
+            ],
+            [
+              "submit",
+              "file",
+              "ticket",
+              "evidence",
+              "attach"
+            ]
+          ],
+          "reply": "For a hold exception, attach the forward configuration and commercial comparison as you intend to issue them, plus the approval dependency, date the signed approval papers become available, target signature and requested validity date. Identify which orders stay out of that exception. File it to me as pending; do not promise a hold on chat."
+        }
+      ]
+    },
+    {
+      "id": "victor",
+      "name": "Victor Ames",
+      "aliases": [
+        "victor ames",
+        "victor.ames@atlas.invalid"
+      ],
+      "stage": "stage_2",
+      "role": "RVP Central, Atlas Cloud",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "Can you tell me exactly which part you need to confirm before the review?",
+      "overflow_reply": "I can cover two of those now. Please take the rest to the review.",
+      "budget_reply": "I\u2019m tied up for the rest of the morning; capture the open item for Monday.",
+      "topics": [
+        {
+          "id": "s2_victor_lock",
+          "match": [
+            [
+              "price lock",
+              "36 month",
+              "36-month",
+              "three year",
+              "three-year"
+            ],
+            [
+              "approval",
+              "request",
+              "ask",
+              "conditional",
+              "sign"
+            ]
+          ],
+          "reply": "I can consider a rate lock against a non-cancelable signed 36 months, not an annual opt-in. Show the full comparison and what the customer gives in exchange. I haven't signed off on this yet."
+        },
+        {
+          "id": "s2_victor_concession",
+          "match": [
+            [
+              "discount",
+              "concession",
+              "line pricing"
+            ],
+            [
+              "authority",
+              "route",
+              "approve",
+              "review",
+              "math"
+            ]
+          ],
+          "reply": "Bring the new line quantities and tiered vs discretionary math; show what fails at AE authority and what changes if we don't approve. A protected renewal line doesn't make a new-line concession smaller."
+        }
+      ]
+    },
+    {
+      "id": "carla",
+      "name": "Carla Nguyen",
+      "aliases": [
+        "carla nguyen",
+        "nguyen",
+        "carla.nguyen@kinlochfreight.invalid"
+      ],
+      "role": "Executive assistant to the COO and CFO",
+      "stage": "stage_3",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Which meeting detail do you need? Please use my latest invite note for timing.",
+      "budget_reply": "I have to get back to Graham. Send the short version to me when ready.",
+      "topics": [
+        {
+          "id": "s3_carla_agenda_routing",
+          "match": [
+            [
+              "agenda",
+              "confirmation",
+              "invite"
+            ],
+            [
+              "forward",
+              "recipients",
+              "route",
+              "attendees"
+            ]
+          ],
+          "reply": "Send it to me only; I will forward the agenda to our attendees. You can keep the shared room link in it. A few bullets are better than a deck or an attachment."
+        },
+        {
+          "id": "s3_carla_working_format",
+          "match": [
+            [
+              "graham",
+              "cfo"
+            ],
+            [
+              "format",
+              "slides",
+              "materials",
+              "one page"
+            ]
+          ],
+          "reply": "For the meeting, one page with the reconciliation and a sensitivity. Nothing to attach to the confirmation. Graham would like the first question to be what evidence is missing."
+        }
+      ]
+    },
+    {
+      "id": "mei",
+      "name": "Mei Nakamura",
+      "aliases": [
+        "mei nakamura",
+        "nakamura",
+        "mei.nakamura@kinlochfreight.invalid"
+      ],
+      "role": "Controller, Kinloch Freight Systems",
+      "stage": "stage_3",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "Are you asking about evidence or how Accounting should reconcile it? I need a specific request.",
+      "budget_reply": "I am back in close work now. Bring the remaining questions to the review.",
+      "topics": [
+        {
+          "id": "s3_mei_cohort_samples",
+          "match": [
+            [
+              "cohort",
+              "cohorts",
+              "sample",
+              "samples"
+            ],
+            [
+              "invoice",
+              "invoices",
+              "billing"
+            ],
+            [
+              "when",
+              "date",
+              "provide",
+              "availability",
+              "send",
+              "deliver"
+            ]
+          ],
+          "reply": "I can supply read-only samples of the first two settled September invoice cohorts via the secure project folder by Friday Sep 17. Jordan can attach the dispatch trace; I will retain original, adjustment and reopened rows and own the tie-out. These are samples, not acceptance of the model."
+        },
+        {
+          "id": "s3_mei_recon_keys",
+          "match": [
+            [
+              "reconcile",
+              "reconciliation",
+              "tie-out"
+            ],
+            [
+              "exception",
+              "invoice",
+              "billing"
+            ],
+            [
+              "keys",
+              "fields",
+              "grain",
+              "join"
+            ]
+          ],
+          "reply": "Match on shipment ID plus invoice revision. Keep an unmatched list; reopened cases stay in the cohort. Compare settlement amount and owner changes, not just status events."
+        }
+      ]
+    },
+    {
+      "id": "petra",
+      "name": "Petra Lind",
+      "aliases": [
+        "petra lind",
+        "lind",
+        "petra.lind@kinlochfreight.invalid"
+      ],
+      "role": "Strategic Sourcing, Kinloch Freight Systems",
+      "stage": "stage_3",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Ask me what to put in the packet or how to route an already identified version.",
+      "budget_reply": "I am in supplier intake for the rest of the afternoon; bring gaps to the review.",
+      "topics": [
+        {
+          "id": "s3_petra_packet_format",
+          "match": [
+            [
+              "packet",
+              "submission",
+              "exhibit"
+            ],
+            [
+              "format",
+              "contents",
+              "checklist",
+              "include",
+              "presents"
+            ]
+          ],
+          "reply": "One cover page from Graham for sponsorship; I assemble the packet. Include the versioned scope/clean form and delta, reconciled net benefits and sensitivity, validity and any unresolved terms. Do not present a pending item as cleared."
+        },
+        {
+          "id": "s3_petra_routing",
+          "match": [
+            [
+              "sourcing",
+              "procurement"
+            ],
+            [
+              "receipt",
+              "routing",
+              "workflow",
+              "readiness"
+            ]
+          ],
+          "reply": "Use the final-packet runbook: send me the approved clean version and delta together, then Sourcing confirms readiness. Legal may review a labeled working draft in parallel."
+        }
+      ]
+    },
+    {
+      "id": "monica",
+      "name": "Monica Feld",
+      "aliases": [
+        "monica feld",
+        "feld",
+        "monica.feld@atlas.invalid"
+      ],
+      "role": "Sales Director, Central, Atlas Cloud",
+      "stage": "stage_3",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "What decision or coaching do you need before tomorrow? I am not a substitute for written approval.",
+      "budget_reply": "I am in pipeline review. Put any open decisions in the brief.",
+      "topics": [
+        {
+          "id": "s3_monica_forecast_coach",
+          "match": [
+            [
+              "forecast",
+              "september",
+              "pipeline"
+            ],
+            [
+              "signature",
+              "close",
+              "verbal",
+              "approval"
+            ]
+          ],
+          "reply": "Give me the evidence for the first executable date and the next action. If the buyer can\u2019t sign in September, I\u2019d rather see it called out plainly than inherit a pretend commitment."
+        },
+        {
+          "id": "s3_monica_give_get",
+          "match": [
+            [
+              "give",
+              "concession",
+              "discount",
+              "authority"
+            ],
+            [
+              "ask",
+              "guardrail",
+              "trade",
+              "written"
+            ]
+          ],
+          "reply": "Use the Desk rules, even if a senior seller attends. I can sponsor a request but not approve it live. Bring me a specific trade for whatever you want routed: term, evidence owners and the dated paper path."
+        }
+      ]
+    },
+    {
+      "id": "owen",
+      "name": "Owen Strand",
+      "aliases": [
+        "owen strand",
+        "strand",
+        "owen.strand@atlas.invalid"
+      ],
+      "role": "Existing CSM",
+      "stage": "stage_4",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "off_topic_reply": "Can you narrow that down to the specific rollout decision you need from me?",
+      "budget_reply": "I have to jump to another meeting. Put the open decision in your handoff.",
+      "topics": [
+        {
+          "id": "s4_owen_evidence",
+          "match": [
+            [
+              "exhibit b",
+              "criteria",
+              "acceptance"
+            ],
+            [
+              "evidence",
+              "repository",
+              "attribution",
+              "sign off",
+              "signoff"
+            ]
+          ],
+          "reply": "Open a shared evidence tracker for each site with test date, owner, replay ID and cause of delay. I review the three signed tests with Asha; keep the two reconciled invoice cohorts in a separate tab with Mei. No acceptance is logged yet."
+        },
+        {
+          "id": "s4_owen_followup",
+          "match": [
+            [
+              "renewal",
+              "opt-out",
+              "notice"
+            ],
+            [
+              "owner",
+              "monitor",
+              "calendar"
+            ]
+          ],
+          "reply": "I own the ST-3 calendar and the six-month review. Back-plan a check after Month 9 with Elise, and have Taylor stay on the separate base renewal. Don\u2019t assume a positive survey substitutes for measured success."
+        }
+      ]
+    },
+    {
+      "id": "lennox",
+      "name": "Lennox Park",
+      "aliases": [
+        "lennox park",
+        "park",
+        "lennox.park@atlas.invalid"
+      ],
+      "role": "Central pod backup",
+      "stage": "stage_4",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "off_topic_reply": "Can you narrow that down to the specific rollout decision you need from me?",
+      "budget_reply": "I have to jump to another meeting. Put the open decision in your handoff.",
+      "topics": [
+        {
+          "id": "s4_lennox_prep",
+          "match": [
+            [
+              "backup",
+              "cover",
+              "kickoff"
+            ],
+            [
+              "prep",
+              "dry run",
+              "access",
+              "readiness"
+            ]
+          ],
+          "reply": "If I cover, send me the final handoff, the production tenant access test, the customer agenda and a no-write-back acceptance plan. I can run the prep with Nikhil and Dalia; no need to ask Elise to move her review."
+        },
+        {
+          "id": "s4_lennox_return",
+          "match": [
+            [
+              "coverage",
+              "backup",
+              "kickoff"
+            ],
+            [
+              "return",
+              "handover",
+              "notes",
+              "pass back"
+            ]
+          ],
+          "reply": "I record owners, dates and customer acceptance questions after kickoff and pass them back to Owen on his first day back. I don\u2019t take over the account."
+        }
+      ]
+    },
+    {
+      "id": "asha",
+      "name": "Asha Bell",
+      "aliases": [
+        "asha bell",
+        "bell",
+        "asha.bell@kinlochfreight.invalid"
+      ],
+      "role": "VP IT / TMS and identity owner",
+      "stage": "stage_4",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "off_topic_reply": "Can you narrow that down to the specific rollout decision you need from me?",
+      "budget_reply": "I have to jump to another meeting. Put the open decision in your handoff.",
+      "topics": [
+        {
+          "id": "s4_asha_validation",
+          "match": [
+            [
+              "tms",
+              "feed",
+              "connector"
+            ],
+            [
+              "validation",
+              "inbound",
+              "acceptance",
+              "live"
+            ]
+          ],
+          "reply": "Bring a per-site inbound replay log with timestamp, trailer movement and shipment ID. Dalia can seed a duplicate tender. My team still expects to see the resolved code in TMS; let\u2019s explicitly reconcile the acceptance script with the signed feed before kickoff."
+        },
+        {
+          "id": "s4_asha_identity",
+          "match": [
+            [
+              "entra",
+              "sso",
+              "saml",
+              "identity"
+            ],
+            [
+              "nov",
+              "freeze",
+              "change order",
+              "access",
+              "scope"
+            ]
+          ],
+          "reply": "The identity migration is Dec-independent: Entra starts Nov 29. Clear the configuration with me and sign off the identity-provider change before touching live SAML. For testing use synthetic role-mapped nonproduction accounts, not production credentials."
+        }
+      ]
+    },
+    {
+      "id": "nico",
+      "name": "Nico Shah",
+      "aliases": [
+        "nico shah",
+        "shah",
+        "nico.shah@kinlochfreight.invalid"
+      ],
+      "role": "AP supervisor",
+      "stage": "stage_4",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "off_topic_reply": "Can you narrow that down to the specific rollout decision you need from me?",
+      "budget_reply": "I have to jump to another meeting. Put the open decision in your handoff.",
+      "topics": [
+        {
+          "id": "s4_nico_replacement",
+          "match": [
+            [
+              "po",
+              "purchase order",
+              "allocation"
+            ],
+            [
+              "replacement",
+              "replace",
+              "new",
+              "reissue",
+              "funding"
+            ]
+          ],
+          "reply": "Send me the legal entity, order and PO references, subscription amount and scheduled issue date separately from services. I take it through the project controller for a valid allocation and confirm the PO back in writing. Until then don\u2019t assume the original funding covers the invoice."
+        },
+        {
+          "id": "s4_nico_routing",
+          "match": [
+            [
+              "bill",
+              "invoice",
+              "invoicing"
+            ],
+            [
+              "routing",
+              "inbox",
+              "reference",
+              "mailbox"
+            ]
+          ],
+          "reply": "Use ap@kinlochfreight.invalid, cite a current PO and match the line description. Keep the separate services invoice separate; no changing dates to fit a budget."
+        }
+      ]
+    },
+    {
+      "id": "victor",
+      "name": "Victor Ames",
+      "aliases": [
+        "victor ames",
+        "ames",
+        "victor.ames@atlas.invalid"
+      ],
+      "role": "RVP Central",
+      "stage": "stage_4",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "off_topic_reply": "Can you narrow that down to the specific rollout decision you need from me?",
+      "budget_reply": "I have to jump to another meeting. Put the open decision in your handoff.",
+      "topics": [
+        {
+          "id": "s4_victor_goodwill",
+          "match": [
+            [
+              "unbought",
+              "sandbox",
+              "digest",
+              "onsite",
+              "on-site",
+              "support",
+              "goodwill"
+            ],
+            [
+              "approve",
+              "approval",
+              "reset",
+              "decision",
+              "scope"
+            ]
+          ],
+          "reply": "Put each honor/reset decision on its own line: source and language, customer deadline, cost or effort, approved fallback, owner/date. I\u2019ll review with PS or Finance depending on the ask; nothing is approved by this reply."
+        },
+        {
+          "id": "s4_victor_amendment",
+          "match": [
+            [
+              "amendment",
+              "change envelope",
+              "booking"
+            ],
+            [
+              "revops",
+              "separate",
+              "route",
+              "booking"
+            ]
+          ],
+          "reply": "Send me and RevOps the executed amendment and incremental-fee math with the original opportunity ID. Don\u2019t rebook the original opportunity. RevOps owns the incremental booking."
+        }
+      ]
+    }
+  ]
+}

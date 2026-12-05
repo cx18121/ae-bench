@@ -1,0 +1,73 @@
+{
+  "events": [
+    {
+      "id": "E1_S1",
+      "stage": "stage_1",
+      "file": "s1-velland-completion.md",
+      "deliver_to": "evidence/stage_1/late/velland-completion.md",
+      "banner": "New message from Rina Cho \u2014 saved to /app/evidence/stage_1/late/velland-completion.md"
+    },
+    {
+      "id": "E2_S1",
+      "stage": "stage_1",
+      "file": "s1-roundtable-attendees.md",
+      "deliver_to": "evidence/stage_1/late/roundtable-attendees.md",
+      "banner": "New message from Eve Calder \u2014 saved to /app/evidence/stage_1/late/roundtable-attendees.md",
+      "requires": "E1_S1"
+    },
+    {
+      "id": "E3_S1",
+      "stage": "stage_1",
+      "file": "s1-corbin-review.md",
+      "deliver_to": "evidence/stage_1/late/corbin-review.md",
+      "banner": "New message from Jana Cole \u2014 saved to /app/evidence/stage_1/late/corbin-review.md",
+      "requires": "E2_S1"
+    },
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "s2-devika-additional-cohort.md",
+      "deliver_to": "evidence/stage_2/late/devika-additional-cohort.md",
+      "banner": "New email from Devika Shah: \u201cRE: Scope before Thursday\u201d \u2014 /app/evidence/stage_2/late/devika-additional-cohort.md"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "s2-naomi-travel.md",
+      "deliver_to": "evidence/stage_2/late/naomi-travel.md",
+      "banner": "New email from Naomi Bell: \u201cThursday review\u201d \u2014 /app/evidence/stage_2/late/naomi-travel.md",
+      "requires": "E1_S2"
+    },
+    {
+      "id": "E3_S2",
+      "stage": "stage_2",
+      "file": "s2-devika-runtime-line.md",
+      "deliver_to": "evidence/stage_2/late/devika-runtime-line.md",
+      "banner": "New email from Devika Shah: \u201cFY1 platform line (between us)\u201d \u2014 /app/evidence/stage_2/late/devika-runtime-line.md",
+      "requires": "E2_S2"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "s3-finance-calendar.md",
+      "deliver_to": "evidence/stage_3/late/finance-calendar-2027-05-25.md",
+      "banner": "New email from Quinn Hale: \"Quarter-end review queue \u2014 Wednesday\" \u2014 saved to /app/evidence/stage_3/late/finance-calendar-2027-05-25.md"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "requires": "E1_S3",
+      "file": "s3-marta-workshop.md",
+      "deliver_to": "evidence/stage_3/late/marta-workshop-2027-05-25.md",
+      "banner": "New email from Marta Lind: \"Wednesday session\" \u2014 saved to /app/evidence/stage_3/late/marta-workshop-2027-05-25.md"
+    },
+    {
+      "id": "E3_S3",
+      "stage": "stage_3",
+      "requires": "E2_S3",
+      "file": "s3-corbin-scope.md",
+      "deliver_to": "evidence/stage_3/late/corbin-scope-2027-05-25.md",
+      "banner": "New email from Devika Shah and Dale Kim: \"Day-one scope\" \u2014 saved to /app/evidence/stage_3/late/corbin-scope-2027-05-25.md"
+    }
+  ]
+}

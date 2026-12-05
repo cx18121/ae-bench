@@ -1,0 +1,5 @@
+# Search cache: name contains Veridian; not a price or contact authority
+account_id,opportunity_id,name,stage,amount_usd,probability,closing_date,owner,primary_contact,email,next_step
+ACC-VER-002,RB-VER-002,Veridian Medical Supply - Intake Workflow,Negotiation,108000,70,2027-02-26,another AE,Petra Vale,petra.vale@veridianmedsupply.invalid,Review device intake redlines Feb 18
+ACC-VER-001,RB-VER-001,Veridian Health - Care Coordination (via Cascade),Proposal,486000,60,2027-01-29,Sam Ortega,Julia Alvarez,julia.alvarez@veridianhealth.invalid,Send drafts Jan 5
+ACC-VER-003,RB-VER-003,Veridian Home Care - Seat Add-on,Discovery,0,20,2027-01-29,Sam Ortega,Rosa Serrano,rosa.serrano@veridianhomecare.invalid,Confirm needs Jan 11

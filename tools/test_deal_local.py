@@ -20,7 +20,7 @@ expect_min_reward). They only mean something with --live, which runs the real LL
 or JUDGE_API_KEY; .env at the repo root is loaded) instead of skipping rubric and semantic killers.
 Earlier stages run their unmodified oracles and must score 1.0.
 
-R1 lint: docs/<deal>-planted.json {"planted": [{"id", "patterns": [regex], "planted_stage": k, "absent_from_stages": [j, ...]}]}
+R1 lint: tools/planted/<deal>.json {"planted": [{"id", "patterns": [regex], "planted_stage": k, "absent_from_stages": [j, ...]}]}
 fails when a planted constraint is restated in a later stage's evidence, late messages or instruction.
 """
 from __future__ import annotations
@@ -261,9 +261,9 @@ def lint_stage(deal: str, task: Path, k: int) -> list[str]:
 
 
 def lint_planted(deal: str, task: Path) -> list[str]:
-    spec = ROOT / "docs" / f"{deal}-planted.json"
+    spec = ROOT / "tools" / "planted" / f"{deal}.json"
     if not spec.is_file():
-        return [f"missing docs/{deal}-planted.json (R1 plant→test constraints)"]
+        return [f"missing tools/planted/{deal}.json (R1 plant→test constraints)"]
     probs = []
     for item in json.loads(spec.read_text()).get("planted", []):
         for j in item.get("absent_from_stages", []):

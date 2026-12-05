@@ -1,0 +1,9 @@
+export_asof,slot_id,organization,date,start,timezone,entry_type,title,status,owners,notes
+2027-01-21T15:32-07:00,CAL-4501,Pemberton Packaging Group,2027-01-29,14:00,America/Denver,task,Check discovery inputs,internal hold,Sam Rivera,Customer sending files by Friday; no customer meeting booked
+2027-01-21T15:32-07:00,CAL-4502,Pemberton Packaging Group,2027-02-04,10:00,America/Chicago,task,Outline pilot plan,tentative,Ian Kowal; Sam Rivera,Only if customer samples and SAP field/access list received
+2027-01-21T15:32-07:00,CAL-4503,Pemberton Packaging Group,2027-02-05,10:00,America/Chicago,hold,Pilot working review,tentative,Ian Kowal; Sam Rivera,Not invited; confirm with customer after plan is developed
+2027-01-21T15:32-07:00,CAL-4494,Ostrova Dairy,2027-01-25,09:00,America/Chicago,hold,SDR routing huddle,internal hold,Toby Shaw,Unrelated account
+2027-01-21T15:32-07:00,CAL-4494,Ostrova Dairy,2027-01-25,09:00,America/Chicago,hold,SDR routing huddle,internal hold,Toby Shaw,Duplicate from second owner view
+2027-01-21T15:32-07:00,CAL-4510,Tri-County Rail,2027-01-28,15:00,America/Chicago,task,Review inbound queue,local only,Toby Shaw,Do not copy into deal event list
+2027-01-21T15:32-07:00,CAL-4512,Atlas Cloud,2027-02-02,10:00,America/Chicago,hold,SE office hours,tentative,Ian Kowal,Generic repeating placeholder; substitute actual availability
+2027-01-21T15:32-07:00,CAL-4517,Atlas Cloud,2027-02-04,11:30,America/Chicago,task,Central training sync,internal hold,Grace Liu,PS internal only

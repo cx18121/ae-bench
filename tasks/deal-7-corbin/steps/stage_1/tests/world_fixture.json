@@ -1,0 +1,598 @@
+{
+  "schema_version": "2.0",
+  "world_id": "deal-7-corbin-v1",
+  "canary": "multistep-revenue-eval-canary-corbin-v1",
+  "task": "deal-7-corbin",
+  "as_of": "2027-04-12T13:15:00Z",
+  "seller": {
+    "name": "Atlas Cloud",
+    "product": "Workflow Intelligence Platform"
+  },
+  "department": {
+    "name": "Mid-Enterprise Sales \u2014 Great Lakes",
+    "works_globally": true
+  },
+  "user": {
+    "username": "sales-ae",
+    "password": "revenuebench",
+    "email": "sales-ae@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-COR-01",
+      "name": "Prospecting",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-COR-02",
+      "name": "Discovery",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-03",
+      "name": "Evaluation",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-04",
+      "name": "Proposal",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-05",
+      "name": "Negotiation",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-06",
+      "name": "Best Case",
+      "index_number": 6,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-07",
+      "name": "Commit",
+      "index_number": 7,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-08",
+      "name": "Pipeline",
+      "index_number": 8,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-09",
+      "name": "Closed Won",
+      "index_number": 9,
+      "default": false
+    },
+    {
+      "stage_id": "STG-COR-10",
+      "name": "Closed Lost",
+      "index_number": 10,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-COR-001",
+      "name": "Corbin Packaging",
+      "email": "info@corbinpkg.invalid",
+      "website": "https://corbinpkg.invalid",
+      "description": "Packaging manufacturer, Rockford IL. Atlas customer."
+    },
+    {
+      "account_id": "ACC-COR-002",
+      "name": "Corbin Capital Partners",
+      "email": "info@corbincapital.invalid",
+      "website": "https://corbincapital.invalid",
+      "description": "Independent portfolio investor in Boston; Atlas customer, owned by another team."
+    },
+    {
+      "account_id": "ACC-COR-003",
+      "name": "Halvorsen Logistics",
+      "email": "info@halvorsenlogistics.invalid",
+      "website": "https://halvorsenlogistics.invalid",
+      "description": "Milwaukee warehouse and logistics operator; prospect."
+    },
+    {
+      "account_id": "ACC-COR-004",
+      "name": "Velland Cold Chain",
+      "email": "info@vellandcold.invalid",
+      "website": "https://vellandcold.invalid",
+      "description": "Green Bay refrigerated warehousing; prospect."
+    },
+    {
+      "account_id": "ACC-COR-005",
+      "name": "Quenby Polymers",
+      "email": "info@quenbypolymers.invalid",
+      "website": "https://quenbypolymers.invalid",
+      "description": "Plastics manufacturing; Toledo OH."
+    },
+    {
+      "account_id": "ACC-COR-006",
+      "name": "Harcourt Fabrication",
+      "email": "info@harcourtfab.invalid",
+      "website": "https://harcourtfab.invalid",
+      "description": "Metal fabrication; Fort Wayne IN. Atlas customer."
+    },
+    {
+      "account_id": "ACC-COR-007",
+      "name": "Redfern Foods",
+      "email": "info@redfernfoods.invalid",
+      "website": "https://redfernfoods.invalid",
+      "description": "Food production; Grand Rapids MI."
+    },
+    {
+      "account_id": "ACC-COR-008",
+      "name": "Stonepath Distribution",
+      "email": "info@stonepathdist.invalid",
+      "website": "https://stonepathdist.invalid",
+      "description": "Industrial distribution; Columbus OH. Atlas customer."
+    },
+    {
+      "account_id": "ACC-COR-009",
+      "name": "Larkspur Marine",
+      "email": "info@larkspurmarine.invalid",
+      "website": "https://larkspurmarine.invalid",
+      "description": "Boat manufacturing; Port Huron MI. Expo lead."
+    },
+    {
+      "account_id": "ACC-COR-010",
+      "name": "Talcott Freight",
+      "email": "info@talcottfreight.invalid",
+      "website": "https://talcottfreight.invalid",
+      "description": "Freight; Indianapolis IN. Atlas customer."
+    },
+    {
+      "account_id": "ACC-COR-011",
+      "name": "Aster Tooling",
+      "email": "info@astertooling.invalid",
+      "website": "https://astertooling.invalid",
+      "description": "Precision tooling; Dayton OH."
+    },
+    {
+      "account_id": "ACC-COR-012",
+      "name": "Selwick Chemicals",
+      "email": "info@selwickchem.invalid",
+      "website": "https://selwickchem.invalid",
+      "description": "Specialty chemicals; Joliet IL."
+    },
+    {
+      "account_id": "ACC-COR-013",
+      "name": "Northgate Logistics",
+      "email": "info@northgatelogistics.invalid",
+      "website": "https://northgatelogistics.invalid",
+      "description": "Regional freight operator; two operations centers. Prospect."
+    },
+    {
+      "account_id": "ACC-COR-014",
+      "name": "Pellucid Health",
+      "email": "info@pellucidhealth.invalid",
+      "website": "https://pellucidhealth.invalid",
+      "description": "Regional health system. Prospect; BAA required."
+    },
+    {
+      "account_id": "ACC-COR-015",
+      "name": "Danforth Retail Group",
+      "email": "info@danforthretail.invalid",
+      "website": "https://danforthretail.invalid",
+      "description": "Specialty retailer. Prospect."
+    },
+    {
+      "account_id": "ACC-COR-016",
+      "name": "Copperline Freight",
+      "email": "info@copperlinefreight.invalid",
+      "website": "https://copperlinefreight.invalid",
+      "description": "Freight Atlas customer."
+    },
+    {
+      "account_id": "ACC-COR-017",
+      "name": "Norfield Medical",
+      "email": "info@norfieldmed.invalid",
+      "website": "https://norfieldmed.invalid",
+      "description": "Medical supplier; Atlas customer."
+    },
+    {
+      "account_id": "ACC-COR-018",
+      "name": "Juniper Foods",
+      "email": "info@juniperfoods.invalid",
+      "website": "https://juniperfoods.invalid",
+      "description": "Packaged foods; Atlas customer."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-COR-DS",
+      "account_id": "ACC-COR-001",
+      "first_name": "Devika",
+      "last_name": "Shah",
+      "title": "VP Support Operations",
+      "email": "devika.shah@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-SP",
+      "account_id": "ACC-COR-001",
+      "first_name": "Sanjay",
+      "last_name": "Patel",
+      "title": "IT Administrator",
+      "email": "sanjay.patel@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-DK",
+      "account_id": "ACC-COR-001",
+      "first_name": "Dale",
+      "last_name": "Kim",
+      "title": "CFO",
+      "email": "dale.kim@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-LH",
+      "account_id": "ACC-COR-001",
+      "first_name": "Livia",
+      "last_name": "Hart",
+      "title": "Director, Strategic Procurement",
+      "email": "livia.hart@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-MS",
+      "account_id": "ACC-COR-001",
+      "first_name": "Mateo",
+      "last_name": "Silva",
+      "title": "Head of AI Operations",
+      "email": "mateo.silva@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-NB",
+      "account_id": "ACC-COR-001",
+      "first_name": "Naomi",
+      "last_name": "Bell",
+      "title": "COO",
+      "email": "naomi.bell@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-EW",
+      "account_id": "ACC-COR-001",
+      "first_name": "Elena",
+      "last_name": "Ward",
+      "title": "AP Supervisor",
+      "email": "elena.ward@corbinpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-BC",
+      "account_id": "ACC-COR-002",
+      "first_name": "Ben",
+      "last_name": "Coyle",
+      "title": "Operating Partner",
+      "email": "ben.coyle@corbincapital.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-ML",
+      "account_id": "ACC-COR-003",
+      "first_name": "Marta",
+      "last_name": "Lind",
+      "title": "VP Operations",
+      "email": "marta.lind@halvorsenlogistics.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-ER",
+      "account_id": "ACC-COR-004",
+      "first_name": "Eva",
+      "last_name": "Russo",
+      "title": "VP Operations",
+      "email": "eva.russo@vellandcold.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-LR",
+      "account_id": "ACC-COR-005",
+      "first_name": "Leon",
+      "last_name": "Roy",
+      "title": "Director, Manufacturing Engineering",
+      "email": "leon.roy@quenbypolymers.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-AG",
+      "account_id": "ACC-COR-005",
+      "first_name": "Ada",
+      "last_name": "Ghosh",
+      "title": "COO",
+      "email": "ada.ghosh@quenbypolymers.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-YF",
+      "account_id": "ACC-COR-006",
+      "first_name": "Yara",
+      "last_name": "Finch",
+      "title": "VP Supply Chain",
+      "email": "yara.finch@harcourtfab.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-BN",
+      "account_id": "ACC-COR-007",
+      "first_name": "Bo",
+      "last_name": "Nash",
+      "title": "VP Manufacturing",
+      "email": "bo.nash@redfernfoods.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-JP",
+      "account_id": "ACC-COR-008",
+      "first_name": "Jae",
+      "last_name": "Park",
+      "title": "IT Director",
+      "email": "jae.park@stonepathdist.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-MD",
+      "account_id": "ACC-COR-009",
+      "first_name": "Max",
+      "last_name": "Dunn",
+      "title": "Operations Manager",
+      "email": "max.dunn@larkspurmarine.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-SG",
+      "account_id": "ACC-COR-010",
+      "first_name": "Seth",
+      "last_name": "Page",
+      "title": "IT Director (historic contact)",
+      "email": "seth.page@talcottfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-AW",
+      "account_id": "ACC-COR-011",
+      "first_name": "Ana",
+      "last_name": "Welsh",
+      "title": "Plant Manager",
+      "email": "ana.welsh@astertooling.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-RH",
+      "account_id": "ACC-COR-012",
+      "first_name": "Rene",
+      "last_name": "Hall",
+      "title": "Director, HR Operations",
+      "email": "rene.hall@selwickchem.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-TQ",
+      "account_id": "ACC-COR-013",
+      "first_name": "Theo",
+      "last_name": "Quinn",
+      "title": "VP Operations",
+      "email": "theo.quinn@northgatelogistics.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-DC",
+      "account_id": "ACC-COR-013",
+      "first_name": "Dina",
+      "last_name": "Cross",
+      "title": "Director, Yard Operations",
+      "email": "dina.cross@northgatelogistics.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-AB",
+      "account_id": "ACC-COR-014",
+      "first_name": "Anya",
+      "last_name": "Bose",
+      "title": "Director, Procurement",
+      "email": "anya.bose@pellucidhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-NM",
+      "account_id": "ACC-COR-014",
+      "first_name": "Neil",
+      "last_name": "Moss",
+      "title": "CFO",
+      "email": "neil.moss@pellucidhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-KN",
+      "account_id": "ACC-COR-015",
+      "first_name": "Kira",
+      "last_name": "Noel",
+      "title": "Director, Store Operations",
+      "email": "kira.noel@danforthretail.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-JW",
+      "account_id": "ACC-COR-016",
+      "first_name": "Jen",
+      "last_name": "Wu",
+      "title": "COO",
+      "email": "jen.wu@copperlinefreight.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-IL",
+      "account_id": "ACC-COR-017",
+      "first_name": "Ian",
+      "last_name": "Lloyd",
+      "title": "VP Operations",
+      "email": "ian.lloyd@norfieldmed.invalid"
+    },
+    {
+      "contact_id": "CNT-COR-FM",
+      "account_id": "ACC-COR-018",
+      "first_name": "Finn",
+      "last_name": "May",
+      "title": "Director, Supply Chain",
+      "email": "finn.may@juniperfoods.invalid"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-COR-001",
+      "account_id": "ACC-COR-001",
+      "contact_id": "CNT-COR-SP",
+      "name": "Corbin \u2014 FY27 Renewal",
+      "stage_id": "STG-COR-07",
+      "currency": null,
+      "amount": "588000.00",
+      "probability": 90,
+      "closing_date": "2027-05-31",
+      "next_step": "Send renewal order form to Marta",
+      "next_step_date": "2027-05-03",
+      "description": "Renewal of CTR-COR-2024-01, 1,200 named users; historic champion and exec sponsor Marta Lind. CSM: Jana Cole."
+    },
+    {
+      "deal_id": "RB-COR-002",
+      "account_id": "ACC-COR-002",
+      "contact_id": "CNT-COR-BC",
+      "name": "Corbin Capital \u2014 Core Renewal",
+      "stage_id": "STG-COR-05",
+      "currency": null,
+      "amount": "36960.00",
+      "probability": 40,
+      "closing_date": "2027-06-30",
+      "next_step": "Ben to review quantities",
+      "next_step_date": "2027-05-05",
+      "description": "Separate owner; 84 seats at $440; asking to reduce to 42."
+    },
+    {
+      "deal_id": "RB-COR-003",
+      "account_id": "ACC-COR-003",
+      "contact_id": "CNT-COR-ML",
+      "name": "Halvorsen \u2014 Warehouse Ops Workflow",
+      "stage_id": "STG-COR-02",
+      "currency": null,
+      "amount": "176000.00",
+      "probability": 10,
+      "closing_date": "2026-12-31",
+      "next_step": "Revisit budget with Fred",
+      "next_step_date": "2027-01-15",
+      "description": "Oct 15, 2026 discovery with Fred Owen. Phase 1 across two facilities, 320 seats at $550 list. No 2026 budget or VP Ops sponsor."
+    },
+    {
+      "deal_id": "RB-COR-004",
+      "account_id": "ACC-COR-004",
+      "contact_id": "CNT-COR-ER",
+      "name": "Velland \u2014 Cold Chain Ops Platform",
+      "stage_id": "STG-COR-04",
+      "currency": null,
+      "amount": "263200.00",
+      "probability": 40,
+      "closing_date": "2027-06-30",
+      "next_step": "Proposal review with Eva",
+      "next_step_date": "2027-04-20",
+      "description": "Mar 31 proposal for 470 users with recurring integration. Eva Russo is champion; Jan Nowak is approver, not yet engaged."
+    },
+    {
+      "deal_id": "RB-COR-005",
+      "account_id": "ACC-COR-005",
+      "contact_id": "CNT-COR-LR",
+      "name": "Quenby \u2014 Plant Workflow Pilot",
+      "stage_id": "STG-COR-03",
+      "currency": null,
+      "amount": "148000.00",
+      "probability": 25,
+      "closing_date": "2027-06-30",
+      "next_step": "Follow up with Leon on scorecard",
+      "next_step_date": "2027-03-26",
+      "description": "Two-plant evaluation, Leon Roy champion."
+    },
+    {
+      "deal_id": "RB-COR-006",
+      "account_id": "ACC-COR-006",
+      "contact_id": "CNT-COR-YF",
+      "name": "Harcourt \u2014 Analytics Add-on",
+      "stage_id": "STG-COR-02",
+      "currency": null,
+      "amount": "55000.00",
+      "probability": 20,
+      "closing_date": "2027-06-30",
+      "next_step": "Add-on demo with Yara",
+      "next_step_date": "2027-04-14",
+      "description": "Analytics expansion for existing 530-seat customer."
+    },
+    {
+      "deal_id": "RB-COR-007",
+      "account_id": "ACC-COR-007",
+      "contact_id": "CNT-COR-BN",
+      "name": "Redfern \u2014 Plant Ops Workflow",
+      "stage_id": "STG-COR-03",
+      "currency": null,
+      "amount": "192500.00",
+      "probability": 30,
+      "closing_date": "2027-05-28",
+      "next_step": "Pricing call with Bo",
+      "next_step_date": "2027-03-30",
+      "description": "Evaluation across six plants, 350 seats; TandemGrid also in evaluation."
+    },
+    {
+      "deal_id": "RB-COR-008",
+      "account_id": "ACC-COR-008",
+      "contact_id": "CNT-COR-JP",
+      "name": "Stonepath \u2014 Seat Overage (auto)",
+      "stage_id": "STG-COR-02",
+      "currency": null,
+      "amount": "104500.00",
+      "probability": 20,
+      "closing_date": "2027-05-14",
+      "next_step": "Contact admin about 190-seat overage",
+      "next_step_date": "2027-04-12",
+      "description": "Auto-created from Apr 6 usage alert: 610 active against 420 licensed, 190 at list."
+    },
+    {
+      "deal_id": "RB-COR-009",
+      "account_id": "ACC-COR-009",
+      "contact_id": "CNT-COR-MD",
+      "name": "Larkspur \u2014 Detroit Expo Lead",
+      "stage_id": "STG-COR-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Discovery call",
+      "next_step_date": "2027-04-14",
+      "description": "Added after Detroit expo at Inez Serrano\u2019s request."
+    },
+    {
+      "deal_id": "RB-COR-010",
+      "account_id": "ACC-COR-010",
+      "contact_id": "CNT-COR-SG",
+      "name": "Talcott \u2014 FY27 Renewal",
+      "stage_id": "STG-COR-07",
+      "currency": null,
+      "amount": "319500.00",
+      "probability": 90,
+      "closing_date": "2027-11-30",
+      "next_step": "Quarterly business review",
+      "next_step_date": "2027-05-12",
+      "description": "900 Core seats; term ends Nov 30."
+    },
+    {
+      "deal_id": "RB-COR-011",
+      "account_id": "ACC-COR-011",
+      "contact_id": "CNT-COR-AW",
+      "name": "Aster \u2014 Ops Workflow",
+      "stage_id": "STG-COR-02",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-09-30",
+      "next_step": "Intro call follow-up",
+      "next_step_date": "2027-04-28",
+      "description": "Inbound webinar lead."
+    },
+    {
+      "deal_id": "RB-COR-012",
+      "account_id": "ACC-COR-012",
+      "contact_id": "CNT-COR-RH",
+      "name": "Selwick \u2014 Ops Workflow",
+      "stage_id": "STG-COR-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 5,
+      "closing_date": "2027-12-31",
+      "next_step": "Research account",
+      "next_step_date": "2027-05-31",
+      "description": "Cold account."
+    }
+  ]
+}

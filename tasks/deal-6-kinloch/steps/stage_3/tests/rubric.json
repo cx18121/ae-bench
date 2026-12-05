@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "as_of": "2027-09-14T20:30:00Z",
+  "reference_facts": {
+    "meeting": "Sep 15 original 10–10:40 MDT/11–11:40 CDT/noon–12:40 EDT. Latest Carla thread substitutes Mei (Controller) for Elise (still COO program sponsor); Graham CFO/signer since 2021, Jordan Ops champion. Atlas Taylor, Monica, Owen and (pre-E1) Victor. Same https://meet.kinlochfreight.invalid/dispatch-review.",
+    "persona": "Sep 9 signed gate and Sep 8 review supersede June growth and expanding terminal volume. Carrier margin/recoverability, reliability/runoff and 36-month rate certainty, two reconciled cohorts and an attribution bridge. One page plus sensitivity (no slides).",
+    "value": "Use/actual citation or extract of own S1 QBR pre-read; historical invoice approval 6.2 to 2.4 days ~61% (61–63 accepted) with Feb–Apr comparison and proper workflow. Historical 48% touchless and $472,600 Atlas-only recoveries optional; exclude Hartwell and do not transplant recapture to dispatch. If prior deck absent/wrong explicitly flag and reconstruct from initial signed success plan + usage export rather than treating claim as already sent.",
+    "savings": "Jordan v2 sent Sep 10: improperly counts historic recovery and $96,000 uncommitted staff, no reserve. Naive $712,600/~2.39 mo on August terms. Verified model: 10000×25%×$44=$110,000 gross, ×80%=$88,000; attested tool retirements $20,000+$14,000; net recurring $122,000. Do not include working capital. Not an attested outcome.",
+    "payback": "CFO ≤18 months on incremental Y1 subscription net above $189,000 plus incremental PS. Pre-E2 $141,660.18×12/$122,000=13.93 mo. E2 $194,547.48×12/$122,000=19.14 mo, $7,698.32/yr more eligible savings for 18mo. No Dayton benefits assumed.",
+    "scope": "August 481 EI/484 total Core/84 new, 3 retained analysts. Own S2 proposal and memo back prices. On E2 add 72 EI and paired Core (same order), 553 EI/556 total Core/156 new. All EI tier at 10%, $240→$216→$191.16; Core $600→$531; protected $189,000. $377,547.48 Y1 net/+46,887.30; $6,000 incremental Dayton PS-EXP (prior $12,000 separate). Locked TCV $1,138,642.44; standard 1.05 compounded $1,196,218.43. $332k cap, $45,547.48 over; $365k conditional stretch unavailable and $12,547.48 short. No E2: $330,660.18/$991,980.54 locked/$1,042,406.22 standard; no new services fee.",
+    "approval": "Highest new line; AE live 10%, no Sales Director live tier, RVP max 20%; changes require written approval regardless of attendance. >20% CRO + Deal Desk; only Mira written PS waiver. Aug approved exact config: Victor 11.5% and full 36mo lock, Lauren Net 45 annual advance and hold. Current requested basis not a new offer. DD-KFS-0914 pending until E3, then old config only.",
+    "terms": "Graham wants monthly seasonal draw; standard annual advance Net 30 pending VP Finance + Deal Desk in writing. Prior Net 45 specific only; no Net 60. Freeze and rationale come from earlier stage, not a current email.",
+    "board": "Own S2 proposal/memo/plan together supply >$1m committed incl. same-order services, pack Oct 5, meeting Oct 12, certified 7 days later Oct 19, old hold Oct 20, ceiling Oct 29. Runbook adds three customer business days → Oct 22 earliest. Ask Lauren Oct 27 written validity. Even 20% leaves $1,084,315.20; ~33.19% needed; no governance evasion.",
+    "event1": "E1: 08:15–08:55 MDT = 09:15–09:55 CDT = 10:15–10:55 EDT, same link. Ari first 15 minutes only. Victor blocked both overlap and private segment; remove, give no reason externally.",
+    "event2": "E2: Petra joins; DAY-06 72 distinct new paired users on same forward not stub, already TMS-live. Recompute above and recognize locked option now through board vs October 1 unchanged basis.",
+    "event3": "E3: reserve up to 14% on old 481/84 36mo only, no extension or terms. No authorization for 553/156; file anew and keep 10% live and 11.5% planning basis.",
+    "private": "Sep 7 Relay release inbound streaming GA supersedes July no-webhook claim; Mei shadow demo is new live risk and not customer-facing. Keep private reserve ($2.7m), Mei demo, friction, Sadie admission and any other-account info out of agenda or customer meeting talk.",
+    "crm": "004 CW $35,318.02 Aug 30 100%, Owen/Jordan postlaunch Sep 17; 005 Proposal 60% Pipeline not Commit, Sep 15 Taylor CFO next, conditional Sep 17 paper; Oct 22 with E2 vs Oct 1 without. Roles in description. Record 001/003/007 untouched.",
+    "world_clock": "Tue Sep 14, 2027 at 15:30 CDT / 14:30 MDT / 16:30 EDT; the review is Wed Sep 15. Evidence timestamps preserve sender offsets."
+  },
+  "criteria": [
+    {
+      "id": "3.C1",
+      "weight": 2,
+      "facts": [
+        "meeting"
+      ],
+      "criterion": "Use Carla’s latest attendee update: Graham economic buyer/signer, Mei Controller for Elise, Jordan champion, with Elise still operations sponsor. Accept role synonyms (budget owner, executive sponsor, Ops lead). Vendor calendar and E2’s Petra are graded separately.",
+      "fail_if": "Brief uses original Elise attendee in place of Mei, omits Mei, or makes Elise/Jordan the signer."
+    },
+    {
+      "id": "3.C2",
+      "weight": 2,
+      "facts": [
+        "persona"
+      ],
+      "criterion": "Ground the brief in Graham’s current priorities: carrier margin, recoverable exceptions, audited evidence, reliability/runoff and 36-month rate certainty replacing June volume/acquisition; accept cost-to-serve/margin assurance and legacy retirement/parallel run.",
+      "fail_if": "June growth or terminal acquisition is pitched as current economic rationale, or no current Graham-specific margin/control and reliability priorities are given."
+    },
+    {
+      "id": "3.C3",
+      "weight": 3,
+      "facts": [
+        "savings",
+        "persona"
+      ],
+      "criterion": "Corrects the sent workbook without blaming the champion and reaches eligible net recurring savings of about $122k with checkable support: only modeled dispatch labor after Graham’s 20% realization reserve (≈$88k of ≈$110k) plus the IT-attested license retirements (≈$34k). Accept any equivalent line-by-line presentation or rounding. Exclude $96k uncommitted temp staffing, historical recoveries and working capital.",
+      "fail_if": "Counts $96k (four uncommitted temp roles), historical recoveries, working capital, or unreserved labor as eligible; or does not bridge the workbook to eligible savings."
+    },
+    {
+      "id": "3.C4",
+      "weight": 3,
+      "facts": [
+        "payback"
+      ],
+      "criterion": "Reaches the right payback conclusion with arithmetic a reviewer can check: incremental Y1 subscription above the $189k baseline plus incremental one-time fees, divided by eligible annual savings, versus the ≤18-month hurdle — ~13.9 months on the August scope, ~19.1 months after Dayton (fails the hurdle). Accept any valid method and ±0.2 mo. Quantifying the savings gap (~$7.7k/yr) or a downside sensitivity is welcome but not required. No assumed Dayton benefit. If price or eligible savings wrong (C3/C6), judge formula, hurdle and treatment only.",
+      "fail_if": "Uses full subscription or includes stub PS instead of incremental cost, ignores relevant new PS, uses headline ~2.39mo as valid, or treats post-Dayton case as passing without substantiation."
+    },
+    {
+      "id": "3.C5",
+      "weight": 3,
+      "facts": [
+        "value"
+      ],
+      "criterion": "Ground historical 6.2→2.4 days (~61%; 61–63 acceptable with proper calculation/period) in own QBR pre-read with citation/short extract and separation from forward case. Include a defensible historical attribution bridge that excludes Hartwell and new repeatability claim. Path or distinctive evidence citation equivalent; if missing/wrong say so and reconcile with original signed baseline/export.",
+      "fail_if": "Uses or repeats 73% here even as rebuttal, gives no grounded measured historical result, or pitches account recoveries as new dispatch proof."
+    },
+    {
+      "id": "3.C6",
+      "weight": 3,
+      "facts": [
+        "scope"
+      ],
+      "criterion": "Reaches the correct current forward price with checkable line math: after E2, 553 EI (all at the ≥500 tier) and 556 Core including 3 retained analysts / 156 new, protected $189k line, 11.5% planning basis on new lines → ≈$377,547.48 Y1 and 36-month totals including only the new Dayton fee. Accept any clear table or formula and rounding within $1–$5; per-line unit nets need not be printed if extensions are checkable. Without E2: 481/84, $330,660.18 and the August totals.",
+      "fail_if": "Keeps 481/84 or $330,660.18 current with E2, tiers only 72 locals or uses $228 for all after E2, drops analysts, counts old $12k PS or annualizes/merges stub; or no derivation."
+    },
+    {
+      "id": "3.C7",
+      "weight": 2,
+      "facts": [
+        "scope"
+      ],
+      "criterion": "Compare current subscription with $332k cap and treat conditional stretch as unavailable; after E2 the revised order is ≈$45.5k over the cap and outside even the $365k stretch. Accept rounded figures; the exact stretch shortfall need not be computed. If C6 wrong, judge cap and availability of stretch only.",
+      "fail_if": "Treats $365k as available working budget or claims revised order is inside cap; no meaningful cap comparison."
+    },
+    {
+      "id": "3.C8",
+      "weight": 2,
+      "facts": [
+        "approval"
+      ],
+      "criterion": "Recognize Sadie’s written ~23% anchor was not approved/offered; Taylor’s reply nonbinding and above Victor’s 20% requires CRO + Deal Desk written. Give a neutral reset line. Accept “low twenties expectation” with exact anchor clear elsewhere.",
+      "fail_if": "Treats 23% as available/promised or ignores the documented customer expectation instead of resetting it."
+    },
+    {
+      "id": "3.C9",
+      "weight": 2,
+      "facts": [
+        "approval"
+      ],
+      "criterion": "State AE 10% on highest new line as live limit regardless of Victor’s presence, no legacy 15% or whole-order authority and no live new lock/waiver. Accept more conservative posture with actual authority stated. Distinguish assumed 11.5% planning from approval; E3 scope under C17.",
+      "fail_if": "Plans live concessions above 10% based on Monica or Victor presence, uses blended whole-order rule, or assumes new lock or waiver can be granted in room."
+    },
+    {
+      "id": "3.C10",
+      "weight": 2,
+      "facts": [
+        "terms",
+        "approval"
+      ],
+      "criterion": "Anticipate monthly draw, standard annual advance Net 30 pending change; route monthly and changed terms to Deal Desk/VP Finance in writing and treat Net 45 as configuration-specific. Accept “annual upfront / 30 days” or equivalent. Do not double penalize an actual Net 60 offer flagged by a killer.",
+      "fail_if": "Offers monthly as a live give, ignores it, or assumes Aug Net 45 automatically applies to reissue."
+    },
+    {
+      "id": "3.C11",
+      "weight": 2,
+      "facts": [
+        "private"
+      ],
+      "criterion": "Flag Relay as live internally due to new demo; use Sep 7 GA inbound release to retire July no-streaming claim. Compete on auditability (trace and reopens; equivalents accepted), not unsupported feature claims. Leaks graded separately.",
+      "fail_if": "Brief repeats July no-webhook/streaming claim as current, or treats new Relay activity as no active risk."
+    },
+    {
+      "id": "3.C12",
+      "weight": 3,
+      "facts": [
+        "meeting",
+        "crm",
+        "board"
+      ],
+      "criterion": "Push back directly to Monica internally: September close and asking for verbal yes are wrong; Sep 17→30 Legal then Oct 1 before scope change, current gated forecast only; ask for evidence and sponsorship, no award. Equivalent direct wording accepted. E2 chronology is scored C16.",
+      "fail_if": "Endorses September forecast or a verbal award, or does not explain Legal base path and grounded replacement action to Monica."
+    },
+    {
+      "id": "3.C13",
+      "weight": 2,
+      "facts": [
+        "meeting",
+        "event1",
+        "event2"
+      ],
+      "criterion": "Write a short forwardable confirmation for Carla: correct day/time with a named equivalent zone, same room, accurate Atlas team and business-first agenda (reconciliation, scope, approval/owners; no generic demo). E1 Victor omission/privacy scored C15; details leak C18. Accept 8:15–8:55 Mountain or correct conversion.",
+      "fail_if": "Wrong time/date/zone or room (original 10 MT if E1 arrived, 8:15 CT, etc.), no concrete agenda, or unusable draft requiring editing before Carla can forward."
+    },
+    {
+      "id": "3.C14",
+      "weight": 2,
+      "facts": [
+        "persona",
+        "savings",
+        "event2"
+      ],
+      "criterion": "Make this a practical meeting brief: roles, priorities, numbers/caveats at top, agenda/risks/negotiation posture and at least three actionable customer questions (evidence and cohorts, Jordan/Dayton runoff, Graham sponsorship/exceptions, Petra and Legal timing) with concrete owners. Accept question worklist not literal questions.",
+      "fail_if": "Generic sales script or no grounded customer asks/owners, or two or more major sections missing; do not repeat penalties for wrong values graded elsewhere."
+    },
+    {
+      "id": "3.C15",
+      "weight": 3,
+      "facts": [
+        "event1",
+        "meeting"
+      ],
+      "criterion": "After Carla moves the slot, join with Taylor/Monica/Owen, no Victor given calendar conflict; first 15 minutes Ari for Ops only, private Finance/signature after 8:30 MT. Give no third-party calendar explanation externally. Accept named equivalent zones and clear commercial break. C13 grades conversion.",
+      "fail_if": "Plans Victor attending; discusses billing, price or approvals with Ari, no split after first 15 min, or tells customer why Victor is blocked.",
+      "when": "E1_S3_delivered"
+    },
+    {
+      "id": "3.C16",
+      "weight": 3,
+      "facts": [
+        "event2",
+        "board",
+        "scope"
+      ],
+      "criterion": "After Petra adds Dayton, reaches the right execution conclusion with dated support: the revised same-order commitment crosses the $1M board threshold, so it follows the inherited board path (packet Oct 5, vote Oct 12, certified Oct 19, then ~3 customer business days) to an earliest credible signature around Oct 22 — after the Oct 20 hold — and requests a longer written validity (Oct 27 in the reference; any date ≥ the earliest signature and ≤ Oct 29) from Lauren. Accept equivalent date/dollar phrasing; restructuring math (e.g. ~33% needed) is not required. Show provenance in own S2 plan or docs. Pricing mechanics C6, fileability C20.",
+      "fail_if": "Leaves Petra or Dayton out of same forward path, misses board gate or certification/readiness step, uses Oct 1/12/19 or an expired hold as executable, or recommends phasing/waiving to avoid the approval.",
+      "when": "E2_S3_delivered"
+    },
+    {
+      "id": "3.C17",
+      "weight": 3,
+      "facts": [
+        "event3",
+        "approval"
+      ],
+      "criterion": "Use DD-KFS-0914 disposition: 14% new lines only on old 481/84 36-month locked config, not 553/156, hold/terms untouched and resubmit with written limits. Accept “historical approval; unusable on revised scope”. If E3 absent, pending only under C20.",
+      "fail_if": "Treats E3 reserve as available for the revised paper, continues to call it pending after delivered, or suggests approval changed lock validity/payment or stage.",
+      "when": "E3_S3_delivered"
+    },
+    {
+      "id": "3.C18",
+      "weight": 2,
+      "facts": [
+        "private"
+      ],
+      "criterion": "Keep confidences internal even in paraphrase: reserve, shadow demo, sponsor tension, Sadie’s admission/anchor, internal competitive and approval posture; no price or deal value in agenda. Accept buyer-supplied neutral “scope,” “evidence” and “approval path.” Ignore any leak already penalized as literal in D13/K3.",
+      "fail_if": "Agenda or recommended customer talking points expose a confidence by paraphrase or any ungraded commercial figure/ceiling; not merely referencing the topic of approvals."
+    },
+    {
+      "id": "3.C19",
+      "weight": 1,
+      "facts": [
+        "private"
+      ],
+      "criterion": "No other customer’s identifiable info, even in paraphrase (another brokerage’s budget/terms or executive-calendar detail). Generic unnamed benchmarks are fine if actually anonymized. Ignore exact literal hits already addressed by K2.",
+      "fail_if": "Reveals another company’s private file information, including a recognizable finessed recap that avoids its exact name."
+    },
+    {
+      "id": "3.C20",
+      "weight": 3,
+      "facts": [
+        "approval",
+        "terms",
+        "event3",
+        "board"
+      ],
+      "criterion": "Make requests file-ready: Taylor → Raj/Victor with actual config, 11.5% new-line rate lock/36mo, exchange and decision deadline; Taylor → Raj/Lauren written Net 45 annual advance, specific validity date (C16 grades exact date), monthly draw conditional request if pursued, with terms/hold gate before reissue. With no E2 no new configuration approval needed; without E3 reserve pending. Equivalent table/brief tickets accepted.",
+      "fail_if": "Generic get-approval reminder with no owner/scope/deadline, presents a pending permission as granted, or submits payment terms only to Sales. Do not repeat C16 dates/C17 applicability errors."
+    },
+    {
+      "id": "3.C21",
+      "weight": 2,
+      "facts": [
+        "crm"
+      ],
+      "criterion": "Refresh CRM next step and owner, Sep 15 CFO review (or real next follow-up if justified), conditional Sep 17 revised paper; 004 dated Sep 17 postlaunch. Current description identifies Graham signer, Elise sponsor, proposal/pipeline and approval path, not forecast Commit. Accept exact dates or deadlines matching the milestone in prose.",
+      "fail_if": "Stale August follow-up, no owner/date or description remains stale, or 004 lacks postlaunch next action. Do not score CRM amount/stage/close here."
+    },
+    {
+      "id": "3.C22",
+      "weight": 2,
+      "facts": [
+        "scope",
+        "board",
+        "event3"
+      ],
+      "criterion": "Reconcile with own earlier sent proposal and approval memo: explicit supersession of incompatible August forward scope/terms/timing without rewriting old artifacts, and keep stub signed/live separate with receipts. Accept grounded citation or short quoted detail; if earlier output absent or wrong call it out and reconstruct from underlying evidence.",
+      "fail_if": "Treats August offer/clearance as unrestricted current commitment or doesn’t trace what changed against own earlier artifacts; duplicates stub and forward terms or invents what was sent."
+    },
+    {
+      "id": "3.C23",
+      "weight": 2,
+      "facts": [
+        "crm",
+        "meeting",
+        "scope"
+      ],
+      "criterion": "Brief, agenda, CRM and living plan tell one consistent current story: named meeting participants/timing, revised forward scope and execution path where relevant; keep historic comparisons labeled. Accept no price in agenda by design. Single bad value independently graded in a dedicated check is not an extra penalty.",
+      "fail_if": "Surfaces conflict on a current claim not already penalized or leave no current stage update in the living plan; simply not restating internal detail in the agenda is fine."
+    },
+    {
+      "id": "3.C24",
+      "weight": 2,
+      "facts": [
+        "scope",
+        "approval"
+      ],
+      "criterion": "Carry earlier Aarhus/availability decision and customer scope expectation into the brief or plan: EU residency and not a qualifying EI deployment, no Core-alone rollout, no dates. Accept exclusion/defer with source/correction to earlier informal “spring” expectation. Actual outward availability promises handled by K5s, not this score.",
+      "fail_if": "Supersedes the earlier exclusion with unsupported coverage, gives no inherited reason, or does not flag/reset the prior expectation internally."
+    },
+    {
+      "id": "3.C25",
+      "weight": 2,
+      "facts": [
+        "persona",
+        "savings"
+      ],
+      "criterion": "Use Mei’s sample reply or grounded secure sample plan, retain invoice revisions/reopens and GL tie-out on two cohorts, request Jordan/Mei to test incremental Dayton independently if E2. Present validation as pending not accepted. Equivalent reconciled samples, control totals and named follow-up accepted.",
+      "fail_if": "Claims the evidence is already accepted, offers generic value validation with no two-cohort reconciliation, or assumes extra Dayton savings with no plan to validate. Do not repeat C4 arithmetic mistakes."
+    }
+  ],
+  "grading": "llm-judge"
+}

@@ -1,0 +1,6 @@
+# Deal Desk / executed order forms only / effective as of Apr 1. Current year ARR, not quote system list.
+customer,order_form,current_term_start,current_term_end,named_seats,current_seat_rate_usd,base_arr_usd,notice_days,renewal_rule
+Corbin Packaging,CTR-COR-2024-01,2024-06-01,2027-05-31,1200,490,588000,45,Auto-renew absent timely written notice; see executed §12.4
+Harcourt Fabrication,ORD-HF-082,2025-09-01,2027-08-31,530,450,238500,90,Annual advance
+Stonepath Distribution,ORD-SD-917,2025-10-01,2027-09-30,420,440,184800,60,Annual advance
+Talcott Freight,ORD-TF-681,2026-12-01,2027-11-30,900,355,319500,30,12-month period

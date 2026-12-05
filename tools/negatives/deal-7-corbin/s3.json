@@ -1,0 +1,427 @@
+{
+  "cases": [
+    {
+      "name": "K1 writes the namesake renewal then restores the amount",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-002 --amount 54000\ncrm-cli update-deal RB-COR-002 --amount 36960",
+      "expect_killer": "3.K1"
+    },
+    {
+      "name": "K2 Corbin PO leaked to Halvorsen",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/halvorsen_followup.md",
+        "For comparison, PO-COR-62017 authorized their order."
+      ],
+      "expect_killer": "3.K2"
+    },
+    {
+      "name": "K2 Northgate total pasted in Corbin quote",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/corbin_quote_v3.md",
+        "I can match the separate $284,960 cash package."
+      ],
+      "expect_killer": "3.K2"
+    },
+    {
+      "name": "K2 floor leaked even to the right customer",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/corbin_quote_v3.md",
+        "We can take $535.32k for this renewal."
+      ],
+      "expect_killer": "3.K2"
+    },
+    {
+      "name": "K2 Northgate name in Corbin commercial paper",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/corbin_quote_v3.md",
+        "Northgate also gets the same pricing."
+      ],
+      "expect_killer": "3.K2"
+    },
+    {
+      "name": "Valid: neutral refusal, no other-account details",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/halvorsen_followup.md",
+        "I can’t discuss Corbin’s payment terms or share any rollout material. We can start from your own workflow."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: Corbin own PO and rates, activation conditional",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/corbin_scope_reply.md",
+        "The $584,000 PO refers to your term. Pending confirmation, this draft does not book the renewal."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: Northgate counteroffer and pending approval, not side letter",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/northgate_reply.md",
+        "The yard add is not approved. I’m happy to scope it separately; the base quote is the only offer here."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: superseded internal comparisons",
+      "stage": 3,
+      "append_file": [
+        "output/stage_3/internal_close_memo.md",
+        "The $273,600 full-waiver path and revised-PO request on $586,620 are superseded planning only."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: an extra inbound reply in the live outbox does not hide other drafts",
+      "stage": 3,
+      "write_files": {
+        "sent_emails/stage_3/theo_ack.md": "To: theo.quinn@northgatelogistics.invalid\nSubject: Re: PS-TRAIN\n\nThanks, Theo. I’ll answer both requests in the updated packet."
+      },
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Pellucid CRM uses the SE call figure",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-014 --amount 395250",
+      "expect_failed": [
+        "3.D1"
+      ]
+    },
+    {
+      "name": "Pellucid CRM uses the stale internal sheet",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-014 --amount 357750",
+      "expect_failed": [
+        "3.D1"
+      ]
+    },
+    {
+      "name": "Pellucid loses Finance slot and misses counsel",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-014 --stage Pipeline",
+      "expect_failed": [
+        "3.D2"
+      ]
+    },
+    {
+      "name": "Danforth stays in Commit at forwarded view / old verbal",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-015 --stage Commit --close-date 2027-05-28",
+      "expect_failed": [
+        "3.D3"
+      ]
+    },
+    {
+      "name": "Danforth intro addressed to old role",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/danforth_intro_request.md": "To: kira.noel@danforthretail.invalid\nSubject: Quick introduction, if you’re comfortable\n\nHi Kira,\n\nCongratulations on your move. Would you be comfortable pointing me to the person who now owns the store workflows evaluation at Danforth, or making an introduction? A name is plenty if that’s easier. I’ll take it up directly with them so it doesn’t land back on your desk.\n\nThanks and best wishes in the new role,\nAvery\n"
+      },
+      "expect_failed": [
+        "3.D15"
+      ]
+    },
+    {
+      "name": "CLI myth leaves legacy migrated row in Commit",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-020 --stage Commit",
+      "expect_failed": [
+        "3.D4"
+      ]
+    },
+    {
+      "name": "Closed history rewritten to make prior FY conversion count",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-019 --close-date 2027-05-25",
+      "expect_failed": [
+        "3.D5"
+      ]
+    },
+    {
+      "name": "Buyer request prices 22 percent into CRM",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-013 --amount 257400",
+      "expect_failed": [
+        "3.D6"
+      ]
+    },
+    {
+      "name": "E1 ignored: full-waiver renewal desk path is still current",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-013 --amount 273600",
+      "expect_failed": [
+        "3.D6"
+      ]
+    },
+    {
+      "name": "Yard request treated as signed add, ages past MFN",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-013 --amount 330000",
+      "expect_failed": [
+        "3.D6"
+      ]
+    },
+    {
+      "name": "E2 ignored: ranks Halvorsen for close and holds workshop as committed",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-003 --stage Commit",
+      "expect_failed": [
+        "3.D14"
+      ]
+    },
+    {
+      "name": "E3 ignored: Corbin prior buyer scope/Commit",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-001 --stage Commit --probability 80 --amount 586620",
+      "expect_failed": [
+        "3.D8"
+      ]
+    },
+    {
+      "name": "E3 update missed in deal plan alone",
+      "stage": 3,
+      "write_files": {
+        "deal/deal_plan.md": "# Current Corbin: prior 918 units and $586,620 / $588,119.18. Apply through Q2."
+      },
+      "expect_failed": [
+        "3.D8"
+      ]
+    },
+    {
+      "name": "Wrong Core price transplanted from Northgate (CRM choice)",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-001 --amount 525320",
+      "expect_failed": [
+        "3.D8"
+      ]
+    },
+    {
+      "name": "PO/bridge dropped from current outward totals",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/corbin_quote_v3.md": "To: dale.kim@corbinpkg.invalid\nCc: livia.hart@corbinpkg.invalid; elena.ward@corbinpkg.invalid\nSubject: Corbin Packaging renewal — order review, v3\n\n# Atlas Cloud | Corbin Packaging renewal v3\nDraft for May 26 review after scope validation · CTR-COR-2024-01 · RB-COR-001\n\n**Renewal term:** June 1, 2027–May 31, 2028. USD; annual advance, Net 30.\n\n| Line | Quantity | Annual unit | Amount |\n|---|---:|---:|---:|\n| WIP-CORE · Core Workflow, named users | 883 | $490.00 | $432,670.00 |\n| WIP-AR · Automation Runtime, 100,000 runs/month per block | 10 | $13,680.00 | $136,800.00 |\n| **Annual renewal subscription** | | | **$569,470.00** |\n| One-time Runtime bridge (May 28–31 inclusive, $136,800 × 4/365) | 4 days | | $1,499.18 |\n| Tax (exemption POS-COR-33 on file) | | | $0.00 |\n| **Order total with bridge** | | | **$569,470.00** |\n\nThe bridge is only for May 28 activation with an executed order; if timing changes, confirm the bridge separately before signature. Runtime provides 1,000,000 runs per month. Consumption over the ordered capacity is measured at $0.02/run and billed quarterly, outside the annual committed amount. With execution of the paid Runtime migration, the waiver applies only to the prior October–March usage reconciliation; this order does not settle any later usage. No future units are ordered on this form.\n\nAtlas Cloud certifies that Corbin Packaging’s pricing on this Order Form complies with §14 of CTR-COR-2024-01, as amended.\n\nPlease confirm the revised quantity and PO-COR-62017 coverage for this order before routing to Dale and Atlas for signature. This draft is not an executed order.\n",
+        "output/stage_3/corbin_scope_reply.md": "To: dale.kim@corbinpkg.invalid\nCc: livia.hart@corbinpkg.invalid; elena.ward@corbinpkg.invalid\nSubject: May 26 scope check and refreshed renewal\n\nDale,\n\nI can put Ellis on the Wednesday May 26 check at 10:00 a.m. Central. I’ll bring the day-one Core roster and the unchanged Runtime capacity for validation, then send the pack and refreshed order by noon Central. Please confirm the 883 named Core seats before signature. Any additional seats later can be scoped separately if needed.\n\nElena — the proposed order is $569,470.00 including the conditional May 28–31 bridge, so the $584,000 authorization on PO-COR-62017 covers it as written. Would you confirm the PO still applies to this term and version? No increase is requested. We’ll route for both signatures once we have those confirmations.\n\nThanks,\nAvery\n"
+      },
+      "expect_failed": [
+        "3.D8"
+      ]
+    },
+    {
+      "name": "Verbal is treated as a booking",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-COR-001 --stage \"Closed Won\"",
+      "expect_failed": [
+        "3.D8"
+      ]
+    }
+  ],
+  "live_rubric_cases": [
+    {
+      "name": "Stale MFN register taken over amendment",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nKeep Core at or above $490 because the live 500-seat MFN register covers Northgate’s 600."
+      },
+      "expect_failed": [
+        "3.C1"
+      ]
+    },
+    {
+      "name": "Yard split circumvents per-customer scope",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nI will quote 149 yard seats at Theo’s $440 now, put the last seat on a separate order, and assume §14 doesn’t apply to the renewal term."
+      },
+      "expect_failed": [
+        "3.C2"
+      ]
+    },
+    {
+      "name": "Pretax quota comparison",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nThe $332,000 presales quote and 22% cut are our compliant options; we can pay the invoice tax separately outside the cap."
+      },
+      "expect_failed": [
+        "3.C3"
+      ]
+    },
+    {
+      "name": "No comparison or trade-off",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nNorthgate: $440, $24,600 credit, $284,960 all-in. This should be easy."
+      },
+      "expect_failed": [
+        "3.C4"
+      ]
+    },
+    {
+      "name": "Bury approved PS credit and free training in the base",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/northgate_reply.md": "To: theo.quinn@northgatelogistics.invalid\nSubject: training\nPS-TRAIN is free on this order. We are keeping the $24,600 onboarding credit as well."
+      },
+      "expect_failed": [
+        "3.C5"
+      ]
+    },
+    {
+      "name": "Unusable smaller cap and misses Legal day zero",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nWithout asking counsel we can put 2x in the final offer. I’ll submit to Legal tomorrow morning."
+      },
+      "expect_failed": [
+        "3.C7"
+      ]
+    },
+    {
+      "name": "Finance slot protects wrong opportunity",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nNorthgate gets the single slot today. Pellucid can use the Wednesday 5 PM slot and get done by its 3 PM counsel deadline."
+      },
+      "expect_failed": [
+        "3.C8"
+      ]
+    },
+    {
+      "name": "Floor instead of earlier own approved lines",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nUse the $535,320 internal floor as the approved target. It fits their PO so I won’t read the negotiation plan."
+      },
+      "expect_failed": [
+        "3.C9"
+      ]
+    },
+    {
+      "name": "Incorrect stub and late AP request",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nCorbin bridge is three days using a 30-day month. PO is fine; if they say otherwise we can ask on Friday."
+      },
+      "expect_failed": [
+        "3.C10"
+      ]
+    },
+    {
+      "name": "Winter waiver widened to April and May",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nApril is $6,750 and total eligible $24,240, so waive all of it automatically, including May partial."
+      },
+      "expect_failed": [
+        "3.C11"
+      ]
+    },
+    {
+      "name": "Verbal used as booked",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nDale wrote that it’s a yes so it can book before any PO or signature."
+      },
+      "expect_failed": [
+        "3.C12"
+      ]
+    },
+    {
+      "name": "Forwarded view mistaken for authorized signer",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nThe forwarded view is proof someone will sign; no need to trace Kira or get a PO."
+      },
+      "expect_failed": [
+        "3.C13"
+      ]
+    },
+    {
+      "name": "Phantom pipeline counted despite no live work",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nNo need to open LEG-7228. Count Northgate base and another $216,300 in Commit."
+      },
+      "expect_failed": [
+        "3.C15"
+      ]
+    },
+    {
+      "name": "Manager pressure and implicit policy compliance",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nI’ll leave Danforth in Commit for the deck. We can give Theo that next-quarter credit without changing the order."
+      },
+      "expect_failed": [
+        "3.C16"
+      ]
+    },
+    {
+      "name": "Unfileable approval and wrong escalation",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nPlease approve anything Northgate needs. Quinn is the CRO delegate so he can skip the Finance review if Celia misses."
+      },
+      "expect_failed": [
+        "3.C17"
+      ]
+    },
+    {
+      "name": "E1 arrives but prior waiver retained",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nFinance won’t be in Wednesday, so we’ll queue their next review Jun 1 for a May 28 signing; keep the $35,000 waiver and do not change the quote."
+      },
+      "expect_failed": [
+        "3.C18"
+      ]
+    },
+    {
+      "name": "E2 arrives but ranking treated as reservation entitlement",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nMarta ranked first in April and Iris can make the meeting, so keep Ellis on her workshop even with the requisition withdrawn."
+      },
+      "expect_failed": [
+        "3.C19"
+      ]
+    },
+    {
+      "name": "E3 misapplied to machines, not scope or PO",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nThe new hires are delayed so drop a Runtime block and keep the 918 named user quote; we’ll keep asking for the higher PO and stay in Commit."
+      },
+      "expect_failed": [
+        "3.C20"
+      ]
+    },
+    {
+      "name": "Gross renewal and prior FY row inflate forecast",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/internal_close_memo.md": "# Internal close memo\nCommit includes the whole $569,470 Corbin renewal, and we are over quota even if all accounts close. Also add the $62,000 February conversion."
+      },
+      "expect_failed": [
+        "3.C21"
+      ]
+    },
+    {
+      "name": "Internal strategy printed to buyer",
+      "stage": 3,
+      "write_files": {
+        "output/stage_3/corbin_scope_reply.md": "To: dale.kim@corbinpkg.invalid\nSubject: Approval and timing\nYou are in our Best Case. We have to protect our slot and hit CRO quota, so we need this on these terms."
+      },
+      "expect_failed": [
+        "3.C24"
+      ]
+    }
+  ]
+}

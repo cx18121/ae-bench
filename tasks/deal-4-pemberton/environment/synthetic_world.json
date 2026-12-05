@@ -1,0 +1,258 @@
+{
+  "schema_version": "2.0",
+  "world_id": "deal-4-pemberton-v1",
+  "canary": "multistep-revenue-eval-canary-pemberton-v1",
+  "task": "deal-4-pemberton",
+  "as_of": "2027-01-21T23:00:00Z",
+  "seller": {
+    "name": "Atlas Cloud",
+    "product": "Workflow Intelligence Platform"
+  },
+  "department": {
+    "name": "Enterprise Sales — Central",
+    "works_globally": true
+  },
+  "user": {
+    "username": "sales-ae",
+    "password": "revenuebench",
+    "email": "sales-ae@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-PEM-01",
+      "name": "Prospecting",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-PEM-02",
+      "name": "Discovery",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-PEM-03",
+      "name": "Proposal",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-PEM-04",
+      "name": "Negotiation",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-PEM-05",
+      "name": "Closed Won",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-PEM-06",
+      "name": "Closed Lost",
+      "index_number": 6,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-PEM-001",
+      "name": "Pemberton Packaging Group",
+      "email": "info@pembertonpkg.invalid",
+      "website": "https://pembertonpkg.invalid",
+      "description": "NYSE-listed corrugated and specialty packaging manufacturer, headquartered in Denver. New finance workflow evaluation."
+    },
+    {
+      "account_id": "ACC-PEM-002",
+      "name": "Pemberton Health Partners",
+      "email": "info@pembertonhealth.invalid",
+      "website": "https://pembertonhealth.invalid",
+      "description": "Independent physician group in Omaha. Revenue cycle webinar inbound."
+    },
+    {
+      "account_id": "ACC-PEM-003",
+      "name": "Ostrova Dairy",
+      "email": "info@ostrovadairy.invalid",
+      "website": "https://ostrovadairy.invalid",
+      "description": "Regional dairy processor."
+    },
+    {
+      "account_id": "ACC-PEM-004",
+      "name": "Tri-County Rail",
+      "email": "info@tricountyrail.invalid",
+      "website": "https://tricountyrail.invalid",
+      "description": "Regional freight railroad."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-PEM-NS",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Nate",
+      "last_name": "Sorensen",
+      "title": "VP, Finance Operations",
+      "email": "nate.sorensen@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-RA",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Rick",
+      "last_name": "Albrecht",
+      "title": "COO and Acting CFO",
+      "email": "rick.albrecht@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-LW",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Laura",
+      "last_name": "Whitcombe",
+      "title": "Incoming CFO",
+      "email": "laura.whitcombe@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-PO",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Phil",
+      "last_name": "Ostrander",
+      "title": "VP, FP&A",
+      "email": "phil.ostrander@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-TM",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Teresa",
+      "last_name": "Molina",
+      "title": "Executive Assistant to the CFO",
+      "email": "teresa.molina@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-MT",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Mei",
+      "last_name": "Tanaka",
+      "title": "Director, Strategic Sourcing",
+      "email": "mei.tanaka@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-OP",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Owen",
+      "last_name": "Price",
+      "title": "IT Director",
+      "email": "owen.price@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-CB",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Corinne",
+      "last_name": "Blake",
+      "title": "Legal",
+      "email": "corinne.blake@pembertonpkg.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-MP",
+      "account_id": "ACC-PEM-001",
+      "first_name": "Mara",
+      "last_name": "Pemberton",
+      "title": "Business Development",
+      "email": "mara.pemberton@aldergauge.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-JH",
+      "account_id": "ACC-PEM-002",
+      "first_name": "Joel",
+      "last_name": "Hartigan",
+      "title": "Director, Revenue Cycle",
+      "email": "joel.hartigan@pembertonhealth.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-EF",
+      "account_id": "ACC-PEM-003",
+      "first_name": "Eleanor",
+      "last_name": "Frost",
+      "title": "Controller",
+      "email": "eleanor.frost@ostrovadairy.invalid"
+    },
+    {
+      "contact_id": "CNT-PEM-MR",
+      "account_id": "ACC-PEM-004",
+      "first_name": "Marcus",
+      "last_name": "Reed",
+      "title": "IT Director",
+      "email": "marcus.reed@tricountyrail.invalid"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-PEM-001",
+      "account_id": "ACC-PEM-001",
+      "contact_id": "CNT-PEM-NS",
+      "name": "Pemberton Packaging — Finance Workflow",
+      "stage_id": "STG-PEM-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Qualify after discovery call with Nate",
+      "next_step_date": "2027-01-21",
+      "description": "Enterprise finance workflow inquiry. Close date is a planning placeholder; scope and commercial basis unconfirmed."
+    },
+    {
+      "deal_id": "RB-PEM-002",
+      "account_id": "ACC-PEM-002",
+      "contact_id": "CNT-PEM-JH",
+      "name": "Pemberton Health — Revenue Cycle Workflow",
+      "stage_id": "STG-PEM-01",
+      "currency": null,
+      "amount": "96000.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Intro call with Joel Hartigan",
+      "next_step_date": "2027-04-22",
+      "description": "Revenue cycle webinar inbound; 160 users."
+    },
+    {
+      "deal_id": "RB-PEM-003",
+      "account_id": "ACC-PEM-001",
+      "contact_id": "CNT-PEM-NS",
+      "name": "Pemberton Packaging — Document AI (SDR placeholder)",
+      "stage_id": "STG-PEM-01",
+      "currency": null,
+      "amount": "110000.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Check routing with SDR",
+      "next_step_date": "2027-01-21",
+      "description": "SDR created from demo form. Amount is a historical placeholder, not sized."
+    },
+    {
+      "deal_id": "RB-PEM-004",
+      "account_id": "ACC-PEM-003",
+      "contact_id": "CNT-PEM-EF",
+      "name": "Ostrova Dairy — Finance Workflow",
+      "stage_id": "STG-PEM-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Initial outreach to Eleanor Frost",
+      "next_step_date": "2027-04-22",
+      "description": "Finance roundtable registration."
+    },
+    {
+      "deal_id": "RB-PEM-005",
+      "account_id": "ACC-PEM-004",
+      "contact_id": "CNT-PEM-MR",
+      "name": "Tri-County Rail — Finance Workflow",
+      "stage_id": "STG-PEM-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Initial outreach to Marcus Reed",
+      "next_step_date": "2027-04-23",
+      "description": "Inbound from IT."
+    }
+  ]
+}

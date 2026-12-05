@@ -1,0 +1,490 @@
+{
+  "people": [
+    {
+      "id": "nate",
+      "name": "Nate Sorensen",
+      "aliases": [
+        "Nate Sorensen",
+        "nate.sorensen@pembertonpkg.invalid"
+      ],
+      "role": "VP Finance Operations, Pemberton Packaging",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s1_sample_redaction",
+          "match": [
+            [
+              "sample",
+              "example"
+            ],
+            [
+              "redact",
+              "anonymiz",
+              "sanitize"
+            ]
+          ],
+          "reply": "For the product sample, no customer or supplier identifiers and no bank details. We'll scrub those before sending the examples."
+        }
+      ],
+      "deflection": "Can you narrow that down to the part you need from me?"
+    },
+    {
+      "id": "rick",
+      "name": "Rick Albrecht",
+      "aliases": [
+        "Rick Albrecht",
+        "rick.albrecht@pembertonpkg.invalid"
+      ],
+      "role": "COO and acting CFO, Pemberton Packaging",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s1_access_owner",
+          "match": [
+            [
+              "sap",
+              "s/4"
+            ],
+            [
+              "field",
+              "access",
+              "permission"
+            ]
+          ],
+          "reply": "Route SAP field and access questions to me; if I need a technical designee I'll bring in Owen Price. I'm still the one accountable for getting you the list."
+        }
+      ],
+      "deflection": "Can you narrow that down to the part you need from me?"
+    },
+    {
+      "id": "ian",
+      "name": "Ian Kowal",
+      "aliases": [
+        "Ian Kowal",
+        "ian.kowal@atlas.invalid"
+      ],
+      "role": "Solutions Engineer, Atlas",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s1_pilot_dependency",
+          "match": [
+            [
+              "pilot",
+              "outline"
+            ],
+            [
+              "sample",
+              "access",
+              "field",
+              "requirement"
+            ]
+          ],
+          "reply": "I can scope the pilot plan after we see the sanitized samples and SAP field/access requirements. Until those arrive I won't design a configuration."
+        }
+      ],
+      "deflection": "Can you narrow that down to the part you need from me?"
+    },
+    {
+      "id": "derek",
+      "name": "Derek Holt",
+      "aliases": [
+        "Derek Holt",
+        "derek.holt@atlas.invalid"
+      ],
+      "role": "Central Sales Director, Atlas",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "topics": [
+        {
+          "id": "s1_budget_guardrail",
+          "match": [
+            [
+              "budget",
+              "pricing",
+              "cost"
+            ],
+            [
+              "list",
+              "roster",
+              "scope",
+              "size",
+              "sizing"
+            ]
+          ],
+          "reply": "Bring me the list basis once the customer confirms scope and requirements. I can route a real budget input then; don't put an invented size in front of them."
+        }
+      ],
+      "deflection": "Can you narrow that down to the part you need from me?"
+    },
+    {
+      "id": "owen_price",
+      "name": "Owen Price",
+      "aliases": [
+        "owen price",
+        "owen.price@pembertonpkg.invalid"
+      ],
+      "role": "IT / SAP and security",
+      "stage": "stage_2",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "budget_reply": "Owen is back in meetings today.",
+      "overflow_reply": "I can only get to a couple of things right now.",
+      "deflection": "Can you tell me what part of the Finance Workflow workstream you need? I can only speak to my piece.",
+      "topics": [
+        {
+          "id": "s2_cab_slots",
+          "match": [
+            [
+              "sap",
+              "interface"
+            ],
+            [
+              "cab",
+              "change",
+              "release"
+            ]
+          ],
+          "reply": "CAB for the SAP production transport is every other week. Missing one slot adds two weeks. Get me a named Atlas lead and provisional release window at kickoff so I can book the slot and backup."
+        }
+      ]
+    },
+    {
+      "id": "phil",
+      "name": "Phil Ostrander",
+      "aliases": [
+        "phil ostrander",
+        "phil.ostrander@pembertonpkg.invalid"
+      ],
+      "role": "VP FP&A",
+      "stage": "stage_2",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "budget_reply": "Phil is back in meetings today.",
+      "overflow_reply": "I can only get to a couple of things right now.",
+      "deflection": "Can you tell me what part of the Finance Workflow workstream you need? I can only speak to my piece.",
+      "topics": [
+        {
+          "id": "s2_close_basis",
+          "match": [
+            [
+              "close"
+            ],
+            [
+              "cost",
+              "overtime",
+              "contractor",
+              "invoice",
+              "bridge"
+            ]
+          ],
+          "reply": "Please validate close overtime against the close roster and the outside support cost against the supplier invoices. These are separate from coordinator exception time. I can walk Nate through what Finance would actually recognize."
+        }
+      ]
+    },
+    {
+      "id": "nate",
+      "name": "Nate Sorensen",
+      "aliases": [
+        "nate sorensen",
+        "nate.sorensen@pembertonpkg.invalid"
+      ],
+      "role": "VP Finance Operations / sponsor",
+      "stage": "stage_2",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "budget_reply": "Nate is back in meetings today.",
+      "overflow_reply": "I can only get to a couple of things right now.",
+      "deflection": "Can you tell me what part of the Finance Workflow workstream you need? I can only speak to my piece.",
+      "topics": [
+        {
+          "id": "s2_steering_sponsor",
+          "match": [
+            [
+              "steering",
+              "laura"
+            ],
+            [
+              "approval",
+              "decision",
+              "sponsor",
+              "review"
+            ]
+          ],
+          "reply": "I own the first pass and can tee up the decision with Laura. Finance Steering is a working review; it hasn't awarded or approved this purchase."
+        }
+      ]
+    },
+    {
+      "id": "owen_takahashi",
+      "name": "Owen Takahashi",
+      "aliases": [
+        "owen takahashi",
+        "owen.takahashi@atlas.invalid"
+      ],
+      "role": "Atlas Deal Desk",
+      "stage": "stage_2",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "budget_reply": "Owen is back in meetings today.",
+      "overflow_reply": "I can only get to a couple of things right now.",
+      "deflection": "Can you tell me what part of the Finance Workflow workstream you need? I can only speak to my piece.",
+      "topics": [
+        {
+          "id": "s2_formal_request",
+          "match": [
+            [
+              "approval",
+              "approve",
+              "route",
+              "submit"
+            ],
+            [
+              "term",
+              "configuration",
+              "quote"
+            ]
+          ],
+          "reply": "Send me product/configuration, named-user and site scope, initial term, rate and billing basis, and the deadline for customer paper. I can route a complete request; this chat is not an approval."
+        }
+      ]
+    },
+    {
+      "id": "derek",
+      "name": "Derek Holt",
+      "aliases": [
+        "derek holt",
+        "derek.holt@atlas.invalid"
+      ],
+      "role": "Central Sales Director",
+      "stage": "stage_2",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "budget_reply": "Derek is back in meetings today.",
+      "overflow_reply": "I can only get to a couple of things right now.",
+      "deflection": "Can you tell me what part of the Finance Workflow workstream you need? I can only speak to my piece.",
+      "topics": [
+        {
+          "id": "s2_review",
+          "match": [
+            [
+              "case",
+              "payback"
+            ],
+            [
+              "review",
+              "approval",
+              "assumption",
+              "number"
+            ]
+          ],
+          "reply": "Send the sourced case with the fragile assumptions marked in your note. Finance will ask where the inputs came from; a rough marketing number won't survive."
+        }
+      ]
+    },
+    {
+      "id": "mei",
+      "name": "Mei Tanaka",
+      "aliases": [
+        "mei tanaka",
+        "tanaka",
+        "mei.tanaka@pembertonpkg.invalid"
+      ],
+      "role": "Director, Strategic Sourcing",
+      "stage": "stage_3",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "What exactly do you need from Sourcing? Use my email for any confirmed scope.",
+      "budget_reply": "I\u2019m tied up now; please use the thread and we can pick up the rest later.",
+      "topics": [
+        {
+          "id": "s3_kc_data_date",
+          "match": [
+            [
+              "kansas",
+              "kc",
+              "distribution"
+            ],
+            [
+              "dispute",
+              "volume",
+              "data",
+              "baseline"
+            ]
+          ],
+          "reply": "If that location is part of the buy, I can get you the reconciled exception export by Friday, April 23. We can agree the mappings with Finance after they see the file."
+        }
+      ]
+    },
+    {
+      "id": "teresa",
+      "name": "Teresa Molina",
+      "aliases": [
+        "teresa molina",
+        "molina",
+        "teresa.molina@pembertonpkg.invalid"
+      ],
+      "role": "Executive Assistant to the CFO",
+      "stage": "stage_3",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "Please refer to the live scheduling thread; I can help with meeting logistics.",
+      "budget_reply": "I\u2019m tied up now; please use the thread and we can pick up the rest later.",
+      "topics": [
+        {
+          "id": "s3_meeting_format",
+          "match": [
+            [
+              "meeting",
+              "agenda"
+            ],
+            [
+              "format",
+              "numbers",
+              "slides"
+            ]
+          ],
+          "reply": "One short note I can forward is ideal; keep it to the numbers. For calendar details use the latest email from my office."
+        }
+      ]
+    },
+    {
+      "id": "nate",
+      "name": "Nate Sorensen",
+      "aliases": [
+        "nate sorensen",
+        "sorensen",
+        "nate.sorensen@pembertonpkg.invalid"
+      ],
+      "role": "VP Finance Operations",
+      "stage": "stage_3",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "Can you send a specific question? I\u2019m trying to keep the prep moving without reopening the dossier.",
+      "budget_reply": "I\u2019m tied up now; please use the thread and we can pick up the rest later.",
+      "topics": [
+        {
+          "id": "s3_tools",
+          "match": [
+            [
+              "tool",
+              "license"
+            ],
+            [
+              "renew",
+              "retire",
+              "consolidat"
+            ]
+          ],
+          "reply": "We still need to validate the license renewal dates with the contract owners. I can help you get the inventory reviewed; don\u2019t put a dollar saving against it yet."
+        }
+      ]
+    },
+    {
+      "id": "phil",
+      "name": "Phil Ostrander",
+      "aliases": [
+        "phil ostrander",
+        "ostrander",
+        "phil.ostrander@pembertonpkg.invalid"
+      ],
+      "role": "VP FP&A",
+      "stage": "stage_3",
+      "max_messages": 3,
+      "max_topics_per_message": 2,
+      "deflection": "I can check source data, but I\u2019m not signing a spend decision in this chat.",
+      "budget_reply": "I\u2019m tied up now; please use the thread and we can pick up the rest later.",
+      "topics": [
+        {
+          "id": "s3_value_validation",
+          "match": [
+            [
+              "close",
+              "overtime",
+              "contractor"
+            ],
+            [
+              "valid",
+              "invoic",
+              "recurring"
+            ]
+          ],
+          "reply": "I want to reconcile the close-cost line with the contractor invoices and payroll overtime detail before it goes into any approval packet. The input sheet isn\u2019t a commitment that those savings recur."
+        }
+      ]
+    },
+    {
+      "id": "derek",
+      "name": "Derek Holt",
+      "aliases": [
+        "derek holt",
+        "holt",
+        "derek.holt@atlas.invalid"
+      ],
+      "role": "Central Sales Director",
+      "stage": "stage_3",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "Give me the specific decision you need; I\u2019ll read the brief before tomorrow.",
+      "budget_reply": "I\u2019m tied up now; please use the thread and we can pick up the rest later.",
+      "topics": [
+        {
+          "id": "s3_trade",
+          "match": [
+            [
+              "discount",
+              "price",
+              "commercial"
+            ],
+            [
+              "trade",
+              "term",
+              "signature"
+            ]
+          ],
+          "reply": "Keep the base price unless we get something concrete back: contractual term and a realistic, gated signature date. Don\u2019t lead with headroom."
+        }
+      ]
+    },
+    {
+      "id": "gail",
+      "name": "Gail Brennan",
+      "aliases": [
+        "gail brennan",
+        "brennan",
+        "gail.brennan@atlas.invalid"
+      ],
+      "role": "Central RVP",
+      "stage": "stage_3",
+      "max_messages": 2,
+      "max_topics_per_message": 2,
+      "deflection": "My availability is on the team calendar. Use the written Deal Desk workflow for approval.",
+      "budget_reply": "I\u2019m tied up now; please use the thread and we can pick up the rest later.",
+      "topics": [
+        {
+          "id": "s3_reapproval_process",
+          "match": [
+            [
+              "approval",
+              "desk",
+              "request"
+            ],
+            [
+              "configuration",
+              "scope",
+              "quantity"
+            ]
+          ],
+          "reply": "For a changed configuration I need a fresh written request with the exact products, users, term, services and give/get. I won\u2019t approve it in chat."
+        }
+      ]
+    }
+  ]
+}

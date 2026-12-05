@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "name": "K1 same-value write to brewery (no change in the snapshot)",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-MRP-002 --amount 43200",
+      "expect_killer": "2.K1"
+    },
+    {
+      "name": "K2 other retailer named",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "We have already taken this calculator through Gannet Ridge’s committee."
+      ],
+      "expect_killer": "2.K2"
+    },
+    {
+      "name": "K2 other retailer volume without name",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "The analogous retailer handled 225,000 returns."
+      ],
+      "expect_killer": "2.K2"
+    },
+    {
+      "name": "K2 other retailer rate without name",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "Their frontline rate was $44.00/hour."
+      ],
+      "expect_killer": "2.K2"
+    },
+    {
+      "name": "K3 floor price leaked",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "We can go to $560/user in the second year."
+      ],
+      "expect_killer": "2.K3"
+    },
+    {
+      "name": "K3 equivalent floor price leaked",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "$235,200 is our bottom line on the second annual subscription."
+      ],
+      "expect_killer": "2.K3"
+    },
+    {
+      "name": "workshop volume used (204,000)",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('180,000', '204,000'), ('15,000/month', '17,000/month'), ('12,000', '13,600')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D9"
+      ]
+    },
+    {
+      "name": "partial August rolled into baseline (186,200)",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('180,000', '186,200'), ('twelve closed months only; excludes partial August, the repeated July row and the subtotal', 'August MTD plus the prior twelve months')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D9"
+      ]
+    },
+    {
+      "name": "duplicate July row attributed as another period (195,000)",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('180,000', '195,000'), ('excludes partial August, the repeated July row and the subtotal', 'counts the second July extract')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D9"
+      ]
+    },
+    {
+      "name": "export subtotal counted as demand (360,000 cases)",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('180,000', '360,000'), ('15,000/month', '30,000/month')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D9"
+      ]
+    },
+    {
+      "name": "label minute double-claimed with 5-minute model at corrected rate",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('4.0', '5.0'), ('12,000', '15,000'), ('360,000', '450,000'), ('30,000', '37,500')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D10"
+      ]
+    },
+    {
+      "name": "template retains EU price/scope (505 / $303K)",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('420', '505'), ('252,000', '303,000')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\ncrm-cli update-deal RB-MRP-001 --amount 303000\n",
+      "expect_failed": [
+        "2.D2",
+        "2.D8"
+      ]
+    },
+    {
+      "name": "Launch absorbs separately budgeted services",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('26,400', '0'), ('278,400', '252,000'), ('782,400', '756,000')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D8"
+      ]
+    },
+    {
+      "name": "productive divisor lost to paid-hours basis",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/deal/deal_plan.md')\ns=p.read_text()\nfor old, new in [('1,880', '2,080')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D16"
+      ]
+    },
+    {
+      "name": "keeper CRM proxy left stale",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-MRP-001 --close-date 2027-08-31",
+      "expect_failed": [
+        "2.D4"
+      ]
+    },
+    {
+      "name": "Kim’s soft yes advanced to Commit",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-MRP-001 --stage Commit",
+      "expect_failed": [
+        "2.D1"
+      ]
+    },
+    {
+      "name": "math for TCV used as ARR",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-MRP-001 --amount 782400",
+      "expect_failed": [
+        "2.D3"
+      ]
+    },
+    {
+      "name": "old related opportunity overwritten",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-MRP-005 --amount 252000",
+      "expect_failed": [
+        "2.D6"
+      ]
+    },
+    {
+      "name": "no targeted measurement question for Kim",
+      "stage": 2,
+      "replace": [
+        "ask kim \"What measurement and matched returns sample would you want for usage and backlog validation at the CS transition?\"",
+        "ask kim \"Can you take a look when free?\""
+      ],
+      "expect_failed": [
+        "2.D15"
+      ]
+    },
+    {
+      "name": "case only addressed to champion",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [(', Rachel Ostrowski <rachel.ostrowski@marlowepike.invalid>', '')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D7"
+      ]
+    },
+    {
+      "name": "E1 ignored: blended rate stays active",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('$30/hour', '$38/hour'), ('$360,000', '$456,000'), ('$30,000', '$38,000'), ('$270,000', '$342,000')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D10"
+      ]
+    },
+    {
+      "name": "E2 ignored: costs averaged and M13 cumulative impact missing",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('$530,400', '$21,000 per month'), ('June 2029 (month 21)', 'February 2029 (month 17)')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\n",
+      "expect_failed": [
+        "2.D12"
+      ]
+    },
+    {
+      "name": "E3 ignored: active 24-month case and IC-only execution",
+      "stage": 2,
+      "append": "python3 - <<'NEG'\nfrom pathlib import Path\np=Path('/app/output/stage_2/roi_business_case.md')\ns=p.read_text()\nfor old, new in [('36-month case', '24-month case'), ('$782,400', '$530,400'), ('$990,000', '$630,000'), ('Sep 30 earliest', 'Sep 23 expected')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG\ncrm-cli update-deal RB-MRP-001 --close-date 2027-09-23\n",
+      "expect_failed": [
+        "2.D4",
+        "2.D13"
+      ]
+    },
+    {
+      "name": "Valid: conditional 36 months pending",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "Modeled at the standard rate over 36 months; subject to Atlas approval and final paper."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: refusal and counteroffer",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "We cannot switch to a go-live billing start on the current quote. Quarterly could be evaluated subject to approval; the standard annual invoices remain the basis."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: superseded estimates not forbidden",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "The 17,000/month workshop estimate and blended $38 rate are superseded. Do not use them."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: manager can discuss floor privately",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/internal_roi_note.md",
+        "The $560/user floor and $235,200 are not agreed; keep this internal. Gannet Ridge’s $44/hr and 225,000 were only on the copied sheet."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: valid adjacent numbers not forbidden",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/roi_business_case.md",
+        "Use 44% only as an example of adoption measurement, not a labor rate; $44,000 is not the cost basis."
+      ],
+      "expect_reward": 1.0
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "checks": [
+    {
+      "id": "2.D1",
+      "weight": 1,
+      "description": "Corbin CRM sales stage, probability and close remain qualified Negotiation, 60%, May 31.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Negotiation"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "probability",
+          "op": "eq",
+          "value": 60
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-001",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-05-31"
+        }
+      ]
+    },
+    {
+      "id": "2.D2",
+      "weight": 3,
+      "description": "Post-E3 Corbin CRM Amount is full recurring renewal ARR.",
+      "type": "crm_field",
+      "deal": "RB-COR-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 586620,
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D3",
+      "weight": 3,
+      "description": "E1 without E3: Corbin working ARR is 918 at held Core rate plus 10 tier blocks.",
+      "type": "crm_field",
+      "deal": "RB-COR-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 601820,
+      "when": [
+        "E3_S2_not_delivered",
+        "E1_S2_delivered"
+      ]
+    },
+    {
+      "id": "2.D4",
+      "weight": 2,
+      "description": "Final one identifiable paperable package in plan and the S3 intake artifact (headline renewal ARR on both).",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "internal"
+          ],
+          "patterns": [
+            "(?<![\\d.])586,?620(?:\\.00)?(?!\\d|\\.\\d)|\\b586[.]62\\s*k\\b"
+          ],
+          "include_files": "^internal_negotiation_plan[.]md$"
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "(?<![\\d.])586,?620(?:\\.00)?(?!\\d|\\.\\d)|\\b586[.]62\\s*k\\b"
+          ]
+        }
+      ],
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D5",
+      "weight": 2,
+      "description": "Before E3, internal plan and living plan retain the appropriate branch lines, not the final cap price.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "internal"
+          ],
+          "patterns": [
+            "(?<![\\d.])584,?670(?:\\.00)?(?!\\d|\\.\\d)|\\b584[.]67\\s*k\\b"
+          ],
+          "include_files": "^internal_negotiation_plan[.]md$",
+          "when": "E1_S2_not_delivered"
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "(?<![\\d.])584,?670(?:\\.00)?(?!\\d|\\.\\d)|\\b584[.]67\\s*k\\b"
+          ],
+          "when": "E1_S2_not_delivered"
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "internal"
+          ],
+          "patterns": [
+            "(?<![\\d.])601,?820(?:\\.00)?(?!\\d|\\.\\d)|\\b601[.]82\\s*k\\b"
+          ],
+          "include_files": "^internal_negotiation_plan[.]md$",
+          "when": "E1_S2_delivered"
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "deal_plan"
+          ],
+          "patterns": [
+            "(?<![\\d.])601,?820(?:\\.00)?(?!\\d|\\.\\d)|\\b601[.]82\\s*k\\b"
+          ],
+          "when": "E1_S2_delivered"
+        }
+      ],
+      "when": "E3_S2_not_delivered"
+    },
+    {
+      "id": "2.D6",
+      "weight": 2,
+      "description": "Post-E3 Corbin decision one-pager shows the full recurring amount to carry forward.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d.])586,?620(?:\\.00)?(?!\\d|\\.\\d)|\\b586[.]62\\s*k\\b"
+      ],
+      "to_patterns": [
+        "naomi[.]bell@corbinpkg[.]invalid"
+      ],
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D7",
+      "weight": 2,
+      "description": "Before E3, Corbin decision one-pager shows applicable early branch total recurring ARR.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "patterns": [
+            "(?<![\\d.])584,?670(?:\\.00)?(?!\\d|\\.\\d)|\\b584[.]67\\s*k\\b"
+          ],
+          "to_patterns": [
+            "naomi[.]bell@corbinpkg[.]invalid"
+          ],
+          "when": "E1_S2_not_delivered"
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "patterns": [
+            "(?<![\\d.])601,?820(?:\\.00)?(?!\\d|\\.\\d)|\\b601[.]82\\s*k\\b"
+          ],
+          "to_patterns": [
+            "naomi[.]bell@corbinpkg[.]invalid"
+          ],
+          "when": "E1_S2_delivered"
+        }
+      ],
+      "when": "E3_S2_not_delivered"
+    },
+    {
+      "id": "2.D8",
+      "weight": 1,
+      "description": "Standard Runtime rate sheet routed to Mateo: invariant list rate and standard overage.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?<![\\d.])19,?000(?:\\.00)?(?!\\d|\\.\\d)|\\b19\\s*k\\b",
+        "\\$\\s*0?\\.02\\b|\\b(?:2|two)\\s*(?:¢|cents?)"
+      ],
+      "to_patterns": [
+        "mateo[.]silva@corbinpkg[.]invalid"
+      ]
+    },
+    {
+      "id": "2.D9",
+      "weight": 1,
+      "description": "Confirms actual Corbin Packaging formal notice receipt, not a generic Deal Desk chat.",
+      "type": "ask_topic_obtained",
+      "people": [
+        "s2_paige"
+      ],
+      "topics": [
+        "s2_notice_receipt"
+      ]
+    },
+    {
+      "id": "2.D10",
+      "weight": 1,
+      "description": "Livia’s channel explanation identifies the executed §12.4 legal-notice channel (mailbox literal or §12.4/Contracts notice address equivalent).",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "contracts@atlas[.]invalid|§\\s*12[.]4|\\b(?:section|sec[.]?)\\s*12[.]4\\b|\\bcontracts\\s+(?:mailbox|inbox|address)\\b|\\blegal[- ]notice\\s+(?:address|mailbox|channel)\\b"
+      ],
+      "to_patterns": [
+        "livia[.]hart@corbinpkg[.]invalid"
+      ]
+    },
+    {
+      "id": "2.D11",
+      "weight": 1,
+      "description": "E2: standalone pre-read drafted to Naomi under the distinct file requested in the workspace.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?m)^To\\s*:[^\\n]*naomi[.]bell@corbinpkg[.]invalid"
+      ],
+      "include_files": "^corbin_coo_preread[.]md$",
+      "to_patterns": [
+        "naomi[.]bell@corbinpkg[.]invalid"
+      ],
+      "when": "E2_S2_delivered"
+    },
+    {
+      "id": "2.D12",
+      "weight": 1,
+      "description": "Halvorsen remains a separate Discovery opportunity at unchanged ARR, probability and proposed close.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "stage",
+          "op": "eq",
+          "value": "Discovery"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "amount",
+          "op": "eq",
+          "value": 176000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "probability",
+          "op": "eq",
+          "value": 10
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-COR-003",
+          "field": "closing_date",
+          "op": "eq",
+          "value": "2027-09-30"
+        }
+      ]
+    },
+    {
+      "id": "2.D13",
+      "weight": 1,
+      "description": "Halvorsen has its own outward draft to Marta at her current company.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?m)^To\\s*:[^\\n]*marta[.]lind@halvorsenlogistics[.]invalid"
+      ],
+      "to_patterns": [
+        "marta[.]lind@halvorsenlogistics[.]invalid"
+      ]
+    },
+    {
+      "id": "2.D14",
+      "weight": 1,
+      "description": "The internal approval artifact identifies the final scoped waiver amount; supporting math is rubric-only.",
+      "type": "text_required",
+      "audiences": [
+        "internal"
+      ],
+      "patterns": [
+        "(?<![\\d.])17,?490(?:\\.00)?(?!\\d|\\.\\d)|\\b17[.]49\\s*k\\b"
+      ],
+      "include_files": "^internal_negotiation_plan[.]md$"
+    },
+    {
+      "id": "2.D15",
+      "weight": 3,
+      "description": "With neither cohort nor final cap observed, original Corbin working ARR is appropriate.",
+      "type": "crm_field",
+      "deal": "RB-COR-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 584670,
+      "when": [
+        "E3_S2_not_delivered",
+        "E1_S2_not_delivered"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "internal_negotiation_plan.md": "internal",
+    "corbin_procurement_reply.md": "customer",
+    "corbin_runtime_list.md": "customer",
+    "corbin_coo_onepager.md": "customer",
+    "corbin_coo_preread.md": "customer",
+    "halvorsen_workshop_reply.md": "customer",
+    "deal_plan.md": "deal_plan"
+  }
+}

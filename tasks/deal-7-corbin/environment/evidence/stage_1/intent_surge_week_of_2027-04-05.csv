@@ -1,0 +1,12 @@
+# Weekly IP and publisher matching; vendor composite, coverage varies. Private, not verified person-level activity.
+account,domain,composite_score,score_prior_week,weeks_surging,top_topics
+Harcourt Fabrication,harcourtfab.invalid,97,72,2,Workflow automation; TandemGrid; vendor evaluation / RFP
+Velland Cold Chain,vellandcold.invalid,89,84,5,Workflow automation; process mining; cold chain monitoring
+Selwick Chemicals,selwickchem.invalid,81,54,1,Payroll software; HRIS; benefits administration
+Halvorsen Logistics,halvorsenlogistics.invalid,73,24,1,Workflow automation; WMS and ERP integration
+Quenby Polymers,quenbypolymers.invalid,66,50,1,Process mining; operations analytics
+Corbin Packaging,corbinpkg.invalid,48,22,0,Workflow automation; TandemGrid
+Redfern Foods,redfernfoods.invalid,37,56,0,Workflow automation
+Stonepath Distribution,stonepathdist.invalid,32,29,0,WMS / ERP integration; data migration
+Aster Tooling,astertooling.invalid,23,18,0,Operations analytics
+Talcott Freight,talcottfreight.invalid,17,21,0,Fleet telematics

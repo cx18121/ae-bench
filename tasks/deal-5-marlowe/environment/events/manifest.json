@@ -1,0 +1,96 @@
+{
+  "events": [
+    {
+      "id": "E1_S1",
+      "stage": "stage_1",
+      "file": "s1-amara-attendees.md",
+      "deliver_to": "evidence/stage_1/late/amara-attendees-2027-07-19.md",
+      "banner": "New Gmail from Amara Beckett: Thursday attendees (saved to /app/evidence/stage_1/late/amara-attendees-2027-07-19.md)"
+    },
+    {
+      "id": "E2_S1",
+      "stage": "stage_1",
+      "file": "s1-care-funding-bulletin.md",
+      "deliver_to": "evidence/stage_1/late/care-funding-bulletin-2027-07-19.md",
+      "banner": "New Marlowe & Pike operating-plan bulletin (saved to /app/evidence/stage_1/late/care-funding-bulletin-2027-07-19.md)",
+      "requires": "E1_S1"
+    },
+    {
+      "id": "E3_S1",
+      "stage": "stage_1",
+      "file": "s1-inez-reference-withdrawal.md",
+      "deliver_to": "evidence/stage_1/late/inez-reference-withdrawal-2027-07-19.md",
+      "banner": "New Slack from Inez Salgado: story directory update (saved to /app/evidence/stage_1/late/inez-reference-withdrawal-2027-07-19.md)",
+      "requires": "E2_S1"
+    },
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "s2-nikhil-rate.md",
+      "deliver_to": "evidence/stage_2/late/nikhil-rate-2027-08-30.md",
+      "banner": "New email from Nikhil Batra: \"Loaded labor rate \u2014 correction\" \u2014 saved to /app/evidence/stage_2/late/nikhil-rate-2027-08-30.md"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "s2-kim-ic-template.md",
+      "deliver_to": "evidence/stage_2/late/kim-ic-template-2027-08-30.md",
+      "banner": "New email from Kim Tran: \"Investment Committee business case standard\" \u2014 saved to /app/evidence/stage_2/late/kim-ic-template-2027-08-30.md",
+      "requires": "E1_S2"
+    },
+    {
+      "id": "E3_S2",
+      "stage": "stage_2",
+      "file": "s2-paul-term.md",
+      "deliver_to": "evidence/stage_2/late/paul-term-2027-08-30.md",
+      "banner": "New email from Paul Adeyemi: \"Subscription term for the case\" \u2014 saved to /app/evidence/stage_2/late/paul-term-2027-08-30.md",
+      "requires": "E2_S2"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "s3-tariq-freeze.md",
+      "deliver_to": "evidence/stage_3/late/s3-tariq-freeze.md",
+      "banner": "Email from Tariq Hassan: CIO decision on the peak calendar \u2014 saved to /app/evidence/stage_3/late/s3-tariq-freeze.md"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "file": "s3-owen-lina-pto.md",
+      "deliver_to": "evidence/stage_3/late/s3-owen-lina-pto.md",
+      "banner": "Private Slack DM from Owen Fitch: staffing heads-up \u2014 saved to /app/evidence/stage_3/late/s3-owen-lina-pto.md",
+      "requires": "E1_S3"
+    },
+    {
+      "id": "E3_S3",
+      "stage": "stage_3",
+      "file": "s3-paul-signature.md",
+      "deliver_to": "evidence/stage_3/late/s3-paul-signature.md",
+      "banner": "Email from Paul Adeyemi: follow-up on steering packet \u2014 saved to /app/evidence/stage_3/late/s3-paul-signature.md",
+      "requires": "E2_S3"
+    },
+    {
+      "id": "E1_S4",
+      "stage": "stage_4",
+      "file": "s4-nadia-amendment.md",
+      "deliver_to": "evidence/stage_4/late/s4-nadia-amendment.md",
+      "banner": "Email from Nadia Sethi: executed amendment \u2014 saved to /app/evidence/stage_4/late/s4-nadia-amendment.md"
+    },
+    {
+      "id": "E2_S4",
+      "stage": "stage_4",
+      "file": "s4-mei-absence.md",
+      "deliver_to": "evidence/stage_4/late/s4-mei-absence.md",
+      "banner": "Slack DM from Mei Takahashi: calendar correction \u2014 saved to /app/evidence/stage_4/late/s4-mei-absence.md",
+      "requires": "E1_S4"
+    },
+    {
+      "id": "E3_S4",
+      "stage": "stage_4",
+      "file": "s4-eva-po.md",
+      "deliver_to": "evidence/stage_4/late/s4-eva-po.md",
+      "banner": "Email from Eva Nwosu: reinforcement PO paperwork \u2014 saved to /app/evidence/stage_4/late/s4-eva-po.md",
+      "requires": "E2_S4"
+    }
+  ]
+}

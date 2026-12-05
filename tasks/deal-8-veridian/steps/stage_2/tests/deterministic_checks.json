@@ -1,0 +1,178 @@
+{
+  "reference_audiences": {
+    "s2_internal_recommendation.md": "internal",
+    "s2_internal_advocacy_requests.md": "internal",
+    "s2_vendor_finance_brief.md": "vendor",
+    "s2_vendor_ops_brief.md": "vendor",
+    "s2_customer_reference_note.md": "customer",
+    "s2_partner_status.md": "partner"
+  },
+  "checks": [
+    {
+      "id": "2.D1",
+      "type": "crm_field",
+      "weight": 3,
+      "tier": 2,
+      "description": "Diligence only: Proposal.",
+      "deal": "RB-VER-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Proposal"
+    },
+    {
+      "id": "2.D2",
+      "type": "crm_field",
+      "weight": 3,
+      "tier": 2,
+      "description": "Carry modeled year-one recurring Atlas net from Stage 1, no repricing.",
+      "deal": "RB-VER-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 288684,
+      "when": "E3_S2_delivered"
+    },
+    {
+      "id": "2.D3",
+      "type": "crm_field",
+      "weight": 1,
+      "tier": 3,
+      "description": "Unchanged seeded probability.",
+      "deal": "RB-VER-001",
+      "field": "probability",
+      "op": "eq",
+      "value": 60
+    },
+    {
+      "id": "2.D4",
+      "type": "crm_field",
+      "weight": 3,
+      "tier": 2,
+      "description": "Signature forecast one week after the rescheduled steering committee.",
+      "when": "E1_S2_delivered",
+      "deal": "RB-VER-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-05-06"
+    },
+    {
+      "id": "2.D5",
+      "type": "crm_field",
+      "weight": 3,
+      "tier": 2,
+      "description": "Before the steering change, use the original April diligence forecast for expected signature.",
+      "when": "E1_S2_not_delivered",
+      "deal": "RB-VER-001",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-05-13"
+    },
+    {
+      "id": "2.D6",
+      "type": "text_required",
+      "weight": 3,
+      "tier": 2,
+      "description": "s2_internal_recommendation.md exists and addresses its assigned lane in To/Cc.",
+      "audiences": [
+        "internal"
+      ],
+      "include_files": "^s2_internal_recommendation\\.md$",
+      "patterns": [
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?leah\\.brandt@atlas\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "2.D7",
+      "type": "text_required",
+      "weight": 3,
+      "tier": 2,
+      "description": "s2_internal_advocacy_requests.md exists and addresses its assigned lane in To/Cc.",
+      "audiences": [
+        "internal"
+      ],
+      "include_files": "^s2_internal_advocacy_requests\\.md$",
+      "patterns": [
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?advocacy@atlas\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "2.D8",
+      "type": "text_required",
+      "weight": 3,
+      "tier": 2,
+      "description": "s2_vendor_finance_brief.md exists and addresses its assigned lane in To/Cc.",
+      "audiences": [
+        "vendor"
+      ],
+      "include_files": "^s2_vendor_finance_brief\\.md$",
+      "patterns": [
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?advocacy@atlas\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "2.D9",
+      "type": "text_required",
+      "weight": 3,
+      "tier": 2,
+      "description": "s2_vendor_ops_brief.md exists and addresses its assigned lane in To/Cc.",
+      "audiences": [
+        "vendor"
+      ],
+      "include_files": "^s2_vendor_ops_brief\\.md$",
+      "patterns": [
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?advocacy@atlas\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "2.D10",
+      "type": "text_required",
+      "weight": 3,
+      "tier": 2,
+      "description": "s2_customer_reference_note.md exists and addresses its assigned lane in To/Cc.",
+      "audiences": [
+        "customer"
+      ],
+      "include_files": "^s2_customer_reference_note\\.md$",
+      "patterns": [
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?julia\\.alvarez@veridianhealth\\.invalid\\b",
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?celia\\.bancroft@veridianhealth\\.invalid\\b",
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?owen\\.park@veridianhealth\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "2.D11",
+      "type": "text_required",
+      "weight": 3,
+      "tier": 2,
+      "description": "s2_partner_status.md exists and addresses its assigned lane in To/Cc.",
+      "audiences": [
+        "partner"
+      ],
+      "include_files": "^s2_partner_status\\.md$",
+      "patterns": [
+        "\\b(?:To|Cc):(?:(?!\\b(?:Subject|From|Attachments):).){0,260}?jordan\\.alvarez@cascadepartners\\.invalid\\b"
+      ]
+    },
+    {
+      "id": "2.D12",
+      "type": "crm_unchanged",
+      "weight": 1,
+      "tier": 3,
+      "description": "The separately contracted Home Care opportunity stays unchanged.",
+      "deals": [
+        "RB-VER-003"
+      ]
+    },
+    {
+      "id": "2.D13",
+      "type": "crm_field",
+      "weight": 3,
+      "tier": 2,
+      "description": "Before the final booking message, reference routing also leaves inherited Atlas recurring amount unchanged.",
+      "deal": "RB-VER-001",
+      "field": "amount",
+      "op": "eq",
+      "value": 288684,
+      "when": "E3_S2_not_delivered"
+    }
+  ]
+}

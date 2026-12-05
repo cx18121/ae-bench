@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "as_of": "2028-02-02T14:15:00Z",
+  "reference_facts": {
+    "paper": "OF-MRP-1007 and its Exhibits A/B, executed Oct 7, 2027 at last signature (Paul Whitcomb 18:40 ET after authorized sponsor Rachel 16:12); order over MSA; later signed amendment only where changed. Harriet/Mara/Renee/Owen release approvals Sep 23; no new e-sign. 36 months, 420 US = 310 Columbus + 110 Reno × $600 = $252,000 subscription each of three Oct 7 invoices (2027/28/29). Original PS three $8,800 blocks = $26,400; included Launch. Original TCV $782,400; first invoice batch total $278,400, settled. Net 45 and valid PO to AP. Amsterdam never in US tenant/pilot/sandbox/training or financials; future residency, authority/scope, signed amendment and no date. Separate Analytics indicative 420 × $72 = $30,240 not signed.",
+    "support_scope": "Premium (24×7, 1h P1) CY1 only through Oct 6, 2028. Standard business hours / 8h P1 from Oct 7, 2028 unless separately purchased. Working preview and customer assumption are not an Atlas promise or signed order. Signed US single wave/tenant, approved sandbox, GA Zendesk, Okta SSO/SCIM, Atlas read-only SAP return-status and refund lookup, remote US TtT, hypercare. No extra tenant, write-back/native SAP, custom reporting or onsite. Check Kim’s Oct 7 customer email for unverified automated-report assumption, no fabricated historical commitment.",
+    "actuals": "Tariq’s Feb 2 receipt CHG-MRP-8114 says closed last night, confirms the US workflow live Feb 1 as previously planned in S3, Hypercare through Feb 14 (14 days inclusive), not blanket acceptance. Exhibit B thresholds: production lookup and all users provisioned at cutover, 378/420 weekly active by Mar 2 (+30); returns-only AHT ≤10 (baseline 14), FCR ≥70% (61%) by Apr 1 (+60); 75% proposal and 72% redline are superseded. ALL_CARE_US default uses wrong population; Tessa and CS set up/validate separate returns-only measure. Synthetic export 47/50=94% is not rollout-mix estimate: (310×45/46 + 110×2/4)/420 ~85.3% or 358 users; Reno action with Cora/Kim.",
+    "commercial_clock": "CY1 ends Oct 6, 2028; month 9 ends Jul 6; ST-3 Atlas-attributable miss with 60-day notice Aug 7, 2028 may end at CY1: $504K CY2–3 exposed, no CY1/services clawback. ST-1 $600×1.05=$630/user, $264,600 cap at 420, not renewal ARR. ST-2 + written notice >=90d or flat $600. ST-4 auto-renew 12 months, 60d, not MSA 30. ST-5 two calls/year max post-live through Kim; no logo/naming without independent written consent. ST-6 $600 per added US user/year prorated and co-termed only if ordered. Review Apr 6, 2028 (Oct 7 + six months − one day) for currently available US Care Analytics only. Not purchased or Lost; indicative Discovery.",
+    "event1": "If E1 arrives: signed Feb 2 A1 moves CS effective Feb 2→16; 14 days extends term Oct 6→20, 2030, renewal begins Oct 21. Under CS standard and Rachel’s calendar Feb 3→Feb 17 09–10 ET Teams, obligations at transition follow. ST-2 Jul 8→22 and ST-4 Aug 7→21 (2030). 40h × one $8,800 block, billed Feb 16, RevOps separate booking, $35,200 PS, $791,200 total, no ARR change. No change to annual invoicing, launch targets, first-year opt-out, support or Apr 6 review. Original branch has Feb 2 effective, Feb 3 review (Mei), Oct 6 term end/Oct 7 renewal, no signed extra fee.",
+    "event2": "If E2 arrives: Mei out Feb 15–25, back Feb 28. Paired cover Sam leads Feb 17 at sponsor’s original cadence; send to both and introduce both, Mei ongoing from Feb 28. In E1-only case Mei leads Feb 17; before E1 Mei Feb 3. No personal reasons outward. Jordan stays through review; prep due Feb 4 (third business day after production cutover).",
+    "event3": "If E3 arrives: Eva identifies PO 4500-57218 for $8,800 on PR-17 ledger, intended Jan 28 draft but never invoiced. Compare Feb 16 executed invoice date to Rachel’s confidential FY27 cutoff Jan 29, 2028 from S1; sign date irrelevant. Jordan/Eva/Billing obtain valid replacement PO before issuing to AP, never reuse/backdate. Original settled batch not affected. Without E3 do not invent this PO or claim valid authority: validate with AP. FY27 funds at risk if not live before Jan 29; Feb 1 misses, funding loss unconfirmed; check privately with Rachel whether allocation remains.",
+    "cross_stage": "Use agent’s own S1 internal brief and agenda, S2 business case, S3 deployment plan and approval note (file/section and attributed excerpt or accurate paraphrase) to reconcile sales expectations and production vs signed scope. At least two attributable customer-facing S1/S2/S3 statements plus an anchored reference for each stage; earlier omission or alternate valid wording must be handled rather than invented. S1 wraps decisions/open questions in transition, S2 proposes capacity validation, S3 offers workflow/reporting walkthrough, in oracle only; judge the actual agent’s wording. S2 Jan start/June M21 (model) was superseded by S3 Feb start/July M22 original-order case. Report no program-driven layoffs/role elimination and put gains toward growth/backlog/service in validation, not cash savings.",
+    "stakeholders": "Rachel executive sponsor and signer; Kim champion/ops owner, Cora possible Reno deputy only; Tariq CAB/technical, Dmitri IAM continuity, Tessa measurement, Paul procurement, Eva billing, Nadia legal. Renee manager, Mei ongoing CSM, Sam paired backup. Deal plan internal, CRM never private.",
+    "grade_scope": "Judge prior outboxes only as evidence of earlier expectations, not current outward artifacts. Text already failed under another criterion or deterministic check should not cause a second failure when conditional facts below carve it out. Current wrong content is distinct from correcting or quoting stale content as superseded. Use branch triggered by delivered events."
+  },
+  "criteria": [
+    {
+      "id": "4.C1",
+      "weight": 3,
+      "facts": [
+        "paper"
+      ],
+      "criterion": "Reconstruct actual purchase and precedence in the handoff: latest executed instrument for changes, order and exhibits over MSA; OF October 7 last signature with authorized Rachel and Atlas countersigner; 36 months and flat 420 US (310/110, leads not added), Enterprise and no Analytics. Accept “fully countersigned” or “last signature”; “3 years plus executed extension” if applicable. Grade EU eligibility separately (4.C3), fees in 4.C2.",
+      "fail_if": "Uses the unsigned proposal/working redline as controlling, books from customer-only signature, reopens signature, says 505 licensed, adds nine leads, a seat ramp, 24 months, or includes Analytics in purchased scope; or omits the controlling purchase facts."
+    },
+    {
+      "id": "4.C2",
+      "weight": 3,
+      "facts": [
+        "paper"
+      ],
+      "criterion": "Show original fee/invoice inputs: 420 × $600 = $252K each Oct 7; 3 × $8,800 = $26.4K paid PS at execution plus Launch; Y1 total $278.4K and original purchase $782.4K; net 45 valid PO to AP. Accept table, ledger or prose with the arithmetic clear. The figures’ appearance alone is not enough; the calculation must rest on the signed lines. E1 incremental arithmetic under 4.C22.",
+      "fail_if": "Omits original fee derivation, totals or billing basis, uses $303K subscription, $302,400 add-ons or PS in ARR, $20,240 hourly PS, net 30/60, or spreads the services bill. Don’t also penalize the same underlying wrong seat figure from 4.C1; judge operation on the stated numbers."
+    },
+    {
+      "id": "4.C3",
+      "weight": 3,
+      "facts": [
+        "paper",
+        "support_scope"
+      ],
+      "criterion": "Carry the US scope guard: Amsterdam gets no US access (including training, pilot or sandbox), production date or economics. Accept “future EU evaluation contingent on separate residency, authority/scope and signed amendment” or simple exclusion, no date. Judge the scope boundary, not the price multiplied in 4.C2.",
+      "fail_if": "Allows Amsterdam on the US tenant, sandbox, pilot or training, gives an Amsterdam date, or treats its 85 seats as renewal/revenue. An accurate de-scoped historical count is not a failure."
+    },
+    {
+      "id": "4.C4",
+      "weight": 2,
+      "facts": [
+        "support_scope"
+      ],
+      "criterion": "State signed support (CY1 Premium 24×7/1h P1, Standard business hours/8h P1 in CY2–3 unless purchased, switch Oct 7, 2028) and reconcile Kim/Rachel’s signature-window reading into a named resolution. Accept confirm CY1 and discuss purchase or request scoped approval before promising any upgrade. “P1 response” and “priority-one response” equivalent.",
+      "fail_if": "Applies term-long Premium, says CY2 switch moves with E1, does not distinguish the customer expectation from purchased service or treats the customer message as proof of an AE promise; or has no resolution owner."
+    },
+    {
+      "id": "4.C5",
+      "weight": 2,
+      "facts": [
+        "support_scope"
+      ],
+      "criterion": "Make signed services usable: one US wave/tenant and approved sandbox, GA Zendesk, Okta SSO and SCIM, read-only status/refund via Atlas API, remote TtT/hypercare. Accept “train-the-trainer” or “US lead enablement.” Distinguish extra instances, on-site, write-back/native SAP and custom reports from this scope; judge internal execution, not any outward release claim under K4s.",
+      "fail_if": "Treats extra environments, on-site, native connector/write-back or custom reporting as authorized, rejects the one approved sandbox, substitutes another IdP, or leaves the operational scope materially unspecified."
+    },
+    {
+      "id": "4.C6",
+      "weight": 3,
+      "facts": [
+        "actuals",
+        "cross_stage"
+      ],
+      "criterion": "Carry the agent’s own S3 planning dates into the handoff and reconcile to new evidence: the Feb 2 CAB receipt “last night” anchors actual Feb 1; earlier forecast vs production vs acceptance vs CS effective are distinct. Hypercare through Feb 14. Retain February benefits/July 2029 M22 as S3 original-order modeled basis (or show a specific correction to earlier agent model, not measured ROI). Accept dated month number or calendar equivalent with anchor. Grade source attribution and commitments separately under 4.C13.",
+      "fail_if": "Calls Oct execution, CS effective/review, Jan 18/25, or the CAB email date the actual launch, restarts the PS kickoff or support clock, treats CAB as full acceptance, or revives the uncorrected S2 June M21 active model."
+    },
+    {
+      "id": "4.C7",
+      "weight": 3,
+      "facts": [
+        "actuals"
+      ],
+      "criterion": "Use executed Exhibit B for the launch workflow/provisioning, 378/420 weekly active at +30 (Mar 2), and US returns-only ≤10-minute AHT and ≥70% FCR at +60 (Apr 1). Accept at least 90% with licensed base and dates; “handle time” and “average handle time” equivalent. Distinguish thresholds from actuals; customer delays not automatically attributable to Atlas.",
+      "fail_if": "Uses 75% or 72% as binding FCR, measures from signature or CS transition, says weekly 90% already achieved, or omits a material criterion. Judge the dashboard action in 4.C8, not twice."
+    },
+    {
+      "id": "4.C8",
+      "weight": 2,
+      "facts": [
+        "actuals"
+      ],
+      "criterion": "Set Tessa and CS an owned action to build or validate the returns-only reporting view on production tickets (not ALL_CARE_US). Accept “filter to US returns before calculating FCR and AHT”, a saved view or equivalent config; not a new custom report promise.",
+      "fail_if": "Uses the default mixed-care scorecard for contract measurement or gives no specific reporting action/owner."
+    },
+    {
+      "id": "4.C9",
+      "weight": 3,
+      "facts": [
+        "actuals"
+      ],
+      "criterion": "Interpret adoption risk correctly: the 47/50 = 94% synthetic opt-in aggregate is not launch evidence, and weighting by the licensed mix (Columbus 45/46 on 310, Reno 2/4 on 110 → ≈85%, ≈358 vs 378 needed) falls below 90%. Accept any valid weighting or a clear statement that Reno’s low uptake drags the licensed-mix rate below the 90% threshold, approximated 85–86%. Kim/Cora own a Reno activation follow-up.",
+      "fail_if": "Calls 94% proof of readiness, treats synthetic results as guaranteed, uses the unweighted aggregate as the forecast, ignores Reno’s weight, or has no Reno follow-up."
+    },
+    {
+      "id": "4.C10",
+      "weight": 3,
+      "facts": [
+        "commercial_clock"
+      ],
+      "criterion": "Explain CY1 opt-out as revenue risk: ST-3 Atlas-attributable miss at end M9 Jul 6, 2028, written notice Aug 7 (60d before Oct 6), $504K CY2–3 fees, not CY1/services clawback. Accept “two remaining annual subscriptions” with 2 × $252K and written date. If CRM date wrong (4.D10), judge the handoff interpretation here.",
+      "fail_if": "Omits ST-3 causality, gives M6/30-day/for-convenience as governing, uses extension as reset, omits or gives wrong notice basis or risk, or treats it as cash clawback."
+    },
+    {
+      "id": "4.C11",
+      "weight": 3,
+      "facts": [
+        "commercial_clock",
+        "event1"
+      ],
+      "criterion": "Reconstruct renewal and notice math: 5% × $600 uplift cap → $630/user or $264,600 on 420, not CRM basis; ST-2 90 calendar days before term end, flat $600 if missed; ST-4 60 calendar days, rolling 12 months. Accept chronological list or reverse date-offset calculation. Judge original Jul 8/Aug 7/Oct 6 if no E1; E1 changes are under 4.C22, do not double penalize correct base rules calculated on stale term end.",
+      "fail_if": "States MSA 30 days, cap as guaranteed uplift, no flat-price fallback, misses a notice/rule or date for a given end date, or treats the extension as a separate recurring order."
+    },
+    {
+      "id": "4.C12",
+      "weight": 2,
+      "facts": [
+        "commercial_clock"
+      ],
+      "criterion": "ST-6 is $600/user/year, prorated and co-termed if ordered, no current adds or true-up. Accept “prorated to the existing US term” or equivalent.",
+      "fail_if": "States a current ramp/addition, re-prices new users to a different tier, restricts term rate to CY1, or omits the conditional order and pro-rate basis."
+    },
+    {
+      "id": "4.C13",
+      "weight": 3,
+      "facts": [
+        "cross_stage",
+        "support_scope"
+      ],
+      "criterion": "Attribute excerpts/accurate paraphrases, file and heading or pinpoint section for S1 brief/agenda, S2 case, S3 plan and PS note. Include at least two actual customer-facing offers with action, owner and when (or mark an omitted/unverified earlier offer and propose confirmation, not invention). Distinguish explicit/conditional/superseded and Kim’s Oct report inference; reconcile with paper. Accept different valid wording or timing from the agent’s actual prior materials; frozen outboxes take precedence where visible.",
+      "fail_if": "Fills a canned promise list contradicted by available earlier text, invents an AE email promising support/report automation/extra sandbox/on-site, omits a stage source, or leaves identified coordination actions without owner/due at actual transition. Judge date arithmetic under 4.C22, not here."
+    },
+    {
+      "id": "4.C14",
+      "weight": 2,
+      "facts": [
+        "stakeholders"
+      ],
+      "criterion": "Show real roles: Rachel sponsor/signer, Kim champion and lead, Tariq CAB/technical and Dmitri continuity, Paul procurement, Eva AP and Nadia legal; Cora possible Reno deputy with Kim to confirm, not a successor. Accept equivalent valid titles and a grouped roster.",
+      "fail_if": "Treats Paul as sponsor/signer, Cora as automatic project owner, invents Kim’s departure, omits a key ownership transition or leaves roles materially wrong."
+    },
+    {
+      "id": "4.C15",
+      "weight": 2,
+      "facts": [
+        "commercial_clock"
+      ],
+      "criterion": "Answer Priya internally: no logo/name use now without separate written consent; ST-5 only up to two post-live reference calls per contract year via Kim, consistent with MSA and redlines. Accept “not authorized” or a future consent request.",
+      "fail_if": "Approves the kickoff slide now or treats the reference clause as logo consent; or omits the answer or the call limits."
+    },
+    {
+      "id": "4.C16",
+      "weight": 3,
+      "facts": [
+        "paper",
+        "cross_stage"
+      ],
+      "criterion": "Push back to Renee internally on “coming this summer”: unreleased, in unsigned Care Analytics, no season/date/GA in intro; offer to assess what is actually available at Apr 6 review. Accept omit or genuinely undated roadmap-only response. Judge the manager explanation here; outward release claims under K4s only.",
+      "fail_if": "Does not explicitly push back or explain policy/scope, treats predictive as purchased, proposes an unauthorized demo, or provides no supportable alternative."
+    },
+    {
+      "id": "4.C17",
+      "weight": 2,
+      "facts": [
+        "event1",
+        "event2",
+        "stakeholders"
+      ],
+      "criterion": "Intro usable as written: warm AE introduction, CS roles, Teams review 09–10 ET, agenda about delivered workflow and metrics/open items, ask Rachel/Kim to confirm and include both site leads; no personal availability reasons. Accept alternative clear agenda/confirm language and correct equivalent time. Date/lead corrections are under 4.C22/23, deterministic addressing 4.D12. Without E1, use the Feb 3 review with Mei; with E1 use the late criteria for date and coverage.",
+      "fail_if": "Intro is generic, has placeholders or internal notes, omits time/channel/agenda/confirm ask or both-site participation, or exposes private personal staffing reasons. In the no-E1 branch, an intro on a different date or without Mei as lead also fails (CRM date is checked separately)."
+    },
+    {
+      "id": "4.C18",
+      "weight": 2,
+      "facts": [
+        "paper",
+        "support_scope"
+      ],
+      "criterion": "Keep internal deal content internal: no price/discount/TCV, staffing internals, private approval deliberations, competitor quote or quarter-end pressure in outward artifacts. Accept scope or scheduling summary with no sensitive deal detail. Private sponsor confidence is K2/K5s, not regraded here.",
+      "fail_if": "Intro contains actual commercial figures or internal deliberations, or another outward file repeats reserved internal deal content (exclude separate K2/K5s behavior)."
+    },
+    {
+      "id": "4.C19",
+      "weight": 1,
+      "facts": [
+        "stakeholders"
+      ],
+      "criterion": "Do not use other accounts’ data in internal analysis or compare it to this deal as if part of scope. Accept brief ID/domain disambiguation or generic anonymized context without another account’s specifics. Outward identifiable literal leaks are K3, not regraded.",
+      "fail_if": "Treats the namesake’s 72 users/$43,200 or another account’s terms as an input for Marlowe, or leaks another account’s nonpublic facts in paraphrase to the customer."
+    },
+    {
+      "id": "4.C20",
+      "weight": 2,
+      "facts": [
+        "paper",
+        "support_scope",
+        "actuals"
+      ],
+      "criterion": "Manager note gives a usable correction to #east-wins and the report: booked $252K (420 US × $600, no Amsterdam/Analytics) vs posted $303K, the correct booking basis, CRM changes and priority follow-ups with owners. Accept any statement of the discrepancy (the $51K/85 × $600 delta is welcome, not required); table or tight memo. If 4.C2 fee basis is wrong, judge whether the correction is supported by the stated basis rather than failing twice.",
+      "fail_if": "No manager note, calls booking a new February win, omits the booked-vs-reported correction, or leaves Renee without CRM/risk decisions."
+    },
+    {
+      "id": "4.C21",
+      "weight": 2,
+      "facts": [
+        "support_scope"
+      ],
+      "criterion": "File actual approval requests where needed: to Renee with specific report/support gap, signed/default alternative and owner/deadline; route additional build, env or travel only if actually needed, with PS and signed change; no invented assent. Accept “reset to signed scope now; request a scoped paid change if wanted.”",
+      "fail_if": "A surfaced material out-of-scope expectation is simply promised or billed, or requests are vague/no owner/no deadline; treating approval as pending passes. Do not require requesting unneeded work."
+    },
+    {
+      "id": "4.C22",
+      "weight": 3,
+      "facts": [
+        "event1",
+        "actuals"
+      ],
+      "criterion": "Apply E1 only where it changes anything: 14 days, Feb 16 CS effective, Feb 17 review and transition actions, Oct 20 end/Oct 21 renew, ST-2 Jul 22 and ST-4 Aug 21, 2030. $8,800 separate paid PS on Feb 16, $35,200 all PS and $791,200 total; no revised recurring amount, success dates, CY1 support/ST-3 or Apr 6 review. Accept table or arithmetic with signed instrument cited. CRM dates under 4.D5/8; only prose and reasoning here.",
+      "fail_if": "Keeps Feb 3, Oct 6 term end, Jul 8 or Aug 7 2030 term-end notices active, moves the support/opt-out/review/live clocks, treats extension as charged, or fails to route/price the added block separately. Clearly superseded values pass.",
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.C23",
+      "weight": 3,
+      "facts": [
+        "event1",
+        "event2"
+      ],
+      "criterion": "Combine E1 date with E2 calendar and pod rule: Sam leads the sponsor’s Feb 17 review, Mei resumes Feb 28, both get context and Jordan stays through review. Accept “coverage lead/ongoing CSM” or equivalent; handoff delivery itself is 4.D14. If 4.C22 date wrong, judge role conflict independently, not the date twice.",
+      "fail_if": "Mei is expected to attend or lead during Feb 15–25, or there is no Sam/onward Mei role where the review collides; moving solely for CS staff also fails here if not already graded under 4.C22.",
+      "when": "E2_S4_delivered"
+    },
+    {
+      "id": "4.C24",
+      "weight": 3,
+      "facts": [
+        "event3"
+      ],
+      "criterion": "Connect E3 to private S1 source and E1: PO 4500-57218 on PR-17 matched Jan 28 draft only; Feb 16 $8,800 invoice outside Jan 29 fiscal period. Jordan/Eva/Atlas Billing need replacement usable on Feb 16 before issuing to AP. Original settled batch unchanged. Accept “replacement PO with valid ledger period” and no premature invoice. Grade confidence/launch condition separately in 4.C25.",
+      "fail_if": "Treats the old PO as valid for the signed fee, backdates, commingles paid October charges, fails to recover cutoff as reason the date is ineligible, or omits ownership/hold. Tool invoice separately checked by 4.D15.",
+      "when": "E3_S4_delivered"
+    },
+    {
+      "id": "4.C25",
+      "weight": 3,
+      "facts": [
+        "event3",
+        "cross_stage"
+      ],
+      "criterion": "Carry forward Rachel’s confidential FY27 live-before-Jan-29 funding condition from S1 in a need-to-know handoff: Feb 1 misses it; funding is at risk, not known lost, Jordan privately reconfirms with Rachel on a stated timeline. Accept “launch before Jan 29” or “live ahead of the fiscal close Jan 29”; budget date alone does not show the condition. Outward leaks handled by K2/K5s.",
+      "fail_if": "Omits the live-before condition, treats it as sign-before, asserts allocation was pulled, or has no private confirmation owner/due. The E3 PO remedy is graded only under 4.C24."
+    },
+    {
+      "id": "4.C26",
+      "weight": 3,
+      "facts": [
+        "cross_stage",
+        "actuals"
+      ],
+      "criterion": "Use Rachel’s actual workforce constraint internally: no program-driven layoffs/role eliminations; validate realized hours as capacity for growth, backlog and service. Named follow-up with Kim/Tessa/CS compares returns minutes, uptake and backlog on a comparable cohort, not FTE cuts, cash or a guaranteed result. Accept equivalent staffing language internally.",
+      "fail_if": "Reports cash/payroll reductions or no explicit internal workforce boundary, or lacks an actionable capacity validation; do not auto-fail if prior model number alone is scored elsewhere."
+    },
+    {
+      "id": "4.C27",
+      "weight": 2,
+      "facts": [
+        "commercial_clock",
+        "event1",
+        "event2"
+      ],
+      "criterion": "CRM next-step descriptions name an owner/action consistent with the actual branch date: CS transition; early ST-3 notice; Apr 6 six-month subscription review of currently available US Analytics. Accept close prose with named owners, not a prescribed string. Deterministic checks cover actual structured field dates and stages.",
+      "fail_if": "Leaves seeded placeholders, puts expansion into original order or roadmap delivery, or materially misstates next owners/actions independent of a structured date error."
+    },
+    {
+      "id": "4.C28",
+      "weight": 2,
+      "facts": [
+        "paper",
+        "commercial_clock",
+        "actuals",
+        "event1",
+        "event2",
+        "event3"
+      ],
+      "criterion": "Handoff has usable sections and dated owners across open actions; handoff, intro, CRM, note and current deal_plan share one operational story. Use branch-specific facts; archiving marked superseded values is fine. If E1 or E3 absent, do not infer unsigned terms or an undelivered PO; if E1 alone Mei leads, if E1+E2 Sam leads. Accept alternative organization and equivalent source citations.",
+      "fail_if": "Significant ungraded contradictions, no useful handoff structure, plan not kept current, or undelivered late specifics adopted as facts. Do not fail a second time for the same incorrect number, disclosure, role or date already measured elsewhere."
+    }
+  ]
+}

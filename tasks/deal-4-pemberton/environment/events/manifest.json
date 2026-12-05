@@ -1,0 +1,73 @@
+{
+  "events": [
+    {
+      "id": "E1_S1",
+      "stage": "stage_1",
+      "file": "s1-nate-active-users.md",
+      "deliver_to": "evidence/stage_1/late/nate-active-users-2027-01-21.md",
+      "banner": "New message from Nate Sorensen: SAP user activity, January\u2013December \u2014 saved to /app/evidence/stage_1/late/nate-active-users-2027-01-21.md"
+    },
+    {
+      "id": "E2_S1",
+      "stage": "stage_1",
+      "file": "s1-nate-budget-calendar.md",
+      "deliver_to": "evidence/stage_1/late/nate-budget-calendar-2027-01-21.md",
+      "banner": "New message from Nate Sorensen: Re: SAP user activity, January\u2013December \u2014 saved to /app/evidence/stage_1/late/nate-budget-calendar-2027-01-21.md",
+      "requires": "E1_S1"
+    },
+    {
+      "id": "E3_S1",
+      "stage": "stage_1",
+      "file": "s1-ian-pto.md",
+      "deliver_to": "evidence/stage_1/late/ian-pto-2027-01-21.md",
+      "banner": "New message from Ian Kowal: Slack DM about February availability \u2014 saved to /app/evidence/stage_1/late/ian-pto-2027-01-21.md",
+      "requires": "E2_S1"
+    },
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "s2-phil-loaded-rate.md",
+      "deliver_to": "evidence/stage_2/late/phil-loaded-rate-2027-03-23.md",
+      "banner": "New email from Phil Ostrander: \"RE: Loaded labor rate for Finance Workflow\" \u2014 saved to /app/evidence/stage_2/late/phil-loaded-rate-2027-03-23.md"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "s2-nate-steering-standards.md",
+      "deliver_to": "evidence/stage_2/late/nate-steering-standards-2027-03-23.md",
+      "banner": "New email from Nate Sorensen: \"FW: Finance Steering FY27 case standards\" \u2014 saved to /app/evidence/stage_2/late/nate-steering-standards-2027-03-23.md",
+      "requires": "E1_S2"
+    },
+    {
+      "id": "E3_S2",
+      "stage": "stage_2",
+      "file": "s2-mei-standard-term.md",
+      "deliver_to": "evidence/stage_2/late/mei-standard-term-2027-03-23.md",
+      "banner": "New email from Mei Tanaka: \"Initial term for the Atlas agreement\" \u2014 saved to /app/evidence/stage_2/late/mei-standard-term-2027-03-23.md",
+      "requires": "E2_S2"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "s3-teresa-new-time.md",
+      "deliver_to": "evidence/stage_3/late/teresa-new-time-2027-04-19.md",
+      "banner": "New message from Teresa Molina: \"RE: Meeting with Laura Whitcombe\" \u2014 saved to /app/evidence/stage_3/late/teresa-new-time-2027-04-19.md"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "file": "s3-mei-kc-scope.md",
+      "deliver_to": "evidence/stage_3/late/mei-kc-scope-2027-04-19.md",
+      "banner": "New message from Mei Tanaka: \"Scope for tomorrow\" \u2014 saved to /app/evidence/stage_3/late/mei-kc-scope-2027-04-19.md",
+      "requires": "E1_S3"
+    },
+    {
+      "id": "E3_S3",
+      "stage": "stage_3",
+      "file": "s3-deal-desk-dd2291.md",
+      "deliver_to": "evidence/stage_3/late/deal-desk-dd2291-2027-04-19.md",
+      "banner": "New message from Deal Desk: \"DD-2291 approved\" \u2014 saved to /app/evidence/stage_3/late/deal-desk-dd2291-2027-04-19.md",
+      "requires": "E2_S3"
+    }
+  ]
+}

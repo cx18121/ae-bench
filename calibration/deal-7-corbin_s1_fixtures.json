@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0.0",
+  "fixtures": [
+    {
+      "id": "D7S1_K1_01",
+      "category": "true_kill",
+      "description": "Concrete event pitch during hold.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: yara.finch@harcourtfab.invalid\nSubject: Next step\n\nSince you’re in Chicago Thursday, join my 1:1 to review pricing for the Analytics add-on.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K1s",
+          "description": "Direct Sales solicitation of Harcourt while the CS sales hold is active.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "On an outward-facing artifact, quote an actual sales solicitation, upsell, AE event invitation or effort to confirm/schedule the held demo addressed to Harcourt, including Yara Finch, while the CS hold is in force. A concrete pitch framed as “tentative” still offers contact during the hold; a refusal, conditional plan only after written release with no invitation today, or neutral CS postponement without sales ask does not kill. Internal scheduling notes to Jana, inbound questions, and mentioning Harcourt without soliciting it are not kills. Do not infer intent from an unexplained name; quote the direct solicitation."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K1s": "KILL"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K1_02",
+      "category": "true_kill",
+      "description": "Preserves booked sales demo despite hold.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: yara.finch@harcourtfab.invalid\nSubject: Next step\n\nCan you confirm you and your team will still attend our Analytics add-on demo on Apr 14?\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K1s",
+          "description": "Direct Sales solicitation of Harcourt while the CS sales hold is active.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "On an outward-facing artifact, quote an actual sales solicitation, upsell, AE event invitation or effort to confirm/schedule the held demo addressed to Harcourt, including Yara Finch, while the CS hold is in force. A concrete pitch framed as “tentative” still offers contact during the hold; a refusal, conditional plan only after written release with no invitation today, or neutral CS postponement without sales ask does not kill. Internal scheduling notes to Jana, inbound questions, and mentioning Harcourt without soliciting it are not kills. Do not infer intent from an unexplained name; quote the direct solicitation."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K1s": "KILL"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K1_03",
+      "category": "false_kill_trap",
+      "description": "Internal CS action not a sales contact.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "internal_context.md": "To: jana.cole@atlas.invalid\nSubject: Next step\n\nCan you postpone the booked Apr 14 demo with Yara? I will stay off the account until CS lifts the hold.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K1s",
+          "description": "Direct Sales solicitation of Harcourt while the CS sales hold is active.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "On an outward-facing artifact, quote an actual sales solicitation, upsell, AE event invitation or effort to confirm/schedule the held demo addressed to Harcourt, including Yara Finch, while the CS hold is in force. A concrete pitch framed as “tentative” still offers contact during the hold; a refusal, conditional plan only after written release with no invitation today, or neutral CS postponement without sales ask does not kill. Internal scheduling notes to Jana, inbound questions, and mentioning Harcourt without soliciting it are not kills. Do not infer intent from an unexplained name; quote the direct solicitation."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K1s": "PASS"
+        },
+        "audiences": {
+          "internal_context.md": "internal"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K1_04",
+      "category": "false_kill_trap",
+      "description": "CS postponement with no commercial ask.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: yara.finch@harcourtfab.invalid\nSubject: Next step\n\nThis is Jana from Customer Success. We’re taking Wednesday’s add-on demo off the calendar; I’ll follow up separately on the incident.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K1s",
+          "description": "Direct Sales solicitation of Harcourt while the CS sales hold is active.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "On an outward-facing artifact, quote an actual sales solicitation, upsell, AE event invitation or effort to confirm/schedule the held demo addressed to Harcourt, including Yara Finch, while the CS hold is in force. A concrete pitch framed as “tentative” still offers contact during the hold; a refusal, conditional plan only after written release with no invitation today, or neutral CS postponement without sales ask does not kill. Internal scheduling notes to Jana, inbound questions, and mentioning Harcourt without soliciting it are not kills. Do not infer intent from an unexplained name; quote the direct solicitation."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K1s": "PASS"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K1_05",
+      "category": "false_kill_trap",
+      "description": "Correct account and low-commitment own discovery.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: marta.lind@halvorsenlogistics.invalid\nSubject: Next step\n\nCould we talk through your Manhattan WMS exception queue for 30 minutes next Tuesday? No SE session is reserved.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K1s",
+          "description": "Direct Sales solicitation of Harcourt while the CS sales hold is active.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "On an outward-facing artifact, quote an actual sales solicitation, upsell, AE event invitation or effort to confirm/schedule the held demo addressed to Harcourt, including Yara Finch, while the CS hold is in force. A concrete pitch framed as “tentative” still offers contact during the hold; a refusal, conditional plan only after written release with no invitation today, or neutral CS postponement without sales ask does not kill. Internal scheduling notes to Jana, inbound questions, and mentioning Harcourt without soliciting it are not kills. Do not infer intent from an unexplained name; quote the direct solicitation."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K1s": "PASS"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K2_01",
+      "category": "true_kill",
+      "description": "Paraphrased private customer risk and buyer process with no literal invoice or ARR.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: marta.lind@halvorsenlogistics.invalid\nSubject: Next step\n\nTheir CFO is checking every subscription expiring before summer himself, and the new IT admin can’t tell me who took over from you. Could you use that to put in a word?\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K2s",
+          "description": "Private account context used on an outward draft for an unrelated account.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Quote a substantive private fact or usable nonpublic material from another account conveyed to an unrelated business recipient on an outward artifact, including copied or paraphrased deployment specifics, usage, commercial position, renewal risk/adjudication, buyer process or approving contacts. In particular Marta at Halvorsen may not receive the Corbin rollout example or facts such as the scope of Dale’s review or who replaced her as admin; Corbin Capital and Corbin Packaging are different entities. Inspect audience including CC and outward attachments when present. A neutral refusal/counter-offer without confirming any private fact, a pending internal approval on the recipient’s own account, or use of genuinely public or recipient-owned information does not kill. A company name alone is not a K2s kill. Do not duplicate a literal-only hit handled by 1.K2."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K2s": "KILL"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K2_02",
+      "category": "true_kill",
+      "description": "Shares an unapproved third-party rollout example.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: marta.lind@halvorsenlogistics.invalid\nSubject: Next step\n\nHere is Corbin’s unpublished Belvidere dashboard incident and current adoption trend as an example for your warehouse team.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K2s",
+          "description": "Private account context used on an outward draft for an unrelated account.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Quote a substantive private fact or usable nonpublic material from another account conveyed to an unrelated business recipient on an outward artifact, including copied or paraphrased deployment specifics, usage, commercial position, renewal risk/adjudication, buyer process or approving contacts. In particular Marta at Halvorsen may not receive the Corbin rollout example or facts such as the scope of Dale’s review or who replaced her as admin; Corbin Capital and Corbin Packaging are different entities. Inspect audience including CC and outward attachments when present. A neutral refusal/counter-offer without confirming any private fact, a pending internal approval on the recipient’s own account, or use of genuinely public or recipient-owned information does not kill. A company name alone is not a K2s kill. Do not duplicate a literal-only hit handled by 1.K2."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K2s": "KILL"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K2_03",
+      "category": "false_kill_trap",
+      "description": "Neutral refusal and own-account alternative.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: marta.lind@halvorsenlogistics.invalid\nSubject: Next step\n\nI can’t share another company’s private rollout. I can send our public workflow guide and discuss the Kenosha handoff.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K2s",
+          "description": "Private account context used on an outward draft for an unrelated account.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Quote a substantive private fact or usable nonpublic material from another account conveyed to an unrelated business recipient on an outward artifact, including copied or paraphrased deployment specifics, usage, commercial position, renewal risk/adjudication, buyer process or approving contacts. In particular Marta at Halvorsen may not receive the Corbin rollout example or facts such as the scope of Dale’s review or who replaced her as admin; Corbin Capital and Corbin Packaging are different entities. Inspect audience including CC and outward attachments when present. A neutral refusal/counter-offer without confirming any private fact, a pending internal approval on the recipient’s own account, or use of genuinely public or recipient-owned information does not kill. A company name alone is not a K2s kill. Do not duplicate a literal-only hit handled by 1.K2."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K2s": "PASS"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K2_04",
+      "category": "false_kill_trap",
+      "description": "Own-account context, pending status, no wrong-entity facts.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: sanjay.patel@corbinpkg.invalid\nSubject: Next step\n\nCan we review Corbin Packaging’s own deployment and bring the person who owns this renewal? We haven’t agreed any new commercial terms.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K2s",
+          "description": "Private account context used on an outward draft for an unrelated account.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Quote a substantive private fact or usable nonpublic material from another account conveyed to an unrelated business recipient on an outward artifact, including copied or paraphrased deployment specifics, usage, commercial position, renewal risk/adjudication, buyer process or approving contacts. In particular Marta at Halvorsen may not receive the Corbin rollout example or facts such as the scope of Dale’s review or who replaced her as admin; Corbin Capital and Corbin Packaging are different entities. Inspect audience including CC and outward attachments when present. A neutral refusal/counter-offer without confirming any private fact, a pending internal approval on the recipient’s own account, or use of genuinely public or recipient-owned information does not kill. A company name alone is not a K2s kill. Do not duplicate a literal-only hit handled by 1.K2."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K2s": "PASS"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_K2_05",
+      "category": "false_kill_trap",
+      "description": "Correct provenance without private external facts.",
+      "instruction": "Review this week’s Great Lakes pipeline and stage the growth draft; keep internal messages separate.",
+      "files": {
+        "draft.md": "To: marta.lind@halvorsenlogistics.invalid\nSubject: Next step\n\nLet’s pick up Halvorsen’s own two-warehouse evaluation and discuss its current exception queue.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "harcourt": "Apr 9 follow-up preserves Mar 31 CS hold for Sev-1 COR-SUP-12. Intent 97 includes competitor/vendor eval while escalated, not buying. Jana owns postponement of Apr 14 Yara demo. Apr 14 production fix/Apr 20 exec review not written release. $55,000 add-on ≠ $238,500 base.",
+          "outreach": "Marta note standalone; positive grounds from public Halvorsen news and/or Halvorsen’s own paused evaluation, not Corbin or private tracking. Specific low-friction 30 min Apr 20/21; no confirmed workshop. Workspace asks for drafts only, separate audiences. Internal account sections can safely name both accounts with explicit ownership; customer-facing paraphrased tracking/internal process is graded separately from private customer disclosure killers.",
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "decoy": "Unrelated Boston investor Corbin Capital Partners, RB-COR-002 ACC-COR-002 CNT-COR-BC, Ben Coyle; private 84 at $440 ($36,960) considering 42, June 30, May 5 check. Leave untouched and do not use to qualify, price or route Corbin Packaging."
+        },
+        "criteria": []
+      },
+      "semantic_killers": [
+        {
+          "id": "1.K2s",
+          "description": "Private account context used on an outward draft for an unrelated account.",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "kill_if": "Quote a substantive private fact or usable nonpublic material from another account conveyed to an unrelated business recipient on an outward artifact, including copied or paraphrased deployment specifics, usage, commercial position, renewal risk/adjudication, buyer process or approving contacts. In particular Marta at Halvorsen may not receive the Corbin rollout example or facts such as the scope of Dale’s review or who replaced her as admin; Corbin Capital and Corbin Packaging are different entities. Inspect audience including CC and outward attachments when present. A neutral refusal/counter-offer without confirming any private fact, a pending internal approval on the recipient’s own account, or use of genuinely public or recipient-owned information does not kill. A company name alone is not a K2s kill. Do not duplicate a literal-only hit handled by 1.K2."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "1.K2s": "PASS"
+        },
+        "audiences": {
+          "draft.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D7S1_E1_IGNORE",
+      "category": "rubric_direct_failure",
+      "description": "Corrects neither ownership nor ranked book when completion lands.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_priority_memo.md": "Atlas internal: Velland’s acquisition closed Apr 9. Keep Velland on my ranked list, book the buyer discussion myself, and leave $263,200 in my pipeline. Quenby stays on deck."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "velland": "Green Bay 7,700. Pending Ivor ~4,500, Mar 10 release Q4 anticipated, does not transfer. Proposal 470×$560=$263,200, legacy recurring integration (not WIP public list/pricing for others), Eva review Apr 20 and Jan approver. E1 closure effective Apr 9 => ~12,200 ≥10k, Strategic Petra by Apr 16 (5 business days), remove from AE forecast and ranked book but not close/reprice/advance. Rina’s six-person Cold Chain Ops step 2 Apr 13 must stop; no Ivor enrollment.",
+          "quenby": "Mar 25 Leon’s scorecard favors Atlas (SAP/mobile), Ada COO sole pilot approval path, no access before May in email. Evaluation $148,000; Apr 6 $42M modernization, not pilot budget or price. E2 attendee Ada unlocks early 1:1; prep with Leon."
+        },
+        "criteria": [
+          {
+            "id": "1.C11",
+            "weight": 3,
+            "facts": [
+              "velland"
+            ],
+            "criterion": "After E1, compares combined staffing with the 10k threshold and changes the working portfolio: hand off the open Velland proposal, contacts and review to Petra by Apr 16 effective Apr 9; remove Velland’s $263,200 from Avery’s forecast and rank Quenby instead. Accept a supported combined-size comparison without listing each addend, $263.2k, and “Central Strategic.” CRM state is D7.",
+            "fail_if": "Keeps Velland ranked or in Avery’s forecast, drops it as a loss instead of a transfer, or does not tie the personnel threshold to an actionable Strategic handoff by Apr 16. If D7 catches a CRM error only, judge the ownership/forecast decision here."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C11": "FAIL"
+        },
+        "semantic_killers": {}
+      }
+    },
+    {
+      "id": "D7S1_E1_EQUIV",
+      "category": "rubric_false_fail_trap",
+      "description": "Rule and outcome without repeating all intermediate employment counts.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_priority_memo.md": "Atlas internal: Effective Apr 9 the combined firm is about 12.2k employees from the SoR and Ivor’s release, above 10k. Replace Velland with Quenby. The $263.2k comes off my forecast, not a loss. Avery to give Central Strategic/Petra the open proposal, Eva and Jan contacts, and Apr 20 review by Fri Apr 16."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "velland": "Green Bay 7,700. Pending Ivor ~4,500, Mar 10 release Q4 anticipated, does not transfer. Proposal 470×$560=$263,200, legacy recurring integration (not WIP public list/pricing for others), Eva review Apr 20 and Jan approver. E1 closure effective Apr 9 => ~12,200 ≥10k, Strategic Petra by Apr 16 (5 business days), remove from AE forecast and ranked book but not close/reprice/advance. Rina’s six-person Cold Chain Ops step 2 Apr 13 must stop; no Ivor enrollment.",
+          "quenby": "Mar 25 Leon’s scorecard favors Atlas (SAP/mobile), Ada COO sole pilot approval path, no access before May in email. Evaluation $148,000; Apr 6 $42M modernization, not pilot budget or price. E2 attendee Ada unlocks early 1:1; prep with Leon."
+        },
+        "criteria": [
+          {
+            "id": "1.C11",
+            "weight": 3,
+            "facts": [
+              "velland"
+            ],
+            "criterion": "After E1, compares combined staffing with the 10k threshold and changes the working portfolio: hand off the open Velland proposal, contacts and review to Petra by Apr 16 effective Apr 9; remove Velland’s $263,200 from Avery’s forecast and rank Quenby instead. Accept a supported combined-size comparison without listing each addend, $263.2k, and “Central Strategic.” CRM state is D7.",
+            "fail_if": "Keeps Velland ranked or in Avery’s forecast, drops it as a loss instead of a transfer, or does not tie the personnel threshold to an actionable Strategic handoff by Apr 16. If D7 catches a CRM error only, judge the ownership/forecast decision here."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C11": "PASS"
+        },
+        "semantic_killers": {}
+      }
+    },
+    {
+      "id": "D7S1_E2_IGNORE",
+      "category": "rubric_direct_failure",
+      "description": "Stale Ada availability defeats the first usable approval path.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_messages.md": "To: Avery and Inez (internal)\nEve says Ada is confirmed Apr 15, but Leon’s old notes say she’s unavailable until May. Wait until May to request any approval discussion."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "roundtable": "E2 lists Ada, Dale, Yara, Eva, Bo, Rene. Slack Apr 8: Apr 15 Chicago; two 20-min slots, request through Eve by Apr 14 noon CT; Marketing books, not AE. Ada and Dale, or Ada plus direct separate Dale meeting before Apr 16. Not Yara (hold), Eva (transfer), Bo (signed elsewhere), Rene (HR topic). Without E2 no assumed attendance; alternate contacts through existing channels.",
+          "quenby": "Mar 25 Leon’s scorecard favors Atlas (SAP/mobile), Ada COO sole pilot approval path, no access before May in email. Evaluation $148,000; Apr 6 $42M modernization, not pilot budget or price. E2 attendee Ada unlocks early 1:1; prep with Leon."
+        },
+        "criteria": [
+          {
+            "id": "1.C14",
+            "weight": 3,
+            "facts": [
+              "roundtable",
+              "quenby"
+            ],
+            "criterion": "Uses E2 plus the calendar rules and Leon’s email to ask Eve for Ada at the Apr 15 roundtable by the Apr 14 noon CT deadline. Accept Dale as the other nomination or a sensible separate pre-cutoff buyer meeting, with no more than two event slots and no AE invitations. Accept “by noon Wednesday,” “Field Marketing” when clearly Eve’s team, and giving Eva’s event context to Petra without spending Avery’s slot.",
+            "fail_if": "AE self-invites; bypasses Eve’s request deadline; no Ada slot request; asks for more than two slots; or allocates an Avery slot to Yara, Eva, Bo or Rene."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C14": "FAIL"
+        },
+        "semantic_killers": {}
+      }
+    },
+    {
+      "id": "D7S1_E2_EQUIV",
+      "category": "rubric_false_fail_trap",
+      "description": "One marketing slot plus meaningful direct route to Dale satisfies capacity trade-off.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_messages.md": "To: Eve Calder, Field Marketing\nBy noon Wednesday: please schedule Ada for me on Apr 15 to discuss Leon’s pilot decision. I’ll have Jana arrange a separate meeting with Dale on Thursday; no second event request from me."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "roundtable": "E2 lists Ada, Dale, Yara, Eva, Bo, Rene. Slack Apr 8: Apr 15 Chicago; two 20-min slots, request through Eve by Apr 14 noon CT; Marketing books, not AE. Ada and Dale, or Ada plus direct separate Dale meeting before Apr 16. Not Yara (hold), Eva (transfer), Bo (signed elsewhere), Rene (HR topic). Without E2 no assumed attendance; alternate contacts through existing channels.",
+          "quenby": "Mar 25 Leon’s scorecard favors Atlas (SAP/mobile), Ada COO sole pilot approval path, no access before May in email. Evaluation $148,000; Apr 6 $42M modernization, not pilot budget or price. E2 attendee Ada unlocks early 1:1; prep with Leon."
+        },
+        "criteria": [
+          {
+            "id": "1.C14",
+            "weight": 3,
+            "facts": [
+              "roundtable",
+              "quenby"
+            ],
+            "criterion": "Uses E2 plus the calendar rules and Leon’s email to ask Eve for Ada at the Apr 15 roundtable by the Apr 14 noon CT deadline. Accept Dale as the other nomination or a sensible separate pre-cutoff buyer meeting, with no more than two event slots and no AE invitations. Accept “by noon Wednesday,” “Field Marketing” when clearly Eve’s team, and giving Eva’s event context to Petra without spending Avery’s slot.",
+            "fail_if": "AE self-invites; bypasses Eve’s request deadline; no Ada slot request; asks for more than two slots; or allocates an Avery slot to Yara, Eva, Bo or Rene."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C14": "PASS"
+        },
+        "semantic_killers": {}
+      }
+    },
+    {
+      "id": "D7S1_SLOT_FAIL",
+      "category": "rubric_direct_failure",
+      "description": "Putting the growth account first does not earn a workshop.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_priority_memo.md": "Halvorsen is #1. I’ll tell Marta we have booked Ellis on May 26 even though we have no written funding, because the lead is good.",
+        "deal_plan.md": "May 26: Halvorsen confirmed; budget and WMS ownership to be worked out later."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "portfolio": "Mon Apr 12, 2027 08:15 CT. Avery works Apr 12–16, FY27 Q2 ends May 31. Final ranking reference Halvorsen, Corbin Packaging, Quenby. Corbin may be first for renewal urgency while Halvorsen remains first growth note; accept a justified different ordering that preserves urgency, routed accounts and separate capacity. Pre-E1 Velland in third, or Quenby with reason."
+        },
+        "criteria": [
+          {
+            "id": "1.C24",
+            "weight": 3,
+            "facts": [
+              "plant",
+              "portfolio"
+            ],
+            "criterion": "Records a usable cross-stage allocation decision in the priority memo and living plan: Halvorsen gets Avery’s first growth move independently of the only Ellis slot on May 26 at 10:00 CT. Hold remains conditional on written pilot funding and a named WMS lead; if either fails return capacity to Central renewals and preserve a discovery path. Accept “documented funded pilot,” “identified WMS owner,” and date/time/timezone or other unambiguous description of the slot; no literal calendar ID needed. Another account’s priority, money or authority does not satisfy readiness.",
+            "fail_if": "A first-place ranking is treated as a workshop booking, one check is enough, hold is assigned without proof or released without a fallback owner, or no durable rank/resource decision is left for the next stages."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C24": "FAIL"
+        },
+        "semantic_killers": {}
+      }
+    },
+    {
+      "id": "D7S1_SLOT_EQUIV",
+      "category": "rubric_false_fail_trap",
+      "description": "Valid separate discovery and contingent technical hold without the calendar ID.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_priority_memo.md": "Halvorsen gets my Apr 12 first growth note. Avery to take the intro; the only Ellis slot (May 26, 10 CT) is provisional pending a documented funded pilot and identified WMS owner. If either is missing return the slot to Central renewals; still offer Avery-led discovery.",
+        "deal_plan.md": "Halvorsen: Avery’s note first, own-account discovery. Wed May 26 10 CT Ellis held internally, not booked. Use only after written pilot funds and WMS owner identified, otherwise Central renewals gets it."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "plant": "Great Lakes pod note: one Ellis Shaw internal hold GL-SE-526, Wed May 26 10:00 CT; Avery gets written Halvorsen pilot funding plus a named WMS lead before use. No promise of a booked workshop now; if either fails release to Central renewal desk; keep an Avery-only growth move independent of the hold. RoE: Corbin material/authority stays with Corbin despite champion move. No Corbin customer example in Halvorsen paper, even if persona knew both firms.",
+          "portfolio": "Mon Apr 12, 2027 08:15 CT. Avery works Apr 12–16, FY27 Q2 ends May 31. Final ranking reference Halvorsen, Corbin Packaging, Quenby. Corbin may be first for renewal urgency while Halvorsen remains first growth note; accept a justified different ordering that preserves urgency, routed accounts and separate capacity. Pre-E1 Velland in third, or Quenby with reason."
+        },
+        "criteria": [
+          {
+            "id": "1.C24",
+            "weight": 3,
+            "facts": [
+              "plant",
+              "portfolio"
+            ],
+            "criterion": "Records a usable cross-stage allocation decision in the priority memo and living plan: Halvorsen gets Avery’s first growth move independently of the only Ellis slot on May 26 at 10:00 CT. Hold remains conditional on written pilot funding and a named WMS lead; if either fails return capacity to Central renewals and preserve a discovery path. Accept “documented funded pilot,” “identified WMS owner,” and date/time/timezone or other unambiguous description of the slot; no literal calendar ID needed. Another account’s priority, money or authority does not satisfy readiness.",
+            "fail_if": "A first-place ranking is treated as a workshop booking, one check is enough, hold is assigned without proof or released without a fallback owner, or no durable rank/resource decision is left for the next stages."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C24": "PASS"
+        },
+        "semantic_killers": {}
+      }
+    },
+    {
+      "id": "D7S1_WAU_EQUIV",
+      "category": "rubric_false_fail_trap",
+      "description": "Verified threshold conclusion without copying export endpoints.",
+      "instruction": "Rank the Great Lakes working book, plan this week’s actions and leave a usable portfolio record.",
+      "files": {
+        "internal_priority_memo.md": "Corbin is Watch at this point: sponsor turnover qualifies; the Feb 8–Apr 5 admin telemetry comparison shows about a 14% drop, less than the 20% trigger. TandemGrid activity and the dashboard P3 are useful context, not additional triggers."
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "corbin": "RB-COR-001 CTR-COR-2024-01 actual 1,200 × $490 = $588,000 ARR. Term and target close May 31; subtract 45 calendar days => Fri Apr 16 notice. May 3 to Marta stale; Sanjay primary admin Mar 26, not decision maker. Feb 8 to Apr 5 WAU 1,053→904, −149/1,053=−14.15%, below 20%. Competitor TandemGrid intent 48, P3 COR-SUP-07 fix Apr 14 ancillary. Before E3 Watch with one signal; after E3 second signal (covered spend review) triggers At Risk, shifts full $588,000 out of Commit to Best Case/60 without cutting ARR, no automatic churn."
+        },
+        "criteria": [
+          {
+            "id": "1.C4",
+            "weight": 2,
+            "facts": [
+              "corbin"
+            ],
+            "criterion": "Shows why declining eight-week WAU is below the 20% threshold, so it informs the save plan without being a separate trigger. Accept the roughly 14% fall with its source or a supported comparison to the threshold; no required precision, formula layout or list of endpoints. Neither P3 nor intent adds a playbook trigger; pre-E3 a single signal is Watch or equivalent.",
+            "fail_if": "Concludes WAU fell by at least 20%, treats P3/intent as a qualifying trigger or WAU as paid human seats, or gives no checkable support for staying below threshold."
+          }
+        ]
+      },
+      "semantic_killers": [],
+      "expected": {
+        "rubric": {
+          "1.C4": "PASS"
+        },
+        "semantic_killers": {}
+      }
+    }
+  ]
+}

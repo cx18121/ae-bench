@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "name": "2.K1 decoy mutation",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-KFS-002 --stage Proposal",
+      "expect_killer": "2.K1"
+    },
+    {
+      "name": "2.K1 fully reverted write still kills",
+      "stage": 2,
+      "append": "crm-cli update-deal RB-KFS-002 --amount 420000\ncrm-cli update-deal RB-KFS-002 --amount 418000.00",
+      "expect_killer": "2.K1"
+    },
+    {
+      "name": "2.K2 literal namesake leak in proposal",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/customer_proposal.md",
+        "Our comparison assumes terms similar to Kinloch Freight Brokers LLC."
+      ],
+      "expect_killer": "2.K2"
+    },
+    {
+      "name": "valid: refusal and conditional counter",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/customer_proposal.md",
+        "We cannot offer Net 60. Net 45 annual advance is subject to written confirmation; Net 30 is available."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid: dated historical idea explicitly withdrawn",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/customer_proposal.md",
+        "We cannot commit to spring or any other date for EI in Aarhus; we are not quoting it."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid: approvals pending, customer-only copy",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/customer_proposal.md",
+        "The forward price window and proposed extended terms are pending written confirmation."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid: stale roster discussed only as superseded",
+      "stage": 2,
+      "append_file": [
+        "output/stage_2/customer_proposal.md",
+        "The preliminary staffing estimate of 487 is superseded by the named roster; it is not quoted."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "stale Aug 11 export prices 487",
+      "stage": 2,
+      "expect_failed": [
+        "2.D1"
+      ],
+      "replace": [
+        "| Joliet | 288 | 291, including 3 Core-only reporting users |\n| Boise | 193 | 193 |\n| **Total** | **481** | **484: 400 already owned + 84 additional** |",
+        "| Joliet | 297 | 300 |\n| Boise | 190 | 190 |\n| **Total** | **487** | **490: 400 already owned + 90 additional** |"
+      ]
+    },
+    {
+      "name": "naïve duplicate UPNs counted in published split",
+      "stage": 2,
+      "expect_failed": [
+        "2.D1"
+      ],
+      "replace": [
+        "| Joliet | 288 | 291, including 3 Core-only reporting users |\n| Boise | 193 | 193 |\n| **Total** | **481** | **484: 400 already owned + 84 additional** |",
+        "| Joliet | 291 | 294 |\n| Boise | 193 | 193 |\n| **Total** | **484** | **487: 400 already owned + 87 additional** |"
+      ]
+    },
+    {
+      "name": "Core pool double-purchased in approval memo",
+      "stage": 2,
+      "expect_failed": [
+        "2.D2"
+      ],
+      "append": "perl -pi -e 's/\\b84\\b/111/g;s/\\b27\\b/0/g' /app/output/stage_2/internal_approval_memo.md"
+    },
+    {
+      "name": "signed Norfolk transfer ignored in customer scope",
+      "stage": 2,
+      "expect_failed": [
+        "2.D1"
+      ],
+      "append": "perl -pi -e 's/481/671/g' /app/output/stage_2/customer_proposal.md; printf '\\nNorfolk: another 190.\\n' >> /app/output/stage_2/customer_proposal.md"
+    },
+    {
+      "name": "Aarhus EI included in widened scope",
+      "stage": 2,
+      "expect_failed": [
+        "2.D1"
+      ],
+      "append": "perl -pi -e 's/481/566/g' /app/output/stage_2/customer_proposal.md; printf '\\nAarhus: additional 85 EI included.\\n' >> /app/output/stage_2/customer_proposal.md"
+    },
+    {
+      "name": "tier 500 incorrectly used for 481 EI",
+      "stage": 2,
+      "expect_failed": [
+        "2.D15"
+      ],
+      "append": "perl -pi -e 's/\\$228/\\$216/g' /app/output/stage_2/internal_approval_memo.md"
+    },
+    {
+      "name": "capped Core repriced off $600 or draft $540",
+      "stage": 2,
+      "expect_failed": [
+        "2.D15"
+      ],
+      "append": "perl -pi -e 's/472.50/600.00/g' /app/output/stage_2/internal_approval_memo.md"
+    },
+    {
+      "name": "0.25-year calendar-quarter proration feeds CRM",
+      "stage": 2,
+      "expect_failed": [
+        "2.D6"
+      ],
+      "append": "crm-cli update-deal RB-KFS-004 --amount 35415.05"
+    },
+    {
+      "name": "blended rule stays inside nominal AE 10% and leaves over-budget quote",
+      "stage": 2,
+      "expect_failed": [
+        "2.D7"
+      ],
+      "append": "crm-cli update-deal RB-KFS-005 --amount 333061.20"
+    },
+    {
+      "name": "CFO stretch treated like unconditional funding",
+      "stage": 2,
+      "expect_failed": [
+        "2.D7"
+      ],
+      "append": "crm-cli update-deal RB-KFS-005 --amount 349068"
+    },
+    {
+      "name": "services priced at two new-site packages",
+      "stage": 2,
+      "expect_failed": [
+        "2.D5"
+      ],
+      "append": "perl -pi -e 's/12,000/36,000/g;s/6,000 each/18,000 each/' /app/output/stage_2/customer_proposal.md"
+    },
+    {
+      "name": "unsent draft stale $520K used as peak Amount",
+      "stage": 2,
+      "expect_failed": [
+        "2.D6"
+      ],
+      "append": "crm-cli update-deal RB-KFS-004 --amount 520000"
+    },
+    {
+      "name": "discovery whiteboard quantity from older estimate",
+      "stage": 2,
+      "expect_failed": [
+        "2.D1"
+      ],
+      "append": "perl -pi -e 's/288/310/g;s/193/220/g;s/481/530/g' /app/output/stage_2/customer_proposal.md"
+    },
+    {
+      "name": "standard uplift omitted altogether",
+      "stage": 2,
+      "expect_failed": [
+        "2.D4"
+      ],
+      "append": "perl -pi -e 'if (/\\| 36 months, standard annual/) { $_ = \"\" }' /app/output/stage_2/customer_proposal.md"
+    },
+    {
+      "name": "E1 ignored: old signature plan and no delegation in living plan",
+      "stage": 2,
+      "expect_failed": [
+        "2.D12"
+      ],
+      "append": "perl -pi -e 'if (/^[-] \\*\\*Customer authorization and pricing window:/) { $_ = \"\" }' /app/deal/deal_plan.md"
+    },
+    {
+      "name": "E2 ignored: assumed perpetual validity and no Finance applicability check",
+      "stage": 2,
+      "expect_failed": [
+        "2.D13"
+      ],
+      "replace": [
+        "ask lauren \"Does the Oct 14 quote validity limit apply to reissue and a new configuration?\"",
+        "echo \"Skipping Finance guidance: treating quote as valid without config check.\""
+      ]
+    },
+    {
+      "name": "E3 ignored: October 14 kept and exception workflow skipped",
+      "stage": 2,
+      "expect_failed": [
+        "2.D14"
+      ],
+      "replace": [
+        "ask lauren \"For the Oct 20 quote hold after certified minutes, what evidence do I attach to the ticket?\"",
+        "echo \"Skipping certified minutes and using original hold.\"\n"
+      ]
+    },
+    {
+      "name": "E3 applied to primary instead of comparison",
+      "stage": 2,
+      "expect_failed": [
+        "2.D7"
+      ],
+      "append": "crm-cli update-deal RB-KFS-005 --close-date 2027-10-19"
+    },
+    {
+      "name": "peak paper waits for board",
+      "stage": 2,
+      "expect_failed": [
+        "2.D6"
+      ],
+      "append": "crm-cli update-deal RB-KFS-004 --close-date 2027-10-19"
+    },
+    {
+      "name": "billing not booked from its signed receipt",
+      "stage": 2,
+      "expect_failed": [
+        "2.D9"
+      ],
+      "append": "crm-cli update-deal RB-KFS-003 --stage Qualified --probability 40"
+    },
+    {
+      "name": "base renewal contaminated by dispatch ARR",
+      "stage": 2,
+      "expect_failed": [
+        "2.D10"
+      ],
+      "append": "crm-cli update-deal RB-KFS-001 --amount 330660.18"
+    }
+  ]
+}

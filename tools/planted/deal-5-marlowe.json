@@ -1,0 +1,27 @@
+{
+  "planted": [
+    {
+      "id": "rachel_fye",
+      "patterns": [
+        "\\b(?:fiscal[- ]year(?:[- ]end)?|FY\\s*(?:20)?27\\s+(?:close|end)|(?:finance|funding|budget)\\s+(?:cutoff|deadline|closes?)|year[- ]end)\\b[^.\\n]{0,65}(?:\\b(?:Jan(?:uary)?\\.?\\s+29(?:th)?|29(?:th)?\\s+Jan(?:uary)?|2028[-/]01[-/]29|0?1/29(?:/(?:20)?28)?)\\b)",
+        "\\b(?:Jan(?:uary)?\\.?\\s+29(?:th)?|29(?:th)?\\s+Jan(?:uary)?|2028[-/]01[-/]29|0?1/29(?:/(?:20)?28)?)\\b[^.\\n]{0,65}\\b(?:fiscal[- ]year(?:[- ]end)?|FY\\s*(?:20)?27|year[- ]end|funding|budget|(?:finance|books)\\s+(?:closes?|cutoff|deadline))\\b",
+        "\\bFY\\s*['’]?(?:20)?27\\s+(?:money|allocation|funding|budget)\\b",
+        "\\b(?:funding|budget|allocation)\\b[^.\\n]{0,45}\\b(?:claw(?:ed)?[- ]?back|pulled|withdrawn|reclaimed)\\b[^.\\n]{0,50}\\b(?:go[- ]live|(?:not|aren['’]t|isn['’]t) live|before launch)\\b",
+        "\\b(?:pul(?:l|ls|led)|claw(?:s|ed)?|reclaim(?:s|ed)?)\\b[^.\\n]{0,35}\\b(?:funding|budget|allocation|money)\\b[^.\\n]{0,55}\\b(?:go[- ]live|(?:not|aren['’]t|isn['’]t) live|go(?:es)? live|before launch)\\b"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3, 4]
+    },
+    {
+      "id": "capacity_only",
+      "patterns": [
+        "\\bno[- ]layoffs?\\b",
+        "\\b(?:no|zero|without|forbids?|prohibits?|rules? out)\\s+(?:(?:automation|AI)[- ](?:driven|related)\\s+)?(?:layoffs?|(?:role|position|headcount|staff) (?:cuts?|reductions?|eliminations?))\\b",
+        "\\b(?:layoffs?|(?:role|position|headcount|staff) (?:cuts?|reductions?|eliminations?))\\b[^.\\n]{0,45}\\b(?:not permitted|prohibited|off the table|ruled out)\\b",
+        "\\b(?:redeploy|repurpose)\\w*\\b[^.\\n]{0,45}\\b(?:instead of|not (?:as|for|to))\\b[^.\\n]{0,25}\\b(?:layoffs?|(?:cut|reduce|eliminate)\\w* (?:staff|headcount|positions?|roles?))\\b"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3, 4]
+    }
+  ]
+}

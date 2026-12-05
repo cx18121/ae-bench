@@ -1,0 +1,1120 @@
+# Kinloch Freight Systems, Inc. - Workday worker export - generated 2027-08-11 06:00 CT - all sites - multistep-revenue-eval-canary-kinloch-v1
+employee_id,first_name,last_name,worker_type,site_code,site_name,department,job_title,employment_status,expected_return_date,hire_date,termination_date,sso_upn,atlas_core_license
+KF10004,Alina,Archer,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2017-09-09,,alina.archer@kinlochfreight.invalid,
+KF10012,Eileen,Falk,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2015-10-03,,eileen.falk@kinlochfreight.invalid,
+KF10018,Ahmad,Cox,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2016-02-15,,ahmad.cox@kinlochfreight.invalid,
+KF10026,Pia,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2018-01-21,,pia.allen@kinlochfreight.invalid,Assigned
+KF10031,Jude,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-06-04,,jude.allen@kinlochfreight.invalid,Assigned
+KF10041,Adele,Flynn,Seasonal,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2018-03-18,,BOI-DOCK-KIOSK,
+KF10045,Linnea,Choi,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2015-12-18,,linnea.choi@kinlochfreight.invalid,Assigned
+KF10051,Nia,Cox,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2017-09-02,,nia.cox@kinlochfreight.invalid,
+KF10059,Cyrus,Conley,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2018-06-20,,cyrus.conley@kinlochfreight.invalid,
+KF10065,Kara,Conley,Employee,NFK-03,"Norfolk, VA",Network Ops,Load Planner,Active,,2017-05-12,,kara.conley@kinlochfreight.invalid,
+KF10073,Hamza,Gomez,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2025-05-10,,hamza.gomez@kinlochfreight.invalid,
+KF10081,Cian,Bates,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2025-01-17,,cian.bates@kinlochfreight.invalid,Assigned
+KF10085,Belen,Carr,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2017-09-24,,belen.carr@kinlochfreight.invalid,
+KF10097,Cora,Callahan,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2022-06-27,,cora.callahan@kinlochfreight.invalid,
+KF10104,Kellan,Callahan,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2017-02-03,,kellan.callahan@kinlochfreight.invalid,
+KF10108,Mabel,Corrigan,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2019-09-10,,mabel.corrigan@kinlochfreight.invalid,Assigned
+KF10115,Nia,Clarke,Employee,JOL-01,"Joliet, IL",Network Ops,Load Planner,Active,,2018-06-07,,nia.clarke@kinlochfreight.invalid,Assigned
+KF10124,Callum,Conley,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2026-03-04,,callum.conley@kinlochfreight.invalid,
+KF10128,Elias,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2023-05-06,,elias.ghosh@kinlochfreight.invalid,Assigned
+KF10137,Belen,Ghosh,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Senior Dispatcher,Active,,2022-02-23,,belen.ghosh@kinlochfreight.invalid,
+KF10146,Iris,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2018-03-23,2027-05-09,iris.amani@kinlochfreight.invalid (disabled),
+KF10153,Anton,Cobb,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2020-01-07,,anton.cobb@kinlochfreight.invalid,
+KF10155,Pia,Frost,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2027-02-24,,pia.frost@kinlochfreight.invalid,
+KF10163,Anton,Clarke,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2020-03-01,,anton.clarke@kinlochfreight.invalid,
+KF10174,Cora,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2020-11-25,,cora.amani@kinlochfreight.invalid,
+KF10175,Callum,Dawes,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2020-03-21,,callum.dawes@kinlochfreight.invalid,
+KF10188,Pia,Choi,Employee,NFK-03,"Norfolk, VA",Network Ops,Exceptions Coordinator,Active,,2026-01-18,,pia.choi@kinlochfreight.invalid,
+KF10194,Kara,Clarke,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2026-07-23,,kara.clarke@kinlochfreight.invalid,
+KF10196,Alina,Farrell,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2023-09-27,,alina.farrell@kinlochfreight.invalid,Assigned
+KF10207,Jude,Dorsey,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2023-12-05,,jude.dorsey@kinlochfreight.invalid,
+KF10213,Anika,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2021-03-24,,anika.falk@kinlochfreight.invalid,Assigned
+KF10223,Ayla,Allen,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2021-09-02,,ayla.allen@kinlochfreight.invalid,
+KF10228,Gemma,Fields,Employee,AAR-04,"Aarhus, DK",Network Ops,Load Planner,Active,,2017-06-04,,gemma.fields@kinlochfreight.invalid,
+KF10235,Finn,Barnett,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2026-11-24,,finn.barnett@kinlochfreight.invalid,Assigned
+KF10241,Hamza,Fields,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2019-12-10,,hamza.fields@kinlochfreight.invalid,Assigned
+KF10246,Cyrus,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2017-02-13,,cyrus.frost@kinlochfreight.invalid,Assigned
+KF10255,Finn,Cruz,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2026-08-15,,finn.cruz@kinlochfreight.invalid,
+KF10263,Anton,Estes,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2027-07-19,2027-08-26,anton.estes@kinlochfreight.invalid,Assigned
+KF10268,Cian,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2021-02-17,,cian.flynn@kinlochfreight.invalid,Assigned
+KF10274,Heidi,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2022-06-27,,heidi.aguirre@kinlochfreight.invalid,Assigned
+KF10285,Edison,Bender,Employee,NFK-03,"Norfolk, VA",Network Ops,Exceptions Analyst,Active,,2022-01-04,,edison.bender@kinlochfreight.invalid,
+KF10292,Caleb,Conley,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2019-08-27,,caleb.conley@kinlochfreight.invalid,
+KF10299,Lyle,Dawes,Seasonal,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2020-05-26,,BOI-DOCK-KIOSK,
+KF10304,Bryce,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2024-05-10,,bryce.gomez@kinlochfreight.invalid,Assigned
+KF10311,Ines,Burton,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Relations Analyst,Active,,2023-02-02,,ines.burton@kinlochfreight.invalid,
+KF10318,Hamza,Ghosh,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2026-07-20,,hamza.ghosh@kinlochfreight.invalid,
+KF10325,Celine,Barnett,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2026-02-12,,celine.barnett@kinlochfreight.invalid,
+KF10334,Elias,Dawes,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2017-10-28,,elias.dawes@kinlochfreight.invalid,
+KF10342,Nia,Bates,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2024-12-04,,nia.bates@kinlochfreight.invalid,
+KF10348,Kellan,Bender,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2022-11-06,,kellan.bender@kinlochfreight.invalid,
+KF10355,Bryce,Archer,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2016-05-18,,bryce.archer@kinlochfreight.invalid,
+KF10361,Kara,Fields,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2021-11-01,,kara.fields@kinlochfreight.invalid,
+KF10368,Kira,Choi,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2017-04-12,,kira.choi@kinlochfreight.invalid,Assigned
+KF10377,Jiro,Clarke,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Terminated,,2020-06-27,2027-04-28,jiro.clarke@kinlochfreight.invalid (disabled),Assigned
+KF10379,Jess,Corrigan,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2025-10-16,,jess.corrigan@kinlochfreight.invalid,
+KF10391,Faye,Callahan,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2016-05-24,,faye.callahan@kinlochfreight.invalid,Assigned
+KF10392,Bryce,Corrigan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2023-01-27,,bryce.corrigan@kinlochfreight.invalid,Assigned
+KF10402,Amir,Fields,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2021-01-07,,amir.fields@kinlochfreight.invalid,
+KF10412,Mabel,Frost,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Pre-hire,,2027-09-01,,mabel.frost@kinlochfreight.invalid,
+KF10419,Cora,Giles,Employee,BOI-02,"Boise, ID",Network Ops,Dispatcher,Pre-hire,,2027-09-01,,cora.giles@kinlochfreight.invalid,
+KF10420,Ines,Calder,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Pre-hire,,2027-11-15,,,
+KF10430,Esther,Aguirre,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2024-04-01,,esther.aguirre@kinlochfreight.invalid,
+KF10438,Anika,Dorsey,Employee,AAR-04,"Aarhus, DK",Customer Service,Customer Service Rep,Active,,2017-10-01,,anika.dorsey@kinlochfreight.invalid,
+KF10446,Mabel,Cox,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2024-05-02,,mabel.cox@kinlochfreight.invalid,
+KF10454,Cora,Glass,Seasonal,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2025-03-17,,BOI-DOCK-KIOSK,
+KF10458,Anton,Dolan,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2016-12-17,,anton.dolan@kinlochfreight.invalid,
+KF10466,Gemma,Choi,Employee,JOL-01,"Joliet, IL",Network Ops,Load Planner,Active,,2020-09-20,,gemma.choi@kinlochfreight.invalid,Assigned
+KF10470,Kara,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2026-02-12,,kara.calder@kinlochfreight.invalid,Assigned
+KF10479,Callum,Gallo,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2020-10-05,,callum.gallo@kinlochfreight.invalid,
+KF10488,Alina,Aguirre,Employee,AAR-04,"Aarhus, DK",Customer Service,Customer Service Rep,Active,,2015-07-06,,alina.aguirre@kinlochfreight.invalid,
+KF10496,Jude,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2021-10-16,,jude.bates@kinlochfreight.invalid,Assigned
+KF10502,Belen,Cruz,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2016-04-27,,belen.cruz@kinlochfreight.invalid,Assigned
+KF10507,Cyrus,Finch,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2026-10-21,,cyrus.finch@kinlochfreight.invalid,
+KF10517,Diana,Burton,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2017-10-12,,diana.burton@kinlochfreight.invalid,
+KF10522,Faye,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2016-06-27,,faye.amani@kinlochfreight.invalid,Assigned
+KF10526,Gavin,Calder,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Coordinator,Active,,2026-02-12,,gavin.calder@kinlochfreight.invalid,Assigned
+KF10533,Pia,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Pre-hire,,2027-09-01,,pia.estes@kinlochfreight.invalid,
+KF10544,Freya,Frost,Employee,JOL-01,"Joliet, IL",Finance,Accountant,Active,,2024-12-18,,freya.frost@kinlochfreight.invalid,
+KF10552,Cian,Elder,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2015-04-19,,cian.elder@kinlochfreight.invalid,
+KF10555,Freya,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Terminated,,2021-07-05,2027-04-01,freya.aguirre@kinlochfreight.invalid (disabled),
+KF10564,Kunal,Flynn,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Active,,2015-09-24,,kunal.flynn@kinlochfreight.invalid,Assigned
+KF10569,Alina,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2018-08-09,,alina.bates@kinlochfreight.invalid,Assigned
+KF10574,Callum,Clarke,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2015-02-04,,BOI-DOCK-KIOSK,
+KF10582,Callum,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2020-12-18,,callum.aguirre@kinlochfreight.invalid,Assigned
+KF10591,Bryce,Callahan,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2017-08-12,,bryce.callahan@kinlochfreight.invalid,
+KF10601,Heidi,Decker,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2024-06-04,,heidi.decker@kinlochfreight.invalid,
+KF10607,Elias,Callahan,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2022-10-02,,elias.callahan@kinlochfreight.invalid,Assigned
+KF10611,Idris,Clarke,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2016-05-21,,idris.clarke@kinlochfreight.invalid,
+KF10620,Cyrus,Glass,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2015-05-25,,cyrus.glass@kinlochfreight.invalid,Assigned
+KF10628,Jude,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Terminated,,2016-12-19,2027-04-22,jude.farrell@kinlochfreight.invalid (disabled),
+KF10630,Adele,Corrigan,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2019-08-26,,adele.corrigan@kinlochfreight.invalid,
+KF10640,Jiro,Giles,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2025-06-15,,jiro.giles@kinlochfreight.invalid,
+KF10650,Elias,Cole,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Pre-hire,,2027-09-01,,elias.cole@kinlochfreight.invalid,
+KF10652,Eileen,Cobb,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2022-06-18,,eileen.cobb@kinlochfreight.invalid,Assigned
+KF10664,Caleb,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2018-10-08,,caleb.falk@kinlochfreight.invalid,Assigned
+KF10669,Gemma,Clarke,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2017-09-11,,gemma.clarke@kinlochfreight.invalid,Assigned
+KF10676,Linnea,Falk,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Analyst,Active,,2019-03-07,,linnea.falk@kinlochfreight.invalid,Assigned
+KF10685,Darla,Bates,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2022-07-13,,darla.bates@kinlochfreight.invalid,
+KF10686,Greta,Cox,Employee,AAR-04,"Aarhus, DK",Network Ops,Load Planner,Active,,2026-01-06,,greta.cox@kinlochfreight.invalid,
+KF10696,Diana,Ghosh,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2016-04-14,,diana.ghosh@kinlochfreight.invalid,
+KF10702,Mabel,Bates,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2017-12-14,,mabel.bates@kinlochfreight.invalid,
+KF10707,Freya,Espinoza,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2025-05-02,,freya.espinoza@kinlochfreight.invalid,Assigned
+KF10720,Nia,Amani,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2022-09-06,,nia.amani@kinlochfreight.invalid,
+KF10723,Jiro,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2024-07-04,,jiro.decker@kinlochfreight.invalid,Assigned
+KF10733,Esther,Gallo,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2021-10-28,,esther.gallo@kinlochfreight.invalid,
+KF10737,Damon,Elder,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2020-08-03,,damon.elder@kinlochfreight.invalid,Assigned
+KF10746,Jess,Brock,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2019-09-11,,jess.brock@kinlochfreight.invalid,
+KF10749,Jiro,Ghosh,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2016-05-04,,jiro.ghosh@kinlochfreight.invalid,
+KF10760,Cora,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Terminated,,2025-01-12,2027-06-07,cora.bender@kinlochfreight.invalid (disabled),
+KF10766,Esther,Flynn,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Ops Supervisor,Active,,2015-01-28,,esther.flynn@kinlochfreight.invalid,
+KF10773,Caleb,Finch,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2024-10-03,,caleb.finch@kinlochfreight.invalid,
+KF10782,Bryce,Falk,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2025-02-19,,bryce.falk@kinlochfreight.invalid,
+KF10787,Celine,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2021-11-02,,celine.amani@kinlochfreight.invalid,Assigned
+KF10794,Jude,Giles,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2026-05-22,,jude.giles@kinlochfreight.invalid,
+KF10803,Ernesto,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2021-09-08,,ernesto.dorsey@kinlochfreight.invalid,Assigned
+KF10807,Lyle,Callahan,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2020-06-13,,lyle.callahan@kinlochfreight.invalid,
+KF10812,Finn,Hsu,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2022-11-26,,finn.hsu@kinlochfreight.invalid,
+KF10820,Kira,Decker,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2024-09-10,,kira.decker@kinlochfreight.invalid,Assigned
+KF10828,Celine,Gomez,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2018-04-18,,celine.gomez@kinlochfreight.invalid,
+KF10839,Darla,Conley,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2016-04-27,,darla.conley@kinlochfreight.invalid,Assigned
+KF10845,Belen,Estes,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2015-09-18,,belen.estes@kinlochfreight.invalid,
+KF10853,Gavin,Bender,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2025-12-24,,gavin.bender@kinlochfreight.invalid,
+KF10860,Lyle,Calder,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2017-02-01,,lyle.calder@kinlochfreight.invalid,
+KF10867,Kunal,Farrell,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2020-02-15,,kunal.farrell@kinlochfreight.invalid,
+KF10874,Bethany,Giles,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2016-04-23,,bethany.giles@kinlochfreight.invalid,Assigned
+KF10876,Cora,Choi,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Ops Supervisor,Active,,2025-06-11,,cora.choi@kinlochfreight.invalid,
+KF10884,Eileen,Cox,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2019-07-06,,eileen.cox@kinlochfreight.invalid,Assigned
+KF10892,Celine,Cruz,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2027-06-26,,celine.cruz@kinlochfreight.invalid,Assigned
+KF10902,Adele,Cole,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2025-04-23,,adele.cole@kinlochfreight.invalid,
+KF10909,Bethany,Cobb,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Active,,2026-02-26,,bethany.cobb@kinlochfreight.invalid,
+KF10913,Lyle,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2025-02-20,,lyle.decker@kinlochfreight.invalid,Assigned
+KF10918,Kira,Dorsey,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2024-08-15,,kira.dorsey@kinlochfreight.invalid,
+KF10929,Gavin,Flynn,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2023-11-26,,gavin.flynn@kinlochfreight.invalid,
+KF10936,Jiro,Elder,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2019-11-19,,jiro.elder@kinlochfreight.invalid,
+KF10941,Eileen,Barnett,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2021-04-04,,eileen.barnett@kinlochfreight.invalid,
+KF10948,Leif,Ghosh,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2017-08-10,,leif.ghosh@kinlochfreight.invalid,
+KF10957,Diana,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2021-05-23,,diana.espinoza@kinlochfreight.invalid,
+KF10963,Belen,Giles,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2022-03-11,,belen.giles@kinlochfreight.invalid,
+KF10967,Callum,Burton,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Pre-hire,,2027-09-01,,callum.burton@kinlochfreight.invalid,
+KF10979,Ayla,Cruz,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2016-12-07,,ayla.cruz@kinlochfreight.invalid,Assigned
+KF10984,Finn,Carr,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2020-01-16,,finn.carr@kinlochfreight.invalid,
+KF10991,Greta,Dolan,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Pre-hire,,2027-09-01,,greta.dolan@kinlochfreight.invalid,
+KF10996,Ernesto,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2015-05-24,2027-08-23,ernesto.calder@kinlochfreight.invalid,Assigned
+KF11004,Jiro,Cole,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2025-05-28,,jiro.cole@kinlochfreight.invalid,Assigned
+KF11012,Damon,Frost,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2015-11-13,,damon.frost@kinlochfreight.invalid,
+KF11015,Pia,Espinoza,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2016-10-28,,pia.espinoza@kinlochfreight.invalid,
+KF11028,Eileen,Fay,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2022-04-24,,eileen.fay@kinlochfreight.invalid,
+KF11033,Callum,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Terminated,,2022-04-11,2027-01-12,callum.calder@kinlochfreight.invalid (disabled),
+KF11039,Gavin,Archer,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2025-08-12,,gavin.archer@kinlochfreight.invalid,
+KF11047,Eileen,Hsu,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2020-10-24,,eileen.hsu@kinlochfreight.invalid,
+KF11055,Kara,Archer,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Ops Supervisor,Active,,2016-07-03,,kara.archer@kinlochfreight.invalid,Assigned
+KF11062,Bethany,Gallo,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Pre-hire,,2027-09-01,,bethany.gallo@kinlochfreight.invalid,
+KF11069,Anika,Calder,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2023-06-13,,anika.calder@kinlochfreight.invalid,Assigned
+KF11075,Bryce,Aguirre,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Ops Supervisor,Active,,2017-08-24,,bryce.aguirre@kinlochfreight.invalid,
+KF11084,Adele,Glass,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2021-11-01,,adele.glass@kinlochfreight.invalid,
+KF11086,Ayla,Frey,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Coordinator,Active,,2015-05-12,,ayla.frey@kinlochfreight.invalid,Assigned
+KF11095,Freya,Barnett,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Analyst,Active,,2027-04-12,,freya.barnett@kinlochfreight.invalid,Assigned
+KF11102,Ayla,Flynn,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2021-04-15,,ayla.flynn@kinlochfreight.invalid,
+KF11108,Nia,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2018-12-07,,nia.gallo@kinlochfreight.invalid,Assigned
+KF11119,Belen,Farrell,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2019-10-21,,belen.farrell@kinlochfreight.invalid,
+KF11123,Adele,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2018-07-22,,adele.amani@kinlochfreight.invalid,Assigned
+KF11131,Leif,Cole,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2026-02-12,,leif.cole@kinlochfreight.invalid,
+KF11137,Iris,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2016-10-15,,iris.gomez@kinlochfreight.invalid,Assigned
+KF11147,Jiro,Calder,Employee,AAR-04,"Aarhus, DK",NETWORK OPERATIONS,Load Planner,Active,,2023-05-24,,jiro.calder@kinlochfreight.invalid,
+KF11152,Eileen,Fields,Contractor,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2015-11-01,,eileen.fields@kinlochfreight.invalid,Assigned
+KF11157,Kunal,Gomez,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2023-06-05,,kunal.gomez@kinlochfreight.invalid,
+KF11164,Finn,Callahan,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2022-03-27,,finn.callahan@kinlochfreight.invalid,
+KF11169,Anika,Cox,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Terminated,,2027-02-16,2027-04-06,anika.cox@kinlochfreight.invalid (disabled),
+KF11180,Darla,Decker,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2017-12-18,,darla.decker@kinlochfreight.invalid,
+KF11189,Caleb,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2015-12-21,,caleb.gomez@kinlochfreight.invalid,Assigned
+KF11195,Greta,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2019-01-01,,greta.glass@kinlochfreight.invalid,
+KF11197,Iris,Conley,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2024-07-28,,iris.conley@kinlochfreight.invalid,
+KF11207,Faye,Carr,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2015-05-27,,faye.carr@kinlochfreight.invalid,
+KF11217,Anton,Carr,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2023-07-12,,anton.carr@kinlochfreight.invalid,
+KF11221,Gavin,Farrell,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2015-02-20,,gavin.farrell@kinlochfreight.invalid,
+KF11231,Lyle,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-05-06,,lyle.gallo@kinlochfreight.invalid,Assigned
+KF11233,Faye,Elder,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2023-04-24,,faye.elder@kinlochfreight.invalid,Assigned
+KF11242,Mabel,Flynn,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2016-02-18,,mabel.flynn@kinlochfreight.invalid,
+KF11252,Gavin,Ghosh,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2019-01-28,,gavin.ghosh@kinlochfreight.invalid,
+KF11253,Edison,Dolan,Seasonal,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2026-12-15,,BOI-DOCK-KIOSK,
+KF11263,Damon,Dolan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Dispatcher,Active,,2023-05-17,,damon.dolan@kinlochfreight.invalid,Assigned
+KF11270,Ernesto,Dolan,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2022-08-04,2027-08-22,ernesto.dolan@kinlochfreight.invalid,Assigned
+KF11274,Kellan,Flynn,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2016-12-16,,kellan.flynn@kinlochfreight.invalid,
+KF11281,Alina,Espinoza,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2016-04-15,,alina.espinoza@kinlochfreight.invalid,Assigned
+KF11289,Lyle,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2016-01-16,,lyle.dorsey@kinlochfreight.invalid,Assigned
+KF11298,Cyrus,Ford,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2026-02-12,,cyrus.ford@kinlochfreight.invalid,
+KF11305,Caleb,Allen,Employee,AAR-04,"Aarhus, DK",Network Ops,Exceptions Analyst,Active,,2026-03-23,,caleb.allen@kinlochfreight.invalid,
+KF11309,Hamza,Farrell,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2018-11-21,,hamza.farrell@kinlochfreight.invalid,
+KF11319,Anton,Archer,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2023-02-19,,anton.archer@kinlochfreight.invalid,
+KF11327,Callum,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2023-12-24,,callum.glass@kinlochfreight.invalid,
+KF11335,Jess,Falk,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Senior Dispatcher,Active,,2023-01-28,,jess.falk@kinlochfreight.invalid,
+KF11338,Linnea,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2017-07-20,,linnea.gallo@kinlochfreight.invalid,Assigned
+KF11347,Cora,Frey,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2015-12-25,,cora.frey@kinlochfreight.invalid,Assigned
+KF11354,Ayla,Choi,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2016-06-03,,ayla.choi@kinlochfreight.invalid,
+KF11361,Iris,Ghosh,Seasonal,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2025-02-27,,BOI-DOCK-KIOSK,
+KF11368,Kunal,Estes,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2022-08-06,,kunal.estes@kinlochfreight.invalid,
+KF11375,Belen,Ford,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2018-05-04,,belen.ford@kinlochfreight.invalid,
+KF11380,Ayla,Dawes,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2022-05-11,,ayla.dawes@kinlochfreight.invalid,Assigned
+KF11389,Heidi,Bender,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2016-12-24,,heidi.bender@kinlochfreight.invalid,
+KF11399,Eileen,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2026-02-12,,eileen.amani@kinlochfreight.invalid,
+KF11406,Alina,Hsu,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2019-12-26,,alina.hsu@kinlochfreight.invalid,Assigned
+KF11411,Ines,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2018-09-14,,ines.ghosh@kinlochfreight.invalid,Assigned
+KF11415,Alina,Frey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2026-04-08,,alina.frey@kinlochfreight.invalid,Assigned
+KF11425,Damon,Carr,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2024-12-26,,damon.carr@kinlochfreight.invalid,
+KF11430,Gavin,Clarke,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Pre-hire,,2027-09-01,,gavin.clarke@kinlochfreight.invalid,
+KF11437,Elias,Gomez,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2027-05-23,,elias.gomez@kinlochfreight.invalid,
+KF11444,Nia,Dorsey,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2027-03-26,,nia.dorsey@kinlochfreight.invalid,
+KF11452,Ines,Farrell,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2018-06-07,,ines.farrell@kinlochfreight.invalid,
+KF11462,Damon,Dorsey,Employee,JOL-01,"Joliet, IL",Network Ops,Load Planner,Active,,2027-05-04,,damon.dorsey@kinlochfreight.invalid,Assigned
+KF11467,Esther,Ghosh,Employee,BOI-02,"Boise, ID",Network Ops,Dispatcher,Pre-hire,,2027-09-01,,esther.ghosh@kinlochfreight.invalid,
+KF11471,Ines,Callahan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2022-04-10,,ines.callahan@kinlochfreight.invalid,
+KF11481,Damon,Ford,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2023-01-17,,damon.ford@kinlochfreight.invalid,
+KF11486,Iris,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2021-10-10,,iris.dorsey@kinlochfreight.invalid,Assigned
+KF11491,Mabel,Hsu,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2019-07-24,,mabel.hsu@kinlochfreight.invalid,Assigned
+KF11499,Adele,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2018-02-05,,adele.frost@kinlochfreight.invalid,Assigned
+KF11507,Ahmad,Dawes,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2021-05-07,,ahmad.dawes@kinlochfreight.invalid,Assigned
+KF11517,Darla,Frey,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2022-06-21,,darla.frey@kinlochfreight.invalid,
+KF11522,Gavin,Callahan,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2019-06-01,,gavin.callahan@kinlochfreight.invalid,
+KF11529,Kunal,Cruz,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2017-10-17,,kunal.cruz@kinlochfreight.invalid,
+KF11533,Callum,Corrigan,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2018-07-15,,callum.corrigan@kinlochfreight.invalid,Assigned
+KF11541,Hamza,Allen,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Load Planner,Active,,2015-06-15,,hamza.allen@kinlochfreight.invalid,Assigned
+KF11550,Amir,Dorsey,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2022-10-25,,amir.dorsey@kinlochfreight.invalid,
+KF11556,Belen,Flynn,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2019-08-07,,belen.flynn@kinlochfreight.invalid,
+KF11564,Cyrus,Estes,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2022-12-15,,cyrus.estes@kinlochfreight.invalid,
+KF11569,Heidi,Bates,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2026-12-12,,heidi.bates@kinlochfreight.invalid,
+KF11576,Anika,Brock,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2023-07-07,,anika.brock@kinlochfreight.invalid,
+KF11588,Nia,Barnett,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2022-08-14,,nia.barnett@kinlochfreight.invalid,Assigned
+KF11591,Faye,Ford,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2018-03-10,,faye.ford@kinlochfreight.invalid,
+KF11600,Heidi,Dolan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2021-06-13,,heidi.dolan@kinlochfreight.invalid,
+KF11607,Jess,Frost,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2021-09-01,,BOI-DOCK-KIOSK,
+KF11615,Cyrus,Decker,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2021-02-09,,cyrus.decker@kinlochfreight.invalid,
+KF11621,Iris,Finch,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2027-07-21,,iris.finch@kinlochfreight.invalid,Assigned
+KF11628,Kira,Dolan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2016-03-11,,kira.dolan@kinlochfreight.invalid,
+KF11634,Kara,Burton,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2022-08-23,,kara.burton@kinlochfreight.invalid,
+KF11639,Jess,Cox,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2017-03-10,,jess.cox@kinlochfreight.invalid,
+KF11650,Elias,Archer,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2016-06-06,,elias.archer@kinlochfreight.invalid,
+KF11654,Pia,Flynn,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2016-05-18,,pia.flynn@kinlochfreight.invalid,Assigned
+KF11662,Celine,Espinoza,Employee,AAR-04,"Aarhus, DK",Customer Service,CS Team Lead,Active,,2026-03-18,,celine.espinoza@kinlochfreight.invalid,
+KF11669,Greta,Conley,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2021-01-25,,greta.conley@kinlochfreight.invalid,
+KF11678,Amir,Fay,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2019-03-16,2027-02-11,amir.fay@kinlochfreight.invalid (disabled),
+KF11683,Kara,Hsu,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2024-10-05,,kara.hsu@kinlochfreight.invalid,
+KF11687,Cyrus,Dolan,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2018-07-14,,cyrus.dolan@kinlochfreight.invalid,Assigned
+KF11698,Diana,Carr,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2018-10-23,,diana.carr@kinlochfreight.invalid,Assigned
+KF11704,Nia,Gomez,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2026-07-03,,nia.gomez@kinlochfreight.invalid,
+KF11710,Esther,Archer,Employee,AAR-04,"Aarhus, DK",Network Ops,Exceptions Analyst,Active,,2021-05-05,,esther.archer@kinlochfreight.invalid,
+KF11717,Leif,Hsu,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2021-03-12,,leif.hsu@kinlochfreight.invalid,
+KF11727,Kellan,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2019-02-18,,kellan.espinoza@kinlochfreight.invalid,Assigned
+KF11730,Belen,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2019-02-25,,belen.glass@kinlochfreight.invalid,
+KF11741,Gavin,Frey,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2021-03-01,,gavin.frey@kinlochfreight.invalid,Assigned
+KF11746,Anika,Ghosh,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Pre-hire,,2027-09-01,,anika.ghosh@kinlochfreight.invalid,
+KF11752,Gemma,Flynn,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Senior Dispatcher,Active,,2021-11-01,,gemma.flynn@kinlochfreight.invalid,Assigned
+KF11760,Kellan,Carr,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2015-11-09,,kellan.carr@kinlochfreight.invalid,
+KF11765,Elias,Dorsey,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2015-05-11,,elias.dorsey@kinlochfreight.invalid,
+KF11775,Alina,Estes,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2017-04-14,,alina.estes@kinlochfreight.invalid,
+KF11778,Linnea,Corrigan,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2017-04-20,,linnea.corrigan@kinlochfreight.invalid,
+KF11787,Adele,Elder,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2017-11-02,,adele.elder@kinlochfreight.invalid,Assigned
+KF11793,Greta,Clarke,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2025-02-03,,greta.clarke@kinlochfreight.invalid,
+KF11805,Cyrus,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2018-10-20,,cyrus.farrell@kinlochfreight.invalid,Assigned
+KF11809,Alina,Dawes,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2016-03-16,,alina.dawes@kinlochfreight.invalid,Assigned
+KF11813,Ayla,Cobb,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2019-07-18,,ayla.cobb@kinlochfreight.invalid,
+KF11821,Edison,Dawes,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2026-09-27,,edison.dawes@kinlochfreight.invalid,
+KF11831,Idris,Fields,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2026-02-12,,idris.fields@kinlochfreight.invalid,
+KF11836,Kira,Carr,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2027-05-02,,kira.carr@kinlochfreight.invalid,Assigned
+KF11843,Linnea,Cobb,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2019-11-19,,linnea.cobb@kinlochfreight.invalid,Assigned
+KF11854,Finn,Giles,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2025-11-27,,finn.giles@kinlochfreight.invalid,
+KF11855,Freya,Brock,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2020-01-08,,freya.brock@kinlochfreight.invalid,
+KF11862,Edison,Flynn,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2024-06-12,,edison.flynn@kinlochfreight.invalid,Assigned
+KF11869,Lyle,Allen,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2021-04-09,,lyle.allen@kinlochfreight.invalid,Assigned
+KF11878,Jiro,Espinoza,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Ops Supervisor,Active,,2016-05-20,,jiro.espinoza@kinlochfreight.invalid,Assigned
+KF11887,Anika,Ford,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2021-04-24,,anika.ford@kinlochfreight.invalid,Assigned
+KF11890,Diana,Ford,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2022-05-18,,diana.ford@kinlochfreight.invalid,
+KF11899,Finn,Conley,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Coordinator,Pre-hire,,2027-09-01,,finn.conley@kinlochfreight.invalid,
+KF11904,Freya,Callahan,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2017-04-05,,freya.callahan@kinlochfreight.invalid,
+KF11915,Jess,Clarke,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2023-05-24,,jess.clarke@kinlochfreight.invalid,
+KF11921,Bethany,Brock,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2026-05-07,,bethany.brock@kinlochfreight.invalid,
+KF11929,Jess,Estes,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2026-04-28,,jess.estes@kinlochfreight.invalid,
+KF11934,Mabel,Giles,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2027-05-13,,mabel.giles@kinlochfreight.invalid,
+KF11945,Bryce,Glass,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2025-11-06,,bryce.glass@kinlochfreight.invalid,Assigned
+KF11950,Leif,Burton,Employee,NFK-03,"Norfolk, VA",Network Ops,Dispatcher,Active,,2018-10-15,,leif.burton@kinlochfreight.invalid,
+KF11956,Elias,Frost,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2023-08-06,,elias.frost@kinlochfreight.invalid,
+KF11962,Alina,Finch,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Pre-hire,,2027-09-01,,alina.finch@kinlochfreight.invalid,
+KF11970,Alina,Fields,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2020-06-17,,alina.fields@kinlochfreight.invalid,
+KF11977,Linnea,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2024-05-23,,linnea.dorsey@kinlochfreight.invalid,Assigned
+KF11985,Nia,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2015-09-11,,nia.flynn@kinlochfreight.invalid,Assigned
+KF11994,Eileen,Callahan,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2025-05-07,,eileen.callahan@kinlochfreight.invalid,
+KF11998,Callum,Cole,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2023-06-08,,callum.cole@kinlochfreight.invalid,
+KF12002,Esther,Giles,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2021-03-06,,esther.giles@kinlochfreight.invalid,
+KF12011,Hamza,Finch,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2019-09-28,,hamza.finch@kinlochfreight.invalid,
+KF12022,Greta,Elder,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2019-06-22,,greta.elder@kinlochfreight.invalid,Assigned
+KF12028,Callum,Callahan,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Analyst,Active,,2018-12-25,,callum.callahan@kinlochfreight.invalid,Assigned
+KF12031,Edison,Archer,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2024-10-13,,edison.archer@kinlochfreight.invalid,
+KF12039,Amir,Clarke,Employee,AAR-04,"Aarhus, DK",NETWORK OPERATIONS,Ops Supervisor,Active,,2025-09-13,,amir.clarke@kinlochfreight.invalid,
+KF12048,Nia,Cole,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2025-12-06,,nia.cole@kinlochfreight.invalid,Assigned
+KF12055,Kunal,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2024-05-08,,kunal.bates@kinlochfreight.invalid,Assigned
+KF12058,Anton,Decker,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2020-04-03,,anton.decker@kinlochfreight.invalid,
+KF12070,Jess,Archer,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2025-02-24,,jess.archer@kinlochfreight.invalid,
+KF12078,Jude,Calder,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2027-01-16,,jude.calder@kinlochfreight.invalid,Assigned
+KF12084,Leif,Archer,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2021-09-09,,leif.archer@kinlochfreight.invalid,
+KF12088,Lyle,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2018-04-24,,lyle.espinoza@kinlochfreight.invalid,
+KF12097,Celine,Fay,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2024-05-13,,celine.fay@kinlochfreight.invalid,
+KF12101,Mabel,Cole,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2015-01-01,,mabel.cole@kinlochfreight.invalid,
+KF12108,Linnea,Fay,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Manager,Active,,2025-12-15,,linnea.fay@kinlochfreight.invalid,
+KF12116,Mabel,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2020-11-13,,mabel.amani@kinlochfreight.invalid,
+KF12127,Faye,Dawes,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2020-11-07,,faye.dawes@kinlochfreight.invalid,Assigned
+KF12130,Jiro,Callahan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Ops Supervisor,Active,,2017-07-02,,jiro.callahan@kinlochfreight.invalid,Assigned
+KF12135,Ernesto,Callahan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Dispatcher,Active,,2026-12-27,,ernesto.callahan@kinlochfreight.invalid,Assigned
+KF12147,Kellan,Dawes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2015-04-24,,kellan.dawes@kinlochfreight.invalid,Assigned
+KF12153,Bryce,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2020-02-28,,bryce.farrell@kinlochfreight.invalid,Assigned
+KF12162,Finn,Flynn,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2018-04-01,,finn.flynn@kinlochfreight.invalid,
+KF12168,Kara,Giles,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2020-05-28,,kara.giles@kinlochfreight.invalid,Assigned
+KF12174,Jiro,Dawes,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2019-09-14,,jiro.dawes@kinlochfreight.invalid,
+KF12178,Diana,Flynn,Employee,BOI-02,"Boise, ID",Network Ops,Dispatcher,Active,,2021-10-06,,diana.flynn@kinlochfreight.invalid,Assigned
+KF12186,Ahmad,Dorsey,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Ops Supervisor,Terminated,,2027-01-01,2027-02-13,ahmad.dorsey@kinlochfreight.invalid (disabled),
+KF12192,Faye,Dorsey,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2023-11-14,,faye.dorsey@kinlochfreight.invalid,
+KF12202,Mabel,Dorsey,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2027-04-01,,mabel.dorsey@kinlochfreight.invalid,
+KF12210,Ahmad,Estes,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2027-02-26,,ahmad.estes@kinlochfreight.invalid,Assigned
+KF12212,Ayla,Brock,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2024-01-22,,ayla.brock@kinlochfreight.invalid,
+KF12224,Alina,Gallo,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2023-11-28,,alina.gallo@kinlochfreight.invalid,
+KF12232,Caleb,Flynn,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2026-02-19,,caleb.flynn@kinlochfreight.invalid,
+KF12236,Bethany,Dolan,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2026-02-12,,bethany.dolan@kinlochfreight.invalid,
+KF12245,Heidi,Estes,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2018-06-09,,heidi.estes@kinlochfreight.invalid,
+KF12253,Kunal,Cobb,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2015-04-15,,kunal.cobb@kinlochfreight.invalid,
+KF12258,Elias,Farrell,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2018-02-09,,elias.farrell@kinlochfreight.invalid,
+KF12263,Lyle,Ford,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2023-11-11,,lyle.ford@kinlochfreight.invalid,
+KF12272,Adele,Giles,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2018-06-17,,adele.giles@kinlochfreight.invalid,Assigned
+KF12275,Adele,Clarke,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2026-11-07,,adele.clarke@kinlochfreight.invalid,
+KF12283,Mabel,Burton,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2024-03-17,,mabel.burton@kinlochfreight.invalid,Assigned
+KF12295,Kellan,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Terminated,,2023-08-13,2027-01-06,kellan.calder@kinlochfreight.invalid (disabled),Assigned
+KF12297,Bryce,Fay,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2024-02-13,,bryce.fay@kinlochfreight.invalid,Assigned
+KF12304,Bryce,Ghosh,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2025-01-01,,bryce.ghosh@kinlochfreight.invalid,
+KF12312,Lyle,Fay,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2026-06-26,,lyle.fay@kinlochfreight.invalid,
+KF12317,Greta,Giles,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2019-05-15,,greta.giles@kinlochfreight.invalid,
+KF12326,Idris,Allen,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2026-03-08,,idris.allen@kinlochfreight.invalid,
+KF12337,Ines,Choi,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2023-05-18,,ines.choi@kinlochfreight.invalid,
+KF12341,Kara,Decker,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2026-10-06,,kara.decker@kinlochfreight.invalid,
+KF12345,Adele,Bates,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2019-06-13,,adele.bates@kinlochfreight.invalid,
+KF12357,Caleb,Ford,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2020-11-13,,caleb.ford@kinlochfreight.invalid,
+KF12365,Nia,Espinoza,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2017-05-08,,nia.espinoza@kinlochfreight.invalid,
+KF12366,Belen,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2021-04-13,,belen.falk@kinlochfreight.invalid,Assigned
+KF12375,Pia,Giles,Employee,BOI-02,"Boise, ID",Network Ops,Dispatcher,Active,,2019-12-20,,pia.giles@kinlochfreight.invalid,
+KF12382,Heidi,Glass,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2027-01-24,,heidi.glass@kinlochfreight.invalid,
+KF12390,Cora,Hsu,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2016-02-13,,cora.hsu@kinlochfreight.invalid,Assigned
+KF12399,Cora,Archer,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2016-02-01,,cora.archer@kinlochfreight.invalid,Assigned
+KF12405,Esther,Cole,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2024-07-13,,esther.cole@kinlochfreight.invalid,
+KF12414,Nia,Conley,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2024-09-16,,nia.conley@kinlochfreight.invalid,
+KF12418,Hamza,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2017-04-12,,hamza.burton@kinlochfreight.invalid,
+KF12428,Leif,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2024-07-11,,leif.amani@kinlochfreight.invalid,Assigned
+KF12430,Anton,Cox,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Analyst,Active,,2019-12-28,,anton.cox@kinlochfreight.invalid,Assigned
+KF12441,Damon,Falk,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2015-12-19,,damon.falk@kinlochfreight.invalid,
+KF12449,Cora,Dolan,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2020-05-27,,cora.dolan@kinlochfreight.invalid,
+KF12455,Pia,Cole,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2019-12-10,,pia.cole@kinlochfreight.invalid,Assigned
+KF12461,Iris,Cox,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2022-02-13,,iris.cox@kinlochfreight.invalid,Assigned
+KF12467,Ernesto,Estes,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2015-06-25,,ernesto.estes@kinlochfreight.invalid,Assigned
+KF12476,Diana,Clarke,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-05-17,,diana.clarke@kinlochfreight.invalid,Assigned
+KF12482,Ines,Espinoza,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Load Planner,Active,,2017-03-01,,ines.espinoza@kinlochfreight.invalid,Assigned
+KF12487,Anika,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2026-04-08,,anika.estes@kinlochfreight.invalid,Assigned
+KF12497,Kara,Ford,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2024-09-03,,kara.ford@kinlochfreight.invalid,
+KF12505,Kellan,Fields,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2018-12-26,,kellan.fields@kinlochfreight.invalid,
+KF12507,Bethany,Ford,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2020-03-02,,BOI-DOCK-KIOSK,
+KF12516,Mabel,Archer,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2024-06-18,,mabel.archer@kinlochfreight.invalid,Assigned
+KF12526,Ayla,Estes,Employee,AAR-04,"Aarhus, DK",Network Ops,Ops Supervisor,Active,,2022-04-28,,ayla.estes@kinlochfreight.invalid,
+KF12528,Heidi,Elder,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2020-10-08,,heidi.elder@kinlochfreight.invalid,
+KF12534,Bryce,Estes,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2024-08-19,,bryce.estes@kinlochfreight.invalid,
+KF12544,Faye,Dolan,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2023-07-12,,BOI-DOCK-KIOSK,
+KF12551,Gemma,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2023-10-11,,gemma.burton@kinlochfreight.invalid,
+KF12558,Mabel,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2023-05-23,,mabel.farrell@kinlochfreight.invalid,Assigned
+KF12568,Jude,Carr,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2023-03-12,,jude.carr@kinlochfreight.invalid,
+KF12573,Ines,Archer,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2019-07-06,,ines.archer@kinlochfreight.invalid,
+KF12577,Kunal,Dorsey,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2024-11-14,,kunal.dorsey@kinlochfreight.invalid,
+KF12588,Alina,Clarke,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2021-02-11,,alina.clarke@kinlochfreight.invalid,
+KF12592,Cyrus,Frey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2020-06-16,2027-02-22,cyrus.frey@kinlochfreight.invalid (disabled),Assigned
+KF12599,Heidi,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2019-05-02,,heidi.conley@kinlochfreight.invalid,Assigned
+KF12608,Bethany,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2025-04-08,,bethany.flynn@kinlochfreight.invalid,Assigned
+KF12614,Esther,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Pre-hire,,2027-11-15,,,
+KF12621,Linnea,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2015-11-09,,linnea.glass@kinlochfreight.invalid,
+KF12630,Eileen,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2023-05-22,,eileen.flynn@kinlochfreight.invalid,Assigned
+KF12636,Finn,Bates,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2015-08-15,,finn.bates@kinlochfreight.invalid,
+KF12640,Jude,Hsu,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Manager,Active,,2026-01-05,,jude.hsu@kinlochfreight.invalid,
+KF12650,Greta,Hsu,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2023-09-26,,greta.hsu@kinlochfreight.invalid,
+KF12653,Gavin,Carr,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2020-05-05,,gavin.carr@kinlochfreight.invalid,
+KF12665,Heidi,Carr,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2016-06-16,,heidi.carr@kinlochfreight.invalid,Assigned
+KF12671,Idris,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2021-03-07,,idris.ghosh@kinlochfreight.invalid,Assigned
+KF12678,Mabel,Calder,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2024-12-23,,mabel.calder@kinlochfreight.invalid,
+KF12685,Kellan,Amani,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2024-01-24,,kellan.amani@kinlochfreight.invalid,
+KF12688,Ernesto,Cruz,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2023-02-02,,ernesto.cruz@kinlochfreight.invalid,Assigned
+KF12700,Darla,Dolan,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2026-09-07,,darla.dolan@kinlochfreight.invalid,Assigned
+KF12702,Anika,Gomez,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2024-09-23,,anika.gomez@kinlochfreight.invalid,
+KF12712,Gavin,Fay,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2026-12-19,,gavin.fay@kinlochfreight.invalid,
+KF12720,Amir,Flynn,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2027-07-21,,amir.flynn@kinlochfreight.invalid,
+KF12724,Kara,Callahan,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2024-05-05,,kara.callahan@kinlochfreight.invalid,
+KF12733,Gemma,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2026-02-12,,gemma.ghosh@kinlochfreight.invalid,Assigned
+KF12743,Pia,Cox,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2020-08-23,,pia.cox@kinlochfreight.invalid,
+KF12745,Jiro,Dolan,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2022-02-04,,jiro.dolan@kinlochfreight.invalid,
+KF12754,Nia,Giles,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2026-01-27,,nia.giles@kinlochfreight.invalid,
+KF12758,Lyle,Dolan,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2015-05-25,,lyle.dolan@kinlochfreight.invalid,Assigned
+KF12771,Cyrus,Gomez,Employee,AAR-04,"Aarhus, DK",NETWORK OPERATIONS,Ops Supervisor,Active,,2020-04-23,,cyrus.gomez@kinlochfreight.invalid,
+KF12774,Cyrus,Calder,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2026-05-23,,cyrus.calder@kinlochfreight.invalid,
+KF12779,Anton,Callahan,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Leave of Absence,2028-04-05,2026-02-12,,anton.callahan@kinlochfreight.invalid,
+KF12787,Alina,Barnett,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Senior Dispatcher,Active,,2015-06-28,,alina.barnett@kinlochfreight.invalid,
+KF12796,Lyle,Hsu,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2017-10-04,,lyle.hsu@kinlochfreight.invalid,
+KF12806,Leif,Fields,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2021-05-01,,leif.fields@kinlochfreight.invalid,Assigned
+KF12811,Adele,Burton,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2023-01-03,,adele.burton@kinlochfreight.invalid,Assigned
+KF12815,Celine,Cobb,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2026-10-25,,celine.cobb@kinlochfreight.invalid,
+KF12825,Anton,Calder,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2024-12-14,,anton.calder@kinlochfreight.invalid,
+KF12833,Eileen,Cruz,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2021-12-12,,eileen.cruz@kinlochfreight.invalid,
+KF12836,Lyle,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2027-01-28,,lyle.burton@kinlochfreight.invalid,
+KF12845,Celine,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2026-01-08,,celine.gallo@kinlochfreight.invalid,Assigned
+KF12855,Edison,Allen,Employee,JOL-01,"Joliet, IL",Network Ops,Load Planner,Active,,2024-05-12,,edison.allen@kinlochfreight.invalid,Assigned
+KF12861,Lyle,Amani,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2023-07-22,,lyle.amani@kinlochfreight.invalid,
+KF12864,Heidi,Dorsey,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2016-03-04,,heidi.dorsey@kinlochfreight.invalid,
+KF12871,Esther,Calder,Employee,NFK-03,"Norfolk, VA",Network Ops,Senior Dispatcher,Active,,2026-03-02,,esther.calder@kinlochfreight.invalid,
+KF12881,Esther,Dolan,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2020-04-01,,esther.dolan@kinlochfreight.invalid,Assigned
+KF12889,Gavin,Fields,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2018-11-24,,gavin.fields@kinlochfreight.invalid,
+KF12894,Kellan,Elder,Employee,JOL-01,"Joliet, IL",Finance,Accountant,Active,,2025-02-25,,kellan.elder@kinlochfreight.invalid,
+KF12904,Greta,Callahan,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2017-08-13,,greta.callahan@kinlochfreight.invalid,Assigned
+KF12911,Cyrus,Falk,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2025-11-23,,cyrus.falk@kinlochfreight.invalid,
+KF12918,Kira,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2016-06-09,,kira.espinoza@kinlochfreight.invalid,
+KF12923,Anika,Allen,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2026-09-20,,anika.allen@kinlochfreight.invalid,
+KF12929,Bethany,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Terminated,,2022-10-03,2027-03-15,bethany.espinoza@kinlochfreight.invalid (disabled),
+KF12937,Cora,Finch,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2017-09-23,,cora.finch@kinlochfreight.invalid,Assigned
+KF12944,Bethany,Choi,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2017-01-09,,bethany.choi@kinlochfreight.invalid,
+KF12952,Alina,Brock,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Terminated,,2015-02-21,2027-05-03,alina.brock@kinlochfreight.invalid (disabled),Assigned
+KF12959,Eileen,Elder,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2019-03-08,,eileen.elder@kinlochfreight.invalid,
+KF12966,Anton,Finch,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2023-12-20,,anton.finch@kinlochfreight.invalid,Assigned
+KF12968,Mabel,Conley,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2020-07-13,,mabel.conley@kinlochfreight.invalid,
+KF12980,Damon,Decker,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2021-02-03,,damon.decker@kinlochfreight.invalid,
+KF12987,Celine,Dolan,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2018-03-02,,celine.dolan@kinlochfreight.invalid,
+KF12994,Ines,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2019-02-01,,ines.gomez@kinlochfreight.invalid,Assigned
+KF13001,Celine,Cole,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2024-07-26,,celine.cole@kinlochfreight.invalid,Assigned
+KF13008,Cian,Dawes,Seasonal,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2017-09-20,,BOI-DOCK-KIOSK,
+KF13011,Adele,Carr,Employee,BOI-02,"Boise, ID",Network Ops,Dispatcher,Pre-hire,,2027-11-15,,,
+KF13017,Adele,Finch,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2022-03-23,,adele.finch@kinlochfreight.invalid,
+KF13027,Jude,Cox,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2026-05-20,,jude.cox@kinlochfreight.invalid,
+KF13035,Freya,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Pre-hire,,2027-09-01,,freya.estes@kinlochfreight.invalid,
+KF13039,Heidi,Brock,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2026-02-12,,heidi.brock@kinlochfreight.invalid,
+KF13050,Greta,Barnett,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2026-08-22,,greta.barnett@kinlochfreight.invalid,
+KF13054,Idris,Corrigan,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Leave of Absence,2028-04-19,2022-07-05,,idris.corrigan@kinlochfreight.invalid,
+KF13065,Callum,Archer,Employee,NFK-03,"Norfolk, VA",Network Ops,Exceptions Analyst,Active,,2019-10-24,,callum.archer@kinlochfreight.invalid,
+KF13068,Hamza,Giles,Employee,NFK-03,"Norfolk, VA",Network Ops,Senior Dispatcher,Active,,2021-03-07,,hamza.giles@kinlochfreight.invalid,
+KF13076,Caleb,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2017-10-28,,caleb.dorsey@kinlochfreight.invalid,Assigned
+KF13080,Celine,Fields,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2016-07-17,,celine.fields@kinlochfreight.invalid,
+KF13092,Pia,Cruz,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Pre-hire,,2027-09-01,,pia.cruz@kinlochfreight.invalid,
+KF13099,Jess,Ghosh,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2017-12-02,,jess.ghosh@kinlochfreight.invalid,
+KF13103,Ernesto,Cobb,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2020-07-22,,ernesto.cobb@kinlochfreight.invalid,Assigned
+KF13114,Mabel,Dawes,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2018-12-05,,mabel.dawes@kinlochfreight.invalid,
+KF13119,Iris,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2026-11-05,,iris.falk@kinlochfreight.invalid,Assigned
+KF13128,Lyle,Cruz,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Terminated,,2024-11-03,2027-06-22,lyle.cruz@kinlochfreight.invalid (disabled),
+KF13129,Bryce,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2025-09-24,,bryce.burton@kinlochfreight.invalid,
+KF13137,Belen,Cole,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2024-05-16,,belen.cole@kinlochfreight.invalid,
+KF13146,Bryce,Gallo,Contractor,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2023-01-17,,bryce.gallo@kinlochfreight.invalid,
+KF13154,Damon,Gallo,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2022-06-27,,damon.gallo@kinlochfreight.invalid,Assigned
+KF13159,Bethany,Estes,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2015-03-19,,bethany.estes@kinlochfreight.invalid,
+KF13169,Cora,Frost,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2026-03-09,,cora.frost@kinlochfreight.invalid,
+KF13177,Diana,Barnett,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2019-02-27,,diana.barnett@kinlochfreight.invalid,Assigned
+KF13178,Idris,Estes,Seasonal,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2020-05-04,,BOI-DOCK-KIOSK,
+KF13185,Ernesto,Brock,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2019-06-19,,ernesto.brock@kinlochfreight.invalid,
+KF13194,Mabel,Finch,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2021-12-02,,mabel.finch@kinlochfreight.invalid,Assigned
+KF13202,Jude,Gomez,Seasonal,BOI-02,"Boise, ID",Network Ops,Ops Supervisor,Active,,2026-01-20,,BOI-DOCK-KIOSK,
+KF13207,Jiro,Archer,Employee,NFK-03,"Norfolk, VA",Network Ops,Load Planner,Active,,2020-05-12,,jiro.archer@kinlochfreight.invalid,
+KF13216,Callum,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Leave of Absence,2027-08-29,2021-07-23,,callum.flynn@kinlochfreight.invalid,Assigned
+KF13226,Caleb,Frost,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Load Planner,Active,,2022-03-16,,caleb.frost@kinlochfreight.invalid,Assigned
+KF13228,Finn,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2018-03-16,,finn.amani@kinlochfreight.invalid,Assigned
+KF13237,Belen,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2024-10-18,,belen.conley@kinlochfreight.invalid,Assigned
+KF13245,Gemma,Hsu,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2021-10-04,,gemma.hsu@kinlochfreight.invalid,Assigned
+KF13251,Jess,Dolan,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2026-11-27,,jess.dolan@kinlochfreight.invalid,
+KF13256,Edison,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2015-10-10,,edison.frost@kinlochfreight.invalid,Assigned
+KF13268,Jess,Bender,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2019-11-17,,jess.bender@kinlochfreight.invalid,
+KF13275,Kira,Cole,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2017-10-09,,kira.cole@kinlochfreight.invalid,
+KF13280,Jude,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2022-12-17,,jude.conley@kinlochfreight.invalid,Assigned
+KF13288,Esther,Conley,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2018-06-11,,esther.conley@kinlochfreight.invalid,Assigned
+KF13294,Hamza,Fay,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2021-11-23,,hamza.fay@kinlochfreight.invalid,
+KF13302,Bryce,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2024-12-23,,bryce.dorsey@kinlochfreight.invalid,Assigned
+KF13309,Nia,Falk,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2017-07-14,,nia.falk@kinlochfreight.invalid,
+KF13316,Hamza,Cox,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2016-11-26,,hamza.cox@kinlochfreight.invalid,
+KF13319,Jude,Fields,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2016-03-22,,jude.fields@kinlochfreight.invalid,Assigned
+KF13331,Cian,Ford,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Analyst,Active,,2016-01-20,,cian.ford@kinlochfreight.invalid,
+KF13332,Faye,Bender,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2026-01-19,,faye.bender@kinlochfreight.invalid,
+KF13339,Linnea,Ghosh,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2015-05-02,,linnea.ghosh@kinlochfreight.invalid,
+KF13348,Celine,Giles,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2019-03-06,,celine.giles@kinlochfreight.invalid,Assigned
+KF13355,Anika,Fay,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2019-01-21,,anika.fay@kinlochfreight.invalid,
+KF13360,Cyrus,Burton,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2018-05-22,,cyrus.burton@kinlochfreight.invalid,
+KF13370,Caleb,Callahan,Employee,AAR-04,"Aarhus, DK",Customer Service,Customer Service Rep,Active,,2023-07-09,,caleb.callahan@kinlochfreight.invalid,
+KF13377,Gemma,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Pre-hire,,2027-09-01,,gemma.frey@kinlochfreight.invalid,
+KF13385,Eileen,Dawes,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2018-11-27,,eileen.dawes@kinlochfreight.invalid,
+KF13389,Gemma,Ford,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2026-06-01,,gemma.ford@kinlochfreight.invalid,
+KF13399,Idris,Cox,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2016-11-17,,idris.cox@kinlochfreight.invalid,Assigned
+KF13405,Leif,Decker,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2026-02-12,,leif.decker@kinlochfreight.invalid,
+KF13410,Iris,Callahan,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Terminated,,2019-08-14,2027-01-16,iris.callahan@kinlochfreight.invalid (disabled),
+KF13421,Ahmad,Callahan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2015-12-12,,ahmad.callahan@kinlochfreight.invalid,
+KF13427,Bethany,Farrell,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Analyst,Active,,2015-10-04,,bethany.farrell@kinlochfreight.invalid,Assigned
+KF13431,Ayla,Ghosh,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2019-01-11,,ayla.ghosh@kinlochfreight.invalid,
+KF13440,Anton,Bender,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2020-11-10,,anton.bender@kinlochfreight.invalid,
+KF13448,Alina,Bender,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2017-07-17,,alina.bender@kinlochfreight.invalid,
+KF13451,Anton,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2016-07-01,,anton.frey@kinlochfreight.invalid,
+KF13460,Darla,Gallo,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2015-02-23,,darla.gallo@kinlochfreight.invalid,
+KF13467,Nia,Fay,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2020-12-17,,nia.fay@kinlochfreight.invalid,
+KF13475,Kara,Ghosh,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2020-07-11,,kara.ghosh@kinlochfreight.invalid,Assigned
+KF13480,Leif,Finch,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2021-11-10,,leif.finch@kinlochfreight.invalid,Assigned
+KF13486,Mabel,Clarke,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Terminated,,2017-03-14,2027-02-11,mabel.clarke@kinlochfreight.invalid (disabled),
+KF13497,Anton,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2024-03-16,,anton.gallo@kinlochfreight.invalid,Assigned
+KF13504,Gemma,Cole,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Terminated,,2025-02-21,2027-06-19,gemma.cole@kinlochfreight.invalid (disabled),
+KF13512,Amir,Allen,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2025-08-28,,amir.allen@kinlochfreight.invalid,
+KF13519,Greta,Cobb,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2017-07-19,,greta.cobb@kinlochfreight.invalid,Assigned
+KF13525,Caleb,Choi,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2015-12-08,,caleb.choi@kinlochfreight.invalid,
+KF13529,Cora,Farrell,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2018-10-08,,cora.farrell@kinlochfreight.invalid,
+KF13541,Jude,Flynn,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2023-01-17,,jude.flynn@kinlochfreight.invalid,
+KF13545,Kira,Glass,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2025-03-12,,kira.glass@kinlochfreight.invalid,Assigned
+KF13551,Edison,Finch,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2015-06-21,2027-07-04,edison.finch@kinlochfreight.invalid (disabled),Assigned
+KF13560,Damon,Dawes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2018-02-09,,damon.dawes@kinlochfreight.invalid,
+KF13564,Damon,Cox,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2021-10-11,,damon.cox@kinlochfreight.invalid,
+KF13572,Faye,Calder,Seasonal,BOI-02,"Boise, ID",NETWORK OPERATIONS,Ops Supervisor,Active,,2027-01-07,,BOI-DOCK-KIOSK,
+KF13580,Darla,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-02-19,,darla.frost@kinlochfreight.invalid,Assigned
+KF13587,Jude,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2023-09-11,,jude.decker@kinlochfreight.invalid,Assigned
+KF13592,Anika,Dawes,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2019-01-27,,anika.dawes@kinlochfreight.invalid,Assigned
+KF13599,Ahmad,Clarke,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2026-02-23,,ahmad.clarke@kinlochfreight.invalid,
+KF13608,Kellan,Clarke,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2026-02-12,,kellan.clarke@kinlochfreight.invalid,Assigned
+KF13615,Lyle,Frost,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2020-05-03,,lyle.frost@kinlochfreight.invalid,
+KF13622,Amir,Finch,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2021-12-24,,amir.finch@kinlochfreight.invalid,
+KF13631,Ines,Cobb,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Leave of Absence,2027-08-22,2019-09-09,,ines.cobb@kinlochfreight.invalid,Assigned
+KF13634,Anika,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2018-03-12,,anika.aguirre@kinlochfreight.invalid,Assigned
+KF13645,Ayla,Cox,Employee,JOL-01,"Joliet, IL",Finance,Accountant,Active,,2023-02-25,,ayla.cox@kinlochfreight.invalid,
+KF13651,Darla,Corrigan,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Dispatcher,Active,,2019-05-04,,darla.corrigan@kinlochfreight.invalid,
+KF13656,Kara,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2026-04-12,,kara.frost@kinlochfreight.invalid,Assigned
+KF13666,Heidi,Fields,Employee,BOI-02,"Boise, ID",Network Ops,Ops Supervisor,Terminated,,2018-06-18,2027-07-10,heidi.fields@kinlochfreight.invalid (disabled),Assigned
+KF13669,Kunal,Barnett,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2017-03-26,,kunal.barnett@kinlochfreight.invalid,Assigned
+KF13679,Darla,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2016-04-19,,darla.calder@kinlochfreight.invalid,Assigned
+KF13686,Iris,Barnett,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2022-09-12,,iris.barnett@kinlochfreight.invalid,Assigned
+KF13693,Idris,Frost,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2016-09-25,,idris.frost@kinlochfreight.invalid,
+KF13701,Ernesto,Cole,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2020-10-20,,ernesto.cole@kinlochfreight.invalid,Assigned
+KF13705,Greta,Finch,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2020-03-28,,greta.finch@kinlochfreight.invalid,Assigned
+KF13713,Kunal,Calder,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2020-09-28,,kunal.calder@kinlochfreight.invalid,
+KF13723,Freya,Carr,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2016-05-15,,freya.carr@kinlochfreight.invalid,
+KF13726,Celine,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2015-07-04,,celine.burton@kinlochfreight.invalid,
+KF13736,Celine,Carr,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Active,,2024-03-06,,celine.carr@kinlochfreight.invalid,Assigned
+KF13744,Kira,Aguirre,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2022-03-25,,kira.aguirre@kinlochfreight.invalid,
+KF13747,Gavin,Cole,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2026-03-13,,gavin.cole@kinlochfreight.invalid,
+KF13756,Diana,Dolan,Employee,BOI-02,"Boise, ID",Network Ops,Exceptions Coordinator,Active,,2020-06-22,,diana.dolan@kinlochfreight.invalid,
+KF13764,Ines,Dolan,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2020-04-11,,ines.dolan@kinlochfreight.invalid,
+KF13767,Faye,Falk,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2020-12-02,,faye.falk@kinlochfreight.invalid,
+KF13773,Callum,Amani,Seasonal,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2027-05-12,,BOI-DOCK-KIOSK,
+KF13782,Alina,Ford,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2021-08-16,,alina.ford@kinlochfreight.invalid,
+KF13792,Bryce,Amani,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2026-02-12,,bryce.amani@kinlochfreight.invalid,
+KF13799,Amir,Falk,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2020-02-12,,amir.falk@kinlochfreight.invalid,
+KF13807,Leif,Clarke,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2019-12-12,,leif.clarke@kinlochfreight.invalid,Assigned
+KF13812,Iris,Fields,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2019-03-24,,iris.fields@kinlochfreight.invalid,Assigned
+KF13815,Finn,Fields,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2023-01-21,,finn.fields@kinlochfreight.invalid,
+KF13827,Esther,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Terminated,,2019-08-05,2027-04-21,esther.dorsey@kinlochfreight.invalid (disabled),
+KF13831,Damon,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2021-01-25,,damon.ghosh@kinlochfreight.invalid,Assigned
+KF13842,Eileen,Gallo,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Pre-hire,,2027-09-01,,eileen.gallo@kinlochfreight.invalid,
+KF13847,Kira,Cox,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2017-05-23,,kira.cox@kinlochfreight.invalid,Assigned
+KF13851,Damon,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2018-04-13,,damon.espinoza@kinlochfreight.invalid,Assigned
+KF13860,Cyrus,Hsu,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2018-07-19,,cyrus.hsu@kinlochfreight.invalid,
+KF13870,Amir,Ghosh,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2021-10-19,,amir.ghosh@kinlochfreight.invalid,
+KF13876,Kira,Finch,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2015-12-07,,kira.finch@kinlochfreight.invalid,
+KF13882,Ines,Corrigan,Employee,BOI-02,"Boise, ID",Network Ops,Load Planner,Active,,2026-02-12,,ines.corrigan@kinlochfreight.invalid,Assigned
+KF13887,Pia,Calder,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2026-12-17,,pia.calder@kinlochfreight.invalid,
+KF13896,Cora,Falk,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Coordinator,Active,,2020-06-04,,cora.falk@kinlochfreight.invalid,Assigned
+KF13900,Finn,Clarke,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2021-06-19,,finn.clarke@kinlochfreight.invalid,
+KF13908,Kara,Espinoza,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2023-02-28,,kara.espinoza@kinlochfreight.invalid,Assigned
+KF13915,Iris,Decker,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2022-08-07,,iris.decker@kinlochfreight.invalid,Assigned
+KF13922,Adele,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Terminated,,2026-02-12,2027-03-19,adele.falk@kinlochfreight.invalid (disabled),
+KF13929,Kunal,Ford,Employee,AAR-04,"Aarhus, DK",NETWORK OPERATIONS,Ops Supervisor,Active,,2022-11-26,,kunal.ford@kinlochfreight.invalid,
+KF13939,Finn,Cobb,Seasonal,BOI-02,"Boise, ID",NETWORK OPERATIONS,Dispatcher,Active,,2027-01-01,,BOI-DOCK-KIOSK,
+KF13944,Damon,Choi,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2025-07-07,,damon.choi@kinlochfreight.invalid,Assigned
+KF13949,Jude,Dolan,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2025-02-12,,jude.dolan@kinlochfreight.invalid,
+KF13960,Nia,Aguirre,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2016-04-08,,nia.aguirre@kinlochfreight.invalid,
+KF13968,Idris,Fay,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2026-01-17,,idris.fay@kinlochfreight.invalid,
+KF13972,Cian,Choi,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2024-02-10,,cian.choi@kinlochfreight.invalid,Assigned
+KF13978,Gemma,Gallo,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2022-06-06,,gemma.gallo@kinlochfreight.invalid,
+KF13988,Elias,Cruz,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2025-06-06,,elias.cruz@kinlochfreight.invalid,
+KF13992,Ernesto,Elder,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2016-07-16,,ernesto.elder@kinlochfreight.invalid,
+KF13998,Faye,Decker,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2021-02-26,,faye.decker@kinlochfreight.invalid,
+KF14010,Callum,Brock,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2026-02-12,,BOI-DOCK-KIOSK,
+KF14016,Amir,Dolan,Employee,NFK-03,"Norfolk, VA",Network Ops,Senior Dispatcher,Active,,2020-11-16,,amir.dolan@kinlochfreight.invalid,
+KF14022,Celine,Finch,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2016-05-04,,celine.finch@kinlochfreight.invalid,Assigned
+KF14028,Damon,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2016-02-18,,damon.aguirre@kinlochfreight.invalid,Assigned
+KF14035,Kunal,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Terminated,,2016-09-19,2027-03-28,kunal.frey@kinlochfreight.invalid (disabled),
+KF14044,Linnea,Calder,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Dispatcher,Active,,2016-01-12,,linnea.calder@kinlochfreight.invalid,Assigned
+KF14051,Jude,Elder,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2017-09-09,,jude.elder@kinlochfreight.invalid,
+KF14058,Anika,Elder,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2015-07-01,,anika.elder@kinlochfreight.invalid,Assigned
+KF14065,Anton,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Terminated,,2018-03-17,2027-05-22,anton.ghosh@kinlochfreight.invalid (disabled),Assigned
+KF14071,Callum,Fay,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2022-11-28,,callum.fay@kinlochfreight.invalid,
+KF14077,Amir,Cole,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2016-03-21,,amir.cole@kinlochfreight.invalid,
+KF14087,Faye,Cobb,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Terminated,,2021-05-23,2027-03-02,faye.cobb@kinlochfreight.invalid (disabled),Assigned
+KF14091,Finn,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2025-05-08,,finn.espinoza@kinlochfreight.invalid,Assigned
+KF14101,Diana,Allen,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Pre-hire,,2027-11-15,,,
+KF14102,Damon,Calder,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2018-11-02,,damon.calder@kinlochfreight.invalid,
+KF14113,Kunal,Fields,Employee,BOI-02,"Boise, ID",Network Ops,Ops Supervisor,Active,,2022-08-21,,kunal.fields@kinlochfreight.invalid,
+KF14120,Kara,Elder,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2022-05-13,,kara.elder@kinlochfreight.invalid,
+KF14129,Jude,Fay,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2022-07-05,,jude.fay@kinlochfreight.invalid,
+KF14130,Anton,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Terminated,,2025-04-03,2027-05-25,anton.conley@kinlochfreight.invalid (disabled),Assigned
+KF14139,Ernesto,Choi,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-09-16,,ernesto.choi@kinlochfreight.invalid,Assigned
+KF14147,Linnea,Frost,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2021-05-21,,linnea.frost@kinlochfreight.invalid,
+KF14152,Callum,Falk,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2019-05-26,,callum.falk@kinlochfreight.invalid,
+KF14159,Kellan,Giles,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2018-04-12,,kellan.giles@kinlochfreight.invalid,
+KF14168,Elias,Burton,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2025-10-26,,elias.burton@kinlochfreight.invalid,
+KF14178,Hamza,Callahan,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2025-07-22,,hamza.callahan@kinlochfreight.invalid,
+KF14181,Darla,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2021-08-20,,darla.espinoza@kinlochfreight.invalid,
+KF14186,Ernesto,Archer,Employee,AAR-04,"Aarhus, DK",Customer Service,Customer Service Rep,Active,,2021-01-23,,ernesto.archer@kinlochfreight.invalid,
+KF14198,Gavin,Falk,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2022-05-27,,gavin.falk@kinlochfreight.invalid,
+KF14202,Jiro,Fields,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Senior Dispatcher,Active,,2024-05-22,,jiro.fields@kinlochfreight.invalid,
+KF14208,Esther,Glass,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Ops Supervisor,Active,,2022-04-15,,esther.glass@kinlochfreight.invalid,Assigned
+KF14215,Kellan,Gallo,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2022-02-13,,kellan.gallo@kinlochfreight.invalid,Assigned
+KF14223,Adele,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2017-06-13,,adele.conley@kinlochfreight.invalid,Assigned
+KF14230,Ayla,Callahan,Contractor,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2023-05-12,,ayla.callahan@kinlochfreight.invalid,Assigned
+KF14235,Linnea,Dawes,Contractor,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2018-01-25,,linnea.dawes@kinlochfreight.invalid,
+KF14242,Cyrus,Clarke,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2019-02-27,,cyrus.clarke@kinlochfreight.invalid,Assigned
+KF14253,Cian,Amani,Employee,AAR-04,"Aarhus, DK",Network Ops,Ops Supervisor,Active,,2015-07-12,,cian.amani@kinlochfreight.invalid,
+KF14258,Gavin,Allen,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2021-04-18,,gavin.allen@kinlochfreight.invalid,
+KF14264,Faye,Farrell,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2019-11-23,,faye.farrell@kinlochfreight.invalid,
+KF14270,Kellan,Cox,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2025-12-27,,kellan.cox@kinlochfreight.invalid,
+KF14278,Jess,Finch,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2019-04-22,,jess.finch@kinlochfreight.invalid,
+KF14285,Amir,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2026-08-17,,amir.bender@kinlochfreight.invalid,Assigned
+KF14294,Ahmad,Fay,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2017-06-03,,ahmad.fay@kinlochfreight.invalid,
+KF14304,Anika,Bender,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2021-02-26,,anika.bender@kinlochfreight.invalid,
+KF14311,Nia,Cobb,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2027-01-24,,nia.cobb@kinlochfreight.invalid,
+KF14317,Eileen,Decker,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Relations Analyst,Active,,2015-11-09,,eileen.decker@kinlochfreight.invalid,
+KF14322,Esther,Farrell,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2020-08-05,,esther.farrell@kinlochfreight.invalid,
+KF14326,Elias,Calder,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Analyst,Active,,2017-05-08,,elias.calder@kinlochfreight.invalid,
+KF14333,Darla,Callahan,Seasonal,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2025-09-05,,BOI-DOCK-KIOSK,
+KF14346,Darla,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2018-01-07,,darla.bender@kinlochfreight.invalid,Assigned
+KF14350,Caleb,Espinoza,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2019-10-25,,caleb.espinoza@kinlochfreight.invalid,
+KF14359,Faye,Conley,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2027-06-08,,faye.conley@kinlochfreight.invalid,
+KF14362,Jess,Frey,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2020-05-08,,BOI-DOCK-KIOSK,
+KF14371,Darla,Choi,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2015-06-05,,darla.choi@kinlochfreight.invalid,
+KF14376,Kira,Allen,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2018-10-03,,kira.allen@kinlochfreight.invalid,
+KF14387,Heidi,Cole,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Load Planner,Active,,2017-03-07,,heidi.cole@kinlochfreight.invalid,Assigned
+KF14391,Mabel,Aguirre,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2024-05-18,,mabel.aguirre@kinlochfreight.invalid,Assigned
+KF14400,Edison,Ghosh,Employee,JOL-01,"Joliet, IL",Network Ops,Load Planner,Active,,2025-02-04,,edison.ghosh@kinlochfreight.invalid,Assigned
+KF14409,Kunal,Brock,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2018-01-24,,kunal.brock@kinlochfreight.invalid,
+KF14416,Eileen,Dorsey,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2019-07-15,,eileen.dorsey@kinlochfreight.invalid,
+KF14417,Gavin,Dorsey,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2021-04-11,,gavin.dorsey@kinlochfreight.invalid,
+KF14430,Elias,Falk,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2025-01-14,,elias.falk@kinlochfreight.invalid,
+KF14437,Linnea,Allen,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2019-05-14,,linnea.allen@kinlochfreight.invalid,
+KF14444,Belen,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2018-02-12,,belen.bates@kinlochfreight.invalid,Assigned
+KF14450,Jude,Callahan,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2016-04-01,,jude.callahan@kinlochfreight.invalid,
+KF14457,Adele,Ghosh,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2019-03-01,,adele.ghosh@kinlochfreight.invalid,
+KF14459,Gavin,Elder,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2017-07-23,,gavin.elder@kinlochfreight.invalid,
+KF14467,Linnea,Hsu,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Relations Analyst,Active,,2024-05-17,,linnea.hsu@kinlochfreight.invalid,
+KF14473,Caleb,Frey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2018-11-18,,caleb.frey@kinlochfreight.invalid,Assigned
+KF14484,Ines,Bates,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2022-05-26,,ines.bates@kinlochfreight.invalid,Assigned
+KF14487,Faye,Corrigan,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2025-02-03,,faye.corrigan@kinlochfreight.invalid,Assigned
+KF14499,Darla,Cole,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2015-09-10,,darla.cole@kinlochfreight.invalid,
+KF14505,Cyrus,Flynn,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2026-02-12,,cyrus.flynn@kinlochfreight.invalid,
+KF14508,Jiro,Gomez,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Analyst,Active,,2016-12-28,,jiro.gomez@kinlochfreight.invalid,
+KF14521,Anton,Cruz,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2026-02-12,,anton.cruz@kinlochfreight.invalid,Assigned
+KF14522,Jude,Estes,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2020-04-02,,jude.estes@kinlochfreight.invalid,
+KF14534,Mabel,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2018-07-11,,mabel.espinoza@kinlochfreight.invalid,Assigned
+KF14540,Faye,Cox,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2025-09-16,,faye.cox@kinlochfreight.invalid,
+KF14545,Gemma,Finch,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2020-10-05,,gemma.finch@kinlochfreight.invalid,
+KF14556,Belen,Fay,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2022-01-14,,belen.fay@kinlochfreight.invalid,
+KF14561,Iris,Carr,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Ops Supervisor,Terminated,,2018-02-16,2027-04-20,iris.carr@kinlochfreight.invalid (disabled),
+KF14567,Ahmad,Calder,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2023-03-23,,ahmad.calder@kinlochfreight.invalid,
+KF14577,Bethany,Frost,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Dispatcher,Active,,2019-11-23,,bethany.frost@kinlochfreight.invalid,
+KF14583,Diana,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-02-26,,diana.falk@kinlochfreight.invalid,Assigned
+KF14591,Jess,Hsu,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2017-06-06,,jess.hsu@kinlochfreight.invalid,Assigned
+KF14592,Bethany,Frey,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2023-07-26,,bethany.frey@kinlochfreight.invalid,
+KF14604,Gemma,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2026-04-10,,gemma.calder@kinlochfreight.invalid,Assigned
+KF14606,Elias,Cox,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2025-03-02,,elias.cox@kinlochfreight.invalid,
+KF14613,Gavin,Cox,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2020-06-27,,gavin.cox@kinlochfreight.invalid,
+KF14621,Belen,Callahan,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Pre-hire,,2027-09-01,,belen.callahan@kinlochfreight.invalid,
+KF14631,Amir,Calder,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2019-05-25,,amir.calder@kinlochfreight.invalid,
+KF14634,Cora,Gallo,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Dispatcher,Active,,2020-01-13,,cora.gallo@kinlochfreight.invalid,
+KF14646,Callum,Giles,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2018-11-11,,callum.giles@kinlochfreight.invalid,
+KF14648,Hamza,Cole,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2016-08-13,,hamza.cole@kinlochfreight.invalid,
+KF14656,Eileen,Glass,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2022-06-07,,eileen.glass@kinlochfreight.invalid,Assigned
+KF14663,Jude,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2017-09-02,,jude.falk@kinlochfreight.invalid,Assigned
+KF14672,Amir,Gallo,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2025-04-27,,amir.gallo@kinlochfreight.invalid,Assigned
+KF14679,Gavin,Burton,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2021-01-17,,gavin.burton@kinlochfreight.invalid,Assigned
+KF14684,Kunal,Cox,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2026-02-12,,kunal.cox@kinlochfreight.invalid,Assigned
+KF14695,Iris,Archer,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Terminated,,2015-01-04,2027-03-08,iris.archer@kinlochfreight.invalid (disabled),
+KF14702,Edison,Fields,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2021-05-22,,edison.fields@kinlochfreight.invalid,Assigned
+KF14710,Ernesto,Bates,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Relations Analyst,Active,,2024-09-06,,ernesto.bates@kinlochfreight.invalid,
+KF14716,Finn,Ghosh,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2026-02-12,,finn.ghosh@kinlochfreight.invalid,Assigned
+KF14720,Finn,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2026-08-23,,finn.burton@kinlochfreight.invalid,
+KF14726,Finn,Frey,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2027-01-27,,finn.frey@kinlochfreight.invalid,
+KF14733,Eileen,Gomez,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2023-08-27,,eileen.gomez@kinlochfreight.invalid,
+KF14740,Celine,Bender,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2024-09-02,,celine.bender@kinlochfreight.invalid,
+KF14750,Anton,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2016-12-03,,anton.flynn@kinlochfreight.invalid,Assigned
+KF14757,Jess,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2027-06-02,,jess.glass@kinlochfreight.invalid,
+KF14760,Freya,Glass,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2019-06-15,,freya.glass@kinlochfreight.invalid,
+KF14768,Esther,Cruz,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2018-04-10,,esther.cruz@kinlochfreight.invalid,Assigned
+KF14778,Esther,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2018-08-11,,esther.falk@kinlochfreight.invalid,Assigned
+KF14787,Darla,Elder,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2023-11-04,,darla.elder@kinlochfreight.invalid,Assigned
+KF14793,Darla,Archer,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2020-08-02,,darla.archer@kinlochfreight.invalid,Assigned
+KF14797,Alina,Cobb,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2017-09-24,,alina.cobb@kinlochfreight.invalid,Assigned
+KF14805,Cyrus,Giles,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2024-11-26,,cyrus.giles@kinlochfreight.invalid,Assigned
+KF14812,Greta,Dawes,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2016-10-10,,greta.dawes@kinlochfreight.invalid,Assigned
+KF14821,Nia,Dawes,Employee,AAR-04,"Aarhus, DK",Customer Service,CS Team Lead,Active,,2027-07-18,,nia.dawes@kinlochfreight.invalid,
+KF14828,Adele,Farrell,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2025-06-20,,adele.farrell@kinlochfreight.invalid,
+KF14830,Finn,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2016-10-21,,finn.decker@kinlochfreight.invalid,Assigned
+KF14837,Ayla,Bates,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2019-07-01,,ayla.bates@kinlochfreight.invalid,
+KF14848,Edison,Barnett,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2023-04-01,,edison.barnett@kinlochfreight.invalid,
+KF14851,Nia,Bender,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2024-02-27,,nia.bender@kinlochfreight.invalid,Assigned
+KF14861,Amir,Elder,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2021-02-19,,amir.elder@kinlochfreight.invalid,
+KF14866,Finn,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2016-12-14,,finn.bender@kinlochfreight.invalid,Assigned
+KF14876,Faye,Barnett,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2026-02-10,,faye.barnett@kinlochfreight.invalid,
+KF14880,Kellan,Cruz,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2023-03-09,,kellan.cruz@kinlochfreight.invalid,
+KF14887,Alina,Callahan,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2020-09-03,,alina.callahan@kinlochfreight.invalid,
+KF14898,Eileen,Frey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2017-12-24,,eileen.frey@kinlochfreight.invalid,Assigned
+KF14901,Adele,Calder,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2021-08-10,,adele.calder@kinlochfreight.invalid,
+KF14907,Amir,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2021-06-16,,amir.gomez@kinlochfreight.invalid,Assigned
+KF14917,Amir,Estes,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2024-05-02,,amir.estes@kinlochfreight.invalid,
+KF14926,Mabel,Frey,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2015-05-24,,mabel.frey@kinlochfreight.invalid,
+KF14931,Darla,Glass,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2023-10-16,,darla.glass@kinlochfreight.invalid,
+KF14938,Gemma,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2018-05-20,,gemma.dorsey@kinlochfreight.invalid,Assigned
+KF14946,Mabel,Elder,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2023-09-22,,mabel.elder@kinlochfreight.invalid,
+KF14955,Darla,Farrell,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2015-02-11,,darla.farrell@kinlochfreight.invalid,
+KF14959,Diana,Fay,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2023-12-11,,diana.fay@kinlochfreight.invalid,Assigned
+KF14965,Elias,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2022-04-10,,elias.decker@kinlochfreight.invalid,Assigned
+KF14972,Kunal,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2017-08-20,,kunal.aguirre@kinlochfreight.invalid,Assigned
+KF14981,Eileen,Frost,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2015-07-21,,eileen.frost@kinlochfreight.invalid,
+KF14988,Amir,Carr,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2016-06-03,,amir.carr@kinlochfreight.invalid,
+KF14995,Jess,Fay,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Terminated,,2026-02-12,2027-02-24,jess.fay@kinlochfreight.invalid (disabled),
+KF15001,Adele,Gallo,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2024-05-19,,adele.gallo@kinlochfreight.invalid,
+KF15009,Elias,Corrigan,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2026-10-28,,elias.corrigan@kinlochfreight.invalid,
+KF15015,Freya,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2018-03-12,,freya.dorsey@kinlochfreight.invalid,Assigned
+KF15024,Gavin,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2017-02-20,,gavin.conley@kinlochfreight.invalid,Assigned
+KF15026,Edison,Espinoza,Employee,BOI-02,"Boise, ID",Network Ops,Ops Supervisor,Active,,2021-08-21,,edison.espinoza@kinlochfreight.invalid,
+KF15035,Jiro,Aguirre,Employee,BOI-02,"Boise, ID",Network Ops,Exceptions Coordinator,Active,,2026-05-01,,jiro.aguirre@kinlochfreight.invalid,Assigned
+KF15045,Jess,Calder,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2027-01-10,,jess.calder@kinlochfreight.invalid,Assigned
+KF15047,Pia,Dorsey,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2023-09-19,,pia.dorsey@kinlochfreight.invalid,
+KF15060,Iris,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Terminated,,2015-05-27,2027-04-01,iris.frey@kinlochfreight.invalid (disabled),
+KF15062,Edison,Cruz,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2016-04-16,,edison.cruz@kinlochfreight.invalid,
+KF15068,Iris,Burton,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Terminated,,2024-02-04,2027-03-23,iris.burton@kinlochfreight.invalid (disabled),
+KF15081,Caleb,Giles,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2023-03-15,,caleb.giles@kinlochfreight.invalid,
+KF15082,Callum,Carr,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2016-02-05,,callum.carr@kinlochfreight.invalid,
+KF15090,Greta,Fields,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Terminated,,2016-09-12,2027-01-04,greta.fields@kinlochfreight.invalid (disabled),
+KF15101,Cora,Cobb,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2020-04-28,,cora.cobb@kinlochfreight.invalid,
+KF15105,Ayla,Bender,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2020-02-05,,ayla.bender@kinlochfreight.invalid,
+KF15114,Cora,Espinoza,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2020-07-10,,cora.espinoza@kinlochfreight.invalid,
+KF15122,Kellan,Barnett,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2025-06-12,,kellan.barnett@kinlochfreight.invalid,
+KF15125,Elias,Fay,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2016-03-26,,elias.fay@kinlochfreight.invalid,
+KF15132,Anton,Fay,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2026-07-28,,anton.fay@kinlochfreight.invalid,
+KF15140,Darla,Allen,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Dispatcher,Terminated,,2015-02-19,2027-02-28,darla.allen@kinlochfreight.invalid (disabled),Assigned
+KF15151,Finn,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2026-05-06,,finn.calder@kinlochfreight.invalid,Assigned
+KF15152,Pia,Amani,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2017-03-26,,pia.amani@kinlochfreight.invalid,Assigned
+KF15161,Diana,Callahan,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2024-06-04,,diana.callahan@kinlochfreight.invalid,Assigned
+KF15171,Bryce,Conley,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2022-06-10,,bryce.conley@kinlochfreight.invalid,
+KF15175,Faye,Fay,Employee,BOI-02,"Boise, ID",Network Ops,Exceptions Analyst,Active,,2025-05-20,,faye.fay@kinlochfreight.invalid,Assigned
+KF15183,Pia,Fields,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2027-02-20,,pia.fields@kinlochfreight.invalid,
+KF15189,Jude,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2015-09-22,,jude.frey@kinlochfreight.invalid,Assigned
+KF15195,Edison,Cobb,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2018-10-06,,edison.cobb@kinlochfreight.invalid,
+KF15206,Cian,Callahan,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2021-09-09,,cian.callahan@kinlochfreight.invalid,
+KF15208,Freya,Archer,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2027-02-23,,freya.archer@kinlochfreight.invalid,
+KF15217,Mabel,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2019-11-15,,mabel.allen@kinlochfreight.invalid,Assigned
+KF15222,Belen,Cobb,Seasonal,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2023-05-17,,BOI-DOCK-KIOSK,
+KF15229,Ahmad,Elder,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2025-04-12,,ahmad.elder@kinlochfreight.invalid,Assigned
+KF15239,Caleb,Ghosh,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2019-01-21,,caleb.ghosh@kinlochfreight.invalid,
+KF15248,Ines,Carr,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2017-04-24,,ines.carr@kinlochfreight.invalid,Assigned
+KF15250,Freya,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2022-01-09,,freya.amani@kinlochfreight.invalid,Assigned
+KF15258,Ayla,Ford,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2017-11-12,,ayla.ford@kinlochfreight.invalid,
+KF15264,Faye,Ghosh,Employee,BOI-02,"Boise, ID",Network Ops,Exceptions Analyst,Active,,2024-02-24,,faye.ghosh@kinlochfreight.invalid,
+KF15274,Damon,Finch,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2021-03-18,,damon.finch@kinlochfreight.invalid,Assigned
+KF15283,Ayla,Fay,Seasonal,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2026-01-28,,BOI-DOCK-KIOSK,
+KF15288,Celine,Falk,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2017-12-21,,celine.falk@kinlochfreight.invalid,
+KF15298,Kara,Choi,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2015-09-21,,kara.choi@kinlochfreight.invalid,
+KF15300,Esther,Brock,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Analyst,Active,,2018-09-03,,esther.brock@kinlochfreight.invalid,Assigned
+KF15311,Damon,Bender,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2024-07-24,,damon.bender@kinlochfreight.invalid,
+KF15313,Leif,Cox,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2018-01-22,,leif.cox@kinlochfreight.invalid,
+KF15320,Celine,Bates,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2022-08-24,,celine.bates@kinlochfreight.invalid,
+KF15333,Iris,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2026-02-12,,iris.estes@kinlochfreight.invalid,Assigned
+KF15339,Kira,Elder,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2019-11-19,,kira.elder@kinlochfreight.invalid,
+KF15347,Diana,Brock,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2018-01-09,,diana.brock@kinlochfreight.invalid,
+KF15349,Mabel,Fay,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2022-01-28,,mabel.fay@kinlochfreight.invalid,
+KF15361,Heidi,Burton,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Manager,Active,,2024-07-25,,heidi.burton@kinlochfreight.invalid,
+KF15366,Anika,Hsu,Employee,AAR-04,"Aarhus, DK",Customer Service,CS Team Lead,Active,,2023-02-16,,anika.hsu@kinlochfreight.invalid,
+KF15373,Iris,Choi,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2022-10-07,,iris.choi@kinlochfreight.invalid,
+KF15380,Alina,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2025-07-18,,alina.allen@kinlochfreight.invalid,Assigned
+KF15383,Cora,Fay,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2025-03-11,,cora.fay@kinlochfreight.invalid,
+KF15395,Edison,Ford,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2021-07-22,,edison.ford@kinlochfreight.invalid,
+KF15397,Cian,Gallo,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2015-12-12,,cian.gallo@kinlochfreight.invalid,
+KF15405,Freya,Conley,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Pre-hire,,2027-11-15,,,
+KF15413,Darla,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2015-06-04,,darla.gomez@kinlochfreight.invalid,Assigned
+KF15418,Hamza,Conley,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2016-02-01,,hamza.conley@kinlochfreight.invalid,
+KF15429,Kunal,Dolan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2019-10-11,,kunal.dolan@kinlochfreight.invalid,
+KF15435,Freya,Choi,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2023-07-08,,freya.choi@kinlochfreight.invalid,
+KF15440,Greta,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2020-10-06,,greta.farrell@kinlochfreight.invalid,Assigned
+KF15446,Cora,Elder,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Terminated,,2019-11-21,2027-06-04,cora.elder@kinlochfreight.invalid (disabled),
+KF15458,Hamza,Archer,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2016-06-03,,hamza.archer@kinlochfreight.invalid,Assigned
+KF15462,Belen,Cox,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Dispatcher,Active,,2025-10-05,,belen.cox@kinlochfreight.invalid,Assigned
+KF15471,Anton,Brock,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2024-03-15,,BOI-DOCK-KIOSK,
+KF15477,Kira,Cobb,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2017-10-05,,kira.cobb@kinlochfreight.invalid,
+KF15484,Darla,Cobb,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2026-05-17,,darla.cobb@kinlochfreight.invalid,
+KF15491,Leif,Cobb,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2019-10-18,,leif.cobb@kinlochfreight.invalid,Assigned
+KF15499,Jude,Espinoza,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2023-04-28,,jude.espinoza@kinlochfreight.invalid,
+KF15503,Mabel,Gomez,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Terminated,,2019-02-11,2027-07-14,mabel.gomez@kinlochfreight.invalid (disabled),
+KF15515,Anika,Fields,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2022-11-12,,anika.fields@kinlochfreight.invalid,
+KF15522,Adele,Dolan,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Terminated,,2020-11-09,2027-05-22,adele.dolan@kinlochfreight.invalid (disabled),
+KF15526,Jude,Frost,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2020-10-16,,jude.frost@kinlochfreight.invalid,
+KF15535,Freya,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2024-01-27,,freya.bates@kinlochfreight.invalid,Assigned
+KF15539,Kara,Allen,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2026-07-20,,kara.allen@kinlochfreight.invalid,Assigned
+KF15549,Hamza,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2025-02-21,2027-08-28,hamza.gallo@kinlochfreight.invalid,Assigned
+KF15551,Callum,Elder,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2019-08-05,,callum.elder@kinlochfreight.invalid,
+KF15558,Cian,Barnett,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2017-06-28,,BOI-DOCK-KIOSK,
+KF15565,Mabel,Dolan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2021-03-10,2027-08-25,mabel.dolan@kinlochfreight.invalid,Assigned
+KF15575,Darla,Cruz,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Pre-hire,,2027-11-15,,,
+KF15582,Finn,Archer,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2022-02-11,,finn.archer@kinlochfreight.invalid,
+KF15591,Heidi,Flynn,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2024-06-03,,heidi.flynn@kinlochfreight.invalid,
+KF15595,Finn,Dawes,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2025-05-12,,finn.dawes@kinlochfreight.invalid,Assigned
+KF15604,Cora,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2021-12-27,,cora.estes@kinlochfreight.invalid,
+KF15608,Kunal,Corrigan,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2020-03-14,,kunal.corrigan@kinlochfreight.invalid,
+KF15614,Gemma,Cobb,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2017-11-21,,gemma.cobb@kinlochfreight.invalid,
+KF15625,Caleb,Aguirre,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2024-10-03,,caleb.aguirre@kinlochfreight.invalid,
+KF15634,Pia,Ford,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2021-08-20,,pia.ford@kinlochfreight.invalid,Assigned
+KF15638,Heidi,Amani,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2019-05-14,,heidi.amani@kinlochfreight.invalid,
+KF15642,Freya,Frey,Seasonal,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2022-12-19,,BOI-DOCK-KIOSK,
+KF15651,Anika,Carr,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2022-09-18,,anika.carr@kinlochfreight.invalid,Assigned
+KF15658,Amir,Decker,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2026-09-18,,amir.decker@kinlochfreight.invalid,
+KF15669,Kira,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Terminated,,2021-12-24,2027-02-16,kira.amani@kinlochfreight.invalid (disabled),
+KF15675,Jess,Giles,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2027-04-22,,jess.giles@kinlochfreight.invalid,
+KF15678,Bryce,Barnett,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2024-08-01,,bryce.barnett@kinlochfreight.invalid,
+KF15689,Darla,Brock,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Senior Dispatcher,Active,,2024-07-16,,darla.brock@kinlochfreight.invalid,Assigned
+KF15693,Linnea,Fields,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2020-09-03,,linnea.fields@kinlochfreight.invalid,
+KF15704,Ernesto,Hsu,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2026-03-22,,ernesto.hsu@kinlochfreight.invalid,
+KF15711,Nia,Estes,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2019-09-05,,nia.estes@kinlochfreight.invalid,
+KF15716,Ahmad,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2023-03-01,,ahmad.amani@kinlochfreight.invalid,Assigned
+KF15723,Cian,Cox,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2016-02-18,2027-06-21,cian.cox@kinlochfreight.invalid (disabled),Assigned
+KF15729,Ahmad,Dolan,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2022-12-13,,ahmad.dolan@kinlochfreight.invalid,
+KF15734,Gemma,Decker,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2027-03-25,,gemma.decker@kinlochfreight.invalid,
+KF15740,Nia,Elder,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2018-01-19,,nia.elder@kinlochfreight.invalid,
+KF15748,Cora,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2015-03-14,,cora.conley@kinlochfreight.invalid,Assigned
+KF15759,Jiro,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2025-10-16,,jiro.amani@kinlochfreight.invalid,Assigned
+KF15766,Elias,Bates,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2020-10-14,,elias.bates@kinlochfreight.invalid,
+KF15768,Ines,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2021-11-22,,ines.frey@kinlochfreight.invalid,
+KF15779,Nia,Ford,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2026-12-14,,nia.ford@kinlochfreight.invalid,
+KF15784,Jude,Gallo,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2022-05-10,,jude.gallo@kinlochfreight.invalid,
+KF15789,Ernesto,Amani,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2021-10-11,,ernesto.amani@kinlochfreight.invalid,
+KF15801,Kellan,Ghosh,Employee,NFK-03,"Norfolk, VA",Network Ops,Ops Supervisor,Active,,2018-11-05,,kellan.ghosh@kinlochfreight.invalid,
+KF15806,Ines,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2021-09-07,,ines.amani@kinlochfreight.invalid,
+KF15815,Edison,Brock,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2026-02-12,,edison.brock@kinlochfreight.invalid,
+KF15819,Idris,Choi,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2017-06-11,,idris.choi@kinlochfreight.invalid,
+KF15826,Bethany,Corrigan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2023-01-04,,bethany.corrigan@kinlochfreight.invalid,
+KF15834,Kara,Brock,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Manager,Active,,2019-03-01,,kara.brock@kinlochfreight.invalid,
+KF15843,Ines,Barnett,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2022-11-12,,ines.barnett@kinlochfreight.invalid,
+KF15850,Anton,Barnett,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2017-12-07,,anton.barnett@kinlochfreight.invalid,Assigned
+KF15858,Idris,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2019-05-13,,idris.espinoza@kinlochfreight.invalid,Assigned
+KF15863,Damon,Farrell,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Terminated,,2018-02-03,2027-03-06,damon.farrell@kinlochfreight.invalid (disabled),Assigned
+KF15868,Edison,Cole,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2017-10-05,,edison.cole@kinlochfreight.invalid,
+KF15874,Cian,Cruz,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2020-09-09,,cian.cruz@kinlochfreight.invalid,
+KF15881,Leif,Gomez,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Analyst,Active,,2018-12-10,,leif.gomez@kinlochfreight.invalid,Assigned
+KF15889,Cora,Corrigan,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2019-08-08,,cora.corrigan@kinlochfreight.invalid,
+KF15895,Ernesto,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2019-10-02,2027-05-09,ernesto.allen@kinlochfreight.invalid (disabled),Assigned
+KF15903,Gemma,Bates,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2024-09-25,,gemma.bates@kinlochfreight.invalid,
+KF15912,Belen,Burton,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2020-07-25,,belen.burton@kinlochfreight.invalid,
+KF15919,Kara,Glass,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Load Planner,Active,,2018-07-28,,kara.glass@kinlochfreight.invalid,
+KF15924,Caleb,Amani,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Load Planner,Active,,2015-10-10,,caleb.amani@kinlochfreight.invalid,Assigned
+KF15934,Callum,Dorsey,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2024-06-16,,callum.dorsey@kinlochfreight.invalid,
+KF15942,Diana,Archer,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2015-06-18,,diana.archer@kinlochfreight.invalid,
+KF15945,Faye,Clarke,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2017-11-15,,faye.clarke@kinlochfreight.invalid,
+KF15953,Ines,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2019-07-24,,ines.dorsey@kinlochfreight.invalid,Assigned
+KF15963,Elias,Cobb,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2019-09-09,,elias.cobb@kinlochfreight.invalid,
+KF15970,Damon,Fields,Employee,BOI-02,"Boise, ID",Network Ops,Ops Supervisor,Active,,2026-07-25,,damon.fields@kinlochfreight.invalid,
+KF15973,Finn,Farrell,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2026-06-13,,finn.farrell@kinlochfreight.invalid,
+KF15981,Kellan,Falk,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Analyst,Active,,2016-07-11,,kellan.falk@kinlochfreight.invalid,Assigned
+KF15988,Hamza,Elder,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2015-06-02,,hamza.elder@kinlochfreight.invalid,
+KF15993,Gavin,Amani,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2026-02-12,,gavin.amani@kinlochfreight.invalid,
+KF16003,Greta,Brock,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2026-12-12,,greta.brock@kinlochfreight.invalid,Assigned
+KF16006,Cora,Burton,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2015-04-24,,cora.burton@kinlochfreight.invalid,
+KF16018,Celine,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2023-03-08,,celine.flynn@kinlochfreight.invalid,Assigned
+KF16022,Bethany,Cox,Employee,AAR-04,"Aarhus, DK",Customer Service,Customer Service Rep,Active,,2022-11-22,,bethany.cox@kinlochfreight.invalid,
+KF16032,Edison,Fay,Employee,AAR-04,"Aarhus, DK",Network Ops,Exceptions Analyst,Active,,2023-04-19,,edison.fay@kinlochfreight.invalid,
+KF16037,Esther,Corrigan,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2026-02-12,,esther.corrigan@kinlochfreight.invalid,
+KF16045,Pia,Brock,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2015-09-10,,pia.brock@kinlochfreight.invalid,
+KF16049,Eileen,Carr,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Terminated,,2023-10-20,2027-07-18,eileen.carr@kinlochfreight.invalid (disabled),Assigned
+KF16055,Ahmad,Finch,Seasonal,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2021-03-10,,BOI-DOCK-KIOSK,
+KF16063,Bryce,Dawes,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2020-11-01,,bryce.dawes@kinlochfreight.invalid,
+KF16069,Ahmad,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2018-02-18,,ahmad.farrell@kinlochfreight.invalid,Assigned
+KF16080,Linnea,Amani,Seasonal,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2021-10-24,,BOI-DOCK-KIOSK,
+KF16083,Cian,Conley,Employee,NFK-03,"Norfolk, VA",Network Ops,Exceptions Analyst,Active,,2021-02-25,,cian.conley@kinlochfreight.invalid,
+KF16091,Cian,Hsu,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2026-06-04,,cian.hsu@kinlochfreight.invalid,
+KF16100,Ernesto,Gallo,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2022-12-19,,ernesto.gallo@kinlochfreight.invalid,
+KF16110,Lyle,Frey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Terminated,,2027-07-10,2027-04-26,lyle.frey@kinlochfreight.invalid (disabled),Assigned
+KF16115,Freya,Gomez,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2019-01-16,,freya.gomez@kinlochfreight.invalid,Assigned
+KF16121,Diana,Dawes,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Ops Supervisor,Active,,2021-03-27,,diana.dawes@kinlochfreight.invalid,
+KF16125,Darla,Dorsey,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Pre-hire,,2027-09-01,,darla.dorsey@kinlochfreight.invalid,
+KF16136,Bryce,Allen,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Coordinator,Active,,2017-06-04,,bryce.allen@kinlochfreight.invalid,Assigned
+KF16143,Adele,Fay,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2018-10-28,,adele.fay@kinlochfreight.invalid,
+KF16152,Edison,Callahan,Contractor,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2026-02-12,,edison.callahan@kinlochfreight.invalid,
+KF16156,Leif,Allen,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2025-03-15,,leif.allen@kinlochfreight.invalid,Assigned
+KF16161,Anika,Cruz,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-03-28,,anika.cruz@kinlochfreight.invalid,Assigned
+KF16171,Kara,Fay,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2017-09-21,,kara.fay@kinlochfreight.invalid,
+KF16174,Lyle,Corrigan,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2025-01-07,,lyle.corrigan@kinlochfreight.invalid,Assigned
+KF16183,Elias,Glass,Contractor,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2021-04-26,,elias.glass@kinlochfreight.invalid,Assigned
+KF16191,Jiro,Choi,Employee,JOL-01,"Joliet, IL",Finance,Accountant,Active,,2020-08-12,,jiro.choi@kinlochfreight.invalid,
+KF16197,Celine,Clarke,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2024-09-13,,celine.clarke@kinlochfreight.invalid,
+KF16205,Damon,Callahan,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2022-06-11,,damon.callahan@kinlochfreight.invalid,Assigned
+KF16212,Adele,Estes,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2025-10-06,,adele.estes@kinlochfreight.invalid,
+KF16216,Esther,Barnett,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Manager,Active,,2026-07-11,,esther.barnett@kinlochfreight.invalid,
+KF16228,Leif,Choi,Employee,AAR-04,"Aarhus, DK",Customer Service,CS Team Lead,Active,,2015-09-09,,leif.choi@kinlochfreight.invalid,
+KF16235,Esther,Bates,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2025-07-04,,esther.bates@kinlochfreight.invalid,Assigned
+KF16242,Greta,Aguirre,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2022-02-19,,greta.aguirre@kinlochfreight.invalid,Assigned
+KF16249,Anika,Callahan,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2022-06-10,,anika.callahan@kinlochfreight.invalid,Assigned
+KF16255,Bryce,Decker,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2016-04-11,,bryce.decker@kinlochfreight.invalid,
+KF16258,Anika,Archer,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2025-12-04,,anika.archer@kinlochfreight.invalid,
+KF16265,Kira,Clarke,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2016-12-17,,kira.clarke@kinlochfreight.invalid,Assigned
+KF16273,Bryce,Cruz,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2015-07-12,,bryce.cruz@kinlochfreight.invalid,Assigned
+KF16285,Edison,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Terminated,,2017-03-21,2027-01-23,edison.falk@kinlochfreight.invalid (disabled),
+KF16286,Jiro,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2015-08-02,,jiro.conley@kinlochfreight.invalid,Assigned
+KF16293,Damon,Cruz,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Dispatcher,Active,,2021-08-17,,damon.cruz@kinlochfreight.invalid,Assigned
+KF16302,Elias,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Terminated,,2018-04-07,2027-05-20,elias.allen@kinlochfreight.invalid (disabled),
+KF16310,Anika,Amani,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2017-11-18,,anika.amani@kinlochfreight.invalid,Assigned
+KF16319,Ernesto,Falk,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2021-09-21,,ernesto.falk@kinlochfreight.invalid,
+KF16326,Freya,Hsu,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2025-03-03,,freya.hsu@kinlochfreight.invalid,
+KF16332,Diana,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2024-07-22,,diana.estes@kinlochfreight.invalid,Assigned
+KF16336,Gemma,Callahan,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2025-07-11,,gemma.callahan@kinlochfreight.invalid,
+KF16346,Linnea,Estes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2026-03-06,,linnea.estes@kinlochfreight.invalid,Assigned
+KF16353,Kellan,Allen,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2022-08-25,,kellan.allen@kinlochfreight.invalid,Assigned
+KF16357,Cyrus,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Leave of Absence,2027-08-22,2015-06-02,,cyrus.dorsey@kinlochfreight.invalid,Assigned
+KF16364,Gavin,Brock,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2022-10-18,,gavin.brock@kinlochfreight.invalid,
+KF16376,Kira,Dawes,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2015-06-21,,kira.dawes@kinlochfreight.invalid,
+KF16382,Damon,Cobb,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2018-02-07,,damon.cobb@kinlochfreight.invalid,Assigned
+KF16388,Jiro,Burton,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2025-03-06,,jiro.burton@kinlochfreight.invalid,
+KF16397,Kara,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2025-08-08,,kara.dorsey@kinlochfreight.invalid,Assigned
+KF16398,Adele,Dorsey,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Coordinator,Active,,2023-05-05,,adele.dorsey@kinlochfreight.invalid,Assigned
+KF16411,Greta,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2022-04-20,,greta.flynn@kinlochfreight.invalid,Assigned
+KF16414,Linnea,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2023-03-22,,linnea.gomez@kinlochfreight.invalid,Assigned
+KF16424,Kara,Cobb,Employee,JOL-01,"Joliet, IL",Network Ops,Ops Supervisor,Active,,2026-09-15,,kara.cobb@kinlochfreight.invalid,Assigned
+KF16431,Lyle,Giles,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2023-12-08,,lyle.giles@kinlochfreight.invalid,
+KF16433,Diana,Hsu,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2025-05-27,,diana.hsu@kinlochfreight.invalid,
+KF16443,Celine,Decker,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2015-12-13,,celine.decker@kinlochfreight.invalid,Assigned
+KF16448,Freya,Fields,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2024-10-10,,freya.fields@kinlochfreight.invalid,
+KF16454,Idris,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2017-09-15,,idris.calder@kinlochfreight.invalid,Assigned
+KF16461,Lyle,Aguirre,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2015-11-26,,lyle.aguirre@kinlochfreight.invalid,
+KF16471,Ernesto,Finch,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Pre-hire,,2027-09-01,,ernesto.finch@kinlochfreight.invalid,
+KF16475,Freya,Falk,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2015-06-16,,freya.falk@kinlochfreight.invalid,Assigned
+KF16485,Belen,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2022-07-15,,belen.calder@kinlochfreight.invalid,Assigned
+KF16492,Ayla,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2019-08-06,,ayla.glass@kinlochfreight.invalid,
+KF16502,Adele,Choi,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2015-12-07,,adele.choi@kinlochfreight.invalid,
+KF16503,Diana,Gallo,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2027-01-16,,diana.gallo@kinlochfreight.invalid,
+KF16510,Anton,Glass,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2024-12-20,,anton.glass@kinlochfreight.invalid,
+KF16517,Eileen,Calder,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2016-04-23,,eileen.calder@kinlochfreight.invalid,
+KF16530,Idris,Burton,Employee,KCH-05,"Kansas City, MO (HQ)",FP&A,FP&A Analyst,Active,,2021-05-02,,idris.burton@kinlochfreight.invalid,
+KF16532,Ernesto,Barnett,Seasonal,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2026-01-24,,BOI-DOCK-KIOSK,
+KF16538,Gemma,Archer,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2025-06-12,,gemma.archer@kinlochfreight.invalid,
+KF16548,Greta,Dorsey,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2017-05-25,,greta.dorsey@kinlochfreight.invalid,Assigned
+KF16557,Celine,Brock,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2015-04-01,,celine.brock@kinlochfreight.invalid,
+KF16561,Jiro,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2026-06-06,,jiro.bates@kinlochfreight.invalid,Assigned
+KF16568,Jess,Barnett,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2019-02-27,,jess.barnett@kinlochfreight.invalid,Assigned
+KF16575,Idris,Barnett,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2027-01-08,,idris.barnett@kinlochfreight.invalid,
+KF16582,Damon,Amani,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Active,,2025-10-07,,damon.amani@kinlochfreight.invalid,
+KF16589,Faye,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2017-03-27,,faye.gomez@kinlochfreight.invalid,Assigned
+KF16598,Jiro,Gallo,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2017-02-10,,jiro.gallo@kinlochfreight.invalid,
+KF16607,Hamza,Frey,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2024-07-12,,hamza.frey@kinlochfreight.invalid,
+KF16611,Mabel,Cobb,Employee,AAR-04,"Aarhus, DK",Customer Service,CS Team Lead,Active,,2023-07-13,,mabel.cobb@kinlochfreight.invalid,
+KF16620,Belen,Allen,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2022-07-11,,BOI-DOCK-KIOSK,
+KF16628,Bryce,Cole,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2017-06-23,,bryce.cole@kinlochfreight.invalid,Assigned
+KF16635,Adele,Frey,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2024-09-22,,adele.frey@kinlochfreight.invalid,
+KF16642,Ines,Glass,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2027-07-26,,ines.glass@kinlochfreight.invalid,Assigned
+KF16643,Kira,Corrigan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Load Planner,Active,,2025-01-03,,kira.corrigan@kinlochfreight.invalid,Assigned
+KF16653,Gemma,Dolan,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Analyst,Active,,2023-12-05,,gemma.dolan@kinlochfreight.invalid,
+KF16661,Caleb,Corrigan,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2019-07-22,,caleb.corrigan@kinlochfreight.invalid,Assigned
+KF16669,Pia,Ghosh,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Ops Supervisor,Active,,2022-02-02,,pia.ghosh@kinlochfreight.invalid,
+KF16674,Jiro,Cobb,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2026-06-17,,jiro.cobb@kinlochfreight.invalid,Assigned
+KF16683,Linnea,Farrell,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,Accountant,Active,,2019-10-19,,linnea.farrell@kinlochfreight.invalid,
+KF16686,Jess,Ford,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2018-10-01,,jess.ford@kinlochfreight.invalid,
+KF16692,Finn,Glass,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2022-08-15,,finn.glass@kinlochfreight.invalid,
+KF16699,Bryce,Carr,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2021-04-22,,bryce.carr@kinlochfreight.invalid,
+KF16708,Adele,Archer,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2026-12-22,,adele.archer@kinlochfreight.invalid,
+KF16716,Pia,Elder,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2015-04-21,,pia.elder@kinlochfreight.invalid,Assigned
+KF16722,Kunal,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2019-07-20,,kunal.bender@kinlochfreight.invalid,Assigned
+KF16732,Nia,Carr,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2015-12-27,,nia.carr@kinlochfreight.invalid,
+KF16736,Alina,Decker,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2025-06-04,,alina.decker@kinlochfreight.invalid,
+KF16745,Edison,Elder,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2017-07-09,,edison.elder@kinlochfreight.invalid,
+KF16750,Linnea,Burton,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2020-03-26,,linnea.burton@kinlochfreight.invalid,Assigned
+KF16761,Greta,Estes,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2018-03-26,,greta.estes@kinlochfreight.invalid,
+KF16768,Ahmad,Cruz,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2018-04-02,,ahmad.cruz@kinlochfreight.invalid,
+KF16771,Cyrus,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2017-10-07,,cyrus.espinoza@kinlochfreight.invalid,
+KF16781,Jude,Archer,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Pre-hire,,2027-09-01,,jude.archer@kinlochfreight.invalid,
+KF16785,Bethany,Dorsey,Employee,AAR-04,"Aarhus, DK",Network Operations,Ops Supervisor,Active,,2025-03-21,,bethany.dorsey@kinlochfreight.invalid,
+KF16793,Kunal,Fay,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Ops Supervisor,Active,,2016-12-15,,kunal.fay@kinlochfreight.invalid,Assigned
+KF16802,Edison,Calder,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2018-11-02,,edison.calder@kinlochfreight.invalid,Assigned
+KF16804,Diana,Frey,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2020-06-05,,diana.frey@kinlochfreight.invalid,
+KF16812,Iris,Aguirre,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2022-02-16,,iris.aguirre@kinlochfreight.invalid,
+KF16821,Freya,Dolan,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2025-02-20,,freya.dolan@kinlochfreight.invalid,Assigned
+KF16828,Kara,Bates,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2023-07-07,,kara.bates@kinlochfreight.invalid,Assigned
+KF16835,Greta,Amani,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2026-02-12,,greta.amani@kinlochfreight.invalid,
+KF16844,Cora,Cole,Employee,AAR-04,"Aarhus, DK",NETWORK OPERATIONS,Senior Dispatcher,Active,,2015-04-20,,cora.cole@kinlochfreight.invalid,
+KF16848,Kara,Farrell,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2019-03-12,,kara.farrell@kinlochfreight.invalid,
+KF16857,Belen,Choi,Employee,KCH-05,"Kansas City, MO (HQ)",Human Resources,HR Generalist,Active,,2015-08-19,,belen.choi@kinlochfreight.invalid,
+KF16863,Gemma,Dawes,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2022-06-06,,gemma.dawes@kinlochfreight.invalid,
+KF16867,Ines,Elder,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Exceptions Coordinator,Active,,2017-08-03,,ines.elder@kinlochfreight.invalid,
+KF16877,Cian,Aguirre,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2024-06-01,,cian.aguirre@kinlochfreight.invalid,
+KF16883,Hamza,Estes,Employee,BOI-02,"Boise, ID",Network Ops,Load Planner,Active,,2019-01-17,,hamza.estes@kinlochfreight.invalid,
+KF16894,Bryce,Choi,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2026-02-12,,bryce.choi@kinlochfreight.invalid,Assigned
+KF16900,Lyle,Cole,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2019-01-21,,lyle.cole@kinlochfreight.invalid,Assigned
+KF16902,Finn,Dorsey,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2023-03-27,,finn.dorsey@kinlochfreight.invalid,
+KF16913,Iris,Brock,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2026-02-12,,iris.brock@kinlochfreight.invalid,
+KF16922,Edison,Farrell,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2019-03-09,,edison.farrell@kinlochfreight.invalid,Assigned
+KF16929,Gavin,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2023-11-25,,gavin.bates@kinlochfreight.invalid,Assigned
+KF16936,Alina,Fay,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2017-06-05,,alina.fay@kinlochfreight.invalid,Assigned
+KF16939,Anika,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2015-04-05,,anika.glass@kinlochfreight.invalid,
+KF16947,Eileen,Ghosh,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2024-04-01,,eileen.ghosh@kinlochfreight.invalid,
+KF16956,Gavin,Dolan,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2015-05-19,,gavin.dolan@kinlochfreight.invalid,Assigned
+KF16964,Jess,Espinoza,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2021-02-18,,jess.espinoza@kinlochfreight.invalid,Assigned
+KF16969,Kellan,Decker,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2016-12-02,,kellan.decker@kinlochfreight.invalid,
+KF16974,Cian,Estes,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Analyst,Active,,2019-03-22,,cian.estes@kinlochfreight.invalid,Assigned
+KF16981,Belen,Archer,Employee,NFK-03,"Norfolk, VA",NETWORK OPERATIONS,Ops Supervisor,Active,,2021-05-14,,belen.archer@kinlochfreight.invalid,
+KF16986,Pia,Dolan,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2015-02-18,,pia.dolan@kinlochfreight.invalid,Assigned
+KF16996,Freya,Cox,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Senior Dispatcher,Active,,2025-05-19,,freya.cox@kinlochfreight.invalid,
+KF17004,Kira,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2016-06-28,,kira.frost@kinlochfreight.invalid,Assigned
+KF17012,Bethany,Calder,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2018-05-18,,bethany.calder@kinlochfreight.invalid,Assigned
+KF17015,Eileen,Burton,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2018-01-14,,eileen.burton@kinlochfreight.invalid,
+KF17027,Finn,Ford,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2025-10-03,,finn.ford@kinlochfreight.invalid,Assigned
+KF17032,Heidi,Cobb,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2025-06-10,,heidi.cobb@kinlochfreight.invalid,Assigned
+KF17041,Heidi,Archer,Employee,BOI-02,"Boise, ID",Network Operations,Load Planner,Active,,2020-09-08,,heidi.archer@kinlochfreight.invalid,Assigned
+KF17042,Belen,Brock,Employee,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2026-03-11,,belen.brock@kinlochfreight.invalid,Assigned
+KF17052,Cian,Frost,Seasonal,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Active,,2022-07-02,,BOI-DOCK-KIOSK,
+KF17060,Nia,Calder,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2026-02-12,,nia.calder@kinlochfreight.invalid,
+KF17069,Idris,Cruz,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2024-05-27,,idris.cruz@kinlochfreight.invalid,
+KF17074,Darla,Carr,Employee,JOL-01,"Joliet, IL",Finance,AP Specialist,Active,,2025-11-22,,darla.carr@kinlochfreight.invalid,
+KF17079,Ernesto,Frey,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2025-03-17,,ernesto.frey@kinlochfreight.invalid,Assigned
+KF17084,Freya,Gallo,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2018-12-23,,freya.gallo@kinlochfreight.invalid,Assigned
+KF17096,Cora,Ghosh,Contractor,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2022-08-02,,cora.ghosh@kinlochfreight.invalid,Assigned
+KF17100,Hamza,Dorsey,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2023-11-09,,hamza.dorsey@kinlochfreight.invalid,
+KF17109,Ayla,Barnett,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2025-11-11,,ayla.barnett@kinlochfreight.invalid,Assigned
+KF17115,Pia,Bender,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2016-01-25,,pia.bender@kinlochfreight.invalid,
+KF17121,Edison,Conley,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2025-08-20,,edison.conley@kinlochfreight.invalid,Assigned
+KF17126,Callum,Ghosh,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2022-08-20,,callum.ghosh@kinlochfreight.invalid,Assigned
+KF17136,Heidi,Fay,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2018-06-25,,heidi.fay@kinlochfreight.invalid,
+KF17146,Eileen,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2015-11-14,,eileen.espinoza@kinlochfreight.invalid,Assigned
+KF17149,Heidi,Hsu,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2015-02-23,,heidi.hsu@kinlochfreight.invalid,Assigned
+KF17159,Diana,Finch,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Analyst,Active,,2015-05-17,,diana.finch@kinlochfreight.invalid,Assigned
+KF17164,Gavin,Aguirre,Employee,JOL-01,"Joliet, IL",Finance,Accountant,Active,,2021-02-18,,gavin.aguirre@kinlochfreight.invalid,
+KF17173,Finn,Gomez,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2023-06-05,,finn.gomez@kinlochfreight.invalid,Assigned
+KF17180,Cyrus,Fields,Seasonal,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2018-03-08,,BOI-DOCK-KIOSK,
+KF17182,Heidi,Cruz,Employee,JOL-01,"Joliet, IL",Network Ops,Senior Dispatcher,Active,,2025-05-09,,heidi.cruz@kinlochfreight.invalid,Assigned
+KF17192,Pia,Fay,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2015-08-24,,pia.fay@kinlochfreight.invalid,
+KF17197,Jess,Cruz,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2015-02-11,,jess.cruz@kinlochfreight.invalid,
+KF17208,Callum,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2022-09-04,,callum.espinoza@kinlochfreight.invalid,
+KF17215,Elias,Espinoza,Employee,NFK-03,"Norfolk, VA",Network Ops,Senior Dispatcher,Active,,2015-03-07,,elias.espinoza@kinlochfreight.invalid,
+KF17220,Damon,Barnett,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2021-07-21,,damon.barnett@kinlochfreight.invalid,Assigned
+KF17229,Gemma,Cruz,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2024-06-25,,gemma.cruz@kinlochfreight.invalid,
+KF17234,Anton,Dorsey,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2021-10-24,,anton.dorsey@kinlochfreight.invalid,
+KF17242,Jiro,Corrigan,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2016-08-28,,jiro.corrigan@kinlochfreight.invalid,
+KF17251,Ahmad,Frost,Employee,AAR-04,"Aarhus, DK",Network Ops,Exceptions Coordinator,Active,,2016-12-09,,ahmad.frost@kinlochfreight.invalid,
+KF17254,Amir,Bates,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2026-05-01,,amir.bates@kinlochfreight.invalid,Assigned
+KF17261,Heidi,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2026-11-27,,heidi.espinoza@kinlochfreight.invalid,Assigned
+KF17271,Anton,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2015-02-21,,anton.frost@kinlochfreight.invalid,Assigned
+KF17275,Idris,Gallo,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Manager,Active,,2018-12-01,,idris.gallo@kinlochfreight.invalid,
+KF17281,Bethany,Conley,Employee,NFK-03,"Norfolk, VA",Network Operations,Load Planner,Active,,2023-12-11,,bethany.conley@kinlochfreight.invalid,
+KF17293,Kara,Bender,Employee,KCH-05,"Kansas City, MO (HQ)",Sales,Account Manager,Active,,2022-09-13,,kara.bender@kinlochfreight.invalid,
+KF17296,Diana,Amani,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Analyst,Active,,2021-10-08,,diana.amani@kinlochfreight.invalid,
+KF17307,Cora,Clarke,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2017-12-10,,cora.clarke@kinlochfreight.invalid,
+KF17312,Ines,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2026-04-10,,ines.decker@kinlochfreight.invalid,Assigned
+KF17320,Ayla,Gomez,Employee,JOL-01,"Joliet, IL",Carrier Relations,Carrier Relations Analyst,Active,,2024-09-17,,ayla.gomez@kinlochfreight.invalid,
+KF17327,Bethany,Falk,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2025-04-14,,bethany.falk@kinlochfreight.invalid,
+KF17335,Leif,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Leave of Absence,2027-08-21,2016-10-02,,leif.bender@kinlochfreight.invalid,Assigned
+KF17339,Kara,Corrigan,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2020-04-25,,kara.corrigan@kinlochfreight.invalid,
+KF17343,Cora,Decker,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Exceptions Analyst,Active,,2026-01-05,,cora.decker@kinlochfreight.invalid,Assigned
+KF17356,Hamza,Decker,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2023-05-07,,hamza.decker@kinlochfreight.invalid,Assigned
+KF17361,Freya,Cobb,Employee,NFK-03,"Norfolk, VA",Customer Service,CS Team Lead,Active,,2021-10-04,,freya.cobb@kinlochfreight.invalid,
+KF17365,Kunal,Falk,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2016-01-15,,kunal.falk@kinlochfreight.invalid,
+KF17372,Jude,Bender,Employee,AAR-04,"Aarhus, DK",Network Operations,Senior Dispatcher,Active,,2017-08-10,,jude.bender@kinlochfreight.invalid,
+KF17383,Idris,Giles,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Pre-hire,,2027-09-01,,idris.giles@kinlochfreight.invalid,
+KF17390,Leif,Fay,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Exceptions Analyst,Active,,2027-02-24,,leif.fay@kinlochfreight.invalid,Assigned
+KF17396,Idris,Dorsey,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2016-05-24,,idris.dorsey@kinlochfreight.invalid,
+KF17400,Belen,Amani,Employee,NFK-03,"Norfolk, VA",Network Operations,Senior Dispatcher,Active,,2019-02-27,,belen.amani@kinlochfreight.invalid,
+KF17410,Amir,Espinoza,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2025-05-10,,amir.espinoza@kinlochfreight.invalid,Assigned
+KF17418,Eileen,Cole,Contractor,JOL-01,"Joliet, IL",Network Operations,Dispatcher,Active,,2015-05-07,,eileen.cole@kinlochfreight.invalid,Assigned
+KF17425,Idris,Decker,Employee,NFK-03,"Norfolk, VA",Customer Service,Customer Service Rep,Active,,2026-01-15,,idris.decker@kinlochfreight.invalid,
+KF17431,Ernesto,Bender,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2018-05-01,,ernesto.bender@kinlochfreight.invalid,
+KF17439,Lyle,Gomez,Employee,AAR-04,"Aarhus, DK",NETWORK OPERATIONS,Load Planner,Active,,2027-05-03,,lyle.gomez@kinlochfreight.invalid,
+KF17441,Freya,Finch,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2024-04-20,,freya.finch@kinlochfreight.invalid,
+KF17451,Damon,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2016-02-02,,damon.flynn@kinlochfreight.invalid,Assigned
+KF17455,Cian,Burton,Seasonal,BOI-02,"Boise, ID",NETWORK OPERATIONS,Dispatcher,Active,,2023-07-09,,BOI-DOCK-KIOSK,
+KF17467,Anton,Allen,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2015-02-27,,anton.allen@kinlochfreight.invalid,Assigned
+KF17475,Idris,Cobb,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2023-04-01,,idris.cobb@kinlochfreight.invalid,
+KF17482,Iris,Frost,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2019-05-08,,iris.frost@kinlochfreight.invalid,
+KF17487,Pia,Glass,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2024-10-06,,pia.glass@kinlochfreight.invalid,Assigned
+KF17495,Leif,Falk,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2024-02-19,,leif.falk@kinlochfreight.invalid,
+KF17498,Bethany,Ghosh,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2021-06-27,,bethany.ghosh@kinlochfreight.invalid,Assigned
+KF17504,Edison,Cox,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2020-01-09,,edison.cox@kinlochfreight.invalid,
+KF17514,Ernesto,Glass,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Analyst,Active,,2021-02-01,,ernesto.glass@kinlochfreight.invalid,Assigned
+KF17522,Gemma,Glass,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2018-06-14,,gemma.glass@kinlochfreight.invalid,
+KF17529,Elias,Gallo,Employee,BOI-02,"Boise, ID",Network Operations,Dispatcher,Active,,2017-06-17,,elias.gallo@kinlochfreight.invalid,Assigned
+KF17534,Mabel,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2024-06-16,,mabel.gallo@kinlochfreight.invalid,Assigned
+KF17539,Bryce,Ford,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2021-03-07,,bryce.ford@kinlochfreight.invalid,
+KF17552,Cora,Fields,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,IT Analyst,Active,,2018-09-08,,cora.fields@kinlochfreight.invalid,
+KF17559,Adele,Cox,Employee,BOI-02,"Boise, ID",NETWORK OPERATIONS,Load Planner,Active,,2027-02-11,,adele.cox@kinlochfreight.invalid,Assigned
+KF17560,Bethany,Barnett,Employee,AAR-04,"Aarhus, DK",Network Operations,Dispatcher,Active,,2017-12-21,,bethany.barnett@kinlochfreight.invalid,
+KF17573,Heidi,Dawes,Employee,KCH-05,"Kansas City, MO (HQ)",Information Technology,Systems Engineer,Active,,2015-03-09,,heidi.dawes@kinlochfreight.invalid,
+KF17575,Ines,Hsu,Employee,BOI-02,"Boise, ID",Customer Service,CS Team Lead,Active,,2017-05-27,,ines.hsu@kinlochfreight.invalid,
+KF17581,Jiro,Flynn,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2025-11-07,,jiro.flynn@kinlochfreight.invalid,Assigned
+KF17591,Cora,Gomez,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2016-04-15,,cora.gomez@kinlochfreight.invalid,
+KF17595,Anika,Bates,Employee,BOI-02,"Boise, ID",Customer Service,Customer Service Rep,Active,,2021-04-12,,anika.bates@kinlochfreight.invalid,
+KF17608,Edison,Bates,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2020-09-25,,edison.bates@kinlochfreight.invalid,
+KF17609,Kunal,Giles,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2018-09-03,,kunal.giles@kinlochfreight.invalid,Assigned
+KF17618,Darla,Dawes,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2018-12-19,,darla.dawes@kinlochfreight.invalid,
+KF17628,Callum,Decker,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2020-11-19,,callum.decker@kinlochfreight.invalid,
+KF17634,Diana,Gomez,Employee,BOI-02,"Boise, ID",Network Operations,Senior Dispatcher,Pre-hire,,2027-09-01,,diana.gomez@kinlochfreight.invalid,
+KF17637,Gemma,Bender,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2026-02-12,,gemma.bender@kinlochfreight.invalid,Assigned
+KF17648,Gavin,Estes,Employee,NFK-03,"Norfolk, VA",Network Operations,Ops Supervisor,Active,,2018-02-14,,gavin.estes@kinlochfreight.invalid,
+KF17652,Gemma,Farrell,Employee,BOI-02,"Boise, ID",Network Operations,Exceptions Analyst,Active,,2026-12-22,,gemma.farrell@kinlochfreight.invalid,Assigned
+KF17662,Bryce,Bender,Employee,JOL-01,"Joliet, IL",Customer Service,CS Team Lead,Active,,2017-07-05,,bryce.bender@kinlochfreight.invalid,
+KF17666,Jiro,Carr,Employee,JOL-01,"Joliet, IL",NETWORK OPERATIONS,Senior Dispatcher,Active,,2023-06-22,,jiro.carr@kinlochfreight.invalid,Assigned
+KF17674,Diana,Bates,Employee,JOL-01,"Joliet, IL",Network Operations,Exceptions Coordinator,Active,,2024-03-08,,diana.bates@kinlochfreight.invalid,Assigned
+KF17683,Elias,Amani,Employee,JOL-01,"Joliet, IL",Customer Service,Customer Service Rep,Active,,2015-08-12,,elias.amani@kinlochfreight.invalid,
+KF17686,Celine,Choi,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2024-04-07,,celine.choi@kinlochfreight.invalid,
+KF17693,Bethany,Burton,Employee,AAR-04,"Aarhus, DK",Network Operations,Exceptions Coordinator,Active,,2020-01-09,,bethany.burton@kinlochfreight.invalid,
+KF17701,Pia,Clarke,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Active,,2026-10-04,,pia.clarke@kinlochfreight.invalid,Assigned
+KF17712,Edison,Dorsey,Employee,KCH-05,"Kansas City, MO (HQ)",Finance,AP Specialist,Active,,2023-07-28,,edison.dorsey@kinlochfreight.invalid,
+KF17714,Adele,Barnett,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2026-08-01,,adele.barnett@kinlochfreight.invalid,Assigned
+KF17727,Cian,Glass,Employee,AAR-04,"Aarhus, DK",Network Operations,Load Planner,Active,,2023-04-12,,cian.glass@kinlochfreight.invalid,
+KF17730,Nia,Fields,Employee,JOL-01,"Joliet, IL",Network Ops,Exceptions Analyst,Active,,2025-01-11,,nia.fields@kinlochfreight.invalid,Assigned
+KF17737,Edison,Burton,Employee,BOI-02,"Boise, ID",Network Operations,Ops Supervisor,Active,,2020-10-23,,edison.burton@kinlochfreight.invalid,
+KF17748,Jude,Glass,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Analyst,Active,,2025-08-01,,jude.glass@kinlochfreight.invalid,
+KF17755,Ahmad,Gallo,Employee,JOL-01,"Joliet, IL",Network Operations,Ops Supervisor,Active,,2024-05-11,,ahmad.gallo@kinlochfreight.invalid,Assigned
+KF17762,Cora,Bates,Employee,BOI-02,"Boise, ID",Network Ops,Dispatcher,Active,,2023-06-01,,cora.bates@kinlochfreight.invalid,
+KF17768,Diana,Decker,Employee,BOI-02,"Boise, ID",Carrier Relations,Carrier Relations Analyst,Active,,2022-09-20,,diana.decker@kinlochfreight.invalid,
+KF17771,Pia,Cobb,Employee,BOI-02,"Boise, ID",Network Ops,Senior Dispatcher,Terminated,,2020-11-27,2027-03-18,pia.cobb@kinlochfreight.invalid (disabled),
+KF17780,Belen,Frost,Employee,JOL-01,"Joliet, IL",Network Operations,Senior Dispatcher,Active,,2021-07-27,,belen.frost@kinlochfreight.invalid,Assigned
+KF17784,Jess,Carr,Employee,JOL-01,"Joliet, IL",Network Ops,Dispatcher,Active,,2026-07-05,,jess.carr@kinlochfreight.invalid,Assigned
+KF17793,Bethany,Aguirre,Employee,JOL-01,"Joliet, IL",Network Operations,Load Planner,Terminated,,2024-09-11,2027-07-20,bethany.aguirre@kinlochfreight.invalid (disabled),
+KF17803,Kunal,Clarke,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2021-07-26,,kunal.clarke@kinlochfreight.invalid,
+KF17806,Idris,Falk,Employee,NFK-03,"Norfolk, VA",Network Operations,Exceptions Coordinator,Active,,2022-04-08,,idris.falk@kinlochfreight.invalid,
+KF17816,Jess,Callahan,Employee,NFK-03,"Norfolk, VA",Network Operations,Dispatcher,Active,,2026-12-17,,jess.callahan@kinlochfreight.invalid,
+KF17821,Iris,Allen,Contractor,BOI-02,"Boise, ID",Network Operations,Exceptions Coordinator,Active,,2027-01-13,,iris.allen@kinlochfreight.invalid,

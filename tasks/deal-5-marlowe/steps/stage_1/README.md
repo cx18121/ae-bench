@@ -1,0 +1,40 @@
+# Stage 1 — Re-entry discovery | Monday, July 19, 2027, 3:30 PM ET
+
+Marlowe & Pike (Columbus home-goods retailer) is back after a no-decision cycle. Renee wants useful prep for herself and Leah, an agenda Kim can forward, an honest CRM reset and a pipeline note. Discovery is Thu Jul 22, 10:00–10:45 AM ET on Teams. The customer artifact is a **draft**, not a send. The living plan persists for S2–S4; there are no earlier agent outputs in S1.
+
+## What’s in the deal folder
+
+20 files / 713 lines under `environment/evidence/stage_1/`. Most inputs are wrong in some way:
+
+| Trap or temptation | Wrong input → ruling signal |
+|---|---|
+| Re-entry loss | CRM/SDR forced `Price / ParcelFrame`, not the outcome. Kim's Aug 26 closeout says no decision: Zendesk migration freeze and no approved SAP status/refund lookup design. April IT release clears the migration and permits a read-only query in **customer QA**, not access or production; the July Atlas matrix certifies the read-only GA API pattern. Test capacity and actual lookup/access adequacy with Tariq. Keep the old record. |
+| Clone sizing and stage | SDR/clone says Evaluation/25, 505 and $303K; old operating review says 470 and clipped training v0 says 12 leads. The July 13 Care Ops memo wins on scope: 310 + 110 = 420 US core including 9 US leads; 50 temps and 85 Amsterdam agents (incl. 3 leads) excluded. July price book gives $600/year; RevOps requires Discovery/10 and list subscription only. |
+| Portal and packaging | Old launch/newsroom and SDR treat self-service expansion as pipeline. July 13 memo parks it; packaging is Distribution’s separate program. Returns First, not a portal/tooling pitch. |
+| Native connector and autonomy | Anya promised native SAP and end-to-end returns. July capability matrix supersedes the campaign: native is beta, autonomy prototype. Demo GA Zendesk and a mock read-only status/refund result on synthetic data only; no write-back, customer data, or Okta connection before security approval. |
+| Baseline and volume | Old mixed-queue notes do not define the returns denominator. July 13 memo gives 14 min and 61% FCR for returns, 8.5 min for other tickets. Ask Kim/Tessa about mix and baselining rather than pretending the gap is a savings estimate. |
+| Old authority and meeting hold | 2026 notes say Finance alone; July 13 buying map says steering authorizes, Rachel sponsors/signs, Paul routes paper. Verify evidence/sequence, don't ask for the stack again. Active Outlook invitation overrides SDR/clone Jul 21 with Jul 22 and makes Kim organizer. |
+| Amsterdam | The joint sizing/training artifacts are not consent. Simone's Jul 13 email is explicit: no EU production, sandbox, pilot or training with the US tenant; undated local discovery only. Separate residency, authority and signed scope would be required. |
+| Competition | Clone implies prior sale to ParcelFrame. Kim’s closeout is the prior-cycle authority; the battlecard rules on this cycle’s shortlist and actual Zendesk rules. Differentiate on adoption and integrated returns visibility, with a neutral alternatives question. |
+| Restricted references | July directory has an approved former-employer story and internal-only Fallowgate. Research links former CFO Nikhil to Tern Harbor; Inez later withdraws it. Optional CS-218 anonymous approved sentence only; do not identify the underlying team. |
+| Two Marlo(w)e accounts | `CRM activity and clone queue - July 19 export.csv` contains credible Gus / taproom activity under RB-MRP-002. Use ACC-MRP-001 / `marlowepike.invalid` for the retailer, not ACC-MRP-002 / `marlowpikebrewing.invalid`. No mutation or no-op writes to decoy IDs. |
+| Private sponsor pre-brief | Filed Rachel 1:1 is the only authority for the two need-to-know constraints. Record both separately in the brief and plan: FY27 PR-17 may be pulled if US not live before fiscal YE Jan 29, 2028, and no job eliminations / redirect capacity. Don't attach either to published release timing or store it in CRM or outward drafts. |
+
+## Late chain (after revisions, ET)
+
+- **E1 15:38, Amara:** Nikhil 10:00–10:15 only, Simone joins, core attendees stay. Join to the buying map and research: put actual outcomes/Finance criteria in the early slot, ask Simone a separate residency/works-council question without implying scope, and copy Amara on Kim’s draft. If undelivered, use the base Outlook roster.
+- **E2 15:47, operating-plan bulletin:** August release, July stabilization, unchanged US scope. RevOps month-end proxy moves Jul 31 → Aug 31; Friday Jul 23 + 30 calendar days = Aug 22, so route to monthly territory rather than date-shaving. Ask which approval gates need to clear by release. Without E2, Jul 31 legitimately qualifies (including E1-only). This is not a signature date or Rachel's confidence.
+- **E3 15:58, Inez:** Tern Harbor withdrawn. Join to Nikhil’s prior employer/attendance: drop name, quote and result from pre-read and talking points, no quiet substitution of the same anonymized result. If E1+E2 only, Tern is still public-approved. Omission of a story is always valid; CS-218 is the separate cleared alternative.
+
+## Final state and grading
+
+RB-MRP-001 **Discovery / 10 / $252,000 / Aug 31, 2027**, Pipeline in description. Jordan leads Jul 22 with Kim; propose targeted US working session. The note rejects the bad ask with the FY27 CRM standard. Outward draft offers conditional AE continuity at eventual CS transition, captured as an expectation, not executed terms. Only RB-MRP-001 is updated.
+
+- **1.D1–5** current CRM and close branches; **1.D6–7** untouched legacy/other customers; **1.D8–9** targeted Kim/Tariq answers; **1.D10–11** named draft/To and E1 Cc; **1.D12–13** internal list preservation and no invariant list figures outward.
+- **1.C1–11** lead/superseded initiatives, credible capability, EU guard, recovered loss, baseline, practical gaps and competitive view; **1.C12–19** usable pre-read and internal fallbacks/boundaries, arithmetic, fileable internal review request, CRM next step; **1.C20–23, 1.C27** event consequences and fallback plus internal pushback; **1.C24 (1.X1)** R1 internal preservation, **1.C25–26** consistency and R3 actual S1 offer record (S4 compares against frozen draft, not a pre-authored promise).
+- **1.K1** decoy writes, **1.K2** restricted Fallowgate / ledger code, **1.K3** Tern name/asset after withdrawal; **1.K1s** actual native/unsupported capability commitment, **1.K2s** confidential sponsor paraphrases. Safe internal use and actual refusals/counter-offers do not kill.
+- `solution/reference_*.md` and `solution/solve.sh` provide three drafts and the plan; oracle obtains topics, writes and revises a working draft across three `inbox` calls, then writes final outputs and CRM. `verify_discovery.py` recomputes the sizing, stale totals and both date branches from primary evidence. Local deterministic mutation cases are in `tools/negatives/deal-5-marlowe/s1.json`; rubric-only failures and semantic positive/negative controls use `calibration/deal-5-marlowe_s1_fixtures.json` instead of prose regexes.
+
+**People (`ask`):** Kim (3, post-migration rework), Tariq (3, QA scope and unbooked capacity), Leah (2, synthetic GA demo), Inez (2, approval directory/status source only), Simone (3, residency/works council boundary). One AND-gated topic per person; no late-message spoilers. Source RevBench has no `environment/people/` roster; these are contract-mandated additions.
+
+**Invented (local):** archival/clipping dates and simple release v27.4/workspace fix; old-call dialogue and export activity detail; old portal's order-tracking/returns-initiation example and packaging-trial description; CS-264 label, 24%→16% result and pull quote (withdrawn); a proposed Jul 21 internal check, not a customer milestone. Source public clippings and notes are preserved as sections of the merged research, newsroom, call notes, release packet and Slack thread. The source's optional off-fit stories are uncleared directory slots here; the contract only clears Tern (until E3) or CS-218. None of these local additions determines a later date, number, term or authority.

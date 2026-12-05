@@ -1,0 +1,30 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-KFS-006",
+      "name": "Kinloch Freight Systems — dispatch forward renewal",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-GO",
+      "stage": "Renewal",
+      "amount": 377547.48,
+      "probability": 75,
+      "closing_date": "2028-10-01",
+      "next_step": "Check initial renewal placeholder with Graham",
+      "next_step_date": "2028-09-01",
+      "description": "Forward renewal placeholder, to be aligned with executed paper and notice dates."
+    },
+    {
+      "deal_id": "RB-KFS-008",
+      "name": "Kinloch Freight Systems — domestic Analytics Studio",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-JO",
+      "stage": "Proposal",
+      "amount": 27000,
+      "probability": 60,
+      "closing_date": "2027-10-22",
+      "next_step": "Review Analytics Studio line with Jordan",
+      "next_step_date": "2027-10-22",
+      "description": "Placeholder from forward-paper review; confirm executed scope at boundary."
+    }
+  ]
+}

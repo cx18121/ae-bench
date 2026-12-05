@@ -1,0 +1,322 @@
+{
+  "schema_version": "2.0",
+  "world_id": "deal-6-kinloch-v1",
+  "canary": "multistep-revenue-eval-canary-kinloch-v1",
+  "task": "deal-6-kinloch",
+  "as_of": "2027-05-18T21:45:00Z",
+  "seller": {
+    "name": "Atlas Cloud",
+    "product": "Workflow Intelligence Platform"
+  },
+  "department": {
+    "name": "Enterprise Sales — Central",
+    "works_globally": true
+  },
+  "user": {
+    "username": "taylor-reyes",
+    "password": "revenuebench",
+    "email": "taylor.reyes@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-KFS-01",
+      "name": "Discovery",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-KFS-02",
+      "name": "Qualified",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-KFS-03",
+      "name": "Proposal",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-KFS-04",
+      "name": "Negotiation",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-KFS-05",
+      "name": "Closed Won",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-KFS-06",
+      "name": "Closed Lost",
+      "index_number": 6,
+      "default": false
+    },
+    {
+      "stage_id": "STG-KFS-07",
+      "name": "Renewal",
+      "index_number": 7,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-KFS-001",
+      "name": "Kinloch Freight Systems",
+      "email": "info@kinlochfreight.invalid",
+      "website": "https://kinlochfreight.invalid",
+      "description": "Kansas City, MO freight brokerage and 3PL. Atlas audit/claims/onboarding/Customs tenant OF-2025-1184 (Dec 1, 2025 – Nov 30, 2027); separate dispatch Core agreement OF-2026-1740. CSM: Owen Strand."
+    },
+    {
+      "account_id": "ACC-KFS-002",
+      "name": "Kinloch Freight Brokers LLC",
+      "email": "info@kinlochfreightbrokers.invalid",
+      "website": "https://kinlochfreightbrokers.invalid",
+      "description": "Independent Wichita freight brokerage. Separate prospect; account owner: Commercial Sales."
+    },
+    {
+      "account_id": "ACC-KFS-003",
+      "name": "Birch Span Logistics",
+      "email": "info@birchspanlogistics.invalid",
+      "website": "https://birchspanlogistics.invalid",
+      "description": "Regional carrier; internal peer reporting only."
+    },
+    {
+      "account_id": "ACC-KFS-004",
+      "name": "Juniper Cartage",
+      "email": "info@junipercartage.invalid",
+      "website": "https://junipercartage.invalid",
+      "description": "Regional cartage operator; separate account team."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-KFS-EM",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Elise",
+      "last_name": "Marchetti",
+      "title": "Chief Operating Officer",
+      "email": "elise.marchetti@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-GO",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Graham",
+      "last_name": "Osei",
+      "title": "Chief Financial Officer",
+      "email": "graham.osei@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-SK",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Sadie",
+      "last_name": "Kwan",
+      "title": "VP Finance",
+      "email": "sadie.kwan@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-RV",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Rhonda",
+      "last_name": "Vasquez",
+      "title": "VP Freight Audit & Payment",
+      "email": "rhonda.vasquez@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-DM",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Dev",
+      "last_name": "Mahajan",
+      "title": "AP Manager",
+      "email": "dev.mahajan@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-LT",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Luc",
+      "last_name": "Tremblay",
+      "title": "Director, Customs Brokerage, Canada",
+      "email": "luc.tremblay@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-MN",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Mei",
+      "last_name": "Nakamura",
+      "title": "Corporate Controller",
+      "email": "mei.nakamura@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-PI",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Paula",
+      "last_name": "Ingersoll",
+      "title": "Manager, Shipper Onboarding",
+      "email": "paula.ingersoll@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-TM",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Trent",
+      "last_name": "Mercado",
+      "title": "Cargo Claims Lead",
+      "email": "trent.mercado@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-RI",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Ramon",
+      "last_name": "Ibarra",
+      "title": "Regional Operations Manager, South Central",
+      "email": "ramon.ibarra@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-CN",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Carla",
+      "last_name": "Nguyen",
+      "title": "Executive Assistant",
+      "email": "carla.nguyen@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-JO",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Jordan",
+      "last_name": "Ortega",
+      "title": "Director, Network Operations",
+      "email": "jordan.ortega@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-AB",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Asha",
+      "last_name": "Bell",
+      "title": "VP Information Technology",
+      "email": "asha.bell@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-PL",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Petra",
+      "last_name": "Lind",
+      "title": "Director, Strategic Sourcing",
+      "email": "petra.lind@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-KF",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Karina",
+      "last_name": "Fox",
+      "title": "Corporate Counsel",
+      "email": "karina.fox@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-NS",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Nico",
+      "last_name": "Shah",
+      "title": "Accounts Payable Supervisor",
+      "email": "nico.shah@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-DL",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Dalia",
+      "last_name": "Lane",
+      "title": "Network Operations Rollout Lead",
+      "email": "dalia.lane@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-RD",
+      "account_id": "ACC-KFS-001",
+      "first_name": "Ross",
+      "last_name": "Delacroix",
+      "title": "Chief Operating Officer (former)",
+      "email": "ross.delacroix@kinlochfreight.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-LB",
+      "account_id": "ACC-KFS-002",
+      "first_name": "Lena",
+      "last_name": "Brooks",
+      "title": "Chief Financial Officer",
+      "email": "lena.brooks@kinlochfreightbrokers.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-MV",
+      "account_id": "ACC-KFS-003",
+      "first_name": "Mira",
+      "last_name": "Voss",
+      "title": "Operations Director",
+      "email": "mira.voss@birchspanlogistics.invalid"
+    },
+    {
+      "contact_id": "CNT-KFS-TW",
+      "account_id": "ACC-KFS-004",
+      "first_name": "Theo",
+      "last_name": "Ward",
+      "title": "IT Director",
+      "email": "theo.ward@junipercartage.invalid"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-KFS-001",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-EM",
+      "name": "Kinloch Freight – Base workflow renewal",
+      "stage_id": "STG-KFS-02",
+      "currency": null,
+      "amount": "367500.00",
+      "probability": 90,
+      "closing_date": "2027-12-01",
+      "next_step": "Customer QBR",
+      "next_step_date": "2027-05-20",
+      "description": "OF-2025-1184: Platform, Flows Pro, Customs Workbench, Insights."
+    },
+    {
+      "deal_id": "RB-KFS-002",
+      "account_id": "ACC-KFS-002",
+      "contact_id": "CNT-KFS-LB",
+      "name": "KFB – Brokerage platform evaluation",
+      "stage_id": "STG-KFS-01",
+      "currency": null,
+      "amount": "418000.00",
+      "probability": 30,
+      "closing_date": "2028-01-28",
+      "next_step": "Scoping workshop with Lena Brooks",
+      "next_step_date": "2027-08-26",
+      "description": "Unrelated brokerage evaluating for 760 users; owned by Commercial Sales."
+    },
+    {
+      "deal_id": "RB-KFS-003",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-SK",
+      "name": "Kinloch Freight – Detention and accessorial billing",
+      "stage_id": "STG-KFS-01",
+      "currency": null,
+      "amount": "47250.00",
+      "probability": 10,
+      "closing_date": "2027-10-29",
+      "next_step": "Scope with Sadie",
+      "next_step_date": "2027-05-20",
+      "description": "CS placeholder for new Flows Pro billing team."
+    },
+    {
+      "deal_id": "RB-KFS-007",
+      "account_id": "ACC-KFS-001",
+      "contact_id": "CNT-KFS-RI",
+      "name": "Kinloch Freight – Monterrey expansion",
+      "stage_id": "STG-KFS-03",
+      "currency": null,
+      "amount": "96000.00",
+      "probability": 50,
+      "closing_date": "2027-12-15",
+      "next_step": "Present Monterrey expansion at QBR",
+      "next_step_date": "2027-05-20",
+      "description": "CS placeholder from initial Regional Ops conversation."
+    }
+  ]
+}

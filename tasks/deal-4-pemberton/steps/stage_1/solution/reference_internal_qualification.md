@@ -1,0 +1,25 @@
+# Pemberton Packaging — qualification | Jan 21, 2027
+
+**To:** Derek Holt · **From:** Sam Rivera · **Internal only**
+
+**Discovery / Pipeline, unsized.** Advance the Finance Workflow opportunity (`RB-PEM-001`), not the Document AI placeholder. They want to scale shared services and move from nine to seven close workdays. Pricing disputes, deductions, short-pays and invoice errors are getting passed between the plants and Finance; people re-key from mail and spreadsheets, tools overlap, and disputes can run 30+ days. They want routing, SAP source links and an audit trail, not an intake-only SKU. Denver, Greeley, Joliet, Macon and Reno are the evaluation sites. About 400 was discussion only, not a licensed roster.
+
+**People and approval.** Nate is the champion and owns active counts, the deduped entitlement roster and sanitized samples. Rick owns SAP Finance fields/access; he may involve Owen Price on technical details while retaining accountability. Rick is COO and current acting CFO/signer through Jan 31. Laura Whitcombe is due to take over Feb 1; verify the approval and purchase path with her team then. No spend authorized, budget amount or purchase decision date. Rick said they’re comparing options; none named. On the shared room mic the labels flip near 24:00: Rick had already volunteered that SAP sits with him, Ian and I addressed Rick on handwriting and price, and the late speaker identifies himself as acting CFO and refers to Nate by name. Nate is the one forwarding recaps.
+
+**Derek — I didn't use the draft ballpark.** The 500 × $600 = $300,000 scratch case was never issued and rolls in an unconfirmed 100-seat Monterrey assumption. DD-NP-2 requires a confirmed named roster and requirements even for a budget total. The twelve monthly distinct activity counts peak at **386** and sum to **4,017**; neither is a count of licensed people. Peak × $600 = **$231,600** and row sum × $600 = **$2,410,200**, both rejected: repeat users across months and service accounts are in the data, and future and inactive entitled users aren't. The only number we gave was **$600 per named user per year list**. No total or concession now; leave Amount at $0. Feb 4 is an intake deadline, not funding or a signature milestone.
+
+| When | Owner | Plan / dependency |
+|---|---|---|
+| Jan 21 | Nate | SAP monthly activity received at 4:08 MT. No need to ask for it again. |
+| Jan 29 | Nate | Confirm the five-site named entitlement roster and send sample set. Asked him about redaction: remove customer/supplier identifiers and bank details. |
+| Jan 29 | Rick | Send SAP field/access requirements. |
+| By Feb 3 | Sam | Send list-basis cost input only if confirmed roster and requirements arrive as expected; flag a slip to Nate promptly. Separate from Ian’s work. |
+| Feb 8 → Feb 9 | Ian / Sam | Ian back Feb 8; draft after samples and access/fields; earliest joint review Feb 9. Cancel tentative Feb 4 outline and Feb 5 review (Ian PTO Feb 1–5). No build now. Ian to follow up with Rick on handwriting, Beta and not production-supported. |
+
+**Ready to route once inputs land — Derek / Central Deal Desk (Owen Takahashi).** `RB-PEM-001`, Sam Rivera, Nate Sorensen: review a list-basis budget response by Feb 3 ($600 per named user/year, five evaluation sites, no concession or nonstandard terms requested). Gated on Nate’s Jan 29 confirmed entitlement roster and Rick’s SAP requirements; I’ll attach both once received. No quote requested. Let me know if you can hold review capacity ahead of the Feb 4 intake; if the inputs slip I’ll reschedule the request rather than put in an estimate.
+
+**Source clean-up.** No support in the call for $210K in lost early-payment credits, clerk attrition, or a Document AI transformation. No custom build and no production handwriting claim. No outside proof point used; anonymous CS-114 is the only cleared option (verbatim). The revolver was announced in May 2026 (January syndication), the Decatur listing is undated and the buyout is an anonymous rumor. The Jan 13 address notice is public but not a relocation announcement. No hook used.
+
+**Confidential — do not forward.** Rick said off the record that the lockbox desk is moving to York Street Annex; the team hears Jan 27. Keep it out of anything sent; Nate forwards recaps. Board boundary: automation must not cause layoffs; use freed time for exceptions and growth. Pemberton México’s Monterrey plant is excluded from licensed seats. Corporate Finance can discuss avoided future hiring if it opens; four growth roles are planning only, separate from seat scope and any payroll reduction.
+
+**CRM / routing.** `RB-PEM-001`: Discovery, $0, Jun 30 planning placeholder only, next step Jan 29 inputs with Nate and Rick. `RB-PEM-003`: disqualified, Closed Lost/$0; $110K was an SDR assumption. No change to the unrelated Pemberton Health Partners records. **Ops request:** unlink `CNT-PEM-MP` from `ACC-PEM-001` and reroute inbound `IN-PEM-287` to vendor intake. Mara’s signature and `aldergauge.invalid` address show she is pitching Alder Gauge tooling to Atlas. I replied only on that thread and made no contact edits.

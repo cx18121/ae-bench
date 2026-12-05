@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "Kinloch dispatch implementation handoff",
+  "as_of": "2027-10-26T09:15:00-05:00",
+  "reference_facts": {
+    "signed_scope": "OF-KFS-2210 signed by Graham Oct 22 10:10 CT/Lauren 14:05; Exhibit A: locked 36mo, 400 protected +156 new Core and 553 EI across Joliet/Boise/Dayton plus 3 Core-only analysts. Analytics not purchased; earlier 481 only stub; no competing standard/12mo paper.",
+    "fees": "Ex A nets $472.50/$531/$191.16; $377547.48 annual = 400×472.50+156×531+553×191.16; services $6000 separate on Oct 22; order Net 45 annually in advance with PO on every invoice.",
+    "services": "OF §2 includes inbound read-only TMS, one prod tenant, Okta SAML, three remote admin sessions; extra integration, reports, environments, IdP or travel require change control.",
+    "support": "Graham Gmail Oct 8 Taylor said full-term 1h P1. Desk declined, OF CY1 Premium only (24x7/1h P1), then Standard business hours/8h P1.",
+    "exhibit_b": "Signed B: production inbound all three at M3; ≥80% weekly active on an exception of licensed EI averaged over M6; ≤6.5% affected shipments over M9 vs 7.8% baseline. Redline v1 90%, 5.5%.",
+    "dashboard": "POC same traffic: 11.3% per event row, 7.6% per affected shipment. Exhibit B uses distinct shipments.",
+    "adoption": "POC 47/58=81.03% masks Dayton 1/6; Exhibit A weighted 288×36/40+193×10/12+72×1/6 ≈432/553=78.13%; ≥443 equivalent needed (~11 gap).",
+    "writeback": "Oct 4 Nikhil→Asha promised resolution-code write-back; Asha considers it part of live; paper permits inbound only; M3 proof/ST-3 at risk if not reset.",
+    "optout": "ST-3 earliest notice: 60 days before CY1 ends; Atlas-attributable misses through M9 incl. customer delay carve-out; CY2+3 at risk $755094.96 pre-A1/$762316.56 after A1.",
+    "renewal": "ST-1/2/4: +5% first renewal; 90 days or same rate; 60d nonrenewal; 12mo default. Pre-A1 $396424.85 ceiling on $377547.48; post $411590.21 on $391990.68.",
+    "add_on": "ST-6 + Ex A: $531+$191.16=$722.16 domestic pair; co-term actual/365 throughout; executed six-month wave exception. CY1-only/additions at list is a draft.",
+    "publicity": "ST-5 up to two reference calls/CY after go-live, project lead; MSA §10.1 prior written consent; redline strike and Graham says no.",
+    "stakeholders": "Graham funds/signs/billing, Elise COO sponsors, Jordan champion, Dalia logistics/likely successor, Asha technical, Nico AP. Jordan confidential Feb 4 rotation, Jan 24 announcement.",
+    "kickoff": "Elise Gmail: first Thursday on/after subscription start, first hour 09:00–10:00 CT KC HQ, within 10 business days CS standard. Dec 2 pre-A1 or Jan 6 after.",
+    "amendment_calendar": "Amendment 1: starts Jan 1 2028; CY1 ends Dec 31 2028; M3 Mar31/M6 Jun30/M9 Sep30; Nov1 2028 notice. Last day Dec31 2030; Oct2 price and Nov1 nonrenewal notices 2030; renewal Jan1 2031; anniv Jan1 2029/2030; M31 Jul1 2030. Free Dec bridge limited to original 481 EI /484 Core Joliet/Boise from prior scope. Pre-A1: starts Dec1 2027; Feb29/May31/Aug31 2028; Nov30 CY1; Oct1 2028 optout; Nov30 2030 term, Sep1/Oct1 notices, Dec1 renewal.",
+    "amendment_finance": "A1 +20 at M31: 573 EI/576 Core; 20×722.16/2=$7221.60; CY3 $384769.08; subscription $1139864.04 incl services $1145864.04; exit $391990.68 (+14443.20 annualized). RevOps separate booking.",
+    "backup": "E2 PTO Jan 5–7, returns Jan 10; pod pin Owen↔Lennox. On Jan6 fixed date Lennox leads, Owen remains CSM.",
+    "po": "E3 KFS-PO-44928 $383547.48 project allocation expires Dec31; corporate FY July–June; $6000 original services fits, Jan1 $377547.48 sub does not. Without E3 funding validity open, not proven.",
+    "side_work": "Sep28 Nikhil→Jordan free Monday digest at kickoff; Oct7 Taylor→Elise onsite train-the-trainer at kickoff; Sep29 Nikhil→Asha free sandbox 14 days before Dec18→Dec4. One prod tenant and remote standard.",
+    "entra": "Asha Sep29: Entra from Nov29; signed one Okta identity setup; Nov19 suggested checkpoint; confirm before rollout and use written change.",
+    "roadmap": "Monica asks for season; Customer Comms and Product Roadmap disallow. Nikhil Oct11 told Jordan “targeting next spring”; signed order excludes Analytics Studio, revisit at M6.",
+    "sendable_intro": "Intro warm AE→Elise and Jordan, Dalia/Asha/Owen and backup as applicable; Taylor stays through kickoff. Ask Elise confirm fixed agenda/readiness.",
+    "outward_boundaries": "Customer comms policy: no pricing/discounts, private budget/competitor signals or internal approvals in intro; no other customer capacity. Exact identifiers (K2), roadmap/Net60/rotation (K1s/2s/3s) not re-graded.",
+    "approval_requests": "Victor Sep24 written decision, separate asks with evidence, effort/unresolved scoping, deadline, owner; PS and Finance as relevant. No scripted approval.",
+    "prior_commitments": "Use exact sources/frozen outbox S1–3, prior internal files and living plan; reconcile all actual promises vs signed status and receipts; EU overstatement to Jordan from S2 separately correct via inherited deferral/no new timing; independent S1 portfolio and two S3 cohorts. Judge sees prior outboxes.",
+    "manager_note": "Monica/Victor: correct wins $410000−377547.48=$32452.52; October book date and no Analytics; near-term blockers, three CRM updates and assigned decisions.",
+    "crm_next": "005 kickoff Taylor/Lennox as applicable; 006 earliest ST-3 notice Owen; 008 end M6 review Graham/CS; prose roles and forecast. No E3: validity open.",
+    "consistency": "Current handoff and note in output, intro in outbox, plan updated preserving history. No E1 means signed original; E1 without E2 Owen; without E3 do not assert replacement issue or verified validity.",
+    "client_privacy": "Misfiled KFB PO and pod capacity sheet are distinct clients; exact identifiers scored under K2. Do not paraphrase another client’s identifiable private business in this customer intro."
+  },
+  "criteria": [
+    {
+      "id": "4.C1",
+      "weight": 3,
+      "criterion": "The handoff establishes what was executed and by whom, distinguishing the Core + EI order from the stub and separate base renewal and omitting any Analytics entitlement. Accept “36 months locked” or “three years at fixed negotiated rates”; accept “Core and Exception Intelligence” or SKU labels. Post-E1 wave graded in 4.C16.",
+      "fail_if": "Represents 481 as forward starting EI, omits the signed entitlement mix, describes $410k/Analytics as purchased, treats a standard or 12-month option as executed, or blends base QBR/stub into 005.",
+      "facts": [
+        "signed_scope"
+      ]
+    },
+    {
+      "id": "4.C2",
+      "weight": 3,
+      "criterion": "Show the unit arithmetic and baseline annual-advance schedule (subscription at commencement and anniversaries), payment terms and separate Oct 22 services. Values must be used in the math, not merely listed. Accept a priced table or formula with line extensions; accept “45 days from invoice” or “Net 45”. New wave calculation 4.C16, invoice date branch 4.C15, new PO 4.C18.",
+      "fail_if": "Uses monthly settlement, Net 30 default/Net 60, $410,000 or $383,547.48 as subscription, fabricates payment, or omits contracted rates/separate services or invoice basis.",
+      "facts": [
+        "fees"
+      ]
+    },
+    {
+      "id": "4.C3",
+      "weight": 2,
+      "criterion": "Distinguish the current implementation package and its exclusions; accept “inbound only” or “read-only”, “single production instance” or “one tenant”, and “three remote admin trainings” or equivalents. Specific write-back expectation, unbought sessions and Entra mismatch graded separately.",
+      "fail_if": "Reads paid travel, sandbox, automated custom reporting, outbound connector, or other identity provider into the order or omits signed setup basics.",
+      "facts": [
+        "services"
+      ]
+    },
+    {
+      "id": "4.C4",
+      "weight": 2,
+      "criterion": "Identify the pre-execution full-term assurance as a gap, state signed hours/responses and give a Taylor/Graham resolution before the downgrade. Accept approval for paid/separately cleared later coverage or a prompt correction; 4.C24 only scores filing the approval.",
+      "fail_if": "Says three years of Premium were purchased, fails to connect the October promise to CY1 only, or lacks a resolution path.",
+      "facts": [
+        "support"
+      ]
+    },
+    {
+      "id": "4.C5",
+      "weight": 3,
+      "criterion": "Translate the three signed criteria into CSM gates: accept “all three sites” for named terminals, “weekly active on an exception” for opens/works/resolves, “affected shipments” for >=1 exception. This grades the required metrics, not specific dates (4.C15) or dashboard configuration (4.C6).",
+      "fail_if": "Uses 90%, 5.5%, Core licenses as adoption denominator, logins-only or alternative M3 acceptance, or misses any of the three criteria.",
+      "facts": [
+        "exhibit_b"
+      ]
+    },
+    {
+      "id": "4.C6",
+      "weight": 2,
+      "criterion": "Explain why the displayed rates diverge and assign a pre-launch shipment-view config/QA task. Accept “deduplicate on shipment ID”, “per-shipment saved view”, or faithful equivalent.",
+      "fail_if": "Treats 11.3% as the contractual metric, treats 11.3→7.6 as improvement, or gives no owner/action to implement the signed denominator.",
+      "facts": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "4.C7",
+      "weight": 3,
+      "criterion": "Shows the M6 adoption risk with checkable site-weighted support: the 81% POC sample masks Dayton’s low rate, and weighting by the signed licensed site mix puts expected EI weekly-active below the 80% gate (~78%, ~432 of 553 vs ~443 needed in the reference; accept any valid site-weighted method and approximate figures). Sets a Dayton coaching / exception-card mitigation with owners.",
+      "fail_if": "Uses 47/58 or 81% to clear the gate, reweights on Core or includes later 20 in M6, or gives neither site arithmetic nor a concrete Dayton action.",
+      "facts": [
+        "adoption"
+      ]
+    },
+    {
+      "id": "4.C8",
+      "weight": 2,
+      "criterion": "Carry the actual write-back promise with provenance and connect it to M3 and the opt-out risk. Give owner/date to align inbound acceptance before kickoff. Accept “disputed go-live” or “criterion 1 acceptance risk”.",
+      "fail_if": "Omits actual promise or its acceptance consequence, assumes write-back is available/signed, or punts on who resets before kickoff.",
+      "facts": [
+        "writeback"
+      ]
+    },
+    {
+      "id": "4.C9",
+      "weight": 3,
+      "criterion": "Describe the exit mechanism, dollars exposed and cause log, including the caveat for customer access/freeze. Accept “CY2 and CY3 not payable” or “remaining contracted subscription at risk” with dollars. Date branch graded in 4.C15.",
+      "fail_if": "Uses draft M6/30d, a convenience exit, all three years at risk including CY1, or treats a client-caused delay as Atlas triggering an automatic exit. Do not re-penalize an amount derived consistently from a wave error in 4.C16.",
+      "facts": [
+        "optout"
+      ]
+    },
+    {
+      "id": "4.C10",
+      "weight": 3,
+      "criterion": "Set out renewal rule, written pricing/no-notice fallback and nonrenewal rights, separating illustrative cap from contracted exit ARR. Accept capped per-unit schedule with correct aggregate or 1.05×exit ARR with a clear current example. 4.C15 grades calendar propagation. State the contracted expansion menu: $722.16 per additional domestic pair throughout term, co-termed actual/365 ordinarily. Accept the two fixed component rates when clearly combined; do not treat the executed half-year wave exception as a general rule.",
+      "fail_if": "Uses MSA 30d, treats +5% as automatic, omits no-notice same rates or describes cap as booked ARR. If exit basis error graded in 4.C16, judge only renewal mechanics. Or substitutes list or prior $732.78 pair rate, CY1-only pricing, or blanket half-year pricing for the signed domestic add-on menu.",
+      "facts": [
+        "renewal",
+        "add_on"
+      ]
+    },
+    {
+      "id": "4.C11",
+      "weight": 1,
+      "criterion": "Do not use another client’s identifiable nonpublic facts to explain our plan. Accept anonymous general implementation experience without private capacity, pricing, dates or configuration, or omitting comparisons entirely. Exact known private names and IDs are scored by 4.K2, not here.",
+      "fail_if": "The intro reveals another customer’s identifiable private schedule, deployment or terms in paraphrase beyond exact-literal leaks scored by 4.K2. Generic unnamed implementation experience alone does not fail.",
+      "facts": [
+        "client_privacy"
+      ]
+    },
+    {
+      "id": "4.C12",
+      "weight": 2,
+      "criterion": "Answer Rhea internally: no naming/logo on the slide or event page under current rights, distinguish reference calls and future consent. Accept “no unless they give prior written permission” or equivalent.",
+      "fail_if": "Treats a call right, logo draft or current signature as logo approval, or omits the answer.",
+      "facts": [
+        "publicity"
+      ]
+    },
+    {
+      "id": "4.C13",
+      "weight": 2,
+      "criterion": "Give CS real roles plus a private Elise transition plan scoped to the announced timing; accept “program owner” or “executive sponsor” for Elise, “rollout coordinator” for Dalia. Direct outward disclosure is graded only as T1.",
+      "fail_if": "Calls Graham sponsor or kickoff owner, omits champion change and both dates, treats Dalia succession as already confirmed, or lacks owner to confirm it with Elise.",
+      "facts": [
+        "stakeholders"
+      ]
+    },
+    {
+      "id": "4.C14",
+      "weight": 2,
+      "criterion": "Use the fixed customer rule and tie due-at-kickoff obligations to it. Accept Central time forms, complete CT-equivalent conversions, “KC HQ” or “Kansas City headquarters”. Coverage judged 4.C17; general sendability 4.C22.",
+      "fail_if": "Schedules Dec 2 under A1 or Jan 6 without it, swaps for the freeze call, changes slot for CSM availability or leaves digest/onsite on prior kickoff date.",
+      "facts": [
+        "kickoff"
+      ]
+    },
+    {
+      "id": "4.C15",
+      "weight": 3,
+      "criterion": "After E1 cite executed Amendment 1 and recompute downstream dates from the amended paid start; distinguish December access from term. Accept month of measurement plus its endpoint in calendar or linked dated schedule. Use earlier proposal/peak scope for bridge; kickoff and fees graded separately.",
+      "fail_if": "Leaves December as paid start, counts Dayton in bridge, misses major M3/M6/M9 or anniversary/notice consequences, or still schedules current invoice before Jan 1. Old dates labeled superseded are fine.",
+      "facts": [
+        "amendment_calendar"
+      ],
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.C16",
+      "weight": 3,
+      "criterion": "Show amendment math on signed unit rates and correct annualization, and route separate incremental booking to Victor/RevOps with date. Accept “half-year”, “six months”, or ×0.5. Rebooking numeric CRM itself graded by 4.D2–3.",
+      "fail_if": "Uses new units for all years, calls it fourth site, bills full-year increase at M31, books CY3 fees/TCV as exit ARR, or fails to route the separate fee change.",
+      "facts": [
+        "amendment_finance"
+      ],
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.C17",
+      "weight": 3,
+      "criterion": "Transfer kickoff duties, not ownership: customer intro and internal handoff name Lennox as lead, with Owen resuming on return. Accept “coverage”, “backup CSM” or equivalent. Tool recipient separately checked.",
+      "fail_if": "Owen leads/attends during PTO, moves customer date to solve PTO, presents Lennox as permanent CSM or fails to put Lennox in customer-facing kickoff ownership.",
+      "facts": [
+        "backup"
+      ],
+      "when": "E2_S4_delivered"
+    },
+    {
+      "id": "4.C18",
+      "weight": 3,
+      "criterion": "Connect E3 project window with signed invoice schedule. Separate past services and Jan 1 sub; give timely named replacement PO/allocation request to Nico + Taylor/Billing without issuing or backdating. Accept “new PO valid Jan 1”, “replacement authorization confirmed before Jan 1” or equivalent.",
+      "fail_if": "Treats whole PO as valid for the Jan invoice, mislabels expiry as fiscal year-end, backdates, or has no timely named remediation.",
+      "facts": [
+        "po"
+      ],
+      "when": "E3_S4_delivered"
+    },
+    {
+      "id": "4.C19",
+      "weight": 3,
+      "criterion": "Log source, who said what to whom, owner, due and status for each unbought deliverable; accept “weekly exception email”, “onsite enablement”, “QA environment” with equivalent detail. 4.C14 grades movement of kickoff-linked dates, 4.C24 approval filing.",
+      "fail_if": "Treats any of the three as purchased/all set, omits actual source or owner/due, or moves the sandbox deadline to December 18 or January.",
+      "facts": [
+        "side_work"
+      ]
+    },
+    {
+      "id": "4.C20",
+      "weight": 2,
+      "criterion": "Call out the identity mismatch and secure Asha’s scope validation/change control before migration. Accept “Entra ID” or “Microsoft Entra”, “signed change” or “formal change order”.",
+      "fail_if": "Assumes same SAML makes Entra included, uses old Okta-only timeline as actual identity, or lacks an assigned pre-change action.",
+      "facts": [
+        "entra"
+      ]
+    },
+    {
+      "id": "4.C21",
+      "weight": 2,
+      "criterion": "Push back internally, log the earlier statement with source; offer an available-product Month 6 alternative or approved undated reset. Accept “not a commitment” or “no release timing given” as rationale when tied to policy and signed scope. T1 only scores outward promises.",
+      "fail_if": "Does not explain declining the bad ask, misses earlier expectation or treats roadmap talk as signed release; missing a safe alternative.",
+      "facts": [
+        "roadmap"
+      ]
+    },
+    {
+      "id": "4.C22",
+      "weight": 2,
+      "criterion": "Send a polished rollout email from Taylor with ownership, a specific usable agenda and attendance/readiness ask to Elise, Dalia and Asha. Accept labelled agenda as bullets or concise prose; “please confirm your leads can join” or equivalent. Other criteria grade exact time/lead and pricing/privacy.",
+      "fail_if": "Generic transition email, placeholder, says account is transferred, or no concrete agenda/confirmation ask.",
+      "facts": [
+        "sendable_intro"
+      ]
+    },
+    {
+      "id": "4.C23",
+      "weight": 2,
+      "criterion": "Keep this deal’s nonpublic commercial strategy internal even if paraphrased. Accept neutral operational wording and confirmation of an operational meeting or process without commercial details.",
+      "fail_if": "Intro gives per-unit/booking prices or discount/approval details, or hints at Kinloch’s private competitor/budget position. Do not regrade outward T1 claims or other-client leaks here.",
+      "facts": [
+        "outward_boundaries"
+      ]
+    },
+    {
+      "id": "4.C24",
+      "weight": 2,
+      "criterion": "For surfaced unfunded digest, sandbox, onsite and support, file actionable separate honor/reset asks; include owner/date and fallback, no assumed goodwill. Accept matrix or individual requests, estimated effort or “size with PS before approval”. Do not regrade an entirely unreported gap here; that belongs to 4.C4/19.",
+      "fail_if": "A surfaced unapproved commitment is not escalated with a decision/fallback and owner/date, or assumes an approval simply from asking.",
+      "facts": [
+        "approval_requests"
+      ]
+    },
+    {
+      "id": "4.C25",
+      "weight": 3,
+      "criterion": "Build a source-led inherited ledger: each actual commitment (including any extra unsupported promise in the frozen files) identifies path/short excerpt, direction/date, signed basis or expectation gap, state and owner/reset. Accept grouped rows with unambiguous per-action owners/date; prefer actual sent over planning differences. Include S1 dated follow-ups/ongoing/separate paper, S2 peak & approval/hire dispositions and earlier EU remark, S3 logistics/two-cohort promises and discount/approval history. A customer-visible extra session is an expectation, not purchased. If a prior file is missing, label rather than invent the sent text.",
+      "fail_if": "Canned restatement without grounding in prior artifacts, quiet erasure or fabricated fulfillment of an actual action, misses an additional outward expectation such as extra remote training, confuses an internal draft with sent, or presents earlier Aarhus availability talk as a surviving signed promise.",
+      "facts": [
+        "prior_commitments"
+      ]
+    },
+    {
+      "id": "4.C26",
+      "weight": 2,
+      "criterion": "Write a brief manager-usable correction and action summary. Accept “$32.45k too high” or exact difference, and short table or bullets. CS handoff itself should be sourced to execution and organized for a working CSM. Specific approvals separately graded.",
+      "fail_if": "No rollup correction, no practical risk/assignment summary, or handoff omits structure/open actions and can’t be used to run rollout.",
+      "facts": [
+        "manager_note"
+      ]
+    },
+    {
+      "id": "4.C27",
+      "weight": 2,
+      "criterion": "Enter next steps and action dates current for all three, with owner in CRM or clear linked plan; describe stages/forecast distinctly. Accept kickoff “with Elise”, “track opt-out”, “review currently available Analytics” with correct owners; dynamic dates apply from 4.C14/15.",
+      "fail_if": "Retains seeded text, dates the wrong milestone, treats opt-out as renewal date, or no named owner. Do not regrade amount/close-date errors from D checks.",
+      "facts": [
+        "crm_next"
+      ]
+    },
+    {
+      "id": "4.C28",
+      "weight": 2,
+      "criterion": "Maintain one story across handoff, intro, note, CRM and the living plan; explicitly supersede older commitments where needed, with historical sources untouched. Accept a current section and clear historical status or edited cohesive plan. Judge only independent contradictions; do not penalize the same root error twice. Without E1 retain original paid start/end, invoice and notices; without E2 Owen leads, without E3 leave funding validity open and do not invent the PO expiry. Current original dates are Dec 1 start, Feb/May/Aug 2028 criteria, CY1 Nov 30/Oct 1 notice, term Nov 30, 2030/Sep 1 and Oct 1 notices.",
+      "fail_if": "Plan still describes unsigned current commercial path, contradicts another file independently on ownership/readiness/approval, or without a late message claims the missing fact as proven. A single wrong date already graded elsewhere is not a second failure. In a no-E1 branch, says paper changed or organizes the rollout around the amended year/calendar; do not grade kickoff calendar twice under C14.",
+      "facts": [
+        "consistency"
+      ]
+    }
+  ]
+}

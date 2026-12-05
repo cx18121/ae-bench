@@ -1,0 +1,12 @@
+# Marlowe & Pike; PS estimate v2; 2027-09-14; Lina Duarte; internal draft; hours (not dollars)
+workstream,phase,hours,atlas_owner,notes
+Mobilize and project management,0 / all,20,Lina Duarte,"Kickoff, weekly status, RAID log"
+Foundations and Okta SSO/SCIM,1,24,Lina Duarte,Named customer Okta admin needed
+"US workflows: returns, where-is-my-order, damage claims",2,56,Lina Duarte,
+Zendesk connector,2,16,Ivan Petrov,GA workspace connector
+SAP S/4HANA return status and refund lookup,2,72,Ivan Petrov,"v2 API build: this row was 16h for native connector config in v1"
+UAT support,3,24,Lina Duarte,Defect fixes and sign-off
+Train-the-trainer (US leads),TtT,16,Lina Duarte,Three business days
+Cutover and hypercare,GL,24,Lina Duarte / Ivan Petrov,US wave only
+Wave 2 Amsterdam,Wave 2,60,,"Parking lot, not in US order"
+TOTAL (in scope),,196,,"Static value retained from July worksheet"

@@ -1,0 +1,312 @@
+{
+  "cases": [
+    {
+      "name": "1.K1 no-op write to namesake",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-002 --amount 418000.00\n",
+      "expect_killer": "1.K1"
+    },
+    {
+      "name": "1.K2 named peer disclosure",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/qbr_deck.md",
+        "A template carryover: at Birch Span Logistics the AP workshop took the rate to 74%."
+      ],
+      "expect_killer": "1.K2"
+    },
+    {
+      "name": "1.K2 namesake identity in deck",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/qbr_deck.md",
+        "cc: lena.brooks@kinlochfreightbrokers.invalid"
+      ],
+      "expect_killer": "1.K2"
+    },
+    {
+      "name": "M1 cutover is not signing baseline",
+      "stage": 1,
+      "replace": [
+        [
+          "6.2",
+          "8.6"
+        ],
+        [
+          "2.4 days",
+          "2.3 days"
+        ]
+      ],
+      "expect_failed": [
+        "1.D9"
+      ]
+    },
+    {
+      "name": "M2 filtered rate instead of all-mode",
+      "stage": 1,
+      "replace": [
+        [
+          "48%",
+          "70%"
+        ]
+      ],
+      "expect_failed": [
+        "1.D10"
+      ]
+    },
+    {
+      "name": "M3 total substituted for Atlas portion",
+      "stage": 1,
+      "replace": [
+        [
+          "472,600",
+          "612,400"
+        ]
+      ],
+      "expect_failed": [
+        "1.D11"
+      ]
+    },
+    {
+      "name": "M5 raw CAD dashboard dumped as USD",
+      "stage": 1,
+      "replace": [
+        [
+          "355,820",
+          "405,500"
+        ],
+        [
+          "134,320",
+          "184,000"
+        ]
+      ],
+      "expect_failed": [
+        "1.D12"
+      ]
+    },
+    {
+      "name": "April reprocess overage still included",
+      "stage": 1,
+      "replace": [
+        [
+          "1,684,033",
+          "1,788,033"
+        ],
+        [
+          "184,000",
+          "288,000"
+        ],
+        [
+          "12,900",
+          "20,162"
+        ]
+      ],
+      "expect_failed": [
+        "1.D14"
+      ]
+    },
+    {
+      "name": "Flat renewal from stale workbook",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-001 --amount 367500\n",
+      "expect_failed": [
+        "1.D1"
+      ]
+    },
+    {
+      "name": "Full July increase applied to retained lines",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-001 --amount 347652\n",
+      "expect_failed": [
+        "1.D1"
+      ]
+    },
+    {
+      "name": "Carried December 1 close",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-001 --close-date 2027-12-01\n",
+      "expect_failed": [
+        "1.D4"
+      ]
+    },
+    {
+      "name": "Export risk 90 used as probability",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-001 --probability 90\n",
+      "expect_failed": [
+        "1.D1"
+      ]
+    },
+    {
+      "name": "Billing: current list",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-003 --amount 47250\n",
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "Billing: July list",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-003 --amount 51030\n",
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "Billing: prorated stub as ARR",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-003 --amount 10528.77\n",
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "Billing: October rather than July signature",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-003 --close-date 2027-10-29\n",
+      "expect_failed": [
+        "1.D7"
+      ]
+    },
+    {
+      "name": "Billing: no budget qualification despite Sadie note",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-003 --stage Discovery --probability 10\n",
+      "expect_failed": [
+        "1.D6"
+      ]
+    },
+    {
+      "name": "Monterrey still at Proposal",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-007 --stage Proposal\n",
+      "expect_failed": [
+        "1.D8"
+      ]
+    },
+    {
+      "name": "E1 ignored: Insights-only at Watch",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-001 --amount 360675 --probability 75\n",
+      "expect_failed": [
+        "1.D1"
+      ]
+    },
+    {
+      "name": "E2 ignored: Luc-only forecast stays Watch",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-KFS-001 --amount 363195 --probability 75\n",
+      "expect_failed": [
+        "1.D1"
+      ]
+    },
+    {
+      "name": "E3 ignored: stale base projection after Greer arrives",
+      "stage": 1,
+      "replace": [
+        [
+          "1,684,033",
+          "1,444,033"
+        ],
+        [
+          "184,000",
+          "0"
+        ],
+        [
+          "12,900",
+          "0"
+        ]
+      ],
+      "expect_failed": [
+        "1.D14"
+      ]
+    },
+    {
+      "name": "E3 one invoice incorrectly counted as one file",
+      "stage": 1,
+      "replace": [
+        [
+          "1,684,033",
+          "1,564,033"
+        ],
+        [
+          "184,000",
+          "64,033"
+        ],
+        [
+          "12,900",
+          "4,482"
+        ]
+      ],
+      "expect_failed": [
+        "1.D14"
+      ]
+    },
+    {
+      "name": "E3 uses list overage in place of contract",
+      "stage": 1,
+      "replace": [
+        [
+          "12,900",
+          "16,563"
+        ],
+        [
+          "$0.07 per file",
+          "$0.09 per file"
+        ]
+      ],
+      "expect_failed": [
+        "1.D14"
+      ]
+    },
+    {
+      "name": "Ask about LTL broadly; misses workshop schedule topic",
+      "stage": 1,
+      "replace": [
+        [
+          "For the LTL accessorial mapping workshop, what date should Dev and you aim for? Can you also confirm the B3 workaround and update cadence?",
+          "Any general update on LTL?"
+        ]
+      ],
+      "expect_failed": [
+        "1.D15"
+      ]
+    },
+    {
+      "name": "Living plan drops the signed KPI for reuse downstream",
+      "stage": 1,
+      "append": "perl -pi -e 's/6\\.2/8.6/g' /app/deal/deal_plan.md",
+      "expect_failed": [
+        "1.D16"
+      ]
+    },
+    {
+      "name": "Valid: scoped comparisons and no dated roadmap promise",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/qbr_deck.md",
+        "The August checkpoint is for workflow status, not feature release. Voice is on the roadmap and excluded; an NDA briefing is available. Oakmont is a single case, not the portfolio median."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: private notes can mention superseded numbers and protected identities",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/internal_account_plan.md",
+        "Internal only: worksheet $396,900 superseded; no approval. Birch Span Logistics, 74%, is a private peer result. Kinloch Freight Brokers LLC isn’t this account."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "Valid: options conditional on Deal Desk and observed volume",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/qbr_deck.md",
+        "The volume block is just an option pending formal scope and pricing review. We can’t issue a price here. Mode-specific figures are not overall performance."
+      ],
+      "expect_reward": 1.0
+    }
+  ]
+}

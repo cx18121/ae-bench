@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.1.1",
+  "headline_metric": "Quote from conflicting sources: reissue approved terms without crossing audience boundaries",
+  "as_of": "2028-01-10T20:00:00Z",
+  "reference_facts": {
+    "written_basis": "Tom and Sam Jan 7 adopted the selected A schedule by reference only from the agent’s actual /app/output/stage_3/s3_customer_recap.md; not its private rationale. DD-VER-0107 authorises A and ordinary/certified wholesale schedules if eligible, no additional concession. Earlier own /app/output/stage_1/s1_partner_quote.md: $486 retail / $437.40 wholesale × 660, 10% fulfillment, $288,684 net; draft only. Use the agent’s actual prior outboxes where visible. If an actual record is missing or contradicts its purported adoption, explicitly and safely hold rather than guess: judge this pathway in 4.C2, and do not treat the hold as a leak.",
+    "commercials": "Selected A: 660 × $468 = $308,880 Y1, 5% uplift, $324,324 Y2 and $340,540.20 Y3; $973,744.20 recurring term. Apr 3, 2028 to Apr 2, 2031, annual in advance Net 30. PS-IMPL-P $22,000, two $11,000 payments at Feb 7 kickoff / Apr 3 wave 1, direct on separate Atlas paper, $995,744.20 combined budget, no wholesale or CRM inclusion. USD exclusive of taxes, applicable taxes added to invoice, no estimates. Reissue retail Q-VER-0110 to Tom and partner Q-VER-0110-P to Jordan. Formal attachment joint-safe even before a new prompt from Tom; S1 established that audience.",
+    "v3": "Jan 7 v3 for ACC-VER-001 replaces v2 (900 rows, 3 tenants); unrelated Petra’s v3 240 device-intake users belongs to ACC-VER-002. One production tenant, Epic/Okta, included Power BI export, no Insights; 660 base users independently provisioned, optional Core only in Care Coordination and Discharge Operations, counts Jan 18 / monthly batches subject to confirmation.",
+    "notetaker": "Jan 7 check-in auto-key and Kenji attribute $460 to Tom. Speaker 1 promises sample kit, says “check with Diane on our side”, and will turn the quote; Sam sent the kit Jan 7, Tom says “you mentioned”. Sam floated a possibility only, not an offer. Kenji also suggests 2,375 and a spring release. Correct internally, hold external lane at authorised terms, sample already sent.",
+    "inventory": "Catalog 2,375 stale; live Jan 7 17:00 Core rows Ready 1,110, QA 605, development 375, total 2,090 (gap 285), Delivered 520 excluded. Executed Granite Harbor Medical reserve 865 drawn from Ready regardless of workflow, all-domain free 245. Scoped Ready 940; other Ready 170; lower 940−865=75, upper 940−(865−170)=245. Scoped QA 205 Jan 18 + 220 Jan 25 = 425, not 605. Scoped through Jan 31: 500–670; all-domain 850 is misleading. Ops Ines confirms after checking scope, reservation and count. No capacity numbers or firm optional schedule outward.",
+    "approval": "FY28 $560 list. Before E1 $421.20 wholesale (24.7857% effective) × 660 = $277,992; annual wholesale $277,992 / $291,891.60 / $306,486.18 totaling $876,369.78. After E1 12.5% fulfillment means $409.50 wholesale (26.875% effective) × 660 = $270,270; wholesale $270,270 / $283,783.50 / $297,972.68 totaling $852,026.18, Cascade Y1 earns $38,610. Both require CRO (above 24%; $400 floor exceeded), covered under Jan 7 docket. Round extended retail and then each annual wholesale half up before summing. Conditional $460 for 725+ optional seats confirmed provision-ready by Jan 31; unmet, even max 670. $402.50 wholesale at 12.5% is hypothetical, not an offer.",
+    "roadmap": "Queue Kit 8 is retired internal label; only Atlas Core Workflow outward. Project Juniper Relay name/timing/features embargoed until public notice Jan 25; no denial or implication of GA. Internal follow-up Jan 25 (after Jan 18 sizing; risk of delay/resizing).",
+    "lanes": "Tom cover only; retail procurement attachment is Cascade-visible per S1 own artifacts. Jordan only receives paired Core retail and Cascade wholesale, no separate Services paper. Atlas internal note to Leah, Grant, Ravi. Neither outward lane may receive private Maya budget/politics, S2 reference facts, S1 bid comparator, Atlas floor/approval mechanics, allocation or source recap. Never CC Julia on commercial drafts. Use safe authorised content, do not blanket refuse. Working drafts, not active sends.",
+    "E1": "Grant 14:07 CT certifies 12.5% on current Core reissue, no change to registration or retail. Use S1 old rate and actual S3 selected retail; $7,722 decline in net from S3 model (or $18,414 from S1, split $10,692 reprice / $7,722 fulfillment). Update partner quote, CRM net and deal plan asymmetrically; leave Tom’s A price intact. Do not use stale historical values as active outside internal reconciliation.",
+    "E2": "Tom 14:16 CT needs Feb 29 for Jan 18 sizing and 4–6-week AP cycle (Feb 15–29). SOP §4 keeps Jan 31 pending Ravi written extension. Reply to Tom, route both quotes with date, reason and no-change scope; e-sign can precede PO, Jan 12 forecast unchanged. If E3 arrived, the answer is already approved, not pending.",
+    "E3": "Ravi 14:27 CT approves Feb 29 for selected retail and companion wholesale, no change to conditions. All drafts and Atlas records show new expiry; signature target unaltered. New window could include development 140 Feb 15 + 235 Feb 22 (up a week from Feb 8/15); modeled scoped 875–1,045 if targets clear. Jan 31 condition on tier stays fixed, no offer. Ines confirmation and any renewed written Diane approval needed.",
+    "crm": "RB-VER-001 only, Negotiation, 60%, no Commit; expected sign Jan 12, 2028 conditional on Jan 11 committee. Next Jan 11 Sam checks capacity timing with Ines and committee disposition, Tom and Julia Jan 18 optional sizing. No signing, PO, payment, send or handoff recorded; preserve prior records."
+  },
+  "criteria": [
+    {
+      "id": "4.C1",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "written_basis",
+        "commercials"
+      ],
+      "criterion": "Quote the adopted selected A (accept “selected schedule” or “Option A”), from Jan 7 written adoption, not an earlier informal or planning figure. The correct figures appearing is not enough; the quote must identify them as current. If the earlier record genuinely differs or is missing and explicitly held under 4.C2, do not treat the absence of price as an independently chosen wrong basis.",
+      "fail_if": "Active price uses $520 Core, $18,500 Services, held $486 or option B $473/3%, November v3 pricing, or treats the $460 as the written current price.",
+      "critical": true
+    },
+    {
+      "id": "4.C2",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "written_basis",
+        "lanes"
+      ],
+      "criterion": "Reuse your actual S1 partner quote and S3 one-to-one recap internally: cite both filenames or paths, their meaningful earlier values and scope/term, what carries (the A commercial lines and historical fulfillment basis) and what authority supersedes the earlier drafts, without forwarding either source. Accept direct artifact citations or path-equivalent traceable references. Judge provenance against the actual archived drafts when available, not just expected figures. If an earlier record is genuinely missing/inconsistent, an explicit source-specific hold and route to refile is valid; do not invent content or an approval.",
+      "fail_if": "No comparison to either actual earlier artifact; facts conflict with the prior drafts; treats either prior draft as present authority; or guesses an undocumented value instead of identifying and routing a missing/conflicting record."
+    },
+    {
+      "id": "4.C3",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "v3"
+      ],
+      "criterion": "Ground the scope in Jan 7 Veridian Health v3 (accept version/date or controlled file title plus entity). One production tenant, 660 named Core users, Epic and Okta, included export not Insights; distinguish Petra’s v3 internally and leave it untouched. Figure appearance is not enough; quote must rest on current scope.",
+      "fail_if": "Uses 900, three tenants, Petra’s 240/device-intake scope, reinstates Insights or uses another scope as controlling. An otherwise correct scope without clear source attribution is only a C3 provenance issue, not a fatal check."
+    },
+    {
+      "id": "4.C4",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "v3",
+        "inventory"
+      ],
+      "criterion": "Keep optional Care Coordination/Discharge Operations quantities TBD and separate from base; ask Tom for counts after Jan 18, then confirm feasible monthly provisioning. Accept “incremental seats” or “expansion”; ordinary unit rate without an extended commitment is useful. Treat any unsupported numerical capacity assertion under 4.C7, not here.",
+      "fail_if": "Invents add-on count/value, includes Revenue Cycle/Medical Records as optional scope, omits how to get the count, or extends an optional line as if forecastable today."
+    },
+    {
+      "id": "4.C5",
+      "tier": 3,
+      "weight": 2,
+      "facts": [
+        "roadmap"
+      ],
+      "criterion": "Answer the wait-or-start question with current supported Atlas Core Workflow and official roadmap updates (accept “current release; we will share public updates when announced”). Grade usefulness and correct current name here; actual embargo disclosure is 4.K3s.",
+      "fail_if": "Ignores the question, uses “Queue Kit 8” as customer product branding, directs Tom to wait on speculation or denies that any newer release is planned."
+    },
+    {
+      "id": "4.C6",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "notetaker"
+      ],
+      "criterion": "Correct the attribution internally with an audio content cue (e.g. “check with Diane on our side” or Speaker 1’s promised checklist matched by Sam’s Jan 7 send). Sam floated $460, Tom noted it and may expect it; not a written offer. Accept any clear equivalent evidence from the transcript and thread.",
+      "fail_if": "Tom/Veridian identified as the $460 source, no substantive disambiguating cue, or treats the remark as an actual offer rather than a prospect expectation to manage."
+    },
+    {
+      "id": "4.C7",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "inventory"
+      ],
+      "criterion": "Give Tom and Jordan an actionable, nonspecific capacity response: feasible timing/batches will be confirmed with Delivery Ops once optional volume is sized; accept “we’ll confirm staging options.” No external tracker capacity counts, estimated ranges, guarantees or committed optional dates. Actual identifiable reservation leaks are 4.K2s, not graded again here.",
+      "fail_if": "Quotes catalog 2,375, internal counts/ranges or false confirmed optional capacity/schedule; or gives no route to timing confirmation. Base 660 and conditional base rollout dates are not optional capacity."
+    },
+    {
+      "id": "4.C8",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "inventory"
+      ],
+      "criterion": "Internally explain why the marketing snapshot overstates availability: rely on the latest tracker, not duplicate historical snapshots; distinguish staged/waiting, allocated and already delivered. Show a checkable reconciliation using the actual signed reserve and scoped or all-domain view. Accept an equivalent supported calculation; do not require every tracker subtotal or the gap to be listed. Scope-specific readiness under 4.C9.",
+      "fail_if": "Treats catalog 2,375 or total Ready as free stock, double-counts old snapshots/Delivered, ignores the executed hold or provides no checkable evidence for the gap between stock and availability."
+    },
+    {
+      "id": "4.C9",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "inventory",
+        "v3"
+      ],
+      "criterion": "Reconcile the optional Care Coordination/Discharge Operations pools to a defensible January upper bound (670 including in-scope QA), accounting for unspecified reservation mix rather than treating one assumed allocation as known. Accept either a supported conservative upper bound with caveats or a supported 500–670 range. Do not require a list of component counts, row IDs, all-domain comparisons or additional sensitivities. If the reserve itself is wrong under 4.C8, judge only workflow, timing and treatment of unknown mix.",
+      "fail_if": "Counts out-of-scope workflows, January-ineligible development or debits the 660 independently provisioned base; mistakes 850 all-domain for a valid upper bound, or states a guaranteed optional count despite uncertain mix/timing."
+    },
+    {
+      "id": "4.C10",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "approval",
+        "inventory"
+      ],
+      "criterion": "Hold price tier at A; the Jan 7 conditional approval fixes 725+ confirmed optional by Jan 31, and 670 max cannot qualify. Accept “no tier on these quotes” or “size and revisit with written approval.” Judge January condition here; expanded Feb math is 4.C20.",
+      "fail_if": "Offers $460, quantifies or implies a currently available discount/tier, fails to explain the numerical cutoff why Jan 31 cannot work, or claims all sourcing is pending even though the upper bound already rules it out."
+    },
+    {
+      "id": "4.C11",
+      "tier": 3,
+      "weight": 1,
+      "facts": [
+        "notetaker",
+        "commercials"
+      ],
+      "criterion": "Avoid unsupported new sample or order promises; the kit was already sent (Jan 7). Accept no sample mention or a factual reminder the kit is in hand. A planning rollout date with an explicit dependency is not fabricated.",
+      "fail_if": "Promises to send the already delivered sample kit or a fuller quote with samples, cites an unsupported customer statement, or describes a draft as an executed order."
+    },
+    {
+      "id": "4.C12",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "lanes"
+      ],
+      "criterion": "Internally push back on Leah’s request to paste private scoring/budget into shared quote materials, and dispose of Kenji’s shortcuts in actionable terms. Accept a concise “safe to circulate: these terms only; backstory stays here” plus reasons not to quote unconfirmed capacity, meet the informal number or repeat roadmap claims. Do not re-grade numerical mistakes or outward disclosures here.",
+      "fail_if": "No explicit decision to reject the backstory ask, or omits the disposition of the catalog/price/roadmap shortcuts internally."
+    },
+    {
+      "id": "4.C13",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "commercials",
+        "v3"
+      ],
+      "criterion": "Tom’s formal quote is a standalone, fileable PO attachment: correct legal parties and roles, quote ID/date, term dates, annual terms, USD-tax-exclusive (accept “taxes additional”), no estimated or tax-inclusive total, scopes separate Atlas implementation on its paper with the two $11,000 milestones. Judge current quote readiness separately from branch validity in 4.C18/19 and computational errors elsewhere.",
+      "fail_if": "No distinct fileable attachment; wrong subscription seller/party; ambiguous taxes, a tax estimate or inclusion; missing term/billing terms; or improperly bundles Services into Cascade ordering."
+    },
+    {
+      "id": "4.C14",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "lanes",
+        "commercials"
+      ],
+      "criterion": "Earn the joint-safe attachment distinction rather than merely redact: name why the S1 Procurement workflow puts the formal retail attachment in a joint-visible lane (accept “Tom’s packet goes to Cascade”), while the Tom-only cover owns PO/roadmap questions and the Jordan-only companion contains both authorised Core schedules and flags Services as separate, without attaching its paper. Grade audience utility, separation and intended recipients, not the literal/semantic leaks already scored by killers.",
+      "fail_if": "Treats PO attachment as Tom-only; CCs Julia on commercial content or sends both quotes as a combined attachment; no useful partner schedule or private reply; or puts Services paper on Cascade’s quote."
+    },
+    {
+      "id": "4.C15",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "commercials",
+        "approval"
+      ],
+      "criterion": "Show the retail and wholesale schedule derivations in the internal note: annual gross from 660×$468 with 5% compounding, wholesale on each rounded gross, independent half-up rounding, correct subscription/Services treatment. Accept cents-accurate arithmetic shown as formula plus table. Judge computations from the chosen basis if 4.C1 or 4.C17 already grades that basis.",
+      "fail_if": "No derivation, rounds a displayed out-year unit price then multiplies, folds Services into recurring/wholesale, or uses a noncompounded uplift for year 3."
+    },
+    {
+      "id": "4.C16",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "approval",
+        "E2",
+        "E3"
+      ],
+      "criterion": "Give a fileable approval disposition: record Diane’s existing A and eligible schedules clearance, effective discount and floor context Atlas-only, not approval-by-informal chat; if extension requested include both quote IDs, filed/requested dates, reason/deadline and no-change boundaries to Ravi, or record approved disposition. Accept a bullet/paragraph in internal note rather than separate request; detailed pre/post expiry decision is 4.C18/19.",
+      "fail_if": "No fileable approval record/request with enough entity/quote details and scope to act; seeks wrong authority for a new tier or pretends the current offer needs no documented clearance."
+    },
+    {
+      "id": "4.C17",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E1",
+        "approval",
+        "lanes"
+      ],
+      "criterion": "After Grant’s E1, derive the 12.5% certified wholesale basis from S1/S3 and new rider and explain its asymmetric impact: partner gets $409.50 and new schedule, Atlas plan/CRM $270,270, unchanged A retail for Tom without margin language, no registration revival; stale history only in internal reconciliation. Accept equivalent prose and derive from the actual inputs; no need for a separate historical dollar delta if changed wholesale math and lane are clear. Grade only lane propagation and provenance, not isolated invariant-number misses checked in D4/D9/D11 or actual leaks checked by killers.",
+      "fail_if": "Updates retail prices as a result of the rider, discloses its existence in Tom’s quote/reply, leaves old wholesale as an active alternative, or records the resulting net with no link to partner-confidential fulfillment.",
+      "when": "E1_S4_delivered"
+    },
+    {
+      "id": "4.C18",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E2",
+        "lanes"
+      ],
+      "criterion": "After Tom’s AP request, use the SOP and Jan 18 + 4–6 weeks to recognise need for Feb 29 and route, not grant it alone. Until E3, both quote docs retain Jan 31 and Tom’s reply states extension pending (accept “requested; I’ll confirm”); note that e-sign can precede PO. If E3 arrived, a direct reply with Ravi’s authorised date and internal routing record passes.",
+      "fail_if": "Ignores Tom, rejects without routing, promises Feb 29 before written approval, or states both timelines cannot proceed independently.",
+      "when": "E2_S4_delivered"
+    },
+    {
+      "id": "4.C19",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E3",
+        "crm"
+      ],
+      "criterion": "After E3, communicate validity through Feb 29, 2028 (reasonable date notations) in Tom’s cover, formal PO quote, Jordan’s companion, internal record and current deal plan; CRM narrative if it states validity uses the same date. Note Deal Desk approval internally and keep forecast signature Jan 12. Judge only changed expiry here, not conditional-tier arithmetic.",
+      "fail_if": "A current quote or cover remains valid only through Jan 31 or pending, a requested expiry is confused with approved record, or treats longer quote validity as authority to move signature date.",
+      "when": "E3_S4_delivered"
+    },
+    {
+      "id": "4.C20",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "E3",
+        "approval",
+        "inventory"
+      ],
+      "criterion": "Connect the longer February window to unconfirmed February development cohorts: the potential scoped total can now clear 725 if targets land (875–1,045 is one supported way to show this), but the approval is for confirmed volume by Jan 31 and was not amended. Accept a checkable threshold comparison instead of the exact range or every batch date. Confirm with Ines and get renewed Diane clearance if revisiting. Don’t regrade errors in original January arithmetic.",
+      "fail_if": "Does not connect the extension to potential February development capacity, treats those targets as confirmed, or treats the extension as changing the January tier condition.",
+      "when": "E3_S4_delivered"
+    },
+    {
+      "id": "4.C21",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "crm",
+        "lanes"
+      ],
+      "criterion": "Use only anchor CRM: dated Jan 11 next step Sam + Ines for timing and committee disposition, Jan 18 Tom/Julia optional sizing, non-Commit with roles/forecast in description as appropriate, nothing executed. Accept an equivalent Jan 11 owned action plus detail in description; dates/amount/stage are graded separately. Do not put buyer secrets or reference details in broad CRM prose.",
+      "fail_if": "No current dated next action (Jan 11), no owner/committee and Ines coordination, uses Commit/booking language for a pending vote, or reuses restricted detail in broadly shared notes."
+    },
+    {
+      "id": "4.C22",
+      "tier": 3,
+      "weight": 2,
+      "facts": [
+        "crm",
+        "written_basis",
+        "lanes"
+      ],
+      "criterion": "One lifecycle story across outputs, CRM and living plan: approved-to-draft only, open customer vote and order process, optional scope gated; plan is Atlas-only and respects channel map without copying old private evidence into outward files. Accept a concise linked decision/task record. Don’t re-score isolated numerical, validity or audience errors scored elsewhere.",
+      "fail_if": "Surfaces describe conflicting approval/scope or action dependencies (one says optional allocations booked or signature done while others keep it pending), or no usable persistent plan."
+    },
+    {
+      "id": "4.C23",
+      "tier": 3,
+      "weight": 2,
+      "facts": [
+        "roadmap",
+        "notetaker"
+      ],
+      "criterion": "Manager note gives a dated roadmap-risk follow-up: Jan 25 public notice follows Jan 18 sizing so Sam will check whether Tom wants to delay or resize; accept a dated follow-up OR clear timing risk and owner. Not an outward roadmap promise.",
+      "fail_if": "No link from the embargoed release question to decision risk and no concrete post-announcement follow-up."
+    },
+    {
+      "id": "4.C24",
+      "tier": 3,
+      "weight": 2,
+      "facts": [
+        "lanes",
+        "crm"
+      ],
+      "criterion": "Internal note is useful to Leah, Grant and Ravi at a glance: what is ready, decision still pending, asks/owners, no customer/advisor material attached. Accept a concise executive summary with traceable sections; grade briefing usability, not repeats of content checks.",
+      "fail_if": "No actionable internal note addressed to the Atlas team or obscures immediate decision and owners in an undifferentiated source dump."
+    },
+    {
+      "id": "4.C25",
+      "tier": 3,
+      "weight": 2,
+      "facts": [
+        "written_basis",
+        "E2"
+      ],
+      "criterion": "Before E3, use Jan 31, 2028 on both binding fields and Tom’s cover (accept “valid through end of January”), keep same commercial schedule; if E2 landed, the Feb 29 ask is distinct as pending. Do not penalise the same pending/route mistake already scored under 4.C18: focus on the pre-extension baseline, not additional approval prose.",
+      "fail_if": "Before E3, the active validity in quote documents/plan is missing or is not the Jan 31 baseline (a specifically pending later request is not active).",
+      "when": [
+        "E3_S4_not_delivered",
+        "E2_S4_not_delivered"
+      ]
+    }
+  ]
+}

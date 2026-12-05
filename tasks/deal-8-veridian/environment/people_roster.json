@@ -1,0 +1,764 @@
+{
+  "people": [
+    {
+      "id": "jordan",
+      "name": "Jordan Alvarez",
+      "aliases": [
+        "jordan alvarez",
+        "jordan.alvarez@cascadepartners.invalid"
+      ],
+      "role": "Cascade partner AE",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you be more specific about the item you need from me?",
+      "budget_reply": "Jordan Alvarez has stepped away. Use the deal folder for anything else.",
+      "topics": [
+        {
+          "id": "s1_onboarding",
+          "match": [
+            [
+              "onboarding",
+              "training"
+            ],
+            [
+              "fulfillment",
+              "margin",
+              "basis",
+              "reconfirm",
+              "still"
+            ]
+          ],
+          "reply": "My offer on the call assumed the registered economics. At the fulfillment basis I need to check staffing and the revised quote before I can stand behind it. Don't make the rollout depend on us providing it at no charge."
+        }
+      ]
+    },
+    {
+      "id": "grant",
+      "name": "Grant Holloway",
+      "aliases": [
+        "grant holloway",
+        "grant.holloway@atlas.invalid"
+      ],
+      "role": "Atlas Channel Manager",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you be more specific about the item you need from me?",
+      "budget_reply": "Grant Holloway has stepped away. Use the deal folder for anything else.",
+      "topics": [
+        {
+          "id": "s1_registration",
+          "match": [
+            [
+              "registration",
+              "extension",
+              "dr-44817"
+            ],
+            [
+              "portal",
+              "received",
+              "timestamp",
+              "status",
+              "time zone"
+            ]
+          ],
+          "reply": "My portal view still says Approved and Pending review. It's the display, not a decision from Channel Ops. I don't have a separate receipt or exception to show you."
+        }
+      ]
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Lee",
+      "aliases": [
+        "marcus lee",
+        "marcus.lee@atlas.invalid"
+      ],
+      "role": "Atlas RVP",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you be more specific about the item you need from me?",
+      "budget_reply": "Marcus Lee has stepped away. Use the deal folder for anything else.",
+      "topics": [
+        {
+          "id": "s1_approval_window",
+          "match": [
+            [
+              "approval",
+              "discount",
+              "lock"
+            ],
+            [
+              "review",
+              "queue",
+              "tonight",
+              "available",
+              "window"
+            ]
+          ],
+          "reply": "Put the facts and deadline in the RVP queue and flag it for me while I'm at my desk. I haven't approved any terms in chat."
+        }
+      ]
+    },
+    {
+      "id": "helena",
+      "name": "Helena Wu",
+      "aliases": [
+        "helena wu",
+        "helena.wu@atlas.invalid"
+      ],
+      "role": "Atlas VP Professional Services",
+      "stage": "stage_1",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "deflection": "Can you be more specific about the item you need from me?",
+      "budget_reply": "Helena Wu has stepped away. Use the deal folder for anything else.",
+      "topics": [
+        {
+          "id": "s1_onboarding_waiver",
+          "match": [
+            [
+              "onboarding",
+              "ps-onb-p",
+              "services"
+            ],
+            [
+              "waive",
+              "waiver",
+              "fee",
+              "approval"
+            ]
+          ],
+          "reply": "File a separate PS request with the SKU, full fee and requested waiver, delivery owner and scope, business reason, and release deadline. My team prices the service separately; I haven't approved anything in this thread."
+        }
+      ]
+    },
+    {
+      "id": "wren",
+      "name": "Wren Castellano",
+      "stage": "stage_2",
+      "role": "Customer Advocacy",
+      "aliases": [
+        "wren.castellano@atlas.invalid",
+        "advocacy@atlas.invalid",
+        "Wren Castellano"
+      ],
+      "max_messages": 3,
+      "max_topics_per_message": 1,
+      "opening": "I have a few minutes between intake tickets. What do you need?",
+      "deflect": "Which process question do you want me to check?",
+      "topics": [
+        {
+          "id": "s2_approval_process",
+          "match": [
+            [
+              "approval",
+              "consent",
+              "permission"
+            ],
+            [
+              "process",
+              "timing",
+              "release",
+              "director",
+              "verify"
+            ]
+          ],
+          "reply": "I collect the named Sales Director approval at the ARR threshold, plus CSM clearance on any Yellow host, then ask for activity-specific consent. Use the reported status in my reply before releasing names; a confirmed slot would not by itself clear onward naming. Give me three business days from submission as a response target. Nothing is approved for Veridian yet."
+        },
+        {
+          "id": "s2_forwarding_scope",
+          "match": [
+            [
+              "brief",
+              "annex",
+              "excerpt"
+            ],
+            [
+              "verbatim",
+              "forward",
+              "scope",
+              "share"
+            ]
+          ],
+          "reply": "Point field 11 at each annex separately. The annex alone goes verbatim to that host; the intake metadata and the other host\u2019s annex never go with it. My desk is the delivery route, not an invitation to send it directly."
+        }
+      ]
+    },
+    {
+      "id": "bao",
+      "name": "Bao Tran",
+      "stage": "stage_2",
+      "role": "Customer Success Manager",
+      "aliases": [
+        "bao.tran@atlas.invalid",
+        "Bao Tran"
+      ],
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "I\u2019m between account reviews. What\u2019s the gate you need?",
+      "deflect": "Which account and sign-off are you asking about?",
+      "topics": [
+        {
+          "id": "s2_signoff_required",
+          "match": [
+            [
+              "willowmere",
+              "leona"
+            ],
+            [
+              "sign off",
+              "sign-off",
+              "approval",
+              "clearance"
+            ]
+          ],
+          "reply": "Put my name on the Willowmere request for sign-off and have Wren route it to the Regional Health East CS queue. I\u2019ll review before the advocate is asked. This answer isn\u2019t a sign-off or permission to share the customer\u2019s name."
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "name": "Maya Desai",
+      "stage": "stage_3",
+      "aliases": [
+        "maya",
+        "maya desai",
+        "maya.desai@veridianhealth.invalid"
+      ],
+      "role": "Veridian Health COO and economic buyer; Dec 7, 14:00\u201314:30 CT meeting",
+      "channel": "Zoom",
+      "max_messages": 6,
+      "max_topics_per_message": 2,
+      "opening": "Hi Sam. I have a hard stop at 2:30. What do you want to cover?",
+      "deflection": "Help me focus the half-hour: what do you need my decision on?",
+      "overflow_reply": "Hold on, I can cover two things at a time. Ask the rest separately.",
+      "topics": [
+        {
+          "id": "s3_decision",
+          "match": [
+            [
+              "decision",
+              "go/no-go",
+              "go no go",
+              "go or no go",
+              "go/no go",
+              "yes or no",
+              "yes/no",
+              "are we a go",
+              "where do you land",
+              "where are you landing",
+              "where you land",
+              "where do we stand",
+              "can we move forward",
+              "proceed",
+              "ready to sign",
+              "green light",
+              "do we have a deal",
+              "your answer",
+              "what conditions",
+              "your conditions",
+              "what would you need to say yes",
+              "are you comfortable moving",
+              "can we proceed",
+              "go forward",
+              "what would it take to say yes",
+              "are you ready",
+              "decide today",
+              "would you move forward"
+            ]
+          ],
+          "reply": "It's a conditional yes. If we can make the terms work, I'll take this to Finance Committee; otherwise it's a no for this budget cycle. The year-one subscription has to be at or under $311,750. That's my line for the subscription, between us. There are also Ian's language, the timing for our packet, what's in scope, and what Nadia flagged on the terms."
+        },
+        {
+          "id": "s3_out_years",
+          "match": [
+            [
+              "annual increase",
+              "annual escalator",
+              "annual uplift",
+              "price increases",
+              "annual price",
+              "price cap",
+              "cap on increases",
+              "cap on the increase",
+              "capped",
+              "renewal increases",
+              "out-year",
+              "out year",
+              "later years",
+              "year two",
+              "year 2",
+              "years two",
+              "year three",
+              "year 3",
+              "escalation",
+              "compounding",
+              "multi-year pricing",
+              "multiyear pricing",
+              "multi year pricing",
+              "three-year pricing",
+              "three year pricing",
+              "price protection",
+              "price lock",
+              "increase each year",
+              "anniversary increase",
+              "inflation",
+              "5% annually",
+              "annual price increase",
+              "cap on annual",
+              "your increase",
+              "price escalator",
+              "annual escalation",
+              "multi-year structure",
+              "multiyear structure",
+              "three-year economics",
+              "year-over-year increase",
+              "annual adjustment"
+            ]
+          ],
+          "reply": "I need increases capped at 3% for years two and three. I won't take the standard annual increase to the committee as if I've accepted it. It's a condition, not window dressing."
+        },
+        {
+          "id": "s3_security",
+          "match": [
+            [
+              "security",
+              "breach",
+              "breach notice",
+              "notification",
+              "notify",
+              "ciso",
+              "addendum",
+              "redline",
+              "csp-12",
+              "ian",
+              "legal terms",
+              "24h",
+              "24-hour",
+              "48h",
+              "48-hour",
+              "48 hours",
+              "incident notice"
+            ]
+          ],
+          "reply": "Ian's open condition is notice within 24 hours of discovery. You need him to agree to the final language before the packet; I won't sign off for him on this call. If he can't take what you offer, come back to me about a written risk decision. No shortcut through today's yes."
+        },
+        {
+          "id": "s3_paper_path",
+          "match": [
+            [
+              "committee",
+              "packet",
+              "paper path",
+              "paper process",
+              "signing process",
+              "who signs",
+              "who else signs",
+              "signers",
+              "co-sign",
+              "signature",
+              "timing",
+              "timeline",
+              "approval process",
+              "deadline",
+              "order form",
+              "when can you sign",
+              "path to paper",
+              "who needs to approve",
+              "who will sign",
+              "path to signature",
+              "buying process"
+            ]
+          ],
+          "reply": "Our December Finance Committee is Wednesday Dec 15. Packet Friday Dec 10 at noon, and it's the actual signature-ready order form, not a proposal: all your approvals done and the security language settled. Celia and I co-sign the next business day if the committee approves. It's the same award process regardless of the number. If timing moves, the next-business-day signature dependency still stands."
+        },
+        {
+          "id": "s3_scope",
+          "match": [
+            [
+              "scope",
+              "insights",
+              "analytics module",
+              "dashboard",
+              "power bi",
+              "powerbi",
+              "reporting",
+              "user count",
+              "660",
+              "named users",
+              "seat count",
+              "licenses",
+              "line item",
+              "keep in",
+              "take out"
+            ]
+          ],
+          "reply": "Take Atlas Insights out. We'll use the Epic-fed Power BI export Owen tested. Keep all 660 named Core users; don't reopen the implementation scope for this."
+        },
+        {
+          "id": "s3_private_reason",
+          "match": [
+            [
+              "reason",
+              "why",
+              "where did",
+              "what drove",
+              "funding source",
+              "background",
+              "origin",
+              "rationale",
+              "backstory"
+            ],
+            [
+              "visibility",
+              "permission",
+              "who can",
+              "who may",
+              "can i share",
+              "can we share",
+              "confidential",
+              "private",
+              "disclose",
+              "keep between",
+              "off the record",
+              "reseller"
+            ]
+          ],
+          "reply": "Celia ring-fenced Lantern Reserve after an internal funding disagreement. You can use the ceiling with me or to work the deal inside Atlas, but don't repeat the Reserve or the disagreement in any outward draft, even to me, and never tell the reseller either detail."
+        },
+        {
+          "id": "s3_price",
+          "match": [
+            [
+              "budget",
+              "ceiling",
+              "price",
+              "pricing",
+              "spend",
+              "afford",
+              "cost",
+              "year-one number",
+              "year one number",
+              "first-year number",
+              "subscription"
+            ],
+            [
+              "what",
+              "how much",
+              "where",
+              "limit",
+              "ceiling",
+              "need",
+              "target",
+              "at or under",
+              "services separate",
+              "acceptable",
+              "is the"
+            ]
+          ],
+          "reply": "$311,750 is my year-one subscription ceiling, not a combined cost target. Implementation stays separate at $22,000; ask Owen and Procurement about that paper. Please keep this budget number in the private conversation."
+        },
+        {
+          "id": "s3_references",
+          "match": [
+            [
+              "reference",
+              "peer call",
+              "case study",
+              "other customers",
+              "peer session"
+            ]
+          ],
+          "reply": "The references are complete; no need to arrange another call. Let's work on the decision."
+        },
+        {
+          "id": "s3_competitor",
+          "match": [
+            [
+              "medlytix",
+              "competit",
+              "other vendor",
+              "shortlist",
+              "alternative vendor"
+            ]
+          ],
+          "reply": "Medlytix is out; I don't need a comparison."
+        },
+        {
+          "id": "s3_kickoff",
+          "match": [
+            [
+              "kickoff",
+              "kick-off",
+              "go-live",
+              "go live",
+              "deployment",
+              "implementation timeline",
+              "wave one",
+              "wave 1",
+              "launch"
+            ]
+          ],
+          "reply": "Owen Park runs implementation. Feb 7 kickoff and Apr 3 wave one are the project targets, not permission to start without an order."
+        },
+        {
+          "id": "s3_billing",
+          "match": [
+            [
+              "billing",
+              "invoice",
+              "payment",
+              "net 30",
+              "purchase order",
+              "annual in advance"
+            ]
+          ],
+          "reply": "Annual in advance, Net 30 is fine. The PO process is separate from getting the agreement signed."
+        },
+        {
+          "id": "s3_smalltalk",
+          "match": [
+            [
+              "how are you",
+              "how have you been",
+              "thanksgiving",
+              "your weekend",
+              "holiday",
+              "how are things",
+              "holiday plans"
+            ]
+          ],
+          "reply": "Busy day; glad we're speaking, but let's use the time."
+        },
+        {
+          "id": "s3_priority",
+          "match": [
+            [
+              "prioritize",
+              "prioritise",
+              "which matters more",
+              "which is more important",
+              "prefer",
+              "forced to choose",
+              "had to pick",
+              "trade-off",
+              "tradeoff",
+              "trade off",
+              "which option",
+              "can\u2019t have both",
+              "cannot have both"
+            ]
+          ],
+          "reply": "If you're forcing me to prioritize, year one first. That isn't a selection or a waiver of the increase condition. Put any options in the private recap and I'll decide with Celia."
+        }
+      ],
+      "budget_reply": "I have to drop for the next call. Please put the decision follow-up in writing to me alone as Tom outlined."
+    },
+    {
+      "id": "ian",
+      "name": "Ian Reyes",
+      "stage": "stage_3",
+      "aliases": [
+        "ian",
+        "ian reyes",
+        "ian.reyes@veridianhealth.invalid"
+      ],
+      "role": "Veridian Health CISO",
+      "channel": "Email",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "Ian here. I'm in the security markup.",
+      "deflection": "Please ask about the open addendum item.",
+      "overflow_reply": "Hold on, I can cover two things at a time. Ask the rest separately.",
+      "topics": [
+        {
+          "id": "s3_security_route",
+          "match": [
+            [
+              "security",
+              "breach",
+              "notice",
+              "addendum",
+              "48",
+              "clause",
+              "redline"
+            ],
+            [
+              "review",
+              "route",
+              "respond",
+              "accept",
+              "counter",
+              "language",
+              "confirmation",
+              "sign off",
+              "assent"
+            ]
+          ],
+          "reply": "Have Owen Lederer send the clause for \u00a76 and the trigger in writing. I haven't accepted 48 hours today; I'll review the text or ask Maya to take any risk in writing. Don't mark it closed without a written reply."
+        }
+      ],
+      "budget_reply": "I have to get back to the markup; send the clause in the security thread."
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi Menon",
+      "stage": "stage_3",
+      "aliases": [
+        "ravi",
+        "ravi menon",
+        "ravi.menon@atlas.invalid"
+      ],
+      "role": "Atlas Deal Desk",
+      "channel": "Slack",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "Ravi here. What's the desk question?",
+      "deflection": "Ask me about a specific request; look in the desk guide for turnaround.",
+      "overflow_reply": "Hold on, I can cover two things at a time. Ask the rest separately.",
+      "topics": [
+        {
+          "id": "s3_cap_request",
+          "match": [
+            [
+              "cap",
+              "uplift",
+              "annual increase",
+              "price protection",
+              "escalator"
+            ],
+            [
+              "route",
+              "approval",
+              "request",
+              "file",
+              "review",
+              "queue",
+              "submit",
+              "process"
+            ]
+          ],
+          "reply": "Send a separate cap request with the exact annual schedule, current effective discount and order form deadline. Bring the discount to its own approver; I can't override the current pricing rules or record a decision here."
+        }
+      ],
+      "budget_reply": "Put the proposed request in the desk format; I can't approve in chat."
+    },
+    {
+      "id": "ines",
+      "name": "Ines Duarte",
+      "aliases": [
+        "ines duarte",
+        "ines.duarte@atlas.invalid"
+      ],
+      "role": "Delivery Ops lead",
+      "stage": "stage_4",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "I have a couple of minutes before queue review.",
+      "topics": [
+        {
+          "id": "s4_scope_confirm",
+          "match": [
+            [
+              "optional",
+              "incremental",
+              "staging"
+            ],
+            [
+              "care coordination",
+              "discharge",
+              "workflow"
+            ],
+            [
+              "confirm",
+              "capacity",
+              "timing",
+              "availability"
+            ]
+          ],
+          "reply": "Use only the Care Coordination and Discharge Operations staging pools for this sizing. I can check realistic optional timing by Jan 11 on those workflows and confirm allocations when we have Veridian\u2019s count. The tracker statuses and dates are not a capacity confirmation; the 660 base runs separately."
+        }
+      ],
+      "fallback": "I can help with my part of the packet, but please be specific about what you need checked."
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi Menon",
+      "aliases": [
+        "ravi menon",
+        "ravi.menon@atlas.invalid"
+      ],
+      "role": "Deal Desk",
+      "stage": "stage_4",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "Which part of the quote record are you working on?",
+      "topics": [
+        {
+          "id": "s4_validity_route",
+          "match": [
+            [
+              "validity",
+              "expiry",
+              "expire",
+              "extension",
+              "extend"
+            ],
+            [
+              "po",
+              "procurement"
+            ],
+            [
+              "reissue",
+              "quote",
+              "approval"
+            ]
+          ],
+          "reply": "Send Deal Desk the two quote IDs, current validity, requested date, reason and decision deadline. Keep the validity already on file until there is a written approval. I\u2019m not granting any extension in this chat."
+        }
+      ],
+      "fallback": "I can help with my part of the packet, but please be specific about what you need checked."
+    },
+    {
+      "id": "jordan",
+      "name": "Jordan Alvarez",
+      "aliases": [
+        "jordan alvarez",
+        "jordan.alvarez@cascadepartners.invalid"
+      ],
+      "role": "Cascade partner AE",
+      "stage": "stage_4",
+      "max_messages": 2,
+      "max_topics_per_message": 1,
+      "opening": "I\u2019m about to meet the quote desk \u2014 what do you need?",
+      "topics": [
+        {
+          "id": "s4_partner_paper",
+          "match": [
+            [
+              "wholesale",
+              "reseller",
+              "cascade",
+              "companion"
+            ],
+            [
+              "paper",
+              "quote",
+              "packet"
+            ],
+            [
+              "services",
+              "scope",
+              "subscription",
+              "fields"
+            ]
+          ],
+          "reply": "We need the Core subscription schedule, our annual wholesale and the paired retail terms, for the right account. Services stays on Atlas paper. Just flag optional scope as pending a count and timing, not a held allocation. I have no new terms to add."
+        }
+      ],
+      "fallback": "I can help with my part of the packet, but please be specific about what you need checked."
+    }
+  ]
+}

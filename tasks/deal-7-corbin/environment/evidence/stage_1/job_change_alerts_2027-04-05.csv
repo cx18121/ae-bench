@@ -1,0 +1,9 @@
+# Verified enrichment feed. Private. Blank email = not verified. Title changes can be internal moves.
+detected,person,previous_company,previous_title,new_company,new_title,new_company_hq,start_date,new_email_verified
+2027-04-05,Seth Page,Talcott Freight,IT Director,Rusk Mining,IT Director,Nevada,2027-03-15,seth.page@ruskmining.invalid
+2027-04-05,Helen Lin,Harcourt Fabrication,Operations Manager,Larkspur Marine,Operations Manager,"Port Huron, MI",2027-03-01,
+2027-04-06,Marta Lind,Corbin Packaging,"Director, Operational Excellence",Halvorsen Logistics,VP Operations,"Milwaukee, WI",2027-03-29,marta.lind@halvorsenlogistics.invalid
+2027-04-06,Fred Owen,Halvorsen Logistics,IT Sponsor,(retired),,,2027-03-31,
+2027-04-07,Jae Park,Stonepath Distribution,IT Manager,Stonepath Distribution,IT Director,"Columbus, OH",2027-04-01,jae.park@stonepathdist.invalid
+2027-04-08,Omar Dale,Aster Tooling,Controller,Aster Tooling,CFO,"Dayton, OH",2027-03-18,omar.dale@astertooling.invalid
+2027-04-08,[name suppressed],Quenby Polymers,Continuous Improvement Lead,[not in territory file],Plant Manager,OH,2027-03-22,

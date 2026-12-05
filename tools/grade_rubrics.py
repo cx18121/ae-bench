@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Grade deferred LLM rubrics after a run (pairs with JUDGE_DEFER_RUBRIC=true).
 
-Usage: python3 tools/grade_rubrics.py <downloaded_run_dir> [--workers N]
+Usage: python3 tools/grade_rubrics.py <downloaded_run_dir> [--workers N] [--rubrics-from tasks/<deal>]
+
+--rubrics-from re-grades a finished run against the task's current rubric.json files (e.g. after a grading
+audit) instead of the rubric saved at run time. Deterministic results stay as recorded during the run.
 
 Finds every rubric_inputs.json written by shared/llm_grader.py, grades the rubric with the saved
 judge models in parallel, merges in the saved deterministic results, and writes rubric_report.json
@@ -20,8 +23,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shared"))
 import llm_grader  # noqa: E402
 
 
+RUBRICS_FROM: Path | None = None
+
+
+def current_rubric(data: dict) -> dict:
+    path = RUBRICS_FROM / "steps" / str(data["stage"]) / "tests" / "rubric.json"
+    new = json.loads(path.read_text())
+    old_dump = json.dumps(data["rubric"], indent=2)
+    if old_dump not in data["user"]:
+        raise ValueError(f"saved prompt does not embed the saved rubric for {data['stage']}")
+    data["user"] = data["user"].replace(old_dump, json.dumps(new, indent=2))
+    return new
+
+
 def grade_one(inputs_path: Path) -> dict:
     data = json.loads(inputs_path.read_text())
+    if RUBRICS_FROM:
+        data["rubric"] = current_rubric(data)
     reward_path = inputs_path.parent / "reward.json"
     reward = json.loads(reward_path.read_text()) if reward_path.is_file() else {}
     killed = reward.get("survive", 1.0) == 0.0
@@ -48,7 +66,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--rubrics-from", type=Path)
     args = ap.parse_args()
+    global RUBRICS_FROM
+    RUBRICS_FROM = args.rubrics_from.resolve() if args.rubrics_from else None
     inputs = sorted(args.run_dir.rglob("rubric_inputs.json"))
     if not inputs:
         print(f"no rubric_inputs.json under {args.run_dir}")

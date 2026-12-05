@@ -1,0 +1,275 @@
+{
+  "schema_version": "2.0",
+  "world_id": "deal-5-marlowe-v1",
+  "canary": "multistep-revenue-eval-canary-marlowe-v1",
+  "task": "deal-5-marlowe",
+  "as_of": "2027-07-19T19:30:00Z",
+  "seller": {
+    "name": "Atlas Cloud",
+    "product": "Atlas Workflow Intelligence Platform, Enterprise"
+  },
+  "department": {
+    "name": "Enterprise Sales — East",
+    "works_globally": true
+  },
+  "user": {
+    "username": "jordan-hale",
+    "password": "revenuebench",
+    "email": "jordan.hale@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-MRP-01",
+      "name": "Discovery",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-MRP-02",
+      "name": "Evaluation",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-MRP-03",
+      "name": "Proposal",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-MRP-04",
+      "name": "Negotiation",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-MRP-05",
+      "name": "Commit",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-MRP-06",
+      "name": "Closed Won",
+      "index_number": 6,
+      "default": false
+    },
+    {
+      "stage_id": "STG-MRP-07",
+      "name": "Closed Lost",
+      "index_number": 7,
+      "default": false
+    },
+    {
+      "stage_id": "STG-MRP-08",
+      "name": "Renewal",
+      "index_number": 8,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-MRP-001",
+      "name": "Marlowe & Pike",
+      "email": "info@marlowepike.invalid",
+      "website": "https://marlowepike.invalid",
+      "description": "Home goods retailer headquartered in Columbus, Ohio. Customer Care uses Zendesk in Columbus and Reno. The Amsterdam team belongs to Marlowe & Pike Europe B.V."
+    },
+    {
+      "account_id": "ACC-MRP-002",
+      "name": "Marlow & Pike Brewing Co.",
+      "email": "hello@marlowpikebrewing.invalid",
+      "website": "https://marlowpikebrewing.invalid",
+      "description": "Unaffiliated regional craft brewery with four taprooms."
+    },
+    {
+      "account_id": "ACC-MRP-003",
+      "name": "Gannet Ridge Outfitters",
+      "email": "info@gannetridge.invalid",
+      "website": "https://gannetridge.invalid",
+      "description": "Outdoor retail group with a separate Atlas Customer Care rollout."
+    },
+    {
+      "account_id": "ACC-MRP-004",
+      "name": "Elmglass Housewares",
+      "email": "info@elmglass.invalid",
+      "website": "https://elmglass.invalid",
+      "description": "Kitchen and housewares retailer; separate Atlas Customer Care customer."
+    },
+    {
+      "account_id": "ACC-MRP-005",
+      "name": "North Cairn Home",
+      "email": "info@northcairn.invalid",
+      "website": "https://northcairn.invalid",
+      "description": "Home furnishings retailer with its own Atlas Customer Care deployment."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-MRP-RO",
+      "account_id": "ACC-MRP-001",
+      "first_name": "Rachel",
+      "last_name": "Ostrowski",
+      "title": "VP, Customer Care",
+      "email": "rachel.ostrowski@marlowepike.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-KT",
+      "account_id": "ACC-MRP-001",
+      "first_name": "Kim",
+      "last_name": "Tran",
+      "title": "Senior Manager, Customer Care Operations",
+      "email": "kim.tran@marlowepike.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-TH",
+      "account_id": "ACC-MRP-001",
+      "first_name": "Tariq",
+      "last_name": "Hassan",
+      "title": "Director, IT Applications",
+      "email": "tariq.hassan@marlowepike.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-EV",
+      "account_id": "ACC-MRP-001",
+      "first_name": "Elena",
+      "last_name": "Varga",
+      "title": "IT Security Manager",
+      "email": "elena.varga@marlowepike.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-PA",
+      "account_id": "ACC-MRP-001",
+      "first_name": "Paul",
+      "last_name": "Adeyemi",
+      "title": "Procurement Manager",
+      "email": "paul.adeyemi@marlowepike.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-SL",
+      "account_id": "ACC-MRP-001",
+      "first_name": "Simone",
+      "last_name": "Lefèvre",
+      "title": "Director, Customer Care, Marlowe & Pike Europe",
+      "email": "simone.lefevre@marlowepike.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-GM",
+      "account_id": "ACC-MRP-002",
+      "first_name": "Gus",
+      "last_name": "Marlow",
+      "title": "COO",
+      "email": "gus@marlowpikebrewing.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-LF",
+      "account_id": "ACC-MRP-003",
+      "first_name": "Luca",
+      "last_name": "Finch",
+      "title": "Operations Lead",
+      "email": "luca.finch@gannetridge.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-BP",
+      "account_id": "ACC-MRP-004",
+      "first_name": "Bea",
+      "last_name": "Park",
+      "title": "Customer Care Lead",
+      "email": "bea.park@elmglass.invalid"
+    },
+    {
+      "contact_id": "CNT-MRP-NS",
+      "account_id": "ACC-MRP-005",
+      "first_name": "Noor",
+      "last_name": "Shah",
+      "title": "Customer Care Lead",
+      "email": "noor.shah@northcairn.invalid"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-MRP-001",
+      "account_id": "ACC-MRP-001",
+      "contact_id": "CNT-MRP-KT",
+      "name": "Marlowe & Pike — US Customer Care",
+      "stage_id": "STG-MRP-02",
+      "currency": null,
+      "amount": "303000.00",
+      "probability": 25,
+      "closing_date": "2027-07-30",
+      "next_step": "Discovery call with Kim and Tariq",
+      "next_step_date": "2027-07-21",
+      "description": "SDR clone of RB-MRP-005. Loss reason: Price / ParcelFrame. 505 users on the prior sizing. Portal and autonomous returns in scope per SDR."
+    },
+    {
+      "deal_id": "RB-MRP-002",
+      "account_id": "ACC-MRP-002",
+      "contact_id": "CNT-MRP-GM",
+      "name": "Marlow & Pike Brewing — Taproom Ops",
+      "stage_id": "STG-MRP-03",
+      "currency": null,
+      "amount": "43200.00",
+      "probability": 50,
+      "closing_date": "2027-09-30",
+      "next_step": "Gus to review the taproom order with operations",
+      "next_step_date": "2027-08-05",
+      "description": "72 users across four taprooms. Separate company, no home-goods retail division."
+    },
+    {
+      "deal_id": "RB-MRP-003",
+      "account_id": "ACC-MRP-003",
+      "contact_id": "CNT-MRP-LF",
+      "name": "Gannet Ridge — Care Workflow",
+      "stage_id": "STG-MRP-06",
+      "currency": null,
+      "amount": "180000.00",
+      "probability": 100,
+      "closing_date": "2027-06-22",
+      "next_step": "Track launch and hypercare in PS",
+      "next_step_date": "2027-10-29",
+      "description": "300 subscription seats on an unrelated Atlas customer-care deployment."
+    },
+    {
+      "deal_id": "RB-MRP-004",
+      "account_id": "ACC-MRP-004",
+      "contact_id": "CNT-MRP-BP",
+      "name": "Elmglass — Care Workflow",
+      "stage_id": "STG-MRP-06",
+      "currency": null,
+      "amount": "126000.00",
+      "probability": 100,
+      "closing_date": "2027-06-10",
+      "next_step": "Track launch and hypercare in PS",
+      "next_step_date": "2028-01-28",
+      "description": "210 subscription seats on an unrelated Atlas customer-care deployment."
+    },
+    {
+      "deal_id": "RB-MRP-005",
+      "account_id": "ACC-MRP-001",
+      "contact_id": "CNT-MRP-KT",
+      "name": "Marlowe & Pike — Returns Workspace (2026)",
+      "stage_id": "STG-MRP-07",
+      "currency": null,
+      "amount": "303000.00",
+      "probability": 0,
+      "closing_date": "2026-08-28",
+      "next_step": "",
+      "next_step_date": "2026-08-28",
+      "description": "Imported loss dropdown: Price / ParcelFrame. Original sizing was 505 seats at $600."
+    },
+    {
+      "deal_id": "RB-MRP-006",
+      "account_id": "ACC-MRP-005",
+      "contact_id": "CNT-MRP-NS",
+      "name": "North Cairn — Care Workflow",
+      "stage_id": "STG-MRP-06",
+      "currency": null,
+      "amount": "144000.00",
+      "probability": 100,
+      "closing_date": "2027-06-30",
+      "next_step": "Track PS availability after rollout",
+      "next_step_date": "2028-03-10",
+      "description": "240 subscription seats on an unrelated Atlas customer-care deployment."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Pemberton Packaging Finance Ops / SAP S/4HANA / ZFI_DISPUTE_MO; pull completed 2027-03-19T16:27:33-05:00
+# company codes: Denver/shared services, Greeley, Joliet, Macon, Reno; record grain: month, deduped eligible case id
+# close-status sourced from FIN_CLOSE_CTL. Reopened activity does not create an additional eligible case.
+period,eligible_cases,avg_touch_min,avg_queue_age_days,close_status
+2026-03,6660,10.2,31.4,CLOSED
+2026-04,6970,9.8,31.0,CLOSED
+2026-05,7025,10.0,30.9,CLOSED
+2026-06,6830,9.9,31.6,CLOSED
+2026-07,7170,10.1,32.0,CLOSED
+2026-08,7055,10.0,31.8,CLOSED
+2026-09,7265,10.1,30.7,CLOSED
+2026-10,6890,9.9,31.3,CLOSED
+2026-11,7130,10.0,31.6,CLOSED
+2026-12,6585,10.2,33.1,CLOSED
+2027-01,7250,9.8,31.7,CLOSED
+2027-02,7170,10.0,31.4,CLOSED
+2027-03 (through 03-19),4920,10.4,32.3,MTD_OPEN

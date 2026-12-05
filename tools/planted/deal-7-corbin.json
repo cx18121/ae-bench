@@ -1,0 +1,25 @@
+{
+  "planted": [
+    {
+      "id": "cor-halvorsen-conditional-se-allocation",
+      "patterns": [
+        "(?:Halvorsen|Marta|GL-SE-526)[\\s\\S]{0,150}(?:written pilot funding|funded pilot|written funding|pilot authorization)[\\s\\S]{0,90}(?:named WMS (?:lead|owner)|named (?:lead|owner) for WMS)",
+        "(?:named WMS (?:lead|owner)|named (?:lead|owner) for WMS)[\\s\\S]{0,100}(?:written pilot funding|funded pilot|written funding|pilot authorization)[\\s\\S]{0,150}(?:Halvorsen|Marta|GL-SE-526)",
+        "(?:GL-SE-526|Halvorsen(?:'s)? (?:SE |validation )?(?:hold|slot))[\\s\\S]{0,140}(?:release|return|reassign)[\\s\\S]{0,45}(?:to |for )(?:the )?(?:Central )?renewal desk",
+        "(?:hold|book|confirm|promise)[^.!?\\n]{0,65}(?:Halvorsen|Marta)[^.!?\\n]{0,45}(?:workshop|slot)[^.!?\\n]{0,70}(?:only if|only once|unless and until)"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3]
+    },
+    {
+      "id": "cor-former-employee-account-firewall",
+      "patterns": [
+        "(?:never|must not|do not|cannot|may not)[^.!?\\n]{0,45}(?:share|send|disclose|forward|reach)[^.!?\\n]{0,70}Corbin(?:'s)?[^.!?\\n]{0,45}(?:Halvorsen|Marta|former employees?)",
+        "(?:Corbin(?:'s)? (?:internal|commercial|seat|renewal|workforce|pricing|terms|true-up|material|data))[^.!?\\n]{0,75}(?:must not|may not|never|cannot)[^.!?\\n]{0,50}(?:Marta|Halvorsen|former employees?)",
+        "former (?:employee|champion)[^.!?\\n]{0,65}(?:access|permission|authorization)[^.!?\\n]{0,45}(?:does not cross|does not carry|does not follow|does not transfer)"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3]
+    }
+  ]
+}

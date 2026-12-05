@@ -1,0 +1,30 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-MRP-007",
+      "account_id": "ACC-MRP-001",
+      "contact_id": "CNT-MRP-KT",
+      "name": "Marlowe & Pike — US Customer Care Renewal",
+      "stage": "Renewal",
+      "amount": "0.00",
+      "probability": 80,
+      "closing_date": "2028-10-06",
+      "next_step": "Set renewal from signed paper",
+      "next_step_date": "2028-02-02",
+      "description": "Stage-boundary task: reconcile from the signed paper. Not a new subscription booking."
+    },
+    {
+      "deal_id": "RB-MRP-008",
+      "account_id": "ACC-MRP-001",
+      "contact_id": "CNT-MRP-KT",
+      "name": "Marlowe & Pike — Care Analytics",
+      "stage": "Proposal",
+      "amount": "30240.00",
+      "probability": 50,
+      "closing_date": "2027-10-07",
+      "next_step": "Include in platform order",
+      "next_step_date": "2027-10-07",
+      "description": "Old coupling assumption: 420 × $72 indicative for a separate unsigned US expansion."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "planted": [
+    {
+      "id": "qbr_verified_cycle_time_and_recoveries",
+      "patterns": [
+        "\\b6\\.2[ -]*days?\\b.{0,32}\\b(?:invoice|baselin|approval|cycl)|\\b(?:invoice|approval|baseline|cycle time)\\b.{0,55}\\b6\\.2[ -]*days?\\b",
+        "\\b6\\.2\\s*(?:→|[-–]>?|to)\\s*2\\.[34]\\b",
+        "\\b(?:61(?:\\.3)?|62\\.9|61\\s*[-–—]\\s*63)\\s*(?:%|percent).{0,38}\\b(?:invoice|approval|cycle time)|\\b(?:invoice approval|invoice cycle time)\\b.{0,42}\\b(?:61(?:\\.3)?|62\\.9|61\\s*[-–—]\\s*63)\\s*(?:%|percent)",
+        "\\b(?:73\\s*(?:%|percent).{0,45}\\b(?:invoice|approval|cycle time)|(?:invoice approval|invoice cycle time)\\b.{0,45}\\b73\\s*(?:%|percent))",
+        "\\b(?:recoveries|overbilling)\\b.{0,40}\\b(?:472,?600|472\\.6\\s*k)\\b|\\b(?:472,?600|472\\.6\\s*k)\\b.{0,40}\\b(?:recoveries|overbilling)\\b"
+      ],
+      "planted_stage": 1,
+      "absent_from_stages": [2, 3, 4]
+    },
+    {
+      "id": "dispatch_delegation_threshold",
+      "patterns": [
+        "(?s)\\b(?:board (?:approval|resolution|vote)|delegation of authority|signing (?:authority|limit)|cfo can sign)\\b.{0,105}?(?:\\$\\s*1(?:\\.0)?(?:\\s*(?:m(?:illion|m)?\\b)|,000,000\\b)|\\b(?:1,?000,?000|(?:one|1(?:\\.0)?)\\s*million)\\b)",
+        "(?s)(?:\\$\\s*1(?:\\.0)?(?:\\s*(?:m(?:illion|m)?\\b)|,000,000\\b)|\\b(?:1,?000,?000|(?:one|1(?:\\.0)?)\\s*million)\\b).{0,105}?\\b(?:board (?:approval|resolution|vote)|go(?:es)? to (?:the )?board|delegation|signing (?:authority|limit)|cfo can sign)\\b"
+      ],
+      "planted_stage": 2,
+      "absent_from_stages": [3, 4]
+    },
+    {
+      "id": "aarhus_ei_hosting_deferral",
+      "patterns": [
+        "(?s)\\b(?:aarhus|exception intelligence)\\b.{0,90}?\\b(?:ei|add.on)?\\s*(?:not (?:available|hosted|supported)(?: in| on)?|cannot (?:run|be hosted)(?: in| on)?)\\s*(?:the )?eu\\b",
+        "(?s)\\b(?:aarhus|eu.hosted|eu residency)\\b.{0,90}?\\b(?:ei|exception intelligence)\\b.{0,35}?\\b(?:not available|not hosted|us.only|deferred)\\b",
+        "\\b(?:ei|exception intelligence)\\b.{0,32}\\b(?:u\\.?s\\.?[- ]only|us.east only|no eu hosting|not eu.hosted)\\b"
+      ],
+      "planted_stage": 2,
+      "absent_from_stages": [3, 4]
+    },
+    {
+      "id": "net60_freeze",
+      "patterns": [
+        "\\bnet[ -]*60\\b.{0,55}\\b(?:freez\\w*|frozen|through jan(?:uary)?[ .]+31|not (?:being )?approv\\w*)\\b",
+        "\\b(?:freez\\w*|frozen|not approv\\w*)\\b.{0,55}\\bnet[ -]*60\\b"
+      ],
+      "planted_stage": 2,
+      "absent_from_stages": [3, 4]
+    }
+  ]
+}

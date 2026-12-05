@@ -1,0 +1,9 @@
+# export=east_dashboard_2027-09-15;source=Renee Friday view;note=rep forecast inputs, not authoritative CRM
+label,account_id,opportunity_id,forecast_qtr,bucket,amount,signature_forecast,note
+"Marlowe & Pike — US Customer Care",ACC-MRP-001,RB-MRP-001,Q3,Commit,"303,000",2027-09-30,"v1 sizing (all sites); carry-forward filter"
+"Marlow & Pike Brewing — Taproom Ops",ACC-MRP-002,RB-MRP-002,Q3,Best Case,"43,200",2027-09-30,"do not consolidate similar display labels"
+"Gannet Ridge Outfitters — Care Workflow",ACC-MRP-003,RB-MRP-003,Q2,Closed Won,"180,000",2027-06-22,"booking; not part of this proposal"
+"Marlowe & Pike — Returns Workspace (2026)",ACC-MRP-001,RB-MRP-005,Q3 FY26,Closed Lost,"303,000",2026-08-28,"archive line"
+"US Customer Care / copied deal title",ACC-MRP-001,RB-MRP-001,Q3,Commit,"303,000",2027-09-30,"pivot carry-forward duplicate; do not sum"
+# Quote fields do not synchronize into this export. Filter pivots by actual account and opportunity IDs.
+# “Signature forecast” is an input, not an approved close date or signed order. Check paper owner.

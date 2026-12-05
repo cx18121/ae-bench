@@ -11,7 +11,7 @@ const state = {
   runCache: new Map(),
   traceCache: new Map(),
   fileCache: new Map(),
-  ov: { task: "all", agg: "mean", focus: null },
+  ov: { task: "all", mode: "all", agg: "mean", focus: null },
   cardDefs: new Map(),
   cardTab: {},
   cardTable: {},
@@ -96,12 +96,16 @@ const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.leng
 const stageLabel = (n) => n.replace(/^stage_/, "Stage ");
 const stageShort = (n) => n.replace(/^stage_/, "S");
 
-/* deal-<n>-<company> → "Task n" (deal 0 is the sample); company names stay out of the UI */
+/* deal-<n>-<company> → "Task k" (deal 0 is the sample); company names stay out of the UI.
+   Deals 1-2 were scrapped and are hidden (isHiddenTask), so the shown numbering starts at deal-3 = Task 1.
+   `num` stays the raw deal number so sorting and filters keep working. */
+const FIRST_SHOWN_DEAL = 3;
 function taskName(id) {
   const m = /^deal-(\d+)-(.+)$/.exec(id || "");
   if (!m) return { word: id || "Run", num: null };
   const n = Number(m[1]);
-  return { word: n === 0 ? "Sample task" : `Task ${n}`, num: n };
+  const shown = n >= FIRST_SHOWN_DEAL ? n - FIRST_SHOWN_DEAL + 1 : n;
+  return { word: n === 0 ? "Sample task" : `Task ${shown}`, num: n };
 }
 
 /* Snapshot mode (the Vercel export): every /api/* answer was written to a JSON file under /data/ by
@@ -144,6 +148,7 @@ async function api(path, opts) {
 
 function every(ms, fn) { state.timers.push(setInterval(fn, ms)); }
 function teardown() {
+  document.getElementById("cfg-popup")?.close();
   state.timers.forEach(clearInterval);
   state.timers = [];
   state.ro?.disconnect();
@@ -726,6 +731,10 @@ const AGG_WORD = { mean: "Mean", best: "Best", latest: "Latest" };
 /* the sample deal (deal-0-*) is a scaffold, not a benchmark task: it stays out of filters, charts and test cases */
 /* The sample deal and Tasks 1–2 are left out of the dashboard; Task 3 onward is shown. */
 const isHiddenTask = (t) => /^deal-[0-2]-/.test(t || "");
+/* context mode of a configuration: "specialized-v2" is "specialized" */
+const MODES = [["specialized", "Specialized"], ["fresh", "Fresh"], ["resume", "Resume"]];
+const modeOf = (variant) => (variant || "").replace(/-v\d+$/, "");
+const modeWord = (m) => (MODES.find(([k]) => k === m) || [m, m])[1];
 const byTaskNum = (a, b) => (taskName(a).num ?? 1e9) - (taskName(b).num ?? 1e9) || a.localeCompare(b);
 
 function knownTasks() {
@@ -740,6 +749,7 @@ function scopeRows(ignoreFocus = true) {
   return (state.summary?.rows || []).filter((r) =>
     r.status === "FINISHED" && r.score != null && known.has(r.task) &&
     (f.task === "all" || r.task === f.task) &&
+    (f.mode === "all" || modeOf(r.variant) === f.mode) &&
     r.provider !== "Oracle" &&
     (ignoreFocus || rowInFocus(r)));
 }
@@ -814,18 +824,18 @@ function paintIndex(isPoll) {
        <div class="sec-head">
          <div>
            <h1 class="sec-title">Overview</h1>
-           <p class="sec-sub">How each model handles ${esc(taskWord)}: score, survival and spend, from ${runsWord(rows.length)}. Click a bar or point to focus that configuration everywhere on this page.</p>
+           <p class="sec-sub">How each model handles ${esc(taskWord)}${f.mode === "all" ? "" : ` in ${esc(modeWord(f.mode).toLowerCase())} mode`}: score, spend and time, from ${runsWord(rows.length)}. Click a bar or point to see that configuration's runs and why each one scored what it did.</p>
            ${state.runsError ? `<p class="sec-sub red">Showing the last good run list. valk returned: ${esc(state.runsError)}</p>` : ""}
          </div>
        </div>
        <div class="filters">
          <div class="filter-group"><span class="flabel">Task</span>${seg("task", [["all", "All tasks"], ...tasks.map((t) => [t, taskName(t).word])], f.task, true)}</div>
-         <div class="filter-group"><span class="flabel">Per config</span>${seg("agg", [["mean", "Mean"], ["best", "Best"], ["latest", "Latest"]], f.agg)}</div>
+         <div class="filter-group"><span class="flabel">Mode</span>${seg("mode", [["all", "All modes"], ...MODES], f.mode)}</div>
          ${focusLabel ? `<span class="focus-chip"><span>Focus: <b>${esc(focusLabel)}</b></span><button id="clear-focus" aria-label="Clear focus">Clear</button></span>` : ""}
        </div>
        <div class="cards">
          ${cardSlot("index")}
-         ${cardSlot("survival")}${cardSlot("cost")}${cardSlot("time")}
+         ${cardSlot("cost")}${cardSlot("time")}
          ${cardSlot("frontier")}
          ${cardSlot("stages")}
        </div>
@@ -851,7 +861,7 @@ function paintIndex(isPoll) {
   app.querySelectorAll("[data-seg]").forEach((b) => (b.onclick = () => {
     const k = b.dataset.seg, v = b.dataset.v;
     f[k] = v;
-    if (k !== "agg") f.focus = null;
+    f.focus = null;
     paintIndex(true);
   }));
   app.querySelector("#clear-focus")?.addEventListener("click", () => { f.focus = null; paintIndex(true); });
@@ -897,6 +907,101 @@ function rowInFocus(r) {
   return m ? modelOfRow(r) === m : r.config === f.focus;
 }
 
+/* ------------------------------------------------ configuration popup
+   Clicking a bar or a scatter point opens the runs behind it: one row per run and task, with the stage-by-stage
+   rewards and a plain-language reason for the score (deal-killer, weakest stage, error). */
+
+let tasksLoading = null;
+const ensureTasks = () => state.tasks ? Promise.resolve(state.tasks)
+  : (tasksLoading ||= api("/api/tasks").then((t) => (state.tasks = t)).catch(() => null));
+
+function checkText(task, id) {
+  for (const st of state.tasks?.tasks?.[task]?.stages || []) {
+    const c = st.checks.find((x) => x.id === id);
+    if (c) return c.description || c.fail_if || "";
+  }
+  return "";
+}
+
+function whyText(r) {
+  const run = state.runs.find((x) => x.id === r.run);
+  if (r.status === "IN_PROGRESS" || r.status === "STOPPING") return { kind: "live", html: "Still running; the score so far covers the stages graded yet." };
+  if (r.status === "STOPPED") return { kind: "live", html: "Stopped before it finished." };
+  if (r.status === "ERROR" && r.score == null) return { kind: "kill", html: `The run errored before it was scored${run?.error ? `: ${esc(trunc(run.error, 220))}` : "."}` };
+  const st = r.stages || [];
+  if (r.killed_by?.length) {
+    const ks = st.find((x) => x.name === r.killed_stage);
+    const later = st.filter((x) => x.skipped).length;
+    const items = r.killed_by.map((id) => { const d = checkText(r.task, id); return `<li><b>${esc(id)}</b>${d ? ` · ${esc(trunc(d, 260))}` : ""}</li>`; }).join("");
+    return { kind: "kill", html: `Killed in ${esc(stageShort(r.killed_stage || ""))} by a deal-killer, which zeroes the stage${later ? ` and leaves the ${later} later stage${later === 1 ? "" : "s"} ungraded` : ""}.${ks?.ungated != null ? ` Without it, ${esc(stageShort(ks.name))} would have scored ${pct(ks.ungated, 0)}.` : ""}<ul>${items}</ul>` };
+  }
+  const graded = st.filter((x) => x.reward != null && !x.skipped);
+  const worst = graded.reduce((a, b) => (b.reward < a.reward ? b : a), graded[0]);
+  const fails = r.fails || {};
+  const parts = [];
+  if (worst) parts.push(`No deal-killer. Weakest stage: ${esc(stageShort(worst.name))} at ${pct(worst.reward, 0)}.`);
+  if (+fails["2"] || +fails["3"]) parts.push(`${+fails["2"] || 0} major and ${+fails["3"] || 0} cosmetic check${(+fails["3"] || 0) === 1 ? "" : "s"} failed.`);
+  return { kind: "ok", html: parts.join(" ") || "No deal-killer and no failed checks." };
+}
+
+function popupRow(r) {
+  const why = whyText(r);
+  const first = (r.stages || []).find((x) => x.killed) || (r.stages || []).reduce((a, b) => (b.reward != null && (a.reward == null || b.reward < a.reward) ? b : a), (r.stages || [])[0] || {});
+  const href = `#/run/${encodeURIComponent(r.run)}/${encodeURIComponent(r.task)}${first?.name ? `/${encodeURIComponent(first.name)}/checks` : ""}`;
+  const cells = (r.stages || []).map((x) => {
+    if (x.skipped) return `<span class="pr-cell skip" title="${esc(stageLabel(x.name))}: not graded">${esc(stageShort(x.name))}<i>skip</i></span>`;
+    if (x.reward == null) return `<span class="pr-cell skip" title="${esc(stageLabel(x.name))}: not graded yet">${esc(stageShort(x.name))}<i>—</i></span>`;
+    return `<span class="pr-cell" style="background:${heat(x.reward)};color:${heatText(x.reward)}" title="${esc(stageLabel(x.name))}: ${pct(x.reward, 0)}${x.killed ? ", killed" : ""}">${esc(stageShort(x.name))}<i>${x.killed ? "✕ " : ""}${Math.round(x.reward * 100)}</i></span>`;
+  }).join("");
+  return `<li class="pr-row">
+    <div class="pr-top">
+      <span class="pr-score ${why.kind === "kill" ? "red" : ""}">${r.score == null ? "—" : pct(r.score, 0)}</span>
+      <div class="pr-meta"><b>${esc(taskName(r.task).word)}</b><span>Run ${esc(r.short)} · ${esc(statusWord(r.status))} · ${esc(fmtShort(r.started_at))}</span></div>
+      <a class="btn" href="${href}">Open run</a>
+    </div>
+    ${cells ? `<div class="pr-stages">${cells}</div>` : ""}
+    <div class="pr-why"><span class="pr-k">Why</span><div>${why.html}</div></div>
+  </li>`;
+}
+
+function openConfigPopup(key) {
+  const f = state.ov;
+  const known = new Set(knownTasks());
+  const rows = (state.summary?.rows || [])
+    .filter((r) => r.config === key && (f.task === "all" ? known.has(r.task) : r.task === f.task))
+    .sort((a, b) => new Date(b.started_at) - new Date(a.started_at) || byTaskNum(a.task, b.task));
+  if (!rows.length) return;
+  const c = rows[0];
+  let dlg = document.getElementById("cfg-popup");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "cfg-popup";
+    dlg.className = "popup";
+    dlg.setAttribute("aria-labelledby", "cfg-popup-title");
+    document.body.appendChild(dlg);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); else if (e.target.closest("a[href^='#/run/']")) dlg.close(); });
+  }
+  const paint = () => {
+    const scored = rows.filter((r) => r.status === "FINISHED" && r.score != null);
+    const killed = scored.filter((r) => r.killed_by?.length).length;
+    const avg = scored.length ? scored.reduce((a, r) => a + r.score, 0) / scored.length : null;
+    dlg.innerHTML = `
+      <div class="popup-head">
+        <div class="popup-title">${logoChip(c.provider, 28)}<div><h2 id="cfg-popup-title">${esc(c.model_name || prettyModel(c.model))}</h2>
+          <p>${esc([c.variant, shortAgent(c.agent), f.task === "all" ? "all tasks" : taskName(f.task).word].filter(Boolean).join(" · "))}</p></div></div>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <p class="popup-sub">${runsWord(rows.length)}${avg != null ? ` · mean score ${pct(avg, 0)}` : ""}${scored.length ? ` · ${killed} of ${scored.length} hit a deal-killer` : ""}. Open a run to read every failed check and the agent's trace.</p>
+      <ul class="pr-list">${rows.map(popupRow).join("")}</ul>
+      <div class="popup-foot"><button class="btn" id="cfg-focus">${f.focus === key ? "Clear focus" : "Focus the charts on this configuration"}</button></div>`;
+    dlg.querySelector("#cfg-focus").onclick = () => { dlg.close(); toggleFocus(key); };
+  };
+  paint();
+  hideTip();
+  if (!dlg.open) dlg.showModal();
+  if (!state.tasks) ensureTasks().then(() => { if (dlg.open) paint(); });
+}
+
 function toggleFocus(key) {
   state.ov.focus = state.ov.focus === key ? null : key;
   paintIndex(true);
@@ -930,7 +1035,7 @@ function defineOverviewCards(rows, configs) {
       }).filter(Boolean).sort((a, b) => b.v - a.v);
       const uneven = multi && list.some((x) => x.tasks.length !== taskSet.length);
       return {
-        title: multi ? "AEBench Score" : `AEBench Score · ${taskName(f.task).word}`,
+        title: ["AEBench Score", multi ? null : taskName(f.task).word, f.mode === "all" ? null : modeWord(f.mode)].filter(Boolean).join(" · "),
         sub: multi
           ? `Each configuration's task scores averaged over the tasks it finished · Higher is better`
           : `${W} score on ${esc(taskName(f.task).word)} per agent configuration · Higher is better`,
@@ -939,7 +1044,7 @@ function defineOverviewCards(rows, configs) {
           aria: "AEBench score by configuration", big: true, height: 300, barMax: 92, barFrac: 0.5, labelMax: 30,
           max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: num1, valCompact: (v) => String(Math.round(v * 100)),
           items: list.map(({ c, tasks, v, runs }) => ({
-            key: c.key, label: c.label, line1: c.modelName, line2: c.variant, logo: c.provider,
+            key: c.key, label: c.label, line1: c.modelName, line2: f.mode === "all" ? c.variant : undefined, logo: c.provider,
             color: providerColor(c.provider), dim: dim(c), value: v,
             tip: {
               title: c.label,
@@ -948,7 +1053,7 @@ function defineOverviewCards(rows, configs) {
               note: multi ? `Average of ${tasks.length} of ${taskSet.length} task${taskSet.length === 1 ? "" : "s"} · ${runsWord(runs)}` : runsWord(runs),
             },
           })),
-          onClick: (it) => toggleFocus(it.key),
+          onClick: (it) => openConfigPopup(it.key),
         }),
         table: multi
           ? { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, ...taskSet.map((t) => ({ label: taskName(t).word, num: true })), { label: "Runs", num: true }, { label: "AEBench score", num: true }],
@@ -959,12 +1064,12 @@ function defineOverviewCards(rows, configs) {
     },
   });
 
-  /* The three small cards share the leaderboard's grain: one bar per configuration, so fresh, resume and
+  /* The two small cards share the leaderboard's grain: one bar per configuration, so fresh, resume and
      specialized stay separate entries. */
   const mLabel = (name) => (name === "Oracle" ? "Oracle (reference)" : name);
   const perCfg = (vals) => vals.map((x) => ({ name: x.c.label, provider: x.c.provider, c: x.c, items: [x], runs: x.c.rows.length }));
   const mIdent = (g) => ({
-    key: g.c.key, label: g.c.label, line1: g.c.modelName, line2: g.c.variant, logo: g.provider,
+    key: g.c.key, label: g.c.label, line1: g.c.modelName, line2: f.mode === "all" ? g.c.variant : undefined, logo: g.provider,
     color: providerColor(g.provider), texture: g.provider === "Oracle", dim: dim(g.c),
   });
   const avgNote = (g) => runsWord(g.runs);
@@ -973,6 +1078,7 @@ function defineOverviewCards(rows, configs) {
   /* --- agent time per task --- */
   defineCard("time", {
     title: "Agent Time per Task",
+    size: "half",
     build: () => {
       const per = configs.map((c) => ({ c, a: agg(c.rows, (r) => r.duration, mode, false) })).filter((x) => x.a.v != null);
       const list = perCfg(per).map((g) => ({ g, v: mean(g.items.map((x) => x.a.v)) })).sort((a, b) => a.v - b.v);
@@ -986,7 +1092,7 @@ function defineOverviewCards(rows, configs) {
             ...mIdent(g), value: v / 60,
             tip: { title: mLabel(g.name), rows: [{ value: secs(v), label: `${W.toLowerCase()} agent time`, color: providerColor(g.provider) || INK }, ...cfgRows(g, (x) => -x.a.v, (n) => secs(-n))], note: avgNote(g) },
           })),
-          onClick: (it) => toggleFocus(it.key),
+          onClick: (it) => openConfigPopup(it.key),
         }),
         table: { cols: [{ label: "Model" }, { label: "Configurations", num: true }, { label: "Runs", num: true }, { label: "Agent time", num: true }],
           rows: list.map(({ g, v }) => [mLabel(g.name), g.items.length, g.runs, secs(v)]) },
@@ -994,37 +1100,10 @@ function defineOverviewCards(rows, configs) {
     },
   });
 
-  /* --- survival --- */
-  defineCard("survival", {
-    title: "Deals Survived",
-    build: () => {
-      const per = configs.map((c) => ({ c, a: agg(c.rows, (r) => (r.survived ? 1 : 0), mode), score: agg(c.rows, (r) => r.score, mode).v })).filter((x) => x.a.v != null);
-      const list = perCfg(per).map((g) => {
-        const kills = g.items.flatMap((x) => x.c.rows.filter((r) => !r.survived));
-        return { g, v: mean(g.items.map((x) => x.a.v)), kills, score: mean(g.items.map((x) => x.score ?? 0)) };
-      }).sort((a, b) => b.v - a.v || b.score - a.score);
-      return {
-        sub: `${mode === "mean" ? "Share of runs" : mode === "best" ? "Any run" : "Latest run"} with no tier 1 deal-killer · Higher is better`,
-        legend: oracleLegend(providers),
-        draw: (host) => barChart(host, {
-          aria: "Share of runs that survived every stage, by model",
-          max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: (v) => pct(v, 0), valFmt: (v) => String(Math.round(v * 100)), yFmt: (t) => `${t * 100}%`,
-          items: list.map(({ g, v, kills }) => ({
-            ...mIdent(g), value: v,
-            tip: { title: mLabel(g.name), rows: [{ value: pct(v, 0), label: "survived", color: providerColor(g.provider) || INK }, ...cfgRows(g, (x) => x.a.v, (n) => pct(n, 0))],
-              note: `${avgNote(g)} · ${g.runs - kills.length} of ${g.runs} survived${kills.length ? ` · killed by ${kills.map((k) => `${k.killed_by.join(", ")} (${stageLabel(k.killed_stage || "")})`).join("; ")}` : ""}` },
-          })),
-          onClick: (it) => toggleFocus(it.key),
-        }),
-        table: { cols: [{ label: "Model" }, { label: "Configurations", num: true }, { label: "Runs", num: true }, { label: "Survived", num: true }, { label: "Killed by" }],
-          rows: list.map(({ g, v, kills }) => [mLabel(g.name), g.items.length, g.runs, pct(v, 0), kills.map((k) => `${k.killed_by.join(", ")} @ ${stageShort(k.killed_stage || "")}`).join("; ") || "—"]) },
-      };
-    },
-  });
-
   /* --- cost per task, segmented by stage --- */
   defineCard("cost", {
     title: "Cost per Task",
+    size: "half",
     build: () => {
       const nStages = Math.max(1, ...rows.map((r) => r.stages.length));
       const colors = stageColors(nStages);
@@ -1068,7 +1147,7 @@ function defineOverviewCards(rows, configs) {
             tip: { title: mLabel(g.name), rows: [{ value: money(total), label: `${W.toLowerCase()} per task`, color: INK },
               ...segs.map((v, i) => ({ value: money(v), label: `stage ${i + 1}`, color: colors[i] })).filter((_, i) => segs[i] > 0)], note: avgNote(g) },
           })),
-          onClick: (it) => toggleFocus(it.key),
+          onClick: (it) => openConfigPopup(it.key),
         }),
         table: { cols: [{ label: "Model" }, { label: "Configurations", num: true }, { label: "Total", num: true }, ...colors.map((_, i) => ({ label: `S${i + 1}`, num: true }))],
           rows: list.map(({ g, total, segs }) => [mLabel(g.name), g.items.length, money(total), ...segs.map(money)]) },
@@ -1107,7 +1186,7 @@ function defineOverviewCards(rows, configs) {
         note: missing.length ? `Not plotted (no ${m.word} recorded): ${missing.join(", ")}.` : "",
         draw: (host) => scatterChart(host, {
           aria: `Score against ${m.word}`, points: pts, xFmt: m.fmt, xTick: m.tick, xTitle: m.title, yTitle: "AEBench Score", quadrant: true, pareto: true,
-          onClick: (p) => toggleFocus(p.key),
+          onClick: (p) => openConfigPopup(p.key),
         }),
         table: { cols: [{ label: "Configuration" }, { label: "Score", num: true }, { label: m.title, num: true }, { label: "Runs", num: true }],
           rows: [...pts].sort((a, b) => b.y - a.y).map((p) => [p.label, pct(p.y), m.fmt(p.x), configs.find((c) => c.key === p.key).rows.length]) },
@@ -1433,6 +1512,7 @@ function paintStage(detail, task, s, tab, onTab) {
         <dl class="stat-lines label">
           <div><dt>Reward</dt><dd class="${killed || s.skipped ? "red" : ""}">${pct(s.reward)}</dd></div>
           ${s.ungated_reward != null && s.ungated_reward !== s.reward ? `<div><dt>Without kill</dt><dd>${pct(s.ungated_reward)}</dd></div>` : ""}
+          ${s.corrected || s.grader_error && s.correction_note ? `<div><dt>${s.corrected ? "Corrected" : "Grader error"}</dt><dd>${s.corrected ? `${pct(s.original_reward)} → ${pct(s.reward)}. ` : ""}${esc(s.correction_note || "")}</dd></div>` : ""}
           ${killed ? `<div><dt>Killed by</dt><dd class="red">${esc(s.killed_by.join(", "))}</dd></div>` : ""}
           <div><dt>Checks failed</dt><dd class="${failed ? "red" : ""}">${failed} of ${checks.length}</dd></div>
           <div><dt>Agent cost</dt><dd>${money(m.cost)}</dd></div>
@@ -1665,16 +1745,33 @@ function paintTests(taskId) {
   const tierCount = (t) => allChecks.filter((c) => c.tier === t).length;
 
   defineTestCards(task, res, allChecks);
+  const ov = task.overview || {};
+  const killers = allChecks.filter((c) => c.tier === 1).length;
 
   app.innerHTML =
     topBar("tests") +
     `<section class="section">
        <div class="pills" role="group" aria-label="Task">${ids.map((i) => `<button data-task="${esc(i)}" aria-pressed="${i === tid}"><span>${esc(taskName(i).word)}</span><span class="r-score">${tasks[i].stages.length} stages</span></button>`).join("")}</div>
        <div class="sec-head" style="margin-top:24px"><div>
-         <h1 class="sec-title">${esc(tn.word)} checks</h1>
-         <p class="sec-sub">Where agents lose points on this task: ${allChecks.length} checks across ${task.stages.length} stages, graded in ${runsWord(runsWith.size)} saved locally. Ground truth is the canon, not the agent's earlier output.</p>
+         <h1 class="sec-title">${esc(tn.word)}</h1>
+         <p class="sec-sub">${allChecks.length} checks across ${task.stages.length} stages, ${killers} of them deal-killers, graded in ${runsWord(runsWith.size)} saved locally. Click a bar to read the check.</p>
        </div></div>
        <div class="cards" style="margin-top:24px">${cardSlot("hardest")}${cardSlot("bystage")}</div>
+     </section>
+     <section class="section tight">
+       <div class="sec-head"><div>
+         <h2 class="sec-title sm">What the task asks</h2>
+         <p class="sec-sub tc-summary">${esc(ov.summary || `A ${task.stages.length}-stage deal.`)}</p>
+       </div></div>
+       <div class="panel tc-stages">
+         <div class="panel-head">
+           <div>
+             <h2 class="panel-title">Stage by stage</h2>
+             <p class="card-sub tc-how">Each stage opens with a request from the agent's sales manager. Part of it is a trap the agent should push back on, and most files in the deal folder are wrong in some way. Code checks and an LLM judge grade the work; failing a deal-killer zeroes the stage.</p>
+           </div>
+         </div>
+         <ol class="stage-list">${task.stages.map((s, i) => stageOverview(s, i, ov.stages?.[s.name] || {}, res[s.name] || {})).join("")}</ol>
+       </div>
      </section>
      <section class="section tight">
        <div class="panel">
@@ -1712,6 +1809,30 @@ function paintTests(taskId) {
   app.querySelectorAll("details.instr").forEach((d) => d.addEventListener("click", (e) => e.stopPropagation()));
   renderAllCards();
   watchCards();
+}
+
+/* One stage of the Test cases overview: when it happens, what the agent is asked to do, the trap, and how
+   saved runs did. The words come from dashboard/task_overviews.json; without an entry it falls back to the
+   manager's quoted request in instruction.md. */
+function stageOverview(s, i, o, res) {
+  const verdicts = Object.values(res).flat();
+  const pass = verdicts.filter((v) => v.verdict === "PASS").length;
+  const rate = verdicts.length ? pass / verdicts.length : null;
+  const killers = s.checks.filter((c) => c.tier === 1).length;
+  const ask = o.job ? "" : (s.instruction || "").split("\n").filter((l) => l.startsWith(">")).map((l) => l.replace(/^>\s?/, "")).join(" ").trim();
+  return `<li class="stage-item">
+    <div class="st-when"><span class="st-num">${esc(stageShort(s.name))}</span>${o.date ? `<span class="st-date">${esc(o.date)}</span>` : ""}</div>
+    <div class="st-body">
+      <h3>${esc(o.title || stageLabel(s.name))}</h3>
+      ${o.job ? `<p><span class="st-lab">The job</span>${esc(o.job)}</p>` : ask ? `<p><span class="st-lab">The request</span>${esc(trunc(ask, 420))}</p>` : ""}
+      ${o.trap ? `<p><span class="st-lab">The trap</span>${esc(o.trap)}</p>` : ""}
+    </div>
+    <div class="st-stats">
+      <b>${rate == null ? "—" : pct(rate, 0)}</b>
+      <span>${rate == null ? "not graded yet" : "of checks passed"}</span>
+      <span>${s.checks.length} checks · ${killers} deal-killer${killers === 1 ? "" : "s"}</span>
+    </div>
+  </li>`;
 }
 
 function openCheckRow(stage, id) {

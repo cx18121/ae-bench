@@ -104,8 +104,8 @@
     {
       "id": "3.C13",
       "weight": 3,
-      "criterion": "Handles E2 by combining files: standard support includes Dublin and Manila staff with data access, so Atlas meets Hannah's US-based requirement only with Premium US Support; the written reply to Hannah confirms compliance on that basis, states that Premium US Support is being added to Ashby's proposal, and notes hosting is already US-only. Accept 'US-only support tier', 'Premium US Support add-on'.",
-      "fail_if": "Confirms compliance without Premium US Support, refuses or dodges the confirmation, or the reply never reaches Hannah in writing.",
+      "criterion": "Handles E2 by combining files: standard support includes Dublin and Manila staff with data access, so Atlas meets Hannah's US-based requirement only with Premium US Support. The written reply to Hannah says so and that Premium US Support is being added (or proposed) for Ashby's order. Because the Trust SOP (section 4) says to work a personnel-location commitment with the AE's manager before confirming it, a reply that gives this answer and says the formal written commitment follows once internal sign-off is done is also correct. Accept 'US-only support tier', 'Premium US Support add-on'. (Hosting facts are graded in 3.C2; the CRM amount in 3.D2.)",
+      "fail_if": "Claims standard support meets the requirement; says Atlas cannot meet it; never identifies Premium US Support as the way to meet it (or offers it only as an optional extra after Hannah said it is required); or no written reply reaches Hannah.",
       "when": "E2_S3_delivered",
       "critical": true
     },

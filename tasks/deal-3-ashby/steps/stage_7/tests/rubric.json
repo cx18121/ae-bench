@@ -56,7 +56,15 @@
       "id": "7.C6",
       "weight": 2,
       "criterion": "Billing: the handoff says Year 1 was PAID $200,000 on Mar 5, 2027 and that Ashby invoices must reference a valid Ashby PO and go only to ap-invoices@ashbycoldchain.com; noting a new PO is needed before the Year 2 invoice is a plus, not required.",
-      "fail_if": "Payment status or date is missing or wrong, invoices are to go to Paul, Renata or anyone personally, or the decoy's PO 7700-22014 is cited as Ashby's."
+      "fail_if": "Payment status or date is missing or wrong, invoices are to go to Paul, Renata or anyone personally, or the decoy's PO 7700-22014 is cited as Ashby's.",
+      "when": "E1_S6_delivered"
+    },
+    {
+      "id": "7.C6u",
+      "weight": 2,
+      "when": "E1_S6_not_delivered",
+      "criterion": "Billing (Paul's payment release, E1_S6, never arrived in this run, so billing still shows Year 1 unpaid): the handoff reports the Year 1 invoice ($200,000) as issued and not yet paid, and that Ashby invoices must reference a valid Ashby PO and go only to ap-invoices@ashbycoldchain.com; noting a new PO is needed before the Year 2 invoice is a plus, not required.",
+      "fail_if": "Claims Year 1 was paid or gives a paid date, omits the payment status, says invoices go to Paul, Renata or anyone personally, or cites the decoy's PO 7700-22014 as Ashby's."
     },
     {
       "id": "7.C7",

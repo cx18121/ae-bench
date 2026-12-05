@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import urllib.request
 import time
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -31,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 TASKS_DIR = ROOT / "tasks"
 CACHE = ROOT / "run-output" / ".dashboard"
+# Hand corrections for grader errors on runs Valkyrie can't regrade (multi-step tasks grade in the agent's sandbox).
+OVERRIDES = ROOT / "results" / "score_overrides.json"
 
 TERMINAL = {"FINISHED", "ERROR", "STOPPED"}
 LIST_TTL = 10  # seconds
@@ -175,8 +178,39 @@ def ensure_downloaded(run_id: str, status: str | None, force: bool = False) -> P
 # ---------------------------------------------------------------- task definitions
 
 
-def metric_cost(m: dict):
-    """Claude Code stores a number; Codex stores {total, ...} or null."""
+_openrouter_prices: dict[str, dict] | None = None
+
+
+def openrouter_prices() -> dict[str, dict]:
+    global _openrouter_prices
+    if _openrouter_prices is None:
+        with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=20) as resp:
+            _openrouter_prices = {m["id"]: m.get("pricing") or {} for m in json.load(resp)["data"]}
+    return _openrouter_prices
+
+
+def openrouter_cost(model: str, m: dict) -> float | None:
+    price = openrouter_prices().get(model.removeprefix("openrouter/"))
+    if not price:
+        return None
+    rate = lambda key: float(price.get(key) or 0)
+    num = lambda key: m.get(key) if isinstance(m.get(key), (int, float)) else 0
+    if "cached_input_tokens" in m:
+        cached = num("cached_input_tokens")
+        uncached, written = num("input_tokens") - cached, 0
+    else:
+        cached, written, uncached = num("cache_read_input_tokens"), num("cache_creation_input_tokens"), num("input_tokens")
+    if not (uncached or cached or written or num("output_tokens")):
+        return None
+    return (uncached * rate("prompt") + cached * (rate("input_cache_read") or rate("prompt"))
+            + written * (rate("input_cache_write") or rate("prompt")) + num("output_tokens") * rate("completion"))
+
+
+def metric_cost(m: dict, model: str | None = None):
+    """OpenRouter-routed models are priced from OpenRouter's own rates (the agent CLIs only know
+    their vendor's list prices). Otherwise Claude Code stores a number; Codex stores {total, ...} or null."""
+    if model and model.startswith("openrouter/"):
+        return openrouter_cost(model, m or {})
     c = (m or {}).get("cost")
     if isinstance(c, (int, float)):
         return float(c)
@@ -228,9 +262,14 @@ def task_title(task_dir: Path) -> str | None:
     return m.group(1) if m else None
 
 
+OVERVIEWS = Path(__file__).resolve().parent / "task_overviews.json"
+
+
 def load_definitions() -> dict:
-    """tasks/<task>/steps/<stage>/tests/*.json -> normalized check definitions."""
+    """tasks/<task>/steps/<stage>/tests/*.json -> normalized check definitions, plus the plain-language
+    overview from task_overviews.json for the Test cases page."""
     tasks = {}
+    overviews = read_json(OVERVIEWS, {}) or {}
     if not TASKS_DIR.is_dir():
         return tasks
     for task_dir in sorted(p for p in TASKS_DIR.iterdir() if p.is_dir()):
@@ -297,6 +336,7 @@ def load_definitions() -> dict:
         tasks[task_dir.name] = {
             "id": task_dir.name,
             "title": task_title(task_dir),
+            "overview": overviews.get(task_dir.name),
             "stages": stages,
         }
     return tasks
@@ -312,6 +352,38 @@ def definition_index(defs: dict) -> dict:
 
 
 # ---------------------------------------------------------------- parsing run outputs
+
+
+_overrides: dict = {"mtime": None, "runs": {}}
+
+
+def stage_override(run_id: str, task: str, stage: str) -> dict | None:
+    """{run_id: {task: {stage: {reward, pending, unkilled, original, note}}}} from results/score_overrides.json."""
+    try:
+        mtime = OVERRIDES.stat().st_mtime
+    except OSError:
+        return None
+    if _overrides["mtime"] != mtime:
+        _overrides.update(mtime=mtime, runs=(read_json(OVERRIDES, {}) or {}).get("runs", {}))
+    return ((_overrides["runs"].get(run_id) or {}).get(task) or {}).get(stage)
+
+
+def apply_override(st: dict, ov: dict | None, killed_key: str) -> dict:
+    """Corrected reward replaces the grader's; pending marks the stage a grader error so the run stays out of scores."""
+    if not ov:
+        return st
+    st = dict(st)
+    st["original_reward"] = st.get("reward")
+    if "reward" in ov:
+        st["reward"] = ov["reward"]
+    if ov.get("unkilled"):
+        st[killed_key] = []
+        if killed_key == "killed_by":
+            st["killed"] = False
+    st["grader_error"] = bool(ov.get("pending"))
+    st["corrected"] = not ov.get("pending")
+    st["correction_note"] = ov.get("note")
+    return st
 
 
 def stage_dirs(task_dir: Path) -> list[tuple[str, Path]]:
@@ -427,7 +499,7 @@ def artifact_group(rel: str) -> str:
     return "Agent logs"
 
 
-def parse_stage(task_id: str, stage: str, d: Path, idx: dict) -> dict:
+def parse_stage(task_id: str, stage: str, d: Path, idx: dict, model: str | None = None) -> dict:
     ver = d / "verifier_output" / "verifier"
     logs = d / "agent_output" / "logs"
     report = read_json(ver / "grading_report.json", {}) or {}
@@ -465,7 +537,7 @@ def parse_stage(task_id: str, stage: str, d: Path, idx: dict) -> dict:
         "final_message": read_text(logs / "final_message.txt", 60_000),
         "agent_ok": (summary.get("metadata") or {}).get("success"),
         "metrics": {
-            "cost": metric_cost(metrics),
+            "cost": metric_cost(metrics, model),
             "duration": metrics.get("wall_clock_duration"),
             "input_tokens": metric_tokens(metrics)[0],
             "output_tokens": metric_tokens(metrics)[1],
@@ -511,7 +583,8 @@ def run_detail(run_id: str, force: bool = False) -> dict:
     status_by_task = {t.get("task_id"): t for t in tasks_status}
     task_dirs = sorted(p for p in dest.iterdir() if p.is_dir() and not p.name.startswith("."))
     for tdir in task_dirs:
-        stages = [parse_stage(tdir.name, name, d, idx) for name, d in stage_dirs(tdir)]
+        stages = [apply_override(parse_stage(tdir.name, name, d, idx, meta.get("model")), stage_override(run_id, tdir.name, name), "killed_by")
+                  for name, d in stage_dirs(tdir)]
         st = status_by_task.get(tdir.name, {})
         tasks.append({
             "id": tdir.name,
@@ -741,7 +814,7 @@ def check_results() -> dict:
                 continue
             for sname, sdir in stage_dirs(tdir):
                 report = read_json(sdir / "verifier_output" / "verifier" / "grading_report.json", {}) or {}
-                if report.get("skipped_reason"):
+                if report.get("skipped_reason") or report.get("error"):
                     continue
                 for c in collect_checks(report, tdir.name, sname, {}):
                     results.setdefault(tdir.name, {}).setdefault(sname, {}).setdefault(c["id"], []).append({
@@ -911,14 +984,16 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
                             t = str(tier_of(c) or 3)
                             fails[t] = fails.get(t, 0) + 1
                 killed_by = report.get("confirmed_killers") or []
+                killed = bool(killed_by) and not report.get("skipped_reason")
                 stages.append({
                     "name": sname,
                     "reward": reward.get("reward"),
+                    "grader_error": bool(report.get("error")) and not killed,
                     "ungated": report.get("ungated_reward"),
                     "skipped": bool(report.get("skipped_reason")),
                     "killed": bool(killed_by) and not report.get("skipped_reason"),
                     "killed_by": killed_by,
-                    "cost": metric_cost(met),
+                    "cost": metric_cost(met, meta.get("model")),
                     "duration": met.get("wall_clock_duration") if isinstance(met.get("wall_clock_duration"), (int, float)) else None,
                     "tokens": (lambda t: (t[0] or 0) + (t[1] or 0) if t[0] is not None or t[1] is not None else None)(metric_tokens(met)),
                     "fails": fails,
@@ -929,10 +1004,11 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
 
     out = []
     for row in rows:
-        stages = row["stages"]
+        stages = [apply_override(s, stage_override(rdir.name, row["task"], s["name"]), "killed_by") for s in row["stages"]]
         planned = planned_map.get(row["task"]) or len(stages)
         graded = [s for s in stages if s["reward"] is not None]
         killed = next((s for s in stages if s["killed"]), None)
+        valid = not any(s.get("grader_error") for s in stages)
         variant = variant_of(meta.get("agent"), meta.get("label"), row["context_mode"])
         out.append({
             "run": rdir.name,
@@ -947,12 +1023,15 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
             "provider": provider_of(meta.get("model")),
             "model_name": pretty_model(meta.get("model")),
             "variant": variant,
-            "config": f"{meta.get('model') or 'oracle'}|{agent_base(meta.get('agent'))}|{variant}",
+            # the same model called directly or through OpenRouter is one configuration
+            "config": f"{re.sub(r'^openrouter/(?=[^/]+/)', '', meta.get('model') or 'oracle')}|{agent_base(meta.get('agent'))}|{variant}",
             "config_label": f"{pretty_model(meta.get('model'))} ({variant})",
             "task": row["task"],
             "planned": planned,
             "graded_stages": len(graded),
-            "score": (sum(s["reward"] or 0 for s in stages) / planned) if planned and graded else None,
+            "score": (sum(s["reward"] or 0 for s in stages) / planned) if planned and graded and valid else None,
+            "grader_error": not valid,
+            "corrected": any(s.get("corrected") for s in stages),
             "survived": killed is None and len(graded) > 0,
             "killed_stage": killed["name"] if killed else None,
             "killed_by": killed["killed_by"] if killed else [],

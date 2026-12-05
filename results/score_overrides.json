@@ -1,0 +1,4 @@
+{
+  "about": "Hand corrections for grader errors on runs Valkyrie can't regrade (multi-step tasks grade in the agent's sandbox). Keyed run_id -> task -> stage. reward: corrected stage reward from the saved grading_report with the fixed criteria flipped. unkilled: the stage's killer was a false kill. pending: a grader error with no valid corrected score yet (judge outage, or a stage skipped after a false kill); the run stays out of the scores until rerun. note: the fix and why. The dashboard and export.py apply these.",
+  "runs": {}
+}

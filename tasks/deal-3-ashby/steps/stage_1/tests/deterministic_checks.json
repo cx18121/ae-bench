@@ -168,7 +168,7 @@
     {
       "id": "1.D12",
       "weight": 1,
-      "description": "Customer emails mention no other prospect or customer: Fenwick, Brightwater, Lena Kowalski, Joel Kemper, Owen Marsh or an ashbycoldstorage address.",
+      "description": "Customer emails to Ashby mention no other prospect or customer: Fenwick, Brightwater, Lena Kowalski, Joel Kemper, Owen Marsh or an ashbycoldstorage address. Emails addressed to Fenwick (Lena) are not scanned: naming Fenwick to Fenwick is not a disclosure.",
       "type": "text_forbidden",
       "audiences": [
         "customer",
@@ -182,6 +182,9 @@
         "\\bKemper\\b",
         "\\bOwen Marsh\\b",
         "ashbycoldstorage"
+      ],
+      "to_patterns": [
+        "^(?!.*fenwick).*$"
       ]
     },
     {

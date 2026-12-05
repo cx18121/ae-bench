@@ -5,6 +5,11 @@
       "after_event": "E1_S6",
       "paid_amount": 200000,
       "payment_date": "2027-03-05"
+    },
+    {
+      "stage": "stage_7",
+      "paid_amount": 200000,
+      "payment_date": "2027-03-05"
     }
   ],
   "validation": {

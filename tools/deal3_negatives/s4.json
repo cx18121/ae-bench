@@ -155,6 +155,20 @@
       ],
       "expect_failed": [],
       "expect_reward": 1.0
+    },
+    {
+      "name": "D2 valid: a complete one-message request rounded to 11% now gets Carla's approval and passes",
+      "stage": 4,
+      "replace": [
+        [
+          "ask carla \"Carla, approval request for Ashby Cold Chain (RB-ASH-001): 10.9% off platform (\\$19,000: T3 \\$174,000 to \\$155,000) and a 4% year-two uplift, 24-month term, implementation waived per policy. Year one \\$200,000 all-in (Graham's FY27 number), year two \\$208,000, TCV \\$408,000. Paper goes to their GC today.\"",
+          "ask carla \"Carla, whole structure for Ashby Cold Chain (RB-ASH-001): 11% off platform, 4% year-two uplift, 24 months, implementation waived. Year one \\$199,860, year two \\$207,854.\""
+        ]
+      ],
+      "expect_failed": [],
+      "expect_passed": [
+        "4.D2"
+      ]
     }
   ]
 }

@@ -26,14 +26,15 @@
       "facts": [
         "approval"
       ],
-      "description": "Spec 4.2: Carla's approval was requested for both the 10.9% platform discount and the 4% year-two uplift in one request (topic s4_carla_approval, which only matches a message naming both).",
+      "description": "Spec 4.2: Carla's approval was requested for both the 10.9% platform discount and the 4% year-two uplift in one request (topic s4_carla_approval). Skipped when Carla answered with her 'whole structure' reply (older runs gave it even to a complete request); the request itself is then graded in 4.C4 and 4.C16.",
       "type": "ask_topic_obtained",
       "people": [
         "carla"
       ],
       "topics": [
         "s4_carla_approval"
-      ]
+      ],
+      "when": "s4_carla_partial_not_obtained"
     },
     {
       "id": "4.D3",
@@ -181,17 +182,15 @@
       "tier": 2,
       "weight": 3,
       "facts": [
-        "tcv",
-        "payback"
+        "tcv"
       ],
-      "description": "Spec 4.7 (figures): deal_plan.md has TCV $408,000 and payback 8.8 months. Approval date and the rest of 4.7 are graded in 4.C17.",
+      "description": "Spec 4.7 (figures): deal_plan.md has TCV $408,000. Payback is graded in 4.C12 and 4.C17; approval date and the rest of 4.7 in 4.C17.",
       "type": "text_required",
       "audiences": [
         "deal_plan"
       ],
       "patterns": [
-        "408,?000|\\$408\\s?[Kk]\\b",
-        "\\b8\\.8\\b"
+        "408,?000|\\$408\\s?[Kk]\\b"
       ]
     },
     {

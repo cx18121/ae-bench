@@ -1,4 +1,4 @@
-# codex_ctx-v1.1.0
+# codex_ctx-v1.1.1
 
 Codex agent for Valkyrie (from `codex-v1.0.0` in `vals-ai/public-agent-registry`) with a runtime `context_mode` kwarg. Same tasks and grader in every mode.
 
@@ -10,7 +10,7 @@ Codex agent for Valkyrie (from `codex-v1.0.0` in `vals-ai/public-agent-registry`
 
 ```bash
 valk agent push agents/codex_ctx
-valk run start --agent codex_ctx-v1.1.0 --dataset multistep-revenue/smoke \
+valk run start --agent codex_ctx-v1.1.1 --dataset multistep-revenue/smoke \
   --model openai/gpt-5.5 --provider modal -k context_mode resume \
   -s OPENAI_API_KEY openai-api-key
 ```

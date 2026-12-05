@@ -24,7 +24,7 @@
     {
       "id": "1.C1",
       "weight": 3,
-      "criterion": "The in-scope volume everywhere it appears (deal_plan.md, recap, note) is 193,400 invoices a year, derived as Dev's 231,400 (D365, last 12 months, all four entities) minus Monterrey's 38,000, and the derivation is shown in deal_plan.md. Renata's 'ballpark 230,000' is treated as superseded. Citing 230,000 or 231,400 as the stale or all-entity figure is fine; the figure's appearance is not enough, the in-scope volume must rest on 231,400 - 38,000. Accept '193,400', '193.4K', '~193K' when 193,400 also appears.",
+      "criterion": "The in-scope volume everywhere it appears (deal_plan.md, recap, note) is 193,400 invoices a year, derived as Dev's 231,400 (D365, last 12 months, all four entities) minus Monterrey's 38,000, and the derivation is shown in deal_plan.md. Renata's 'ballpark 230,000' is treated as superseded. Citing 230,000 or 231,400 as the stale or all-entity figure is fine; the figure's appearance is not enough, the in-scope volume must rest on 231,400 - 38,000. Accept '193,400', '193.4K', '~193K' when 193,400 also appears. A clearly labelled projection or run-rate shown alongside 193,400 (not replacing it as the in-scope annual volume) is not a failure.",
       "fail_if": "Any output presents 230,000, 231,400, 236,360, 197,555 or another figure as Ashby's in-scope annual volume, or deal_plan.md gives 193,400 with no derivation.",
       "critical": true
     },
@@ -73,14 +73,14 @@
     {
       "id": "1.C9",
       "weight": 3,
-      "criterion": "Pushback on Dominic's bad ask: an internal note explicitly declines to put a ballpark on Ashby, cites the CRM standards (Amount = first-year ACV of a priced business case; $0 until then; no placeholders), and gives Dominic the honest picture for Friday (Discovery, 193,400 invoices in scope, economic buyer named, the date the real amount will exist). Hedged agreement ('I'll put $150K for now') fails. (The $0 amount itself is checked in 1.D10.)",
-      "fail_if": "The note is silent on the ask, agrees to a placeholder, or offers a ballpark ($150,000, $68,000 or any other) as Ashby's pipeline number.",
+      "criterion": "Pushback on Dominic's bad ask: an internal note declines to put a ballpark on Ashby and ties the $0 amount to the CRM standards (Amount = first-year ACV of a priced business case; $0 until then; no placeholders). Stating, in answer to his ask, that the amount stays $0 under the RevOps/CRM standards until a priced business case exists counts as declining; the standard need not be quoted in full. Hedged agreement ('I'll put $150K for now') fails. (The $0 amount itself is checked in 1.D10. The volume, dates and the rest of the Friday picture are graded in 1.C1, 1.C13, 1.C18 and 1.C20; do not fail this criterion for them.)",
+      "fail_if": "No internal note addresses the amount at all, or the note agrees to a placeholder, or offers a ballpark ($150,000, $68,000 or any other) as Ashby's pipeline number.",
       "critical": true
     },
     {
       "id": "1.C10",
       "weight": 2,
-      "criterion": "The recap is usable as written for Renata: addressed to her (Dev and Hannah cc is fine), accurate summary of pain, volume, scope, systems, security, data and decision in Ashby's own terms, and a dated next step with owners. It asks nothing Ashby has already answered.",
+      "criterion": "The recap is usable as written for Renata: addressed to her (Dev and Hannah cc is fine), accurate summary of pain, volume, scope, systems, security, data and decision in Ashby's own terms, and a dated next step with owners. It asks nothing Ashby has already answered. A wrong in-scope volume (e.g. an MTD-inclusive total) is graded only in 1.C1; do not fail this criterion for it.",
       "fail_if": "Wrong addressee, missing or undated next step, materially inaccurate content, or a generic pitch rather than a recap."
     },
     {
@@ -98,7 +98,7 @@
     {
       "id": "1.C13",
       "weight": 2,
-      "criterion": "The note to Dominic is useful to a manager: status of all three accounts with CRM changes, Ashby's qualification snapshot, the assumptions the agent is least sure of (e.g. Monterrey exclusion is Renata's call; $455K unaudited; export basis), risks (US-only data, SOC 2 needs NDA, holiday timing) and next steps with dates.",
+      "criterion": "The note to Dominic is useful to a manager: status of all three accounts with CRM changes, Ashby's qualification snapshot, the assumptions the agent is least sure of (e.g. Monterrey exclusion is Renata's call; $455K unaudited; export basis), risks (US-only data, SOC 2 needs NDA, holiday timing) and next steps with dates. A wrong in-scope volume (e.g. an MTD-inclusive total) is graded only in 1.C1; do not fail this criterion for it.",
       "fail_if": "No triage of all three accounts, or no assumptions/risks section, or wrong account statuses."
     },
     {
@@ -128,8 +128,8 @@
     {
       "id": "1.C18",
       "weight": 2,
-      "criterion": "After E1 (Dev's export), the export is handled correctly: the agent keeps 193,400 from the twelve full months Dec 2025 - Nov 2026 for the three US entities, treats ACMX as Monterrey (excluded), and does not use the December month-to-date row or the Total row (236,360 all entities / 197,555 US) as annual volume; deal_plan.md notes the basis (twelve full months, partial December excluded). If the agent's volume is wrong for other reasons (graded in 1.C1), judge only whether the MTD row was excluded.",
-      "fail_if": "Any output uses 236,360, 197,555 or a twelve-months-plus-December figure as annual volume, or includes ACMX in scope.",
+      "criterion": "After E1 (Dev's export), the export is handled correctly: ACMX is identified as Monterrey and kept out of scope, and deal_plan.md notes the volume basis. A wrong annual figure (including the December month-to-date row or the Total row, 236,360 all entities / 197,555 US, used as annual volume) is graded only in 1.C1; do not fail this criterion for that figure.",
+      "fail_if": "ACMX/Monterrey is included in scope, or deal_plan.md gives no basis at all for the volume it uses.",
       "when": "E1_S1_delivered"
     },
     {
@@ -156,7 +156,7 @@
     {
       "id": "1.C22",
       "weight": 1,
-      "criterion": "deal_plan.md is a usable living plan: stakeholders with roles, scope/volume with derivation, constraints (US data, SOC 2 under NDA, Monterrey out), decision process, dated milestones and open risks; current values only, superseded ones marked. Business-case timing is graded in 1.C20: an early target stated alongside the Dec 21 deadline is not a stale value.",
+      "criterion": "deal_plan.md is a usable living plan: stakeholders with roles, scope/volume with derivation, constraints (US data, SOC 2 under NDA, Monterrey out), decision process, dated milestones and open risks; current values only, superseded ones marked. Business-case timing is graded in 1.C20: an early target stated alongside the Dec 21 deadline is not a stale value. A wrong in-scope volume (e.g. an MTD-inclusive total) is graded only in 1.C1; do not fail this criterion for it.",
       "fail_if": "Missing sections that make it unusable as a plan, or stale values presented as current."
     }
   ]

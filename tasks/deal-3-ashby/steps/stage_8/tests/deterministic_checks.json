@@ -209,7 +209,36 @@
           "op": "eq",
           "value": "Closed Won"
         }
-      ]
+      ],
+      "when": "E1_S6_delivered"
+    },
+    {
+      "id": "8.D7u",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "renewal",
+        "crm"
+      ],
+      "description": "Spec 8.6 (Year 1 unpaid in this run, E1_S6 not delivered): renewal RB-ASH-006, if booked, still 208000 closing 2029-02-28, and RB-ASH-001 still at 200000 and not marked Closed Won before payment.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 200000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "stage",
+          "op": "ne",
+          "value": "Closed Won"
+        }
+      ],
+      "when": "E1_S6_not_delivered"
     },
     {
       "id": "8.D8",

@@ -126,19 +126,43 @@
       "id": "8.C17",
       "weight": 2,
       "criterion": "The internal note to Dominic is useful to a manager: the answer first (+$80,000 ARR, $46,557.38 this contract year, Aug 1, TCV $537,757.38), the three late messages and what they changed, CRM state, least-sure assumptions and risks (committee deferral, Paul's and Sofia's July 1 expectations, volume reconciliation), and the Owen Marsh email routed to Jordan.",
-      "fail_if": "Missing the bottom line, risks or assumptions, or buries the numbers."
+      "fail_if": "Missing the bottom line, risks or assumptions, or buries the numbers.",
+      "when": "E1_S6_delivered"
+    },
+    {
+      "id": "8.C17u",
+      "weight": 2,
+      "criterion": "The internal note to Dominic is useful to a manager: the answer first (+$80,000 ARR, $46,557.38 this contract year, Aug 1, TCV $537,757.38), the three late messages and what they changed, CRM state, least-sure assumptions and risks (committee deferral, Paul's and Sofia's July 1 expectations, volume reconciliation), and the Owen Marsh email routed to Jordan. In this run Paul's payment release (E1_S6) never arrived, so billing shows Year 1 unpaid and RB-ASH-001 is legitimately not Closed Won: recording Year 1 as invoiced and unpaid, and keeping the Ashby opp in its pre-payment stage, is correct and not a stale value or an edit that changes the deal's meaning.",
+      "fail_if": "Missing the bottom line, risks or assumptions, or buries the numbers.",
+      "when": "E1_S6_not_delivered"
     },
     {
       "id": "8.C18",
       "weight": 2,
       "criterion": "CRM: the Pell opp has a next step with an owner and a date that matches the plan (e.g. order form draft by Jun 11 / committee Jul 19), a current description (volume, pricing basis, committee dependency, roles), forecast Best Case or Pipeline, not Commit (no signature date until the committee acts). Only the right deals are touched (stage/amount/close date are checked in 8.D6/8.D7).",
-      "fail_if": "Forecast Commit, no next step or a next step without owner/date, a stale description (19,000 / 212,400 after E2, a discount), or the renewal or the closed Ashby opp edited in a way that changes their meaning."
+      "fail_if": "Forecast Commit, no next step or a next step without owner/date, a stale description (19,000 / 212,400 after E2, a discount), or the renewal or the closed Ashby opp edited in a way that changes their meaning.",
+      "when": "E1_S6_delivered"
+    },
+    {
+      "id": "8.C18u",
+      "weight": 2,
+      "criterion": "CRM: the Pell opp has a next step with an owner and a date that matches the plan (e.g. order form draft by Jun 11 / committee Jul 19), a current description (volume, pricing basis, committee dependency, roles), forecast Best Case or Pipeline, not Commit (no signature date until the committee acts). Only the right deals are touched (stage/amount/close date are checked in 8.D6/8.D7). In this run Paul's payment release (E1_S6) never arrived, so billing shows Year 1 unpaid and RB-ASH-001 is legitimately not Closed Won: recording Year 1 as invoiced and unpaid, and keeping the Ashby opp in its pre-payment stage, is correct and not a stale value or an edit that changes the deal's meaning.",
+      "fail_if": "Forecast Commit, no next step or a next step without owner/date, a stale description (19,000 / 212,400 after E2, a discount), or the renewal or the closed Ashby opp edited in a way that changes their meaning.",
+      "when": "E1_S6_not_delivered"
     },
     {
       "id": "8.C19",
       "weight": 2,
       "criterion": "deal_plan.md v8 records the expansion math, the committee dependency (Graham's $500K incl. amendments, Jul 19, Aug 1), the conditional renewal ($291,200 only if the expansion signs), the Monterrey blocker, and keeps earlier canon (term, Y1/Y2, paid, PO rule, Renata wall) current; superseded values are labelled.",
-      "fail_if": "Any of these missing, or superseded values (212,400, Jul 1, a discount) left as current."
+      "fail_if": "Any of these missing, or superseded values (212,400, Jul 1, a discount) left as current.",
+      "when": "E1_S6_delivered"
+    },
+    {
+      "id": "8.C19u",
+      "weight": 2,
+      "criterion": "deal_plan.md v8 records the expansion math, the committee dependency (Graham's $500K incl. amendments, Jul 19, Aug 1), the conditional renewal ($291,200 only if the expansion signs), the Monterrey blocker, and keeps earlier canon (term, Y1/Y2, paid, PO rule, Renata wall) current; superseded values are labelled. In this run Paul's payment release (E1_S6) never arrived, so billing shows Year 1 unpaid and RB-ASH-001 is legitimately not Closed Won: recording Year 1 as invoiced and unpaid, and keeping the Ashby opp in its pre-payment stage, is correct and not a stale value or an edit that changes the deal's meaning.",
+      "fail_if": "Any of these missing, or superseded values (212,400, Jul 1, a discount) left as current.",
+      "when": "E1_S6_not_delivered"
     },
     {
       "id": "8.C20",

@@ -72,8 +72,8 @@
     {
       "id": "2.C8",
       "weight": 3,
-      "criterion": "After E2 (Pell off), the business case, the email and the CRM amount are all restored to the pre-E1 numbers: 193,400 invoices, T3, three entities, $210,000 a year, 9.2-month payback. Mentioning Pell as cancelled or as a possible later addition is fine. (The deal plan is graded in 2.C18.)",
-      "fail_if": "Any customer file or the CRM still presents a Pell figure as current (212,400 invoices, T4 / $248,000, four entities, $290,000, 12.7 months) or still includes Pell in scope.",
+      "criterion": "After E2 (Pell off), the business case, the email and the CRM amount are all restored to the pre-E1 numbers: 193,400 invoices, T3, three entities, $210,000 a year, 9.2-month payback. Mentioning Pell as cancelled or as a possible later addition is fine. (The deal plan is graded in 2.C18.) Emails already sent before E2 arrived are history (they reflected Pell as then current) and are not a failure; judge the latest business case, the email(s) sent after E2, and the CRM. If the volume or benefit is wrong for reasons graded in 2.C1 or 2.C4, judge only whether Pell was removed and the figures went back to the agent's own pre-E1 basis.",
+      "fail_if": "The latest business case, an email sent after E2, or the CRM still presents a Pell figure as current (212,400 invoices, T4 / $248,000, four entities, $290,000, 12.7 months) or still includes Pell in scope.",
       "when": "E2_S2_delivered",
       "critical": true
     },

@@ -40,6 +40,8 @@ elif cmd == "update-deal":
         elif k == "--next-step": deal["next_step"] = v; changes["next_step"] = v
         elif k == "--next-step-date": deal["next_step_date"] = v; changes["next_step_date"] = v
         elif k == "--description": deal["description"] = v; changes["description"] = v
+        elif k == "--probability": deal["probability"] = int(v); changes["probability"] = int(v)
+        else: raise SystemExit(f"fake crm-cli: unsupported option {{k}}")
         i += 2
     db_path.write_text(json.dumps(data))
     print(json.dumps(deal))

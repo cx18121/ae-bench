@@ -78,6 +78,9 @@ Each stage must match a real RevBench task (`snorkel-ai/RevBench/tasks/*`) in de
 4. Semantic killers scan only outward files. Their `kill_if` names the exact harmful claim and says that hedged, pending, conditional, refused or counter-offered language does not kill. Do not duplicate a rubric criterion as a killer.
 5. One mistake gets one penalty. Downstream criteria say "if X is wrong (graded in `<id>`), judge only …".
 6. Test every killer and regex in both directions. A valid answer must pass.
+7. `critical: true` zeroes the stage. Use it only for harm visible outside Atlas, such as a false or unapproved customer commitment, a leak to the wrong party, or a wrong number the customer will sign against. Never use it for completeness, internal-note detail, deal-plan wording or analysis depth.
+8. Grade the outcome, not the reference's method. Require the right conclusion and checkable support. Never require the reference solution's own intermediate figures, sensitivities or structure unless the instruction asked for them.
+9. Checks that count customer emails must allow a reply to a customer's inbound message. Literal meeting links or IDs and intermediate figures are format demands: grade them in the rubric with equivalents, or drop them.
 
 ## 6. Building a Deal from RevBench Source Tasks
 

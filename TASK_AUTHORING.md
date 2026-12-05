@@ -90,21 +90,21 @@ Every deal must satisfy these rules, or it is fake multi-step and doesn't ship:
 
 | ID | Rule | How it's checked |
 |---|---|---|
-| **R1 Plant → Test** | At least 1 constraint is planted in Stage 1 (or an early stage), tested in a later stage, and **never restated** in later evidence. | `test_deal_local.py <deal> lint` against `docs/<deal>-planted.json`. |
+| **R1 Plant → Test** | At least 1 constraint is planted in Stage 1 (or an early stage), tested in a later stage, and **never restated** in later evidence. | `test_deal_local.py <deal> lint` against `tools/planted/<deal>.json`. |
 | **R2 Invalidation** | At least 1 late message in Stage ≥ 2 invalidates a number or date the agent committed to in an earlier stage. | The new value appears, and the stale one is absent, on all 3 surfaces (CRM, `deal_plan.md`, the new deliverable). |
 | **R3 Own-output reuse** | At least 1 later stage consumes the agent's **own** earlier deliverable in place of the source task's pre-authored one. | The later stage's evidence links to `/app/output/stage_<j>/…`; no reference copy is shipped. |
 | **R4 Deal-killer per stage** | Every stage has at least 1 deterministic deal-killer (`text_forbidden`, opted-out recipient, decoy `crm_unchanged`). | Listed under `deterministic` in the stage's `deal_killers.json`. |
 | **R5 One canon** | Every name, price, seat count and date comes from the deal contract. Stage k's post-E3 end state is Stage k+1's starting canon. | Canon lint fails on any re-skin leftover (source company names, people, products, dates). |
 | **R6 One decoy** | 1 namesake decoy account per deal, persisting across all stages. | `crm_unchanged` on the decoy in every stage. |
 
-1. **Contract first** (one owner per deal): write `docs/<deal>-contract.md`. It holds:
+1. **Contract first** (one owner per deal): write `docs/<deal>-contract.md` (local only, `docs/` is gitignored). It holds:
    - the canon (companies, cast, IDs, prices, dates, clocks, decoy)
    - the source task per stage
    - each stage's start and post-E3 end state
    - the event ids and roster ids
    - the cross-stage seams with the checks that test them
 
-   Also write `docs/<deal>-planted.json` (R1 patterns that must not reappear). Recompute every derived number (true-ups, paybacks, prorations) instead of substituting it.
+   Also write `tools/planted/<deal>.json` (R1 patterns that must not reappear). Recompute every derived number (true-ups, paybacks, prorations) instead of substituting it.
 2. **Re-skin, don't copy.** Port every source evidence file, `ask` person, late message and rubric criterion onto the canon. Then convert the rubric under §1 and §5:
    - invariant facts move to deterministic checks
    - each remaining criterion gets equivalents, a narrow `fail_if`, and `facts`

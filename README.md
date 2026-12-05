@@ -65,6 +65,5 @@ python3 tools/test_deal_local.py <deal> all        # one deal end to end, with n
 | `tools/` | Scaffolding, sync, validation and local tests |
 | `results/` | Aggregated sweep results and charts |
 | `calibration/` | Hand-labelled examples for checking the LLM judge |
-| `docs/` | Deal contracts, build briefs and research notes |
 | `GRADER.md` | How a stage is graded |
 | `TASK_AUTHORING.md` | How to build a deal and the checks it must pass before a sweep |

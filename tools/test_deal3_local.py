@@ -161,7 +161,7 @@ LEGACY_OUTWARD = {"customer", "partner", "vendor"}
 
 
 def lint() -> list[str]:
-    """Static checks for the Task 1/2 grader lessons (docs/task3-build-brief.md §8) and density targets."""
+    """Static checks for the Task 1/2 grader lessons and density targets."""
     import re
     task = ROOT / "tasks" / TASK
     probs: list[str] = []

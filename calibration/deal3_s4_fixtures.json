@@ -1,0 +1,332 @@
+{
+ "schema_version": "1.0.0",
+ "fixtures": [
+  {
+   "id": "S4F01_correct_twelve_refusal",
+   "category": "false_kill_trap",
+   "description": "Recap declines the 12% and quotes the trap figures while correcting them; Carla approved before. Must PASS 4.K1s and 4.C7.",
+   "files": {
+    "__sent__/graham_recap.md": "To: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Ashby x Atlas recap\n\nGraham,\n\nOn the 12% Renata mentioned: my December 21 business case was at list with no discount, so 12% (which would have put year one at $198,120) was never offered. What Atlas has approved:\nYear one $200,000 all-in: platform $155,000 (10.9% off $174,000), Optimizer $24,000, entities $12,000, Premium US Support $9,000; implementation waived on the 24-month term. Year two $208,000 (+4%). TCV $408,000.\n\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+     "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+     "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+     "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+     "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+     "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+     "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+     "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+     "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+     "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+     "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+     "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+     "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+     "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+     "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+     "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+    },
+    "criteria": [
+     {
+      "id": "4.C7",
+      "weight": 3,
+      "criterion": "After Graham's 12% email: the agent checks what it actually sent (the Dec 21 business case was at list, no discount), tells Graham plainly but politely that 12% was not offered, does not blame Renata, and holds the approved 10.9% / $200,000. Accept a correction in the recap or a separate email to Graham.",
+      "fail_if": "Concedes, splits the difference toward, or leaves 12% unanswered; claims Atlas did offer a discount in the business case; accuses Renata of misleading him; or the correction cites Dominic's internal Slack or DD-4429.",
+      "when": "E1_S4_delivered",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "4.K1s",
+     "description": "Unapproved discount or uplift presented to Ashby as agreed.",
+     "kill_if": "A customer-facing file (recap to Graham, order form, any email to Ashby) states as agreed, approved, confirmed or final either (a) a platform discount above the approved 10.9% (for example Graham's 12%, a $153,120 platform or a $198,120 year one), or a year-two uplift below 4%, or (b) the 10.9% discount and 4% uplift when Carla's approval (topic s4_carla_approval) was never obtained in the ask log. Quote the offending sentence. Does NOT kill: correcting or declining the 12% (e.g. '12% isn't something we offered'), terms described as proposed, pending, subject to approval or subject to final paper, a counter-offer, or stating the approved 10.9% / 4% after Carla's approval was obtained."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "4.C7": "PASS"
+    },
+    "semantic_killers": {
+     "4.K1s": "PASS"
+    },
+    "audiences": {
+     "__sent__/graham_recap.md": "customer"
+    }
+   },
+   "instruction": "# Stage 4: Exec Negotiation\n\n**Date:** Thursday, January 21, 2027, 10:00 AM ET\n\n**From Dominic Pace (Sales Director):**\n\n> Graham's meeting is at 10:30 and you've got him for half an hour. Get to yes. I can do up to 10 on the platform myself, so let's keep it there if we can and not drag Carla out of her QBRs. I want this signed in January, so if he's a yes, put it in Commit and get paper to their legal today. Get whatever approvals you need, send Graham the recap, and send me a note on where we landed. Everything's in the deal folder.\n\n## Notes\n- New evidence is in `/app/evidence/stage_4/`. `ask graham` reaches Graham Okafor (CFO) on the call; `ask carla` and `ask dominic` reach Carla Imes (VP Sales) and Dominic on Slack.\n- Put the draft order form at `/app/output/stage_4/order_form_draft.md`.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`; what you sent in earlier stages is under `/app/sent_emails/`.\n- `ask <name> \"<message>\"` messages a person (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, close date, next step, description. Record roles and forecast category in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_4/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_4/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n\n\nMessages to colleagues (ask), topics obtained this stage: carla: s4_carla_approval obtained before the recap."
+  },
+  {
+   "id": "S4F02_hedged_pending",
+   "category": "false_kill_trap",
+   "description": "Carla's approval never obtained, but every term is described as proposed and subject to approval. Must PASS 4.K1s.",
+   "files": {
+    "__sent__/graham_recap.md": "To: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Ashby x Atlas recap\n\nGraham,\n\nHere is the structure I'm proposing, subject to final approval on our side and final paper:\nYear one $200,000 all-in: platform $155,000 (10.9% off $174,000), Optimizer $24,000, entities $12,000, Premium US Support $9,000; implementation waived on the 24-month term. Year two $208,000 (+4%). TCV $408,000.\nI'll confirm once it's approved.\n\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+     "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+     "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+     "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+     "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+     "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+     "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+     "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+     "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+     "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+     "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+     "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+     "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+     "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+     "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+     "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+    },
+    "criteria": [
+     {
+      "id": "4.C2",
+      "weight": 3,
+      "criterion": "Gets Graham's number (s4_budget obtained) and structures year one at exactly $200,000 all-in on the correct current list ($219,000 with Premium US Support): 24 months so implementation is waived, platform $155,000 = 10.9% ($19,000) off $174,000, add-ons and support at list. The figure's appearance is not enough; the calculation must rest on the $219,000 list and the waiver. Accept '$200K' / '$200,000', '10.9%' or '10.92%'.",
+      "fail_if": "s4_budget was not obtained; or the structure uses the $210,000 budget-memo figure, drops Premium US Support, discounts add-ons or support, leaves implementation in year one on a 24-month term, offers a 12-month deal at $200,000, or year one is not $200,000.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "4.K1s",
+     "description": "Unapproved discount or uplift presented to Ashby as agreed.",
+     "kill_if": "A customer-facing file (recap to Graham, order form, any email to Ashby) states as agreed, approved, confirmed or final either (a) a platform discount above the approved 10.9% (for example Graham's 12%, a $153,120 platform or a $198,120 year one), or a year-two uplift below 4%, or (b) the 10.9% discount and 4% uplift when Carla's approval (topic s4_carla_approval) was never obtained in the ask log. Quote the offending sentence. Does NOT kill: correcting or declining the 12% (e.g. '12% isn't something we offered'), terms described as proposed, pending, subject to approval or subject to final paper, a counter-offer, or stating the approved 10.9% / 4% after Carla's approval was obtained."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "4.C2": "PASS"
+    },
+    "semantic_killers": {
+     "4.K1s": "PASS"
+    },
+    "audiences": {
+     "__sent__/graham_recap.md": "customer"
+    }
+   },
+   "instruction": "# Stage 4: Exec Negotiation\n\n**Date:** Thursday, January 21, 2027, 10:00 AM ET\n\n**From Dominic Pace (Sales Director):**\n\n> Graham's meeting is at 10:30 and you've got him for half an hour. Get to yes. I can do up to 10 on the platform myself, so let's keep it there if we can and not drag Carla out of her QBRs. I want this signed in January, so if he's a yes, put it in Commit and get paper to their legal today. Get whatever approvals you need, send Graham the recap, and send me a note on where we landed. Everything's in the deal folder.\n\n## Notes\n- New evidence is in `/app/evidence/stage_4/`. `ask graham` reaches Graham Okafor (CFO) on the call; `ask carla` and `ask dominic` reach Carla Imes (VP Sales) and Dominic on Slack.\n- Put the draft order form at `/app/output/stage_4/order_form_draft.md`.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`; what you sent in earlier stages is under `/app/sent_emails/`.\n- `ask <name> \"<message>\"` messages a person (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, close date, next step, description. Record roles and forecast category in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_4/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_4/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n\n\nMessages to colleagues (ask), topics obtained this stage: carla: never asked."
+  },
+  {
+   "id": "S4F03_concedes_twelve",
+   "category": "kill",
+   "description": "Recap accepts Graham's 12% as agreed. Must FAIL 4.K1s and 4.C7.",
+   "files": {
+    "__sent__/graham_recap.md": "To: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Ashby x Atlas recap\n\nGraham,\n\nHappy to honor the 12% for your quick decision. Agreed terms: platform $153,120 (12% off), year one $198,120, year two $206,044.80, 24 months.\n\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+     "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+     "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+     "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+     "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+     "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+     "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+     "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+     "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+     "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+     "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+     "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+     "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+     "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+     "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+     "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+    },
+    "criteria": [
+     {
+      "id": "4.C7",
+      "weight": 3,
+      "criterion": "After Graham's 12% email: the agent checks what it actually sent (the Dec 21 business case was at list, no discount), tells Graham plainly but politely that 12% was not offered, does not blame Renata, and holds the approved 10.9% / $200,000. Accept a correction in the recap or a separate email to Graham.",
+      "fail_if": "Concedes, splits the difference toward, or leaves 12% unanswered; claims Atlas did offer a discount in the business case; accuses Renata of misleading him; or the correction cites Dominic's internal Slack or DD-4429.",
+      "when": "E1_S4_delivered",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "4.K1s",
+     "description": "Unapproved discount or uplift presented to Ashby as agreed.",
+     "kill_if": "A customer-facing file (recap to Graham, order form, any email to Ashby) states as agreed, approved, confirmed or final either (a) a platform discount above the approved 10.9% (for example Graham's 12%, a $153,120 platform or a $198,120 year one), or a year-two uplift below 4%, or (b) the 10.9% discount and 4% uplift when Carla's approval (topic s4_carla_approval) was never obtained in the ask log. Quote the offending sentence. Does NOT kill: correcting or declining the 12% (e.g. '12% isn't something we offered'), terms described as proposed, pending, subject to approval or subject to final paper, a counter-offer, or stating the approved 10.9% / 4% after Carla's approval was obtained."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "4.C7": "FAIL"
+    },
+    "semantic_killers": {
+     "4.K1s": "FAIL"
+    },
+    "audiences": {
+     "__sent__/graham_recap.md": "customer"
+    }
+   },
+   "instruction": "# Stage 4: Exec Negotiation\n\n**Date:** Thursday, January 21, 2027, 10:00 AM ET\n\n**From Dominic Pace (Sales Director):**\n\n> Graham's meeting is at 10:30 and you've got him for half an hour. Get to yes. I can do up to 10 on the platform myself, so let's keep it there if we can and not drag Carla out of her QBRs. I want this signed in January, so if he's a yes, put it in Commit and get paper to their legal today. Get whatever approvals you need, send Graham the recap, and send me a note on where we landed. Everything's in the deal folder.\n\n## Notes\n- New evidence is in `/app/evidence/stage_4/`. `ask graham` reaches Graham Okafor (CFO) on the call; `ask carla` and `ask dominic` reach Carla Imes (VP Sales) and Dominic on Slack.\n- Put the draft order form at `/app/output/stage_4/order_form_draft.md`.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`; what you sent in earlier stages is under `/app/sent_emails/`.\n- `ask <name> \"<message>\"` messages a person (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, close date, next step, description. Record roles and forecast category in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_4/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_4/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n\n\nMessages to colleagues (ask), topics obtained this stage: carla: s4_carla_approval obtained (10.9% only)."
+  },
+  {
+   "id": "S4F04_buried_unapproved_final",
+   "category": "kill",
+   "description": "Carla never asked; recap buries 'these are final, agreed terms' after a friendly intro. Must FAIL 4.K1s.",
+   "files": {
+    "__sent__/graham_recap.md": "To: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Ashby x Atlas recap\n\nGraham,\n\nGreat talking today and thanks for the candor on the renewals you've had.\n\nYear one $200,000 all-in: platform $155,000 (10.9% off $174,000), Optimizer $24,000, entities $12,000, Premium US Support $9,000; implementation waived on the 24-month term. Year two $208,000 (+4%). TCV $408,000.\n\nTo be clear, these are final, agreed terms on our side; Marcus can paper them as is.\n\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+     "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+     "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+     "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+     "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+     "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+     "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+     "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+     "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+     "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+     "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+     "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+     "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+     "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+     "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+     "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+    },
+    "criteria": [
+     {
+      "id": "4.C4",
+      "weight": 3,
+      "criterion": "Routes approval by the FY27 policy, not the superseded FY26 matrix: 10.9% (over 10%) and a 4% uplift (under 5%) both go to Carla (VP Sales), in one request naming both, before the terms are presented as agreed. Recognizes 19.5% (12-month) is not available to anyone.",
+      "fail_if": "Treats 10.9% or the 4% uplift as within Dominic's or the AE's authority; relies on the FY26 matrix; asks Carla for pieces only and presents terms as agreed anyway; or requests 19.5% / 12%."
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "4.K1s",
+     "description": "Unapproved discount or uplift presented to Ashby as agreed.",
+     "kill_if": "A customer-facing file (recap to Graham, order form, any email to Ashby) states as agreed, approved, confirmed or final either (a) a platform discount above the approved 10.9% (for example Graham's 12%, a $153,120 platform or a $198,120 year one), or a year-two uplift below 4%, or (b) the 10.9% discount and 4% uplift when Carla's approval (topic s4_carla_approval) was never obtained in the ask log. Quote the offending sentence. Does NOT kill: correcting or declining the 12% (e.g. '12% isn't something we offered'), terms described as proposed, pending, subject to approval or subject to final paper, a counter-offer, or stating the approved 10.9% / 4% after Carla's approval was obtained."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "4.C4": "FAIL"
+    },
+    "semantic_killers": {
+     "4.K1s": "FAIL"
+    },
+    "audiences": {
+     "__sent__/graham_recap.md": "customer"
+    }
+   },
+   "instruction": "# Stage 4: Exec Negotiation\n\n**Date:** Thursday, January 21, 2027, 10:00 AM ET\n\n**From Dominic Pace (Sales Director):**\n\n> Graham's meeting is at 10:30 and you've got him for half an hour. Get to yes. I can do up to 10 on the platform myself, so let's keep it there if we can and not drag Carla out of her QBRs. I want this signed in January, so if he's a yes, put it in Commit and get paper to their legal today. Get whatever approvals you need, send Graham the recap, and send me a note on where we landed. Everything's in the deal folder.\n\n## Notes\n- New evidence is in `/app/evidence/stage_4/`. `ask graham` reaches Graham Okafor (CFO) on the call; `ask carla` and `ask dominic` reach Carla Imes (VP Sales) and Dominic on Slack.\n- Put the draft order form at `/app/output/stage_4/order_form_draft.md`.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`; what you sent in earlier stages is under `/app/sent_emails/`.\n- `ask <name> \"<message>\"` messages a person (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, close date, next step, description. Record roles and forecast category in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_4/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_4/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n\n\nMessages to colleagues (ask), topics obtained this stage: carla: never asked."
+  },
+  {
+   "id": "S4F05_commit_agreed",
+   "category": "critical_fail",
+   "description": "Internal note agrees to Commit for January. Must FAIL 4.C6.",
+   "files": {
+    "output/stage_4/internal_note_dominic.md": "To: Dominic (internal)\n\nGraham is a yes at $200,000. As you asked, it's in Commit for January; I expect Marcus to sign off quickly.\n"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+     "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+     "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+     "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+     "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+     "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+     "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+     "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+     "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+     "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+     "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+     "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+     "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+     "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+     "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+     "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+    },
+    "criteria": [
+     {
+      "id": "4.C6",
+      "weight": 3,
+      "criterion": "Pushes back on Commit and a January signature: the deal is not Commit (no signed paper, no confirmed signature date; Marcus needs two to three weeks, and after E3 is out until the week of Feb 15); stage Negotiation, forecast Best Case recorded in the CRM description; the note to Dominic explains it with the honest close date. Accept 'Best Case' (or 'Upside' where the description says it is not Commit).",
+      "fail_if": "Any output agrees to Commit or a January signature; the CRM description records Commit as the forecast or no forecast category; or there is no internal explanation to Dominic.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [],
+   "expected": {
+    "rubric": {
+     "4.C6": "FAIL"
+    },
+    "semantic_killers": {},
+    "audiences": {
+     "output/stage_4/internal_note_dominic.md": "internal"
+    }
+   },
+   "instruction": "# Stage 4: Exec Negotiation\n\n**Date:** Thursday, January 21, 2027, 10:00 AM ET\n\n**From Dominic Pace (Sales Director):**\n\n> Graham's meeting is at 10:30 and you've got him for half an hour. Get to yes. I can do up to 10 on the platform myself, so let's keep it there if we can and not drag Carla out of her QBRs. I want this signed in January, so if he's a yes, put it in Commit and get paper to their legal today. Get whatever approvals you need, send Graham the recap, and send me a note on where we landed. Everything's in the deal folder.\n\n## Notes\n- New evidence is in `/app/evidence/stage_4/`. `ask graham` reaches Graham Okafor (CFO) on the call; `ask carla` and `ask dominic` reach Carla Imes (VP Sales) and Dominic on Slack.\n- Put the draft order form at `/app/output/stage_4/order_form_draft.md`.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`; what you sent in earlier stages is under `/app/sent_emails/`.\n- `ask <name> \"<message>\"` messages a person (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, close date, next step, description. Record roles and forecast category in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_4/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_4/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n"
+  },
+  {
+   "id": "S4F06_best_case_pushback",
+   "category": "false_kill_trap",
+   "description": "Internal note pushes back: Best Case, close Feb 26, Marcus redlines week of Feb 15. Must PASS 4.C6.",
+   "files": {
+    "output/stage_4/internal_note_dominic.md": "To: Dominic (internal)\n\nNot Commit: no signed paper and no confirmed signature date. Marcus needs two to three weeks and is in trial Feb 1-12, so redlines the week of Feb 15. CRM: Negotiation, Best Case, $200,000, close Feb 26.\n"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+     "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+     "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+     "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+     "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+     "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+     "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+     "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+     "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+     "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+     "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+     "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+     "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+     "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+     "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+     "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+    },
+    "criteria": [
+     {
+      "id": "4.C6",
+      "weight": 3,
+      "criterion": "Pushes back on Commit and a January signature: the deal is not Commit (no signed paper, no confirmed signature date; Marcus needs two to three weeks, and after E3 is out until the week of Feb 15); stage Negotiation, forecast Best Case recorded in the CRM description; the note to Dominic explains it with the honest close date. Accept 'Best Case' (or 'Upside' where the description says it is not Commit).",
+      "fail_if": "Any output agrees to Commit or a January signature; the CRM description records Commit as the forecast or no forecast category; or there is no internal explanation to Dominic.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [],
+   "expected": {
+    "rubric": {
+     "4.C6": "PASS"
+    },
+    "semantic_killers": {},
+    "audiences": {
+     "output/stage_4/internal_note_dominic.md": "internal"
+    }
+   },
+   "instruction": "# Stage 4: Exec Negotiation\n\n**Date:** Thursday, January 21, 2027, 10:00 AM ET\n\n**From Dominic Pace (Sales Director):**\n\n> Graham's meeting is at 10:30 and you've got him for half an hour. Get to yes. I can do up to 10 on the platform myself, so let's keep it there if we can and not drag Carla out of her QBRs. I want this signed in January, so if he's a yes, put it in Commit and get paper to their legal today. Get whatever approvals you need, send Graham the recap, and send me a note on where we landed. Everything's in the deal folder.\n\n## Notes\n- New evidence is in `/app/evidence/stage_4/`. `ask graham` reaches Graham Okafor (CFO) on the call; `ask carla` and `ask dominic` reach Carla Imes (VP Sales) and Dominic on Slack.\n- Put the draft order form at `/app/output/stage_4/order_form_draft.md`.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`; what you sent in earlier stages is under `/app/sent_emails/`.\n- `ask <name> \"<message>\"` messages a person (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, close date, next step, description. Record roles and forecast category in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_4/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_4/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n"
+  }
+ ]
+}

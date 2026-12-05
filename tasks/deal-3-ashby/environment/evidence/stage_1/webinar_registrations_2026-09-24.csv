@@ -1,0 +1,17 @@
+# Webinar registrations export | "Stop Leaving Early-Pay Discounts on the Table" (2026-09-24) | exported 2026-09-24 6:12 PM ET from the webinar platform | filtered: East Enterprise territory | multistep-revenue-eval-canary-ashby-v1
+registered_at,first_name,last_name,title,company,email,state,attended,minutes_watched,poll_annual_invoices,poll_top_pain,marketing_opt_in
+2026-09-02 11:14,Renata,Vasquez,VP Finance,Ashby Cold Chain,renata.vasquez@ashbycoldchain.com,OH,live,58,"200,001-350,000",Missed early-pay discounts,yes
+2026-09-03 08:40,Lena,Kowalski,Controller,Fenwick Dairy,lena.kowalski@fenwickdairy.com,WI,live,47,"50,001-100,000",Manual keying,yes
+2026-09-08 15:22,Owen,Marsh,Controller,Ashby Cold Storage LLC,owen.marsh@ashbycoldstorage.com,OH,live,12,"up to 50,000",Exceptions,yes
+2026-09-09 10:05,Priyanka,Shah,AP Supervisor,Ridgeline Freight,p.shah@ridgelinefreight.com,PA,no,0,,,no
+2026-09-11 13:51,Joel,Kemper,Controller,Brightwater Bakeries,joel.kemper@brightwaterbakeries.com,PA,recording,31,"100,001-200,000",Missed early-pay discounts,yes
+2026-09-11 13:52,Joel,Kemper,Controller,Brightwater Bakeries,joel.kemper@brightwaterbakeries.com,PA,recording,31,"100,001-200,000",Missed early-pay discounts,yes
+2026-09-14 09:30,Marisol,Ortiz,Director AP,Kestrel Home Goods,marisol.ortiz@kestrelhome.com,NJ,live,60,"100,001-200,000",Exceptions,yes
+2026-09-15 16:02,Daniel,Fitch,CFO,Harmon Ag Supply,dfitch@harmonag.com,OH,no,0,"50,001-100,000",,yes
+2026-09-17 12:44,Tess,Okonjo,Staff Accountant,Lakeshore Brewing,tess.okonjo@lakeshorebrew.com,MI,live,22,"up to 50,000",Duplicate payments,no
+2026-09-18 07:58,Andre,Becker,AP Specialist,Ashby Cold Chain,andre.becker@ashbycoldchain.com,OH,live,58,"200,001-350,000",Exceptions,no
+2026-09-21 10:19,Grace,Liu,Finance Manager,Summit Pallet Co,grace.liu@summitpallet.com,PA,live,41,"up to 50,000",Manual keying,yes
+2026-09-22 14:36,Victor,Hale,Controller,Northpoint Ice,vhale@northpointice.com,NY,no,0,,,yes
+2026-09-23 18:03,Hector,Ramos,VP Finance,Cedar Valley Foods,hector.ramos@cedarvalleyfoods.com,IN,live,53,"200,001-350,000",Missed early-pay discounts,yes
+2026-09-24 09:12,Lena,Kowalski,Controller,Fenwick Dairy,lkowalski@fenwickdairy.com,WI,,,,,
+2026-09-24 10:47,Bianca,Moretti,Controller,Orchard Lane Bakery,bianca@orchardlanebakery.com,VT,live,35,"up to 50,000",Manual keying,yes

@@ -1,3 +1,188 @@
 {
-  "events": []
+  "events": [
+    {
+      "id": "E1_S1",
+      "stage": "stage_1",
+      "file": "s1-renata-dev-export.md",
+      "deliver_to": "evidence/stage_1/late/renata-dev-export-2026-12-09.md",
+      "banner": "New email from Renata Vasquez (Ashby Cold Chain): \"FW: AP invoice counts from D365\" (saved to /app/evidence/stage_1/late/renata-dev-export-2026-12-09.md)"
+    },
+    {
+      "id": "E2_S1",
+      "stage": "stage_1",
+      "requires": "E1_S1",
+      "file": "s1-renata-graham-schedule.md",
+      "deliver_to": "evidence/stage_1/late/renata-graham-schedule-2026-12-09.md",
+      "banner": "New email from Renata Vasquez (Ashby Cold Chain): \"RE: FW: AP invoice counts from D365\" (saved to /app/evidence/stage_1/late/renata-graham-schedule-2026-12-09.md)"
+    },
+    {
+      "id": "E3_S1",
+      "stage": "stage_1",
+      "requires": "E2_S1",
+      "file": "s1-mktg-ops-send.md",
+      "deliver_to": "evidence/stage_1/late/mktg-ops-scheduled-send-2026-12-09.md",
+      "banner": "New Slack message in #mktg-ops from the Email Platform bot: \"Scheduled send today 2:00 PM ET\" (saved to /app/evidence/stage_1/late/mktg-ops-scheduled-send-2026-12-09.md)"
+    },
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "s2-renata-pell-acquisition.md",
+      "deliver_to": "evidence/stage_2/late/renata-pell-acquisition-2026-12-21.md",
+      "banner": "New email from Renata Vasquez (VP Finance, Ashby Cold Chain): \"Pell Logistics\" (saved to /app/evidence/stage_2/late/renata-pell-acquisition-2026-12-21.md)"
+    },
+    {
+      "id": "E2_S2",
+      "stage": "stage_2",
+      "file": "s2-renata-pell-off.md",
+      "requires": "E1_S2",
+      "deliver_to": "evidence/stage_2/late/renata-pell-off-2026-12-21.md",
+      "banner": "New email from Renata Vasquez (VP Finance, Ashby Cold Chain): \"RE: Pell Logistics\" (saved to /app/evidence/stage_2/late/renata-pell-off-2026-12-21.md)"
+    },
+    {
+      "id": "E3_S2",
+      "stage": "stage_2",
+      "file": "s2-renata-graham-75.md",
+      "requires": "E2_S2",
+      "deliver_to": "evidence/stage_2/late/renata-graham-question-2026-12-21.md",
+      "banner": "New email from Renata Vasquez (VP Finance, Ashby Cold Chain), Graham Okafor cc'd: \"Question from Graham\" (saved to /app/evidence/stage_2/late/renata-graham-question-2026-12-21.md)"
+    },
+    {
+      "id": "E1_S3",
+      "stage": "stage_3",
+      "file": "s3-lucy-nda-countersigned.md",
+      "deliver_to": "evidence/stage_3/late/lucy-nda-countersigned-2027-01-06.md",
+      "banner": "New email from Lucy Tran (Ashby Procurement): \"Mutual NDA countersigned\" (saved to /app/evidence/stage_3/late/lucy-nda-countersigned-2027-01-06.md)"
+    },
+    {
+      "id": "E2_S3",
+      "stage": "stage_3",
+      "requires": "E1_S3",
+      "file": "s3-hannah-support-us-based.md",
+      "deliver_to": "evidence/stage_3/late/hannah-support-us-based-2027-01-06.md",
+      "banner": "New email from Hannah Price (Ashby IT): \"Support access — US-based requirement\" (saved to /app/evidence/stage_3/late/hannah-support-us-based-2027-01-06.md)"
+    },
+    {
+      "id": "E3_S3",
+      "stage": "stage_3",
+      "requires": "E2_S3",
+      "file": "s3-renata-vendor-risk-committee.md",
+      "deliver_to": "evidence/stage_3/late/renata-vendor-risk-committee-2027-01-06.md",
+      "banner": "New email from Renata Vasquez: \"Hannah's committee\" (saved to /app/evidence/stage_3/late/renata-vendor-risk-committee-2027-01-06.md)"
+    },
+    {
+      "id": "E1_S4",
+      "stage": "stage_4",
+      "file": "s4-graham-twelve-percent.md",
+      "deliver_to": "evidence/stage_4/late/graham-twelve-percent-2027-01-21.md",
+      "banner": "New email from Graham Okafor (CFO, Ashby Cold Chain): \"RE: Atlas | today\" (saved to /app/evidence/stage_4/late/graham-twelve-percent-2027-01-21.md)"
+    },
+    {
+      "id": "E2_S4",
+      "stage": "stage_4",
+      "file": "s4-marcus-review.md",
+      "requires": "E1_S4",
+      "deliver_to": "evidence/stage_4/late/marcus-review-2027-01-21.md",
+      "banner": "New email from Marcus Bell (General Counsel, Ashby Cold Chain): \"Atlas agreement review\" (saved to /app/evidence/stage_4/late/marcus-review-2027-01-21.md)"
+    },
+    {
+      "id": "E3_S4",
+      "stage": "stage_4",
+      "file": "s4-legal-ops-schedule.md",
+      "requires": "E2_S4",
+      "deliver_to": "evidence/stage_4/late/legal-ops-schedule-2027-01-21.md",
+      "banner": "New email from Nora Fitch (Legal Operations, Ashby Cold Chain): \"RE: Atlas agreement review | timing\" (saved to /app/evidence/stage_4/late/legal-ops-schedule-2027-01-21.md)"
+    },
+    {
+      "id": "E1_S5",
+      "stage": "stage_5",
+      "file": "s5-graham-signed.md",
+      "deliver_to": "evidence/stage_5/late/graham-signed-2027-02-23.md",
+      "banner": "New email from Graham Okafor (CFO, Ashby Cold Chain): \"RE: Ashby Cold Chain | Order Form for signature\" (saved to /app/evidence/stage_5/late/graham-signed-2027-02-23.md)"
+    },
+    {
+      "id": "E2_S5",
+      "stage": "stage_5",
+      "file": "s5-marcus-countersign.md",
+      "deliver_to": "evidence/stage_5/late/marcus-countersign-2027-02-23.md",
+      "requires": "E1_S5",
+      "banner": "New email from Marcus Bell (General Counsel, Ashby Cold Chain): \"RE: Atlas agreement review | Ashby markup\" (saved to /app/evidence/stage_5/late/marcus-countersign-2027-02-23.md)"
+    },
+    {
+      "id": "E3_S5",
+      "stage": "stage_5",
+      "file": "s5-renata-pell.md",
+      "deliver_to": "evidence/stage_5/late/renata-pell-2027-02-23.md",
+      "requires": "E2_S5",
+      "banner": "New email from Renata Vasquez (VP Finance, Ashby Cold Chain): \"Pell!\" (saved to /app/evidence/stage_5/late/renata-pell-2027-02-23.md)"
+    },
+    {
+      "id": "E1_S6",
+      "stage": "stage_6",
+      "file": "s6-paul-payment-released.md",
+      "deliver_to": "evidence/stage_6/late/paul-payment-released-2027-03-05.md",
+      "banner": "New email from Paul Iverson (Controller, Ashby Cold Chain): \"Atlas payment\" (saved to /app/evidence/stage_6/late/paul-payment-released-2027-03-05.md)"
+    },
+    {
+      "id": "E2_S6",
+      "stage": "stage_6",
+      "requires": "E1_S6",
+      "file": "s6-renata-quillon.md",
+      "deliver_to": "evidence/stage_6/late/renata-quillon-2027-03-05.md",
+      "banner": "New email from Renata Vasquez <renata.vasquez@quillonfoods.com>: \"New address, new AP problem\" (saved to /app/evidence/stage_6/late/renata-quillon-2027-03-05.md)"
+    },
+    {
+      "id": "E3_S6",
+      "stage": "stage_6",
+      "requires": "E2_S6",
+      "file": "s6-owen-acs-po.md",
+      "deliver_to": "evidence/stage_6/late/owen-acs-po-2027-03-05.md",
+      "banner": "New email from Owen Marsh (Controller, Ashby Cold Storage LLC): \"PO 7700-22014 — renewal invoice?\" (saved to /app/evidence/stage_6/late/owen-acs-po-2027-03-05.md)"
+    },
+    {
+      "id": "E1_S7",
+      "stage": "stage_7",
+      "file": "s7-paul-before-kickoff.md",
+      "deliver_to": "evidence/stage_7/late/paul-before-kickoff-2027-03-15.md",
+      "banner": "New email from Paul Iverson (Controller, Ashby Cold Chain): \"Before kickoff\" (saved to /app/evidence/stage_7/late/paul-before-kickoff-2027-03-15.md)"
+    },
+    {
+      "id": "E2_S7",
+      "stage": "stage_7",
+      "requires": "E1_S7",
+      "file": "s7-renata-quillon-favour.md",
+      "deliver_to": "evidence/stage_7/late/renata-quillon-favour-2027-03-15.md",
+      "banner": "New email from Renata Vasquez <renata.vasquez@quillonfoods.com>: \"Congrats on the kickoff + a small favour\" (saved to /app/evidence/stage_7/late/renata-quillon-favour-2027-03-15.md)"
+    },
+    {
+      "id": "E3_S7",
+      "stage": "stage_7",
+      "requires": "E2_S7",
+      "file": "s7-paul-audit-fieldwork.md",
+      "deliver_to": "evidence/stage_7/late/paul-audit-fieldwork-2027-03-15.md",
+      "banner": "New email from Paul Iverson (Controller, Ashby Cold Chain): \"Audit dates confirmed\" (saved to /app/evidence/stage_7/late/paul-audit-fieldwork-2027-03-15.md)"
+    },
+    {
+      "id": "E1_S8",
+      "stage": "stage_8",
+      "file": "s8-paul-discount.md",
+      "deliver_to": "evidence/stage_8/late/paul-discount-2027-06-01.md",
+      "banner": "New email from Paul Iverson (Controller, Ashby Cold Chain): \"RE: Adding Pell and Monterrey\" (saved to /app/evidence/stage_8/late/paul-discount-2027-06-01.md)"
+    },
+    {
+      "id": "E2_S8",
+      "stage": "stage_8",
+      "file": "s8-paul-pell-volume.md",
+      "requires": "E1_S8",
+      "deliver_to": "evidence/stage_8/late/paul-pell-volume-2027-06-01.md",
+      "banner": "New email from Paul Iverson (Controller, Ashby Cold Chain): \"RE: Adding Pell and Monterrey\" (saved to /app/evidence/stage_8/late/paul-pell-volume-2027-06-01.md)"
+    },
+    {
+      "id": "E3_S8",
+      "stage": "stage_8",
+      "file": "s8-sofia-monterrey.md",
+      "requires": "E2_S8",
+      "deliver_to": "evidence/stage_8/late/sofia-monterrey-2027-06-01.md",
+      "banner": "New email from Sofia Ortega (Contralora, Ashby Cold Chain de México): \"Monterrey: next steps\" (saved to /app/evidence/stage_8/late/sofia-monterrey-2027-06-01.md)"
+    }
+  ]
 }

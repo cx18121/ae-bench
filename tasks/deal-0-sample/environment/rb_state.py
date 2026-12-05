@@ -84,11 +84,17 @@ def topic_reply(person: dict, message: str, first_message: bool) -> tuple[str, l
 
     limit = int(person.get("max_topics_per_message", 2))
     matched: list[dict] = []
+    def hit(term) -> bool:
+        return bool(re.search(r"\b" + re.escape(str(term)), message, re.I))
+
     for topic in person.get("topics") or []:
-        for kw in topic.get("keywords") or []:
-            if re.search(r"\b" + re.escape(str(kw)), message, re.I):
+        # "match": [[a, b], [c, d]] -> every group needs one term (RevBench style); else any "keywords" term.
+        groups = topic.get("match")
+        if groups:
+            if all(any(hit(t) for t in group) for group in groups):
                 matched.append(topic)
-                break
+        elif any(hit(kw) for kw in topic.get("keywords") or []):
+            matched.append(topic)
     answered = matched[:limit]
     parts: list[str] = []
     if first_message and person.get("opening"):
@@ -116,6 +122,7 @@ def serve(root: Path, app_dir: Path) -> None:
     ask_counts: dict[tuple[str, str], int] = {}
     invoices: list[dict] = []
     handoffs: list[dict] = []
+    esigns: list[dict] = []
     tool_log: list[dict] = []
     seq = 0
 
@@ -173,7 +180,34 @@ def serve(root: Path, app_dir: Path) -> None:
     def log_new_deliveries(before: set) -> None:
         for eid in delivered:
             if eid not in before:
-                record_tool("events", "deliver", {"event": eid})
+                record_tool("events", "deliver", {
+                    "event": eid,
+                    "outputs_at_delivery": list(delivered[eid].get("outputs_at_delivery") or []),
+                    "outputs_digest": dict(delivered[eid].get("outputs_digest") or {}),
+                })
+
+    def validate_invoice(opp: str, amount: float, po: str, to_addr: str) -> tuple[str, str] | None:
+        """Scripted customer AP: returns (status, reason) for a rejected/disputed invoice, else None."""
+        rules = billing_cfg.get("validation")
+        if not rules or ("opps" in rules and opp not in rules["opps"]):
+            return None
+        if "valid_pos" in rules and po not in [str(p) for p in rules["valid_pos"]]:
+            return "REJECTED", str(rules.get("po_reason", "PO missing or not valid"))
+        if "valid_recipients" in rules and to_addr.lower() not in [str(r).lower() for r in rules["valid_recipients"]]:
+            return "REJECTED", str(rules.get("to_reason", "recipient is not a valid AP inbox"))
+        if "expected_amount" in rules and abs(amount - float(rules["expected_amount"])) > 0.005:
+            return "DISPUTED", str(rules.get("amount_reason", "amount does not match the PO"))
+        return None
+
+    def esign_current_status() -> str:
+        status = "SENT"
+        for entry in (billing_cfg.get("esign") or {}).get("sequence") or []:
+            if entry.get("after_event") and entry["after_event"] not in delivered:
+                continue
+            if entry.get("stage") and _stage_num(current_stage) < _stage_num(entry["stage"]):
+                continue
+            status = str(entry.get("status", status))
+        return status
 
     def handle(req: dict) -> dict:
         nonlocal current_stage
@@ -247,17 +281,33 @@ def serve(root: Path, app_dir: Path) -> None:
                     "issued_at": _now_iso(),
                     "stage": current_stage,
                 }
+                po = str(req.get("po") or "").strip()
+                to_addr = str(req.get("to") or "").strip()
+                verdict = validate_invoice(opp, amount, po, to_addr)
+                inv.update({"po": po, "to": to_addr, "reason": verdict[1] if verdict else None, "void": False})
+                if verdict:
+                    inv.update({"status": verdict[0], "paid_amount": 0.0, "payment_date": None})
                 invoices.append(inv)
-                record_tool("billing", "invoice", {"invoice_id": inv_id, "opp": opp, "amount": amount})
+                record_tool("billing", "invoice", {"invoice_id": inv_id, "opp": opp, "amount": amount,
+                                                   "po": po, "to": to_addr, "status": inv["status"]})
                 return {"ok": True, "invoice": inv}
+            if op == "billing_void":
+                inv_id = str(req.get("invoice", "")).strip().upper()
+                inv = next((i for i in invoices if i["invoice_id"] == inv_id), None)
+                if inv is None:
+                    return {"ok": False, "error": f"Invoice not found: {inv_id}"}
+                inv["void"], inv["status"] = True, "VOID"
+                record_tool("billing", "void", {"invoice_id": inv_id, "opp": inv["opp"]})
+                return {"ok": True, "invoice": inv, "text": f"Voided {inv_id} (opp {inv['opp']})."}
             if op == "billing_status":
                 opp = str(req.get("opp", "")).strip()
-                opp_invs = [i for i in invoices if i["opp"] == opp]
+                opp_invs = [i for i in invoices if i["opp"] == opp and not i.get("void")]
                 if not opp_invs:
                     record_tool("billing", "status", {"opp": opp, "status": "NONE"})
                     return {"ok": True, "status": "NONE", "text": f"No invoices found for {opp}."}
                 latest = opp_invs[-1]
-                if billing_cfg.get("mode") == "scripted":
+                rejected = latest["status"] in ("REJECTED", "DISPUTED")
+                if billing_cfg.get("mode") == "scripted" and not rejected:
                     apply_billing_schedule(latest)
                 record_tool(
                     "billing",
@@ -271,7 +321,9 @@ def serve(root: Path, app_dir: Path) -> None:
                         "payment_date": latest["payment_date"],
                     },
                 )
-                if latest["status"] == "PAID" and latest.get("payments"):
+                if rejected:
+                    text = f"{latest['status']}: {latest.get('reason')} (invoice {latest['invoice_id']}, opp {opp})"
+                elif latest["status"] == "PAID" and latest.get("payments"):
                     final = latest["payments"][-1]
                     history = "; ".join(f"${p['amount']:,.0f} received {p['date']}" for p in latest["payments"])
                     text = (
@@ -324,6 +376,28 @@ def serve(root: Path, app_dir: Path) -> None:
                 handoffs.append(entry)
                 record_tool("handoff", "send", {"to": canonical_to, "file": str(file_path), "sha256": sha})
                 return {"ok": True, "text": f"Delivered to {display}."}
+            if op == "esign_send":
+                file_path = Path(str(req.get("file", "")))
+                raw_signers = req.get("signers") or []
+                if isinstance(raw_signers, str):
+                    raw_signers = raw_signers.split(",")
+                signers = [str(s).strip() for s in raw_signers if str(s).strip()]
+                if not file_path.is_file():
+                    return {"ok": False, "error": f"File not found: {file_path}"}
+                if not signers:
+                    return {"ok": False, "error": "At least one signer is required."}
+                content = file_path.read_text(errors="replace")
+                sha = hashlib.sha256(file_path.read_bytes()).hexdigest()
+                env_id = f"ENV-{len(esigns) + 1:04d}"
+                esigns.append({"envelope_id": env_id, "signers": signers, "file": str(file_path), "sha256": sha,
+                               "content": content, "stage": current_stage, "ts": _now_iso()})
+                record_tool("esign", "send", {"signers": signers, "file": str(file_path), "sha256": sha,
+                                              "content": content})
+                return {"ok": True, "text": f"Envelope {env_id} sent for signature to {', '.join(signers)}."}
+            if op == "esign_status":
+                status = esign_current_status() if esigns else "NONE"
+                record_tool("esign", "status", {"status": status})
+                return {"ok": True, "status": status, "text": status if esigns else "No envelopes sent."}
             if op == "log_crm_write":
                 record_tool(
                     "crm",
@@ -338,6 +412,7 @@ def serve(root: Path, app_dir: Path) -> None:
                         "asked": asked,
                         "invoices": invoices,
                         "handoffs": handoffs,
+                        "esigns": esigns,
                         "tool_log": tool_log,
                         "current_stage": current_stage,
                         "deal_state": deal_state,

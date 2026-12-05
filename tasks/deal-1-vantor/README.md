@@ -1,6 +1,6 @@
 # deal-1-vantor — Vantor Packaging, discovery to close (baseline)
 
-Design spec: [`../../task1.md`](../../task1.md). The tracer-bullet 5-stage AE arc with no traps: it measures horizon
+The tracer-bullet 5-stage AE arc with no traps: it measures horizon
 (carrying facts across fresh-context stages) on its own, so `deal-2-harlow` can isolate the cost of difficulty.
 
 The agent is Riley Sutton (Atlas AE). Vantor Packaging (6 US plants, JD Edwards) buys AP automation:
@@ -19,15 +19,7 @@ None: no traps, no deal-killers, no late messages (`events/manifest.json` is emp
 billing is `pay_immediately`.
 
 ## Grading
-| Stage | T1 | T2 | T3 |
-|---|---|---|---|
-| 1 | 0 | 6 | 5 |
-| 2 | 0 | 8 | 1 |
-| 3 | 0 | 7 | 1 |
-| 4 | 0 | 6 | 2 |
-| 5 | 0 | 6 | 4 |
-
-T2 weight 3, T3 weight 1 (`tests/deterministic_checks.json` + `tests/rubric.json`). Cascade is off for this task.
+T2 weight 3, T3 weight 1, from `steps/stage_*/tests/deterministic_checks.json` and `rubric.json`. Cascade is off for this task.
 
 ## Run
 - Locally: `python3 tools/test_infra_local.py` (5-stage oracle = 1.0, plus a Closed-Won-before-payment negative test).

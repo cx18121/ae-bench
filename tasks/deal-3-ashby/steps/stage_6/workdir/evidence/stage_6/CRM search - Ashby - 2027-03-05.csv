@@ -1,0 +1,12 @@
+# CRM global search "Ashby" - exported 2027-03-05 07:58 ET by riley.sutton - accounts, contacts and opportunities (snapshot; live values via crm-cli)
+record_type,record_id,name,parent_or_account,title_or_stage,email_or_amount,owner,last_modified,notes
+Account,ACC-ASH-001,Ashby Cold Chain,,Customer (new 2027),info@ashbycoldchain.com,Riley Sutton,2027-02-24,US refrigerated warehousing and distribution; Columbus OH
+Account,ACC-ASH-002,Ashby Cold Storage LLC,,Customer (since 2024),info@ashbycoldstorage.com,Jordan Pike,2026-12-15,Independently owned since 2024 spin-off from Ashby Cold Chain; Toledo OH
+Contact,CNT-ASH-RV,Renata Vasquez,ACC-ASH-001,VP Finance,renata.vasquez@ashbycoldchain.com,Riley Sutton,2027-02-24,Primary contact on RB-ASH-001
+Contact,CNT-ASH-GO,Graham Okafor,ACC-ASH-001,CFO,graham.okafor@ashbycoldchain.com,Riley Sutton,2027-02-24,Signer
+Contact,CNT-ASH-OM,Owen Marsh,ACC-ASH-002,Controller,owen.marsh@ashbycoldstorage.com,Jordan Pike,2026-12-15,
+Opportunity,RB-ASH-001,Ashby Cold Chain – AP Automation,ACC-ASH-001,Negotiation,200000.00,Riley Sutton,2027-02-24,Forecast: Commit
+Opportunity,RB-ASH-002,ACS – AP Automation Renewal,ACC-ASH-002,Negotiation,96000.00,Jordan Pike,2026-12-15,Existing customer renewal. Owner: Jordan Pike.
+Opportunity,RB-ASH-001,Ashby Cold Chain – AP Automation,ACC-ASH-001,Negotiation,200000.00,Riley Sutton,2027-02-24,(duplicate index row)
+Account,ACC-ASH-005,Quillon Foods,,Prospect,info@quillonfoods.com,Riley Sutton,2027-03-01,Specialty food manufacturer
+# 9 results (1 duplicate index row). Paul Iverson: no contact record (RevOps ticket RO-2291 open, "add Ashby Controller").

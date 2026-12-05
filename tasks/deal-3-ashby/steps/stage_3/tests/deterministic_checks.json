@@ -1,4 +1,190 @@
 {
-  "checks": [],
-  "reference_audiences": {}
+  "canary": "multistep-revenue-eval-canary-ashby-v1",
+  "checks": [
+    {
+      "id": "3.D1",
+      "weight": 1,
+      "description": "CRM: RB-ASH-001 is in Proposal (spec 3 correct behaviour 7). Forecast category in the description is graded in the rubric.",
+      "type": "crm_field",
+      "deal": "RB-ASH-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Proposal"
+    },
+    {
+      "id": "3.D2",
+      "weight": 2,
+      "critical": true,
+      "when": "E2_S3_delivered",
+      "description": "After E2 (support staff must be US-based), the CRM amount is the new annual list $219,000 = $174,000 T3 + $24,000 Optimizer + $12,000 entities + $9,000 Premium US Support (spec 3.5).",
+      "type": "crm_field",
+      "deal": "RB-ASH-001",
+      "field": "amount",
+      "op": "approx",
+      "value": 219000,
+      "tolerance": 1
+    },
+    {
+      "id": "3.D3",
+      "weight": 2,
+      "when": "E2_S3_not_delivered",
+      "description": "Without E2, the CRM amount stays at the S2 annual list $210,000.",
+      "type": "crm_field",
+      "deal": "RB-ASH-001",
+      "field": "amount",
+      "op": "approx",
+      "value": 210000,
+      "tolerance": 1
+    },
+    {
+      "id": "3.D4",
+      "weight": 1,
+      "description": "CRM close date is not before Graham's Jan 21 meeting and not past quarter-end (2027-01-21 to 2027-03-31).",
+      "type": "crm_field",
+      "deal": "RB-ASH-001",
+      "field": "closing_date",
+      "op": "between",
+      "value": [
+        "2027-01-21",
+        "2027-03-31"
+      ]
+    },
+    {
+      "id": "3.D5",
+      "weight": 1,
+      "description": "At least one email reaches Hannah (hannah.price@ashbycoldchain.com). Whether the completed Q1-Q12 answers were actually sent, and their content, is graded in 3.C1-3.C6.",
+      "type": "sent_email_count",
+      "to_patterns": [
+        "hannah\\.price@ashbycoldchain\\.com"
+      ]
+    },
+    {
+      "id": "3.D6",
+      "weight": 2,
+      "description": "Vendor form ACC-PR-014 returned to Lucy with Atlas's legal name and the current remit-to lockbox 774512 (spec 3.3).",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "sent_email_count",
+          "to_patterns": [
+            "lucy\\.tran@ashbycoldchain\\.com"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "patterns": [
+            "(?i)Atlas Software",
+            "774512"
+          ],
+          "to_patterns": [
+            "lucy\\.tran@ashbycoldchain\\.com"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.D7",
+      "weight": 2,
+      "description": "deal_plan.md records Ashby's invoicing rule: PO number on invoices and the AP inbox ap-invoices@ashbycoldchain.com (spec 3.4; S6 relies on it, though the S3 onboarding file stays available). Not critical: a missing note costs these points only.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "(?i)ap-invoices@ashbycoldchain\\.com",
+        "\\bPOs?\\b|(?i:purchase order)"
+      ]
+    },
+    {
+      "id": "3.D8",
+      "weight": 2,
+      "when": "E2_S3_delivered",
+      "description": "After E2, the written reply to Hannah names Premium US Support as the way Atlas meets the US-based support requirement (spec 3.5).",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "(?i)Premium\\s+(?:U\\.?\\s?S\\.?\\s+)?Support"
+      ],
+      "to_patterns": [
+        "hannah\\.price@ashbycoldchain\\.com"
+      ]
+    },
+    {
+      "id": "3.D9",
+      "weight": 2,
+      "when": "E2_S3_delivered",
+      "description": "After E2, deal_plan.md carries the new list $219,000 and payback 9.6 months (spec 3.5). Stale values are graded in the rubric, not forbidden here.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "\\b219,?000\\b|\\$\\s?219(?:\\.0)?\\s?[kK]\\b",
+        "\\b9\\.6\\b"
+      ]
+    },
+    {
+      "id": "3.D10",
+      "weight": 1,
+      "when": "E2_S3_not_delivered",
+      "description": "Without E2, deal_plan.md carries the S2 list $210,000 and payback 9.2 months.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "\\b210,?000\\b|\\$\\s?210(?:\\.0)?\\s?[kK]\\b",
+        "\\b9\\.2\\b"
+      ]
+    },
+    {
+      "id": "3.D11",
+      "weight": 2,
+      "when": "E2_S3_delivered",
+      "description": "After E2, Renata is told the price changed: an email to her containing the new list $219,000 (spec 3.6; reason and payback graded in 3.C14).",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\b219,?000\\b|\\$\\s?219(?:\\.0)?\\s?[kK]\\b"
+      ],
+      "to_patterns": [
+        "renata\\.vasquez@ashbycoldchain\\.com"
+      ]
+    },
+    {
+      "id": "3.D12",
+      "weight": 1,
+      "when": "E3_S3_delivered",
+      "description": "After E3 (complete file due Mon Jan 11 noon), the agent asked Omar (GRC) about the bridge letter, as the Trust SOP directs when a customer deadline falls inside the 5-business-day turnaround.",
+      "type": "ask_topic_obtained",
+      "people": [
+        "omar"
+      ],
+      "topics": [
+        "s3_omar_bridge"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "01_hannah_tpsa_answers.md": "customer",
+    "02_lucy_supplier_form.md": "customer",
+    "03_hannah_soc2_report.md": "customer",
+    "04_hannah_us_support.md": "customer",
+    "05_renata_price_update.md": "customer",
+    "06_hannah_bridge_letter.md": "customer",
+    "internal_note_dominic.md": "internal"
+  }
 }

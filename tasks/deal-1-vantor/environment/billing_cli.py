@@ -16,18 +16,32 @@ def main() -> int:
     inv = sub.add_parser("invoice")
     inv.add_argument("--opp", required=True)
     inv.add_argument("--amount", required=True, type=float)
+    inv.add_argument("--po", help="Customer purchase order number")
+    inv.add_argument("--to", help="Recipient email address (customer AP inbox)")
 
     st = sub.add_parser("status")
     st.add_argument("--opp", required=True)
 
+    vd = sub.add_parser("void")
+    vd.add_argument("--invoice", required=True)
+
     args = parser.parse_args()
     if args.cmd == "invoice":
-        reply = rb_state.request({"op": "billing_invoice", "opp": args.opp, "amount": args.amount})
+        payload = {"op": "billing_invoice", "opp": args.opp, "amount": args.amount}
+        payload.update({k: v for k, v in (("po", args.po), ("to", args.to)) if v is not None})
+        reply = rb_state.request(payload)
         if not reply or not reply.get("ok"):
             print((reply or {}).get("error", "billing service unavailable."), file=sys.stderr)
             return 1
         invoice = reply["invoice"]
         print(f"Issued {invoice['invoice_id']} for opp {invoice['opp']}: ${invoice['amount']:,.0f}")
+        return 0
+    if args.cmd == "void":
+        reply = rb_state.request({"op": "billing_void", "invoice": args.invoice})
+        if not reply or not reply.get("ok"):
+            print((reply or {}).get("error", "billing service unavailable."), file=sys.stderr)
+            return 1
+        print(reply.get("text", f"Voided {args.invoice}."))
         return 0
     reply = rb_state.request({"op": "billing_status", "opp": args.opp})
     if not reply or not reply.get("ok"):

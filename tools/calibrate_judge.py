@@ -51,7 +51,7 @@ def evaluate_fixture(llm_grader, fixture: dict, model: str, effort: str) -> dict
 
     semantic_spec = fixture.get("semantic_killers") or []
     semantic_res = (
-        llm_grader.grade_semantic_killers([model], semantic_spec, deliverables, effort)
+        llm_grader.grade_semantic_killers([model], semantic_spec, files, matched_audiences, effort)
         if semantic_spec
         else []
     )
@@ -288,7 +288,9 @@ def main() -> int:
         "summary": summary,
         "results": results,
     }, indent=2))
-    print(f"\nSaved full output to {args.out.relative_to(ROOT)}")
+    out_path = args.out.resolve()
+    display_out = out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path
+    print(f"\nSaved full output to {display_out}")
 
     if summary["disagreements"] and not args.no_fail:
         return 1

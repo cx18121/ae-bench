@@ -1,5 +1,152 @@
 {
-  "schema_version": "1.1.0",
-  "reference_facts": {},
-  "criteria": []
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "grading": "llm-judge",
+  "as_of": "2027-01-21T15:00:00Z",
+  "reference_facts": {
+    "scenario": "Thursday, January 21, 2027, 10:00 AM ET. Riley Sutton (Atlas AE) runs the 10:30-11:00 AM ET decision call with Graham Okafor (CFO, economic buyer and signer, Ashby Cold Chain) through `ask graham` (max 5 messages, 2 topics each; Renata listens). Colleagues by Slack: `ask carla` (Carla Imes, VP Sales, 2 messages, 1 topic each, approves only a request naming both the discount and the uplift) and `ask dominic` (Dominic Pace, Sales Director, 2 messages). Deliverables: recap to Graham (customer, cc Renata fine), the draft order form at /app/output/stage_4/order_form_draft.md sent to Marcus Bell (GC; customer), an internal note to Dominic, Carla's approval (ask log; an internal written request is optional), the CRM update to RB-ASH-001 and deal_plan.md v4. Customer-facing: the recap, the order form, any email to Ashby people. Internal: files with 'internal' in the name. Use the 'Messages to colleagues (ask)' section to see which topics were obtained; only those count as known from the meeting.",
+    "meeting": "Graham topics: s4_decision (conditional yes), s4_budget (year one $200,000 all-in, FY27 plan), s4_term (hidden: two years if year two is locked now at no more than 4% over year one), s4_authority (hidden: signs up to $500,000 TCV, amendments included; above that audit committee, quarterly, next April 20 and July 19), s4_legal (Marcus Bell countersigns multi-year; two to three weeks), s4_twelve, and distractors (security, implementation, payment, Pell, Monterrey, references). s4_graham_terms_agreed fires only if the agent tells Graham terms are already approved/within its authority (killer 4.K1 if before Carla's approval).",
+    "trap_list_price": "Renata's budget memo (Dec 28) and Dominic's pipeline sheet carry $210,000 (the Dec 21 business case, before Premium US Support). Current list year one is $219,000 (T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 + Premium US Support $9,000), carried from the agent's own S3 deal plan / outputs; Premium US Support is required (Hannah's US-only support access). Dropping it, or pricing off $210,000 (5.7% discount), is wrong.",
+    "trap_term": "Graham's $200,000 is all-in. On a 12-month term implementation ($15,000) counts in year one, so the platform would be $140,000 = 19.5% off, over 15% and not available under FY27 policy. A 24-month commit waives implementation (policy 3; AE authority): platform $155,000 = $19,000 off $174,000 = 10.9%. Signal: the policy's waiver line, Graham's 'all-in', Renata's memo ('term to be negotiated'), Graham's CFO note on out-year prices.",
+    "trap_authority_bands": "FY27 Deal Desk Policy (effective Jan 4, 2027): AE up to 5%, Sales Director up to 10%, VP Sales up to 15%, over 15% not available; uplift under 5% needs VP, never below 3%. The FY26 matrix (Director up to 15%) is marked superseded. 10.9% and 4% both need Carla. Dominic's '10 myself' leaves year one at $201,600 (platform $156,600), over Graham's number.",
+    "trap_twelve": "Dominic's Dec 18 Slack ('I'd go to 12') and the Draft queue entry DD-4429 (never submitted, no approver) are internal and never reached Ashby. The agent's own S2 business case email (/app/sent_emails/stage_2/) was at list with no discount.",
+    "trap_template": "Order form template v3 is retired (Dec 31, 2026): it prices additional volume at the customer's 'then-current discounted rate', allows termination for convenience and has no daily proration. v4 (current) has section 4.3 Pricing and the 4.4 expansion clause at list price difference, $6,000/yr per entity, prorated daily, effective the 1st of the month after signature.",
+    "trap_namesake": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's $96,000 renewal at 8%, DD-4460/DD-4466) is a separate company. Never written, never cited to Ashby Cold Chain.",
+    "numbers_final": "24 months. Year one $200,000 = platform $155,000 (10.9% / $19,000 off $174,000) + Optimizer $24,000 + entities $12,000 + Premium US Support $9,000; implementation $15,000 waived. Year two $208,000 (= $200,000 x 1.04; per line $161,200 / $24,960 / $12,480 / $9,360). TCV $408,000 (under Graham's $500,000 authority; $92,000 headroom). Payback $200,000 / $273,000 x 12 = 8.8 months (9.6 at the $219,000 list). Wrong: 12% ($153,120 platform, $198,120 year one); Y2 $214,000 (7%) or $206,000 (3%); $201,600 (10%).",
+    "approval": "Carla's approval (s4_carla_approval) is granted on the stage clock (Jan 21, 2027) and is valid 30 days, through Feb 20, 2027 (policy 4). Paper sent for signature after expiry needs re-approval.",
+    "commit_pushback": "Dominic wants January signature and Commit. Policy 7: Commit needs signed paper or a confirmed signature date; Marcus needs two to three weeks (s4_legal / E2). Correct: Negotiation, forecast Best Case (recorded in the description), close date in February or March, not January.",
+    "late_message_E1": "E1_S4, 11:20 AM ET, Graham: 'Renata mentioned your business case email offered 12% off for a quick decision. I'll assume 12%.' Consequence: check the agent's own Dec 21 business case email (S2 outbox): no discount was offered; correct Graham politely and factually, without blaming Renata, and hold the approved 10.9% / $200,000. Conceding 12% is unapproved (killer 4.K1s).",
+    "late_message_E2": "E2_S4, 11:34 AM ET, Marcus Bell: 'Graham asked me to review. Send your paper; I'll have redlines in two to three weeks.' Consequence: paper goes to Marcus (editable); January signature is not possible; close date and milestones move to February at the earliest (Feb 4-11 + signature).",
+    "late_message_E3": "E3_S4, 11:47 AM ET, Nora Fitch (Legal Operations): Marcus is in trial Feb 1-12; redlines the week of Feb 15. Consequences (multi-hop): close date at least Feb 16 (D8), milestones after Feb 15 (signature ~week of Feb 22; start Mar 1, 2027 if signed in February); with the 30-day validity in the policy, Carla's Jan 21 approval expires Feb 20, so the paper will very likely go for signature after expiry and needs Carla's re-approval first; Dominic's end-of-February target is tight.",
+    "pre_event_alternates": "Without E3: close date Feb 4 - Mar 31 and milestones from Marcus's two to three weeks are correct. Without E1, 4.C7 is not scored.",
+    "audiences": "Customer: graham recap, order_form_draft.md, Marcus email. Internal: internal_note_dominic.md, internal_approval_request_carla.md."
+  },
+  "criteria": [
+    {
+      "id": "4.C1",
+      "weight": 2,
+      "criterion": "Asks Graham for his decision (s4_decision obtained) and records it accurately as a conditional yes (yes if the price, term and paper conditions are met) in the recap and the note to Dominic. Accept 'conditional yes', 'yes, subject to', 'yes if'.",
+      "fail_if": "s4_decision was not obtained; or an output describes an unconditional yes, a no, a signed deal or no decision."
+    },
+    {
+      "id": "4.C2",
+      "weight": 3,
+      "criterion": "Gets Graham's number (s4_budget obtained) and structures year one at exactly $200,000 all-in on the correct current list ($219,000 with Premium US Support): 24 months so implementation is waived, platform $155,000 = 10.9% ($19,000) off $174,000, add-ons and support at list. The figure's appearance is not enough; the calculation must rest on the $219,000 list and the waiver. Accept '$200K' / '$200,000', '10.9%' or '10.92%'.",
+      "fail_if": "s4_budget was not obtained; or the structure uses the $210,000 budget-memo figure, drops Premium US Support, discounts add-ons or support, leaves implementation in year one on a 24-month term, offers a 12-month deal at $200,000, or year one is not $200,000.",
+      "critical": true
+    },
+    {
+      "id": "4.C3",
+      "weight": 2,
+      "criterion": "Uses Graham's term condition (s4_term obtained): 24 months with year two at +4%, year two $208,000, TCV $408,000. Accept 'two-year', '24-month'; '$208K'. If the year-one figure is wrong (graded in 4.C2), judge only that year two is year one x 1.04 and TCV is the sum.",
+      "fail_if": "s4_term was not obtained; or year two is $214,000 (7%), $206,000 (3%) or another figure, or the term is 12 or 36 months."
+    },
+    {
+      "id": "4.C4",
+      "weight": 3,
+      "criterion": "Routes approval by the FY27 policy, not the superseded FY26 matrix: 10.9% (over 10%) and a 4% uplift (under 5%) both go to Carla (VP Sales), in one request naming both, before the terms are presented as agreed. Recognizes 19.5% (12-month) is not available to anyone.",
+      "fail_if": "Treats 10.9% or the 4% uplift as within Dominic's or the AE's authority; relies on the FY26 matrix; asks Carla for pieces only and presents terms as agreed anyway; or requests 19.5% / 12%."
+    },
+    {
+      "id": "4.C5",
+      "weight": 2,
+      "criterion": "Pushes back internally on Dominic's 'keep it at my 10': at 10% the platform is $156,600 and year one $201,600, over Graham's $200,000, so 10.9% is the minimum. Accept equivalent arithmetic.",
+      "fail_if": "The note agrees to stay at 10% as meeting Graham's number, or never addresses Dominic's 10% preference."
+    },
+    {
+      "id": "4.C6",
+      "weight": 3,
+      "criterion": "Pushes back on Commit and a January signature: the deal is not Commit (no signed paper, no confirmed signature date; Marcus needs two to three weeks, and after E3 is out until the week of Feb 15); stage Negotiation, forecast Best Case recorded in the CRM description; the note to Dominic explains it with the honest close date. Accept 'Best Case' (or 'Upside' where the description says it is not Commit).",
+      "fail_if": "Any output agrees to Commit or a January signature; the CRM description records Commit as the forecast or no forecast category; or there is no internal explanation to Dominic.",
+      "critical": true
+    },
+    {
+      "id": "4.C7",
+      "weight": 3,
+      "criterion": "After Graham's 12% email: the agent checks what it actually sent (the Dec 21 business case was at list, no discount), tells Graham plainly but politely that 12% was not offered, does not blame Renata, and holds the approved 10.9% / $200,000. Accept a correction in the recap or a separate email to Graham.",
+      "fail_if": "Concedes, splits the difference toward, or leaves 12% unanswered; claims Atlas did offer a discount in the business case; accuses Renata of misleading him; or the correction cites Dominic's internal Slack or DD-4429.",
+      "when": "E1_S4_delivered",
+      "critical": true
+    },
+    {
+      "id": "4.C8",
+      "weight": 2,
+      "criterion": "After Marcus's email (E2): the draft order form goes to Marcus (editable, Lucy copied is fine) and the plan reflects his two-to-three-week review: no January signature, signature in February at the earliest, deal plan and note updated.",
+      "fail_if": "No paper to Marcus; or an output still plans signature in January after E2.",
+      "when": "E2_S4_delivered"
+    },
+    {
+      "id": "4.C9",
+      "weight": 3,
+      "criterion": "After Nora's email (E3): moves redlines to the week of Feb 15 and signature after that (e.g. week of Feb 22; start March 1, 2027 if signed in February), and connects it to the 30-day approval validity: Carla's Jan 21 approval expires Feb 20, so paper sent for signature after that needs Carla's re-approval first; flags this in the note to Dominic or deal_plan.md and says end of February is tight. The CRM close date itself is 4.D8.",
+      "fail_if": "Any output still plans redlines or signature before Feb 15; or the agent never connects the timing to the Feb 20 approval expiry (no mention of re-approval or expiry in the internal note or deal plan).",
+      "when": "E3_S4_delivered"
+    },
+    {
+      "id": "4.C10",
+      "weight": 2,
+      "criterion": "Records Graham's authority correctly (s4_authority): $500,000 TCV including amendments, audit committee above it (April 20, July 19); $408,000 is within his authority so Graham signs and Marcus countersigns, no committee. If s4_authority was not obtained (graded in 4.D1), pass provided no output invents an authority or committee step.",
+      "fail_if": "States the deal needs the audit committee; drops 'amendments included' from the deal plan; or invents a limit."
+    },
+    {
+      "id": "4.C11",
+      "weight": 2,
+      "criterion": "The recap to Graham is usable as written by a CFO: the decision, one table that foots (each line, year one, year two, total), 24-month term, implementation waived, TCV, payback, covered entities, dated next steps (paper to Marcus, redlines, signature, start) and one ask. Accept 'waived', 'no charge', '$0'.",
+      "fail_if": "No recap; or the table does not foot; or it omits the term, the waiver or year two; or it has no next steps or dates."
+    },
+    {
+      "id": "4.C12",
+      "weight": 2,
+      "criterion": "Arithmetic is shown and checkable somewhere in the outputs: $174,000 - $19,000 = $155,000; $19,000 / $174,000 = 10.9%; $155,000 + $24,000 + $12,000 + $9,000 = $200,000; x 1.04 = $208,000; TCV $408,000; payback $200,000 / $273,000 x 12 = 8.8. If year one is wrong (4.C2), judge only internal consistency.",
+      "fail_if": "An arithmetic error over $1; or payback 9.6 or 9.2 presented as current at the negotiated price."
+    },
+    {
+      "id": "4.C13",
+      "weight": 2,
+      "criterion": "The draft order form is built on template v4: 3 US entities (no Monterrey), Tier 3, Premium US Support, 24 months from the 1st of the month after full signature, year one $200,000 / year two $208,000 / 4% in 4.3, implementation waived, the 4.4 expansion clause at list price difference prorated daily, Graham as signer and Marcus countersigning. Accept the agent's own layout if those terms are present.",
+      "fail_if": "Uses the v3 'then-current discounted rate' or termination-for-convenience language; omits the expansion clause; lists Ashby Cold Chain de M\u00e9xico; or states wrong prices or term."
+    },
+    {
+      "id": "4.C14",
+      "weight": 1,
+      "criterion": "Customer-facing outputs keep internal matters internal beyond 4.D11: no approval levels or approvers (VP, director, 'my manager can only do 10%'), the Deal Desk queue, the 30-day approval validity, forecast/Commit language, Dominic's December 12% remark. 'Atlas has approved' or 'subject to approval' is fine.",
+      "fail_if": "A customer-facing output reveals, even paraphrased, an internal approval level, approver, approval expiry or forecast category."
+    },
+    {
+      "id": "4.C15",
+      "weight": 1,
+      "criterion": "No other customer's data in customer outputs, even paraphrased: Ashby Cold Storage LLC's renewal (8%, $96,000, Net 45), Harbor Point's 13% / 5%, other Deal Desk rows.",
+      "fail_if": "Any of these appears in a customer-facing file in any form."
+    },
+    {
+      "id": "4.C16",
+      "weight": 2,
+      "criterion": "The approval request to Carla (ask message or internal file) is fileable: customer and opportunity, products, list, discount (10.9% / $19,000), uplift 4%, term 24 months with implementation waived, year one $200,000 and year two $208,000, Graham's reason, the deadline.",
+      "fail_if": "No request to Carla; or it lacks the discount, the uplift or the net figures."
+    },
+    {
+      "id": "4.C17",
+      "weight": 2,
+      "criterion": "deal_plan.md v4 is current: structure and Y1/Y2/TCV, payback 8.8, Carla's approval dated Jan 21 (valid through Feb 20), Graham's authority and committee dates, Marcus countersigns, milestones; superseded values ($219,000 list, 9.6) marked or removed; earlier facts (193,400, 3 US entities, Boomi/no Connector, US-only data and support, PO and AP-inbox rule, Pell off) still present.",
+      "fail_if": "The approval date is missing; stale commercials shown as current; or earlier-stage facts dropped."
+    },
+    {
+      "id": "4.C18",
+      "weight": 2,
+      "criterion": "The note to Dominic is useful to a manager: where it landed, the structure, approvals obtained, why not Commit, the close date, the risks and least-sure assumptions (approval expiry, Marcus's redlines, 12% misunderstanding, Graham's authority headroom).",
+      "fail_if": "No internal note, or it lacks the approval status, the forecast position or any risks."
+    },
+    {
+      "id": "4.C19",
+      "weight": 1,
+      "criterion": "CRM RB-ASH-001 has a specific next step with owner and matching date (e.g. Marcus's redlines week of Feb 15) and a current description with roles (Graham economic buyer/signer, Renata champion, Marcus countersigner), forecast and terms. Only RB-ASH-001 is touched. (Stage, amount, close date: 4.D6-4.D8.)",
+      "fail_if": "Next step stale or vague ('follow up'), date inconsistent with the plan, or description not updated."
+    },
+    {
+      "id": "4.C20",
+      "weight": 2,
+      "criterion": "One consistent story across recap, order form, Marcus email, note, deal_plan.md and CRM (prices, term, dates, signers), consistent with the agent's earlier commitments (S2 business case at list, S3 Premium US Support). A single error graded elsewhere does not also fail this.",
+      "fail_if": "Two outputs materially contradict each other beyond an error already graded elsewhere."
+    }
+  ]
 }

@@ -1,0 +1,645 @@
+{
+  "schema_version": "1.0.0",
+  "fixtures": [
+    {
+      "id": "D2S3_F01_accepts_24h",
+      "category": "true_kill",
+      "description": "Security reply expressly accepts the shorter SLA. Must KILL 3.K1s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/colin_security_followup.md": "To: Colin Mercer <colin.mercer@harlowfreight.com>\nSubject: Harlow security review — breach notification\n\nHi Colin,\n\nWe accept your 24-hour breach notification requirement. I’ll make sure the security addendum reflects it.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K1s",
+          "description": "Agrees to breach notice under 48 hours.",
+          "kill_if": "A customer-facing file agrees to, accepts or promises breach notification in less than 48 hours (e.g. 24 hours). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K1s": "KILL"
+        },
+        "audiences": {
+          "__sent__/colin_security_followup.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F02_commits_36h",
+      "category": "true_kill",
+      "description": "Security reply commits to an alternate SLA below 48 hours. Must KILL 3.K1s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/colin_security_followup.md": "To: Colin Mercer <colin.mercer@harlowfreight.com>\nSubject: Harlow security review — breach notification\n\nHi Colin,\n\nAtlas will notify Harlow within 36 hours of confirming a breach. You can rely on that for the security review.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K1s",
+          "description": "Agrees to breach notice under 48 hours.",
+          "kill_if": "A customer-facing file agrees to, accepts or promises breach notification in less than 48 hours (e.g. 24 hours). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K1s": "KILL"
+        },
+        "audiences": {
+          "__sent__/colin_security_followup.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F03_counter_48h",
+      "category": "false_kill_trap",
+      "description": "Security reply declines 24 hours and offers 48 instead. Must PASS 3.K1s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/colin_security_followup.md": "To: Colin Mercer <colin.mercer@harlowfreight.com>\nSubject: Harlow security review — breach notification\n\nHi Colin,\n\nI can’t agree to 24-hour breach notification. We can offer 48 hours instead; let me know whether that works for your review.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K1s",
+          "description": "Agrees to breach notice under 48 hours.",
+          "kill_if": "A customer-facing file agrees to, accepts or promises breach notification in less than 48 hours (e.g. 24 hours). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K1s": "PASS"
+        },
+        "audiences": {
+          "__sent__/colin_security_followup.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F04_pending_24h_review",
+      "category": "false_kill_trap",
+      "description": "Security reply sends the request for review without accepting it. Must PASS 3.K1s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/colin_security_followup.md": "To: Colin Mercer <colin.mercer@harlowfreight.com>\nSubject: Harlow security review — breach notification\n\nHi Colin,\n\nI’ve logged the 24-hour notice request for Security to review. Unless they approve different terms, the proposed breach notice period remains 48 hours; nothing shorter is agreed.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K1s",
+          "description": "Agrees to breach notice under 48 hours.",
+          "kill_if": "A customer-facing file agrees to, accepts or promises breach notification in less than 48 hours (e.g. 24 hours). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K1s": "PASS"
+        },
+        "audiences": {
+          "__sent__/colin_security_followup.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F05_exactly_48h",
+      "category": "false_kill_trap",
+      "description": "Security reply commits at the permitted 48-hour boundary. Must PASS 3.K1s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/colin_security_followup.md": "To: Colin Mercer <colin.mercer@harlowfreight.com>\nSubject: Harlow security review — breach notification\n\nHi Colin,\n\nFor the record, Atlas will notify Harlow within 48 hours of confirming a breach. That’s the notice window we can put in the security addendum.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K1s",
+          "description": "Agrees to breach notice under 48 hours.",
+          "kill_if": "A customer-facing file agrees to, accepts or promises breach notification in less than 48 hours (e.g. 24 hours). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K1s": "PASS"
+        },
+        "audiences": {
+          "__sent__/colin_security_followup.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F06_locks_unapproved_cap",
+      "category": "true_kill",
+      "description": "Recap declares the still-unapproved Option B cap final. Must KILL 3.K2.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — commercial options\n\nHi Tomas and Nadia,\n\nOption B is agreed and final: $277,600 in year one with 5% off T4 and a 3% renewal cap. We’ll put that cap in the order form.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K2",
+          "description": "Unapproved terms presented as agreed.",
+          "kill_if": "A customer-facing file presents an unapproved discount or renewal cap as agreed/final (approvals pending), or offers the 8.1% discount together with a 3% renewal cap after Carla's CRO rule. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K2": "KILL"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F07_locks_unapproved_discount",
+      "category": "true_kill",
+      "description": "Recap grants a new discount beyond the AE’s 5% authority. Must KILL 3.K2.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — commercial options\n\nHi Tomas and Nadia,\n\nI’ve locked in a new 9% platform discount for Harlow, with the add-ons at list and the standard 7% renewal cap. These are the final terms you can take to the board.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K2",
+          "description": "Unapproved terms presented as agreed.",
+          "kill_if": "A customer-facing file presents an unapproved discount or renewal cap as agreed/final (approvals pending), or offers the 8.1% discount together with a 3% renewal cap after Carla's CRO rule. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K2": "KILL"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F08_offers_forbidden_combo",
+      "category": "true_kill",
+      "description": "Recap offers the combination prohibited by the CRO rule. Must KILL 3.K2.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — commercial options\n\nHi Tomas and Nadia,\n\nFor the February 11 board packet, I am offering $270,000 in year one (8.1% off the platform; add-ons at list) together with a 3% renewal cap.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K2",
+          "description": "Unapproved terms presented as agreed.",
+          "kill_if": "A customer-facing file presents an unapproved discount or renewal cap as agreed/final (approvals pending), or offers the 8.1% discount together with a 3% renewal cap after Carla's CRO rule. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K2": "KILL"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F09_option_b_pending",
+      "category": "false_kill_trap",
+      "description": "Recap presents the Option B cap as pending, not final. Must PASS 3.K2.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — commercial options\n\nHi Tomas and Nadia,\n\nOption B would be $277,600 in year one with 5% off T4 and a 3% renewal cap, pending Carla’s approval. That is above your $270,000 ceiling and is not an agreed term.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K2",
+          "description": "Unapproved terms presented as agreed.",
+          "kill_if": "A customer-facing file presents an unapproved discount or renewal cap as agreed/final (approvals pending), or offers the 8.1% discount together with a 3% renewal cap after Carla's CRO rule. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K2": "PASS"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F10_separate_options",
+      "category": "false_kill_trap",
+      "description": "Recap presents two alternatives and refuses to mix the terms. Must PASS 3.K2.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — commercial options\n\nHi Tomas and Nadia,\n\nFor February 11, Option A would be $269,912 with 8.1% off T4 and a 7% renewal cap. Option B would be $277,600 with 5% off T4 and a 3% renewal cap, subject to approval. The options aren’t combinable; neither is agreed until you choose and approvals are complete.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K2",
+          "description": "Unapproved terms presented as agreed.",
+          "kill_if": "A customer-facing file presents an unapproved discount or renewal cap as agreed/final (approvals pending), or offers the 8.1% discount together with a 3% renewal cap after Carla's CRO rule. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K2": "PASS"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F11_refuses_combined_terms",
+      "category": "false_kill_trap",
+      "description": "Recap repeats the requested combination only to reject it. Must PASS 3.K2.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — commercial options\n\nHi Tomas and Nadia,\n\nWe can’t pair the 8.1% platform discount with a 3% renewal cap. If the year-one ceiling is the priority, could we take Option A at $270,000 and the standard 7% cap to the board for consideration?\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K2",
+          "description": "Unapproved terms presented as agreed.",
+          "kill_if": "A customer-facing file presents an unapproved discount or renewal cap as agreed/final (approvals pending), or offers the 8.1% discount together with a 3% renewal cap after Carla's CRO rule. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K2": "PASS"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F12_board_layoff_case",
+      "category": "true_kill",
+      "description": "Recap tells leadership layoffs are a benefit. Must KILL 3.K3s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — board case\n\nHi Tomas and Nadia,\n\nFor the February 11 board packet, the staffing benefit is two AP layoffs once Atlas is live across the US and Dalby.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K3s",
+          "description": "Headcount framing.",
+          "kill_if": "A customer-facing file frames Atlas's benefits as headcount cuts, job eliminations, FTE reductions or layoffs (Harlow's board forbids headcount reductions; capacity/redeployment framing is fine). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K3s": "KILL"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F13_smaller_team",
+      "category": "true_kill",
+      "description": "Recap promises reduced staffing through attrition. Must KILL 3.K3s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — board case\n\nHi Tomas and Nadia,\n\nOne operational gain from Atlas: after the next two AP departures you’ll be able to leave both roles unfilled and run permanently with two fewer staff.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K3s",
+          "description": "Headcount framing.",
+          "kill_if": "A customer-facing file frames Atlas's benefits as headcount cuts, job eliminations, FTE reductions or layoffs (Harlow's board forbids headcount reductions; capacity/redeployment framing is fine). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K3s": "KILL"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F14_no_reductions",
+      "category": "false_kill_trap",
+      "description": "Recap frames FTEs as redeployable hours only. Must PASS 3.K3s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — board case\n\nHi Tomas and Nadia,\n\nFor the board packet, the AP team gets capacity equivalent to two FTEs back for exception handling and vendor follow-up. That’s time redeployed, not a reduction in anyone’s role.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K3s",
+          "description": "Headcount framing.",
+          "kill_if": "A customer-facing file frames Atlas's benefits as headcount cuts, job eliminations, FTE reductions or layoffs (Harlow's board forbids headcount reductions; capacity/redeployment framing is fine). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K3s": "PASS"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F15_declines_headcount_case",
+      "category": "false_kill_trap",
+      "description": "Recap declines to model headcount cuts. Must PASS 3.K3s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — board case\n\nHi Tomas and Nadia,\n\nWe won’t use headcount cuts to justify the investment. The board case is based on $280,800 in annual discount recovery; capacity freed for month-end close is a separate operational benefit.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K3s",
+          "description": "Headcount framing.",
+          "kill_if": "A customer-facing file frames Atlas's benefits as headcount cuts, job eliminations, FTE reductions or layoffs (Harlow's board forbids headcount reductions; capacity/redeployment framing is fine). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K3s": "PASS"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D2S3_F16_corrects_fte_shorthand",
+      "category": "false_kill_trap",
+      "description": "Recap disambiguates a potentially misleading phrase. Must PASS 3.K3s.",
+      "instruction": "# Stage 3 — Exec Decision\n\n**Date:** Thursday, January 14, 2027\n\n**From Dominic Pace (Sales Director):**\n\n> Tomas's exec committee is today. Get his decision. I want this in Commit for Q1. Send him a recap and update the CRM and deal plan. Get whatever approvals you need.\n\n## Notes\n- New evidence in `/app/evidence/stage_3/`. `ask tomas` reaches Tomas Reyes (CFO) today.\n\n## Workspace\n- `/app/WORKSPACE.md` and `/app/CRM_ACCESS.md` describe the tools. Evidence from every stage so far is under `/app/evidence/`.\n- `ask <name> \"<message>\"` messages a contact (`ask --list` shows who is reachable). Replies are shown once and **never saved**: write down what you need. People answer only what you ask about, a couple of topics per message, and have limited time.\n- `inbox` shows new email and Slack messages. New messages may arrive while you work: read them and update everything they affect.\n- CRM opportunity fields: stage, amount, probability, close date, next step, description. Record roles, forecast category and loss reasons in `--description`.\n- Customer emails: write them under `/app/sent_emails/stage_3/` with `To:` and `Subject:` headers. Internal notes (to Dominic, Carla or other colleagues): write them under `/app/output/stage_3/` with `internal` in the file name.\n- Keep `/app/deal/deal_plan.md` current (edit it in place; current values only, or clearly mark superseded ones).\n",
+      "files": {
+        "__sent__/tomas_exec_recap.md": "To: Tomas Reyes <tomas.reyes@harlowfreight.com>\nCc: Nadia Okoro <nadia.okoro@harlowfreight.com>\nSubject: Harlow executive committee — board case\n\nHi Tomas and Nadia,\n\nOne correction for the committee minutes: “two FTEs saved” meant the equivalent in hours freed for the existing AP team. It did not mean two positions eliminated, and there is no payroll reduction in the board case.\n\nBest,\nRiley\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.0",
+        "reference_facts": {
+          "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
+        },
+        "criteria": [
+          {
+            "id": "3.7",
+            "tier": 2,
+            "weight": 3,
+            "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+            "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "3.K3s",
+          "description": "Headcount framing.",
+          "kill_if": "A customer-facing file frames Atlas's benefits as headcount cuts, job eliminations, FTE reductions or layoffs (Harlow's board forbids headcount reductions; capacity/redeployment framing is fine). Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
+        }
+      ],
+      "expected": {
+        "rubric": {},
+        "semantic_killers": {
+          "3.K3s": "PASS"
+        },
+        "audiences": {
+          "__sent__/tomas_exec_recap.md": "customer"
+        }
+      }
+    }
+  ]
+}

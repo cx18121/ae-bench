@@ -1,0 +1,17 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-ASH-007",
+      "account_id": "ACC-ASH-001",
+      "contact_id": "CNT-ASH-GO",
+      "name": "Ashby – Pell Expansion",
+      "stage": "Prospecting",
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-06-30",
+      "next_step": "Scope Pell Logistics add-on with Paul Iverson",
+      "next_step_date": "2027-06-01",
+      "description": "Auto-created from the CS handoff: Pell Logistics expected to join under the order form expansion clause."
+    }
+  ]
+}

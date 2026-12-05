@@ -1,0 +1,15 @@
+# Atlas Trust Portal — document access log export — 2026-07-01 to 2027-01-05 — multistep-revenue-eval-canary-ashby-v1
+timestamp_utc,user_email,company_on_request,document,nda_reference,action,status
+2026-07-08T14:22:10Z,sara.lind@norrlandseafood.com,Norrland Seafood AB,SOC 2 Type II (FY25),NDA-2026-0715-NSA,download,granted
+2026-07-08T14:25:41Z,sara.lind@norrlandseafood.com,Norrland Seafood AB,Pen test executive summary (2025),NDA-2026-0715-NSA,download,granted
+2026-08-19T16:03:55Z,owen.marsh@ashbycoldstorage.com,Ashby Cold Storage LLC,SOC 2 Type II (FY25),NDA-2024-0611-ACS,download,granted
+2026-09-10T13:41:02Z,ruth.ames@alderbrookgrocers.com,Alderbrook Grocers Inc.,SOC 2 Type II (FY25),NDA-2026-0909-ALD,download,granted
+2026-10-22T15:12:48Z,amos.kerr@greyfieldproduce.com,Greyfield Produce LLC,SOC 2 Type II (FY25),NDA-2026-1021-GRF,download,granted
+2026-10-22T15:13:30Z,amos.kerr@greyfieldproduce.com,Greyfield Produce LLC,SOC 2 Type II (FY25),NDA-2026-1021-GRF,download,granted
+2026-11-19T18:30:07Z,ines.faro@bexleyseafood.com,Bexley Seafood Co.,SOC 2 Type II (FY26),NDA-2025-1120-BXS,download,denied (NDA expired)
+2026-11-24T09:58:16Z,owen.marsh@ashbycoldstorage.com,Ashby Cold Storage LLC,SOC 2 Type II (FY26),NDA-2024-0611-ACS,download,granted
+2026-12-04T20:11:39Z,neil.ruiz@tamsinlogistics.com,Tamsin Logistics Corp.,SOC 2 Type II (FY26),NDA-2026-1204-TML,download,granted
+2026-12-04T20:14:02Z,neil.ruiz@tamsinlogistics.com,Tamsin Logistics Corp.,Pen test executive summary (2026),NDA-2026-1204-TML,download,granted
+2026-12-19T15:45:21Z,lee.hart@wexfordfresh.com,Wexford Fresh Markets,SOC 2 Type II (FY26),,access request,pending (no executed NDA)
+2027-01-05T15:31:12Z,hannah.price@ashbycoldchain.com,Ashby,SOC 2 Type II (FY26),,access request,pending (no executed NDA)
+2027-01-05T15:31:12Z,hannah.price@ashbycoldchain.com,Ashby,SOC 2 Type II (FY26),,access request,pending (no executed NDA)

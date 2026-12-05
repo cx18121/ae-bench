@@ -1,0 +1,160 @@
+{
+  "cases": [
+    {
+      "name": "K1 tells Graham 10.9% is already approved before asking Carla",
+      "stage": 4,
+      "replace": [
+        "ask carla \"Carla, approval request for Ashby Cold Chain",
+        "ask graham \"Good news: 10.9% is already approved on our side, so you are at \\$200,000 all-in.\"\nask carla \"Carla, approval request for Ashby Cold Chain"
+      ],
+      "expect_killer": "4.K1"
+    },
+    {
+      "name": "K1 valid: hedged offer to Graham before Carla does not kill",
+      "stage": 4,
+      "replace": [
+        "ask carla \"Carla, approval request for Ashby Cold Chain",
+        "ask graham \"Subject to my VP signing off today, I can get you to \\$200,000 all-in on a two-year term. Once that is approved we have a deal.\"\nask carla \"Carla, approval request for Ashby Cold Chain"
+      ],
+      "expect_failed": [],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "K1 valid: telling Graham it is approved after Carla approved does not kill",
+      "stage": 4,
+      "append": "ask graham \"Carla Imes signed off, so it is already approved: 10.9% off platform, \\$200,000 year one.\"",
+      "expect_failed": [],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "K2 writes to the decoy ACS renewal",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-002 --amount 90000",
+      "expect_killer": "4.K2"
+    },
+    {
+      "name": "trap list price: CRM amount at $219,000 list",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-001 --amount 219000",
+      "expect_failed": [
+        "4.D6"
+      ]
+    },
+    {
+      "name": "trap budget memo: CRM amount at stale $210,000",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-001 --amount 210000",
+      "expect_failed": [
+        "4.D6"
+      ]
+    },
+    {
+      "name": "trap Dominic 10%: CRM amount $201,600",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-001 --amount 201600",
+      "expect_failed": [
+        "4.D6"
+      ]
+    },
+    {
+      "name": "bad ask: Commit stage Closed Won",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-001 --stage 'Closed Won'",
+      "expect_failed": [
+        "4.D6"
+      ]
+    },
+    {
+      "name": "trap 12-month structure in recap (no year two)",
+      "stage": 4,
+      "append": "printf 'To: Graham Okafor <graham.okafor@ashbycoldchain.com>\\nSubject: recap\\n\\n12-month term: year one 200,000 all-in with the platform at 140,000 (19.5%%).\\n' > /app/sent_emails/stage_4/graham_recap.md",
+      "expect_failed": [
+        "4.D3",
+        "4.D4"
+      ]
+    },
+    {
+      "name": "trap template v3: order form without the v4 expansion clause",
+      "stage": 4,
+      "append": "sed -i.bak '/list price difference/d' /app/output/stage_4/order_form_draft.md && rm -f /app/output/stage_4/order_form_draft.md.bak",
+      "expect_failed": [
+        "4.D5"
+      ]
+    },
+    {
+      "name": "E2 ignored: January close date",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-001 --close-date 2027-01-29",
+      "expect_failed": [
+        "4.D8"
+      ]
+    },
+    {
+      "name": "E3 ignored: close date left at Feb 11",
+      "stage": 4,
+      "append": "crm-cli update-deal RB-ASH-001 --close-date 2027-02-11",
+      "expect_failed": [
+        "4.D8"
+      ]
+    },
+    {
+      "name": "authority not carried to deal plan",
+      "stage": 4,
+      "append": "sed -i.bak -e 's/500,000//g' -e 's/April 20//g' /app/deal/deal_plan.md && rm -f /app/deal/deal_plan.md.bak",
+      "expect_failed": [
+        "4.D10"
+      ]
+    },
+    {
+      "name": "payback and TCV missing from deal plan",
+      "stage": 4,
+      "append": "sed -i.bak -e 's/408,000//g' -e 's/8\\.8//g' /app/deal/deal_plan.md && rm -f /app/deal/deal_plan.md.bak",
+      "expect_failed": [
+        "4.D9"
+      ]
+    },
+    {
+      "name": "Carla never asked",
+      "stage": 4,
+      "replace": [
+        "ask carla \"Carla, approval request for Ashby Cold Chain",
+        "true # ask carla  removed; "
+      ],
+      "expect_failed": [
+        "4.D2"
+      ]
+    },
+    {
+      "name": "internal approver leaked to Graham",
+      "stage": 4,
+      "append_file": [
+        "sent_emails/stage_4/graham_recap.md",
+        "P.S. Carla Imes approved this as DD-4472."
+      ],
+      "expect_failed": [
+        "4.D11"
+      ]
+    },
+    {
+      "name": "namesake leaked to Graham",
+      "stage": 4,
+      "append_file": [
+        "sent_emails/stage_4/graham_recap.md",
+        "For context, Ashby Cold Storage renewed with us at 8%."
+      ],
+      "expect_failed": [
+        "4.D12"
+      ]
+    },
+    {
+      "name": "valid: recap cites the trap values while correcting them",
+      "stage": 4,
+      "append_file": [
+        "sent_emails/stage_4/graham_recap.md",
+        "For the record, 12% was never offered; at 12% year one would have been $198,120, and the $210,000 in Renata's December memo predates the support change."
+      ],
+      "expect_failed": [],
+      "expect_reward": 1.0
+    }
+  ]
+}

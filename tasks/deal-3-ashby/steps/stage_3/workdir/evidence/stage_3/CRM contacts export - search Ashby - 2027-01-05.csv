@@ -1,0 +1,7 @@
+# CRM contacts export — search "Ashby" — owner filter: none — 2027-01-05 — multistep-revenue-eval-canary-ashby-v1
+account,account_id,contact,title,email,phone,owner,last_activity
+Ashby Cold Chain,ACC-ASH-001,Renata Vasquez,VP Finance,renata.vasquez@ashbycoldchain.com,+1 614 555 0110,Riley Sutton,2027-01-04
+Ashby Cold Chain,ACC-ASH-001,Renata Vasquez,VP Finance,renata.vasquez@ashbycoldchain.com,+1 614 555 0110,Riley Sutton,2027-01-04
+Ashby Cold Chain,ACC-ASH-001,Graham Okafor,CFO,graham.okafor@ashbycoldchain.com,,Riley Sutton,2026-12-21
+Ashby Cold Storage LLC,ACC-ASH-002,Owen Marsh,Controller,owen.marsh@ashbycoldstorage.com,+1 614 555 0391,Jordan Pike,2026-12-15
+Ashby Cold Storage LLC,ACC-ASH-002,Accounts Payable,,ap@ashbycoldstorage.com,,Jordan Pike,2024-06-24

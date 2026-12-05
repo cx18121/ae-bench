@@ -1,3 +1,5 @@
 run-output/
 __pycache__/
 calibration/last_run.json
+research_notes/
+results/raw/

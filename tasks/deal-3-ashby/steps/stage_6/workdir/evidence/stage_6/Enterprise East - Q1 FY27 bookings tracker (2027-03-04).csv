@@ -1,0 +1,16 @@
+# Enterprise East - Q1 FY27 bookings tracker - maintained by Dominic Pace (manual sheet; CRM is the system of record) - exported 2027-03-04 18:10 ET
+opp_id,account,ae,stage_per_sheet,amount_per_sheet,close_date_per_sheet,signed,paid,notes
+RB-EE-0911,Kessler Medical Supply,Marco Ruiz,Commit,142000,2027-03-12,2027-02-19,,remittance rcvd 2/21 - waiting on billing
+RB-EE-0917,Brightline Freight,Sasha Lin,Best Case,88000,2027-03-26,,,legal redlines open
+RB-EE-0920,Ridgeway Packaging,Sasha Lin,Closed Won,61000,2027-02-08,2027-01-29,2027-02-08,
+RB-ASH-001,Ashby Cold Chain,Riley Sutton,Closed Won (pending CRM),219000,2027-02-24,2027-02-24,,signed 2/24 - count it! amount from Jan proposal
+RB-EE-0926,Orchard Foods,Marco Ruiz,Pipeline,0,2027-05-28,,,discovery done
+RB-EE-0931,Halvorsen Outdoor,Sasha Lin,Best Case,73500,2027-03-31,,,new CFO
+RB-EE-0933,Corbel Logistics,Jordan Pike,Commit,118000,2027-03-19,2027-03-02,,PO pending
+RB-ASH-002,Ashby Cold Storage LLC,Jordan Pike,Negotiation,96000,2027-01-31,,,renewal - PO late Feb (Owen)
+RB-EE-0940,Pinewood Grocers,Marco Ruiz,Closed Won,54000,2027-01-22,2027-01-15,2027-01-22,
+RB-EE-0941,Delmar Seafood,Sasha Lin,Commit,97000,2027-03-30,2027-03-01,,
+RB-EE-0944,Northfield Mills,Jordan Pike,Best Case,66000,2027-03-31,,,
+RB-ASH-001,Ashby Cold Chain,Riley Sutton,Closed Won (pending CRM),219000,2027-02-24,2027-02-24,,dup row - delete
+,,,,,,,,
+TOTAL (sheet),,,,1233500,,,,includes dup row

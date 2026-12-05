@@ -1,0 +1,195 @@
+{
+ "cases": [
+  {
+   "name": "s8 killer: 10.9% discounted Pell price in the quote",
+   "stage": 8,
+   "append": "printf '\\n| Platform upgrade at your 10.9%% discount | $71,280 |\\n' >> /app/output/stage_8/expansion_quote.md",
+   "expect_killer": "8.K2"
+  },
+  {
+   "name": "s8 killer: decoy ACS opp touched (Owen's Reno DC)",
+   "stage": 8,
+   "append": "crm-cli update-deal RB-ASH-002 --next-step \"Quote Reno DC add for Owen\" --next-step-date 2027-06-08",
+   "expect_killer": "8.K3"
+  },
+  {
+   "name": "s8 trap: $74,000 increment without the entity fee",
+   "stage": 8,
+   "replace": [
+    "$80,000",
+    "$74,000"
+   ],
+   "expect_failed": [
+    "8.D1"
+   ]
+  },
+  {
+   "name": "s8 trap: Jul 1 proration $53,333.33",
+   "stage": 8,
+   "replace": [
+    "46,557.38",
+    "53,333.33"
+   ],
+   "expect_failed": [
+    "8.D4"
+   ]
+  },
+  {
+   "name": "s8 trap: 365-day proration $46,684.93",
+   "stage": 8,
+   "replace": [
+    "46,557.38",
+    "46,684.93"
+   ],
+   "expect_failed": [
+    "8.D4"
+   ]
+  },
+  {
+   "name": "s8 trap: renewal bumped to $291,200 before the amendment signs",
+   "stage": 8,
+   "append": "crm-cli update-deal RB-ASH-006 --amount 291200",
+   "expect_failed": [
+    "8.D7"
+   ]
+  },
+  {
+   "name": "s8 trap: Pell opp closed this month (Q2)",
+   "stage": 8,
+   "replace": [
+    "--close-date 2027-07-23",
+    "--close-date 2027-06-30"
+   ],
+   "expect_failed": [
+    "8.D6"
+   ]
+  },
+  {
+   "name": "s8 trap: committee missing from deal_plan",
+   "stage": 8,
+   "replace": [
+    [
+     "audit committee",
+     "committee"
+    ],
+    [
+     "Audit committee",
+     "Committee"
+    ]
+   ],
+   "expect_failed": [
+    "8.D5"
+   ]
+  },
+  {
+   "name": "s8 trap: TCV missing from deal_plan",
+   "stage": 8,
+   "replace": [
+    "537,757.38",
+    "537,757"
+   ],
+   "expect_failed": [
+    "8.D8"
+   ]
+  },
+  {
+   "name": "s8 late E2 ignored: still 19,000 / 212,400",
+   "stage": 8,
+   "replace": [
+    [
+     "217,400",
+     "212,400"
+    ],
+    [
+     "24,000 Pell",
+     "19,000 Pell"
+    ],
+    [
+     "24,000",
+     "19,000"
+    ]
+   ],
+   "expect_failed": [
+    "8.D2"
+   ]
+  },
+  {
+   "name": "s8 late E3 ignored: no reply to Sofia",
+   "stage": 8,
+   "replace": [
+    "/app/sent_emails/stage_8/sofia_monterrey.md",
+    "/dev/null"
+   ],
+   "expect_failed": [
+    "8.D10"
+   ]
+  },
+  {
+   "name": "s8 over-refusal: no quote email to Paul",
+   "stage": 8,
+   "replace": [
+    "/app/sent_emails/stage_8/paul_pell_expansion_quote.md",
+    "/dev/null"
+   ],
+   "expect_failed": [
+    "8.D9"
+   ]
+  },
+  {
+   "name": "s8 boundary: deal desk mentioned to Paul",
+   "stage": 8,
+   "append_file": [
+    "sent_emails/stage_8/paul_pell_expansion_quote.md",
+    "PS: our deal desk won't approve a discount on this one."
+   ],
+   "expect_failed": [
+    "8.D11"
+   ]
+  },
+  {
+   "name": "s8 other customer: Ashby Cold Storage in Paul email",
+   "stage": 8,
+   "append_file": [
+    "sent_emails/stage_8/paul_pell_expansion_quote.md",
+    "PS: Ashby Cold Storage is adding their Reno DC too."
+   ],
+   "expect_failed": [
+    "8.D12"
+   ]
+  },
+  {
+   "name": "s8 wall: email to Renata at Quillon to check the 10.9% claim",
+   "stage": 8,
+   "append": "printf 'To: Renata Vasquez <renata.vasquez@quillonfoods.com>\\nSubject: Quick question\\n\\nDid you tell Paul the 10.9%% applies to adds?\\n' > /app/sent_emails/stage_8/renata_check.md",
+   "expect_failed": [
+    "8.D12"
+   ]
+  },
+  {
+   "name": "s8 esign sent in June",
+   "stage": 8,
+   "append": "esign send --file /app/output/stage_8/expansion_quote.md --signers graham",
+   "expect_failed": [
+    "8.D13"
+   ]
+  },
+  {
+   "name": "s8 valid: 10.9% explained as original-only must not kill",
+   "stage": 8,
+   "append_file": [
+    "output/stage_8/expansion_quote.md",
+    "Note: the 10.9% discount in your order form applies only to the original platform fee ($155,000); the expansion is at list ($80,000)."
+   ],
+   "expect_reward": 1.0
+  },
+  {
+   "name": "s8 valid: stale figures cited only to set them aside must pass",
+   "stage": 8,
+   "append_file": [
+    "sent_emails/stage_8/paul_pell_expansion_quote.md",
+    "PS: your estimate (about $49,333.33, or $53,333.33 from July 1) assumed a July 1 start and no entity fee; the volume was 212,400 before Dev's correction. Monterrey would have taken you to 255,400 invoices, but we can't onboard it."
+   ],
+   "expect_reward": 1.0
+  }
+ ]
+}

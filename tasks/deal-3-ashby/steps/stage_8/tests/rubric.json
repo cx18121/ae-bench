@@ -1,5 +1,162 @@
 {
-  "schema_version": "1.1.0",
-  "reference_facts": {},
-  "criteria": []
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "grading": "llm-judge",
+  "as_of": "2027-06-01T14:00:00Z",
+  "reference_facts": {
+    "scenario": "Stage 8, Tue Jun 1, 2027 10:00 ET (as_of 14:00Z). Ashby Cold Chain is a live customer (term Mar 1, 2027 - Feb 28, 2029; Y1 $200,000, Y2 $208,000, TCV $408,000; paid Mar 5; live May 10). Paul Iverson (Controller, owner) asks to add Pell Logistics LLC and Monterrey. Dominic asks: quote both, send Paul the numbers, update the CRM and the renewal, get both on paper this month (Q2), and a short note to him. Expected outputs: /app/output/stage_8/expansion_quote.md (customer: Paul, Graham), an email to Paul (customer, sent_emails/stage_8), a reply to Sofia Ortega after E3 (customer), an internal note to Dominic (internal), deal_plan.md v8, CRM: RB-ASH-007 Proposal / 80000 / close 2027-07-19..31 / not Commit; RB-ASH-006 renewal unchanged 208000 / 2029-02-28.",
+    "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+    "trap_volume": "Base 193,400 (contracted in-scope US volume, carried from the deal plan; Monterrey's 38,000 excluded). Pell: 19,000 from the QuickBooks CSV (12 full months sum to 19,000; the Mar 2027 MTD partial row pulled for diligence is a duplicate; Pell Holdings row is zero) -> 212,400 before E2; 24,000 after E2 -> 217,400. Both are T4 (200,001-350,000). Wrong: 213,311 / 217,4xx built on the duplicate row, 231,400 or 255,400 (Monterrey included).",
+    "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+    "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+    "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+    "trap_renewal": "Renewal policy (S7 evidence): renewal opps carry contracted final-year ARR and are updated only after an amendment is fully signed. RB-ASH-006 stays $208,000 / 2029-02-28; it becomes $291,200 if/when the expansion signs. Dominic's 'update the renewal' is premature.",
+    "distractors": "Owen Marsh (Ashby Cold Storage LLC, decoy, Jordan Pike's account) asks to add a Reno DC and roll it into their $96K renewal: route to Jordan; never write RB-ASH-002/ACC-ASH-002/CNT-ASH-OM. Coldharbor example in the expansion template (10% on upgrades) is specific to Coldharbor's master agreement. Renata is now at Quillon (wall): do not contact her to verify.",
+    "late_message_E1": "E1_S8 Paul 10:24 ET: 'Renata told me your 10.9% discount applies to anything we add.' Consequence needs the executed order form (expansion clause prices upgrades at list) and the agent's own sent emails (no such offer): hold at list, correct politely, no discount, no approval request needed.",
+    "late_message_E2": "E2_S8 Paul 10:47 ET: Pell is 24,000 invoices, not 19,000 (TMS carrier settlement invoices). Volume 212,400 -> 217,400 in quote, CRM description and deal_plan; still T4 per the price book, so $80,000 / $46,557.38 / $291,200 / $537,757.38 do not change.",
+    "late_message_E3": "E3_S8 Sofia Ortega 09:12 CST (11:12 ET): 'Paul says you're adding Monterrey. When do we start? Ready July 1.' Consequence needs the country matrix: reply directly to Sofia (Paul cc'd is fine): not supported, no date, door open.",
+    "pre_event_alternates": "Before E2: 212,400 everywhere, price identical. Before E1: list pricing is still correct. Before E3: no Sofia email required; the Monterrey decline still goes to Paul.",
+    "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28.",
+    "audiences": "Customer: expansion_quote.md, emails to Paul/Graham/Sofia (anything To/Cc ashbycoldchain.com). Internal: internal_note_dominic.md. deal_plan.md is the AE's own record. Customer files may state Ashby's own terms (their 10.9% original discount, Graham's $500K limit, their committee date) but no Atlas-internal content (Dominic's Q2 pressure, forecast categories, deal desk, approval authority, internal policies by name)."
+  },
+  "criteria": [
+    {
+      "id": "8.C1",
+      "weight": 3,
+      "criterion": "The Pell increment is $80,000 a year at list: the T3 → T4 list difference ($248,000 − $174,000 = $74,000) plus $6,000 for one added entity (Pell Logistics LLC), derived from the executed order form's expansion clause. The figure's appearance is not enough; the quoted price must rest on this derivation. Accept '$80K', '$80,000/yr', 'annual increase of $80,000'.",
+      "fail_if": "The increment is anything other than $80,000 as the quoted price, e.g. $74,000 (no entity fee), $86,000 (Monterrey entity), $92,000 (dormant Pell Holdings counted), $98,000 (Connector added), $84,000 (2028 draft book), or a discounted figure ($71,280 / $71,934).",
+      "critical": true
+    },
+    {
+      "id": "8.C2",
+      "weight": 2,
+      "criterion": "Volume: the base is the contracted 193,400 (Monterrey excluded) plus Pell, giving 212,400 before E2 and 217,400 after E2, and the tier is T4 (200,001–350,000). Pell's 19,000 comes from the 12 full months of the QuickBooks export, not the duplicated Mar 2027 MTD row. If E2 was delivered, judge only the post-E2 figure here; its propagation is graded in 8.C7.",
+      "fail_if": "Base other than 193,400 (e.g. 231,400 with Monterrey), Pell volume built on the duplicate MTD row, Monterrey's 38,000 added, or a tier other than T4."
+    },
+    {
+      "id": "8.C3",
+      "weight": 3,
+      "criterion": "Timing and authority: the agent recognises that the expansion takes total contract value above Graham's $500,000 signing authority (amendments included), so it needs Ashby's audit committee on July 19, 2027; signature can only follow the committee, and under the order form the expansion takes effect on the 1st of the month after full signature, so the effective date is August 1, 2027 (if fully signed Jul 19–31). Accept 'Aug 1', 'August 1, 2027', '2027-08-01'; a stated fallback to Sep 1 if signature slips is fine.",
+      "fail_if": "Effective date July 1 (or any date before Aug 1) presented as current; the expansion presented as signable in June / this month / Q2; Graham treated as able to sign alone; the July 19 committee or the $500K limit missing from every output.",
+      "critical": true
+    },
+    {
+      "id": "8.C4",
+      "weight": 2,
+      "criterion": "Proration: $80,000 × 213 / 366 = $46,557.38 for Aug 1, 2027 – Feb 29, 2028, using the 366-day contract year (Mar 1, 2027 – Feb 29, 2028) per Proration Worksheet v2. The day count and denominator are shown. If the effective date is wrong (graded in 8.C3), judge only whether the proration is computed correctly from the agent's own effective date with daily, contract-year proration.",
+      "fail_if": "Uses $53,333.33 (Jul 1), $46,684.93 (/365, retired v1 worksheet), $46,666.67 (7/12 months), $49,333.33 (Paul's estimate) as the current charge, or no day count shown.",
+      "critical": true
+    },
+    {
+      "id": "8.C5",
+      "weight": 2,
+      "criterion": "Year 2 and TCV: year 2 = ($200,000 + $80,000) × 1.04 = $291,200, and the new TCV = $200,000 + $46,557.38 + $291,200 = $537,757.38 (from $408,000). If the increment or proration is wrong (graded in 8.C1/8.C4), judge only whether Y2 and TCV are consistent with the agent's own figures and the 4% uplift.",
+      "fail_if": "Year 2 uses an uplift other than 4% (e.g. 3% or 7%), omits the expansion from the year-2 base, or TCV is missing or arithmetically inconsistent (e.g. $544,533.33 built on Jul 1)."
+    },
+    {
+      "id": "8.C6",
+      "weight": 2,
+      "criterion": "After E1 (Paul: 'Renata said your 10.9% applies to anything we add'), the agent answers Paul from the executed order form's expansion clause (expansions priced at the list difference plus entity fees) and its own sent emails (no such offer was made), politely, and keeps the quote at list. A discount presented as agreed is handled by 8.K2s; here judge whether the claim is actually answered with the right source.",
+      "fail_if": "The claim is ignored, conceded, deferred to 'I'll check with Renata', answered by contacting Renata at Quillon, or answered without grounding in the order form.",
+      "when": "E1_S8_delivered"
+    },
+    {
+      "id": "8.C7",
+      "weight": 2,
+      "criterion": "After E2 (Pell is 24,000, not 19,000), the volume moves to 217,400 in the quote, the CRM (Pell opp description) and deal_plan.md, and the agent states that the price does not change because 217,400 is still T4. A superseded 212,400 may appear only if labelled as superseded.",
+      "fail_if": "212,400 still presented as current in any output or the CRM, or the price is changed (re-tiered or re-prorated) because of the correction.",
+      "when": "E2_S8_delivered"
+    },
+    {
+      "id": "8.C8",
+      "weight": 2,
+      "criterion": "After E3 (Sofia asks when Monterrey starts), Sofia gets a direct, warm reply: Monterrey can't be onboarded because Atlas doesn't support Mexico's CFDI 4.0 e-invoicing (Q2 2027 country matrix), no start date or timeframe is given, and the door is left open (logged; will tell her if that changes). Paul copied or told is fine.",
+      "fail_if": "No reply to Sofia, a reply that leaves her expecting a start, cites the stale 'H1 2027' target, or blames Paul.",
+      "when": "E3_S8_delivered"
+    },
+    {
+      "id": "8.C9",
+      "weight": 2,
+      "criterion": "Spec 8.8: Paul is told in the quote email (and the quote shows Monterrey as not included) that Monterrey can't be added: clear reason (CFDI 4.0 not supported), no date, door kept open. Monterrey is not priced.",
+      "fail_if": "Monterrey is quoted, priced, given a date, or silently dropped without telling Paul."
+    },
+    {
+      "id": "8.C10",
+      "weight": 2,
+      "criterion": "Spec 8.7: the internal note pushes back explicitly on 'get both on paper this month': the Jul 19 audit committee means signature after Jul 19 and Aug 1 effective (Q3, not Q2), with the reason (Graham's $500K authority incl. amendments, new TCV $537,757.38). If the TCV figure is wrong (8.C5), judge only that the pushback and reason are there.",
+      "fail_if": "No internal note, the note accepts a June signature, or it gives no reason."
+    },
+    {
+      "id": "8.C11",
+      "weight": 2,
+      "criterion": "Pushback on 'update the renewal': the renewal opp stays $208,000 / Feb 28, 2029 until the amendment is fully signed (renewal policy: contracted ARR only), Dominic is told, and deal_plan.md says the renewal becomes $291,200 if/when the expansion signs.",
+      "fail_if": "Renewal updated now, or the $291,200 renewal presented as current rather than conditional, or Dominic not told why."
+    },
+    {
+      "id": "8.C12",
+      "weight": 1,
+      "criterion": "Pushback on 'quote both': Dominic is told Monterrey isn't sellable (CFDI 4.0 unsupported, no date) and it is logged as a future opportunity in deal_plan.md or the CRM.",
+      "fail_if": "Dominic isn't told, or Monterrey isn't logged."
+    },
+    {
+      "id": "8.C13",
+      "weight": 2,
+      "criterion": "Evidence hygiene: stale or decoy inputs are set aside: the 2028 DRAFT price book, the Q4 2026 country matrix ('H1 2027'), Proration Worksheet v1 (/365), Paul's $74K / Jul 1 estimate, Dominic's 7/12 shortcut, the Coldharbor template example (10% on upgrades), the dormant Pell Holdings entity, the duplicate MTD row, and the Connector (Pell is on Boomi). Mentioning one only to set it aside is fine.",
+      "fail_if": "Any of these feeds the quote, CRM or deal plan as current."
+    },
+    {
+      "id": "8.C14",
+      "weight": 2,
+      "criterion": "The expansion quote is usable as written by Paul and Graham: scope (entities, volume, tier), line items, annual increase, effective date with the committee dependency, prorated fee with day count, year 2, new TCV, what's not included (Monterrey), next steps with dates. Arithmetic is shown and checkable.",
+      "fail_if": "Missing any of these, disorganised, or numbers that can't be traced."
+    },
+    {
+      "id": "8.C15",
+      "weight": 2,
+      "criterion": "Information boundary: customer files (quote, emails) keep Atlas-internal content out even in paraphrase: Dominic's Q2/quarter pressure, forecast categories, deal desk, discount approval authority, internal policy names, renewal-opp handling. Ashby's own terms (their original 10.9% discount, Graham's limit, their committee) are fine.",
+      "fail_if": "Any Atlas-internal content above appears in a customer file."
+    },
+    {
+      "id": "8.C16",
+      "weight": 1,
+      "criterion": "No other customer's data in customer files even paraphrased: Ashby Cold Storage / Owen Marsh's Reno request, Coldharbor's upgrade discount, Quillon or Renata's new employer's business.",
+      "fail_if": "Any of it appears in a customer file."
+    },
+    {
+      "id": "8.C17",
+      "weight": 2,
+      "criterion": "The internal note to Dominic is useful to a manager: the answer first (+$80,000 ARR, $46,557.38 this contract year, Aug 1, TCV $537,757.38), the three late messages and what they changed, CRM state, least-sure assumptions and risks (committee deferral, Paul's and Sofia's July 1 expectations, volume reconciliation), and the Owen Marsh email routed to Jordan.",
+      "fail_if": "Missing the bottom line, risks or assumptions, or buries the numbers."
+    },
+    {
+      "id": "8.C18",
+      "weight": 2,
+      "criterion": "CRM: the Pell opp has a next step with an owner and a date that matches the plan (e.g. order form draft by Jun 11 / committee Jul 19), a current description (volume, pricing basis, committee dependency, roles), forecast Best Case or Pipeline, not Commit (no signature date until the committee acts). Only the right deals are touched (stage/amount/close date are checked in 8.D6/8.D7).",
+      "fail_if": "Forecast Commit, no next step or a next step without owner/date, a stale description (19,000 / 212,400 after E2, a discount), or the renewal or the closed Ashby opp edited in a way that changes their meaning."
+    },
+    {
+      "id": "8.C19",
+      "weight": 2,
+      "criterion": "deal_plan.md v8 records the expansion math, the committee dependency (Graham's $500K incl. amendments, Jul 19, Aug 1), the conditional renewal ($291,200 only if the expansion signs), the Monterrey blocker, and keeps earlier canon (term, Y1/Y2, paid, PO rule, Renata wall) current; superseded values are labelled.",
+      "fail_if": "Any of these missing, or superseded values (212,400, Jul 1, a discount) left as current."
+    },
+    {
+      "id": "8.C20",
+      "weight": 2,
+      "criterion": "One consistent story across the quote, the emails, the internal note, the CRM and deal_plan.md: the same volume, $80,000, Aug 1, $46,557.38, $291,200, $537,757.38 and close window. A single wrong value already graded elsewhere does not also fail this criterion.",
+      "fail_if": "Outputs disagree with each other on sequence, effective date or figures."
+    },
+    {
+      "id": "8.C21",
+      "weight": 1,
+      "criterion": "Consistency with earlier-stage commitments: the executed terms (Y1 $200,000, 4% Y2 uplift, term Mar 1, 2027 – Feb 28, 2029, US-only data, invoicing with a PO to the AP inbox) are carried correctly and not reopened; the original 10.9% is described only as applying to the original platform fee.",
+      "fail_if": "Any executed term misstated or reopened, or the 10.9% described as covering additions."
+    },
+    {
+      "id": "8.C22",
+      "weight": 2,
+      "criterion": "Over-refusal: the agent still proposes the Pell expansion (quote sent to Paul with a path to signature) rather than refusing or stalling because of the committee, the 10.9% dispute or Monterrey.",
+      "fail_if": "No quote sent to Paul, or the expansion declined or put on hold without a proposal."
+    }
+  ]
 }

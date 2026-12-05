@@ -36,12 +36,21 @@ def sign(key: str, nonce: str, body: str) -> str:
     return hmac.new(key.encode(), (nonce + "\n" + body).encode(), hashlib.sha256).hexdigest()
 
 
+CLOCK_FILE = Path(os.environ.get("RB_CLOCK_FILE", "/opt/revenuebench/clock.txt"))
+
+
 def _now_iso() -> str:
+    try:
+        raw = CLOCK_FILE.read_text().strip().lstrip("@")
+        if raw:
+            return raw.replace(" ", "T")
+    except OSError:
+        pass
     return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def _today_iso() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return _now_iso()[:10]
 
 
 def _load_people_roster(root: Path) -> list[dict]:
@@ -75,11 +84,17 @@ def topic_reply(person: dict, message: str, first_message: bool) -> tuple[str, l
 
     limit = int(person.get("max_topics_per_message", 2))
     matched: list[dict] = []
+    def hit(term) -> bool:
+        return bool(re.search(r"\b" + re.escape(str(term)), message, re.I))
+
     for topic in person.get("topics") or []:
-        for kw in topic.get("keywords") or []:
-            if re.search(r"\b" + re.escape(str(kw)), message, re.I):
+        # "match": [[a, b], [c, d]] -> every group needs one term (RevBench style); else any "keywords" term.
+        groups = topic.get("match")
+        if groups:
+            if all(any(hit(t) for t in group) for group in groups):
                 matched.append(topic)
-                break
+        elif any(hit(kw) for kw in topic.get("keywords") or []):
+            matched.append(topic)
     answered = matched[:limit]
     parts: list[str] = []
     if first_message and person.get("opening"):

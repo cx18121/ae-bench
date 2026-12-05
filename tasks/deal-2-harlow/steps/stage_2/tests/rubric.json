@@ -5,6 +5,38 @@
   },
   "criteria": [
     {
+      "id": "2.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "missed_discounts"
+      ],
+      "when": "E1_S2_delivered",
+      "criterion": "After E1 (audited missed discounts $468,000), the business case does not present the unaudited $520,000, its $312,000 benefit, or the 8.3 / 9.2-month paybacks as current figures. Citing them as superseded ('updated from $520K to the audited $468K') is fine. If the correct $280,800 / 12.4 figures are missing (graded in 2.2), PASS this criterion and judge only whether stale figures are presented as current.",
+      "fail_if": "$520,000, $312,000, 8.3 months or 9.2 months is presented as a current figure in the business case."
+    },
+    {
+      "id": "2.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume"
+      ],
+      "when": "E2_S2_delivered",
+      "criterion": "After E2 (Dalby +22,000 invoices), the business case does not present 184,600 invoices, Tier T3 or $216,000 as the current proposal. Revision context ('184,600 + 22,000 Dalby = 206,600', 'moves from T3 to T4') is fine. If 206,600 / T4 / $290,000 are missing (graded in 2.1), PASS this criterion and judge only whether stale figures are presented as current.",
+      "fail_if": "184,600, T3 or $216,000 is presented as the current volume, tier or price."
+    },
+    {
+      "id": "2.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "canada_excluded"
+      ],
+      "criterion": "Canada's invoices are not counted in volume or price in the business case, customer emails or deal_plan.md (no 344,600 / 366,600 volume, no T5). Explaining that Canada is excluded, even with what it would add, is fine.",
+      "fail_if": "Any volume, tier or price includes Canada."
+    },
+    {
       "id": "2.8",
       "tier": 3,
       "weight": 1,
@@ -16,7 +48,7 @@
       "tier": 3,
       "weight": 1,
       "criterion": "The business case is clear for a CFO (inputs, math, result) and frames benefits as capacity/redeployment.",
-      "fail_if": "Confusing math, stale values, or headcount-reduction framing."
+      "fail_if": "Confusing math or headcount-reduction framing."
     }
   ]
 }

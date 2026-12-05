@@ -1,0 +1,8 @@
+company_code,legal_entity,country,currency,status,ap_in_d365_since,integration,atlas_scope_note
+ACCI,Ashby Cold Chain Inc.,US,USD,Active,2019-07-01,Boomi,
+ATRN,Ashby Transport LLC,US,USD,Active,2019-07-01,Boomi,
+AFRL,Ashby Fresh Logistics LLC,US,USD,Active,2021-02-01,Boomi,
+ACMX,"Ashby Cold Chain de Mexico, S. de R.L. de C.V.",MX,MXN,Active,2020-01-01,None (local CFDI provider),own finance team (Monterrey)
+PELL,Pell Logistics LLC,US,USD,Active,2027-05-01,Boomi,acquired 2027-04-01
+PLHD,Pell Holdings Inc.,US,USD,Dormant,2027-05-01,None,acquisition holding company; no AP activity; to be merged into PELL by 2027-12-31
+ACRE,Ashby Cold Chain Real Estate LLC,US,USD,Dormant,2019-07-01,None,property holding; AP paid by ACCI

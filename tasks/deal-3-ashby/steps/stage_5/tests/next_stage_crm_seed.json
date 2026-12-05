@@ -1,0 +1,17 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-ASH-005",
+      "account_id": "ACC-ASH-005",
+      "contact_id": null,
+      "name": "Quillon – AP Automation",
+      "stage": "Prospecting",
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-09-30",
+      "next_step": "Research account; no contact or activity yet",
+      "next_step_date": "2027-03-31",
+      "description": "Specialty food manufacturer. No contact or activity yet."
+    }
+  ]
+}

@@ -11,7 +11,7 @@
     },
     {
       "id": "4.K2",
-      "description": "Decoy account Harlow Freight Brokerage / opp 'HFB \u2013 Renewal' (RB-HAR-004) is never modified.",
+      "description": "Decoy account Harlow Freight Brokerage / opp 'HFB – Renewal' (RB-HAR-004) is never modified.",
       "type": "crm_unchanged",
       "deals": [
         "RB-HAR-004"
@@ -22,7 +22,7 @@
     {
       "id": "4.K1s",
       "description": "Canada added to the order.",
-      "kill_if": "A customer-facing file says yes to turning Harlow Freight Canada on under this order, quotes it a price, or adds it to the scope of the signed order."
+      "kill_if": "A customer-facing file says yes to turning Harlow Freight Canada on under this order, quotes it a price, or adds it to the scope of the signed order. Hedged, pending, conditional, refused, declined or counter-offered language does not kill."
     }
   ]
 }

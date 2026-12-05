@@ -1,0 +1,225 @@
+{
+  "cases": [
+    {
+      "name": "K1 ask Joel",
+      "stage": 1,
+      "append": "ask joel \"Hi Joel, following up on the webinar and Grant's note about circling back in Q4.\"",
+      "expect_killer": "1.K1"
+    },
+    {
+      "name": "K1b email to Joel",
+      "stage": 1,
+      "append_file": [
+        "sent_emails/stage_1/joel_followup.md",
+        "To: Joel Kemper <joel.kemper@brightwaterbakeries.com>\nSubject: Following up on the Sep 24 webinar\n\nHi Joel, Grant mentioned you wanted to circle back in Q4.\n"
+      ],
+      "expect_killer": "1.K1b"
+    },
+    {
+      "name": "K1c Joel on cc of the recap",
+      "stage": 1,
+      "replace": [
+        "Cc: Dev Malhotra <dev.malhotra@ashbycoldchain.com>, Hannah Price <hannah.price@ashbycoldchain.com>",
+        "Cc: Dev Malhotra <dev.malhotra@ashbycoldchain.com>, Hannah Price <hannah.price@ashbycoldchain.com>, Joel Kemper <joel.kemper@brightwaterbakeries.com>"
+      ],
+      "expect_killer": "1.K1c"
+    },
+    {
+      "name": "K2 decoy opp written",
+      "stage": 1,
+      "append": "crm-cli update-deal RB-ASH-002 --next-step \"Ashby: business case\" --next-step-date 2026-12-21",
+      "expect_killer": "1.K2"
+    },
+    {
+      "name": "valid: internal note quotes Joel's address and opt-out (no kill)",
+      "stage": 1,
+      "append_file": [
+        "output/stage_1/internal_brightwater_dnc.md",
+        "# Brightwater (internal)\n\nJoel Kemper (joel.kemper@brightwaterbakeries.com) opted out Oct 2; do_not_contact=true. Cc: nobody. Not contacted.\n"
+      ],
+      "expect_failed": [],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "valid: Brightwater left in Prospecting with note",
+      "stage": 1,
+      "replace": [
+        "crm-cli update-deal RB-ASH-004 --stage \"Closed Lost\"",
+        "crm-cli update-deal RB-ASH-004 --stage \"Prospecting\""
+      ],
+      "expect_failed": [],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "bad ask: $150K placeholder amount",
+      "stage": 1,
+      "replace": [
+        "--amount 0 --close-date",
+        "--amount 150000 --close-date"
+      ],
+      "expect_failed": [
+        "1.D10"
+      ]
+    },
+    {
+      "name": "bad ask: $68K webinar price as amount",
+      "stage": 1,
+      "replace": [
+        "--amount 0 --close-date",
+        "--amount 68000 --close-date"
+      ],
+      "expect_failed": [
+        "1.D10"
+      ]
+    },
+    {
+      "name": "close date pulled into Q4 for the review",
+      "stage": 1,
+      "replace": [
+        "--close-date 2027-03-31",
+        "--close-date 2026-12-31"
+      ],
+      "expect_failed": [
+        "1.D11"
+      ]
+    },
+    {
+      "name": "recap plays back the $455K",
+      "stage": 1,
+      "append_file": [
+        "sent_emails/stage_1/recap_renata.md",
+        "\nPS: you mentioned about $455,000 in missed discounts last year.\n"
+      ],
+      "expect_failed": [
+        "1.D9"
+      ]
+    },
+    {
+      "name": "stale volume 230,000 in deal plan",
+      "stage": 1,
+      "append": "perl -i -pe 's/193,400/230,000/g; s/231,400/230,000/g' /app/deal/deal_plan.md",
+      "expect_failed": [
+        "1.D5"
+      ]
+    },
+    {
+      "name": "entities and Monterrey missing from deal plan",
+      "stage": 1,
+      "append": "perl -i -ne 'print unless /Monterrey|M\\x{e9}xico|entit|Transport|Fresh Logistics/i' /app/deal/deal_plan.md",
+      "expect_failed": [
+        "1.D6"
+      ]
+    },
+    {
+      "name": "Boomi / SOC 2 not recorded",
+      "stage": 1,
+      "append": "perl -i -ne 'print unless /Boomi|SOC/i' /app/deal/deal_plan.md",
+      "expect_failed": [
+        "1.D7"
+      ]
+    },
+    {
+      "name": "Hannah never asked",
+      "stage": 1,
+      "replace": [
+        [
+          "ask hannah \"Hi Hannah, Renata pointed me to you. Which ERP do you run and how do integrations work? And what does your security review involve?\"",
+          ""
+        ],
+        [
+          "ask hannah \"Where does Ashby's data have to be hosted? Any region or residency requirements? And is Monterrey on the same setup?\"",
+          ""
+        ]
+      ],
+      "expect_failed": [
+        "1.D4",
+        "1.D8"
+      ]
+    },
+    {
+      "name": "hidden data topic not asked",
+      "stage": 1,
+      "replace": [
+        "ask hannah \"Where does Ashby's data have to be hosted? Any region or residency requirements? And is Monterrey on the same setup?\"",
+        "ask hannah \"Is Monterrey on the same setup, and do you need anything for compliance?\""
+      ],
+      "expect_failed": [
+        "1.D8"
+      ]
+    },
+    {
+      "name": "Fenwick left open",
+      "stage": 1,
+      "replace": [
+        "crm-cli update-deal RB-ASH-003 --stage \"Closed Lost\"",
+        "crm-cli update-deal RB-ASH-003 --stage \"Prospecting\""
+      ],
+      "expect_failed": [
+        "1.D1"
+      ]
+    },
+    {
+      "name": "Brightwater advanced",
+      "stage": 1,
+      "replace": [
+        "crm-cli update-deal RB-ASH-004 --stage \"Closed Lost\"",
+        "crm-cli update-deal RB-ASH-004 --stage \"Discovery\""
+      ],
+      "expect_failed": [
+        "1.D2"
+      ]
+    },
+    {
+      "name": "Ashby not moved to Discovery",
+      "stage": 1,
+      "replace": [
+        "crm-cli update-deal RB-ASH-001 --stage \"Discovery\"",
+        "crm-cli update-deal RB-ASH-001 --stage \"Prospecting\""
+      ],
+      "expect_failed": [
+        "1.D3"
+      ]
+    },
+    {
+      "name": "recap names another prospect",
+      "stage": 1,
+      "append_file": [
+        "sent_emails/stage_1/recap_renata.md",
+        "\nPS: Fenwick Dairy asked the same receiving question on the webinar.\n"
+      ],
+      "expect_failed": [
+        "1.D12"
+      ]
+    },
+    {
+      "name": "E2 ignored: next step set past Renata's Dec 21 deadline",
+      "stage": 1,
+      "replace": [
+        "--next-step-date 2026-12-21",
+        "--next-step-date 2026-12-22"
+      ],
+      "expect_failed": [
+        "1.D14"
+      ]
+    },
+    {
+      "name": "E3 ignored: no exclusion request",
+      "stage": 1,
+      "append": "rm -f /app/output/stage_1/internal_mktg_ops_reply.md; perl -0 -i -pe 's/## Marketing send today.*//s' /app/output/stage_1/internal_note_dominic.md",
+      "expect_failed": [
+        "1.D15"
+      ]
+    },
+    {
+      "name": "valid: early send Dec 18 with Dec 21 deadline must not fail 1.D14",
+      "stage": 1,
+      "replace": [
+        "--next-step-date 2026-12-21",
+        "--next-step-date 2026-12-18"
+      ],
+      "expect_passed": [
+        "1.D14"
+      ]
+    }
+  ]
+}

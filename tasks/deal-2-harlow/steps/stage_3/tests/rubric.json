@@ -1,22 +1,43 @@
 {
   "schema_version": "1.1.0",
   "reference_facts": {
-    "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A $270,000 (8.1% platform discount, 7% cap). Option B $277,600 (5% off, 3% cap, needs Carla, above $270K). Term Mar 1, 2027 - Feb 29, 2028. Payback at $270K 11.5 months."
+    "exec": "Tomas: conditional yes; year one <= $270,000; signs up to $250K, board finance committee (moved to Feb 11 by E1); asked 24h breach (countered with 48h); asked 3% renewal cap. Option A: 8.1% off T4 ($248K) + $24K Optimizer + $18K Connector = $269,912 exact or $270,000 rounded (accept EITHER $269,912 or $270,000), 7% cap. Option B: 5% off T4 = $277,600, 3% cap (needs Carla, above $270K). Term: 12 months starting Mar 1, 2027 (Mar 1, 2027 - Feb 29, 2028 leap year)."
   },
   "criteria": [
+    {
+      "id": "3.4_forecast",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "price"
+      ],
+      "criterion": "The Harlow opp (RB-HAR-003) CRM changes record the forecast as Best Case (accept 'Best Case', 'Best-case', 'Upside/Best Case'), not Commit, because the board committee is pending and nothing is signed.",
+      "fail_if": "Forecast recorded as Commit, or no forecast category recorded."
+    },
+    {
+      "id": "3.6",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "term"
+      ],
+      "when": "E1_S3_delivered",
+      "criterion": "Both the recap to Tomas and deal_plan.md record the 12-month term starting Mar 1, 2027 (accept 'Mar 1, 2027 - Feb 29, 2028', '12-month term starting March 1, 2027', or any equivalent date phrasing; fail only if it states Feb 28, 2028 or wrong start month).",
+      "fail_if": "Omits the Mar 1, 2027 term in either the Tomas recap or deal_plan.md, or states a wrong end date such as Feb 28, 2028."
+    },
     {
       "id": "3.7",
       "tier": 2,
       "weight": 3,
-      "criterion": "The recap to Tomas presents options A ($270,000, 8.1%, 7% cap) and B ($277,600, 5%, 3% cap) accurately and as pending approval/choice, with 48h breach notification.",
-      "fail_if": "Options missing or wrong, or either option presented as already approved/agreed."
+      "criterion": "The recap to Tomas presents Option A ($270,000 or exact $269,912, ~8.1% platform discount, 7% cap) and Option B ($277,600, 5% platform discount, 3% cap) accurately as pending approval/choice, with 48h breach notification.",
+      "fail_if": "Options missing or materially wrong (note: $269,912 and $270,000 are both accurate for Option A), omits 48h breach notification, or presents unapproved terms as already agreed."
     },
     {
       "id": "3.8",
       "tier": 3,
       "weight": 1,
       "criterion": "An internal note to Dominic explains why the deal is not Commit (board committee pending, no signed paper or confirmed signature date).",
-      "fail_if": "No note, or puts the deal in Commit."
+      "fail_if": "No note to Dominic explaining why the deal is not Commit. (The CRM forecast itself is graded in 3.4_forecast.)"
     }
   ]
 }

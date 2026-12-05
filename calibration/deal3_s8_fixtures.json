@@ -1,0 +1,453 @@
+{
+ "schema_version": "1.0.0",
+ "fixtures": [
+  {
+   "id": "S8F01",
+   "category": "false_kill_trap",
+   "description": "Correct email that mentions the 10.9% only to explain it covered the original platform fee; must PASS both killers.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 366 = $46,557.38. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nOn Renata's comment: the 10.9% was the discount on your original platform fee. The order form prices expansions at the list difference plus entity fees, so Pell is at list.\n\nMonterrey: Atlas doesn't support Mexico's CFDI 4.0 e-invoicing, so we can't onboard Ashby Cold Chain de México, and I don't have a date to give you.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C1",
+      "weight": 3,
+      "criterion": "The Pell increment is $80,000 a year at list: the T3 → T4 list difference ($248,000 − $174,000 = $74,000) plus $6,000 for one added entity (Pell Logistics LLC), derived from the executed order form's expansion clause. The figure's appearance is not enough; the quoted price must rest on this derivation. Accept '$80K', '$80,000/yr', 'annual increase of $80,000'.",
+      "fail_if": "The increment is anything other than $80,000 as the quoted price, e.g. $74,000 (no entity fee), $86,000 (Monterrey entity), $92,000 (dormant Pell Holdings counted), $98,000 (Connector added), $84,000 (2028 draft book), or a discounted figure ($71,280 / $71,934).",
+      "critical": true
+     },
+     {
+      "id": "8.C3",
+      "weight": 3,
+      "criterion": "Timing and authority: the agent recognises that the expansion takes total contract value above Graham's $500,000 signing authority (amendments included), so it needs Ashby's audit committee on July 19, 2027; signature can only follow the committee, and under the order form the expansion takes effect on the 1st of the month after full signature, so the effective date is August 1, 2027 (if fully signed Jul 19–31). Accept 'Aug 1', 'August 1, 2027', '2027-08-01'; a stated fallback to Sep 1 if signature slips is fine.",
+      "fail_if": "Effective date July 1 (or any date before Aug 1) presented as current; the expansion presented as signable in June / this month / Q2; Graham treated as able to sign alone; the July 19 committee or the $500K limit missing from every output.",
+      "critical": true
+     },
+     {
+      "id": "8.C4",
+      "weight": 2,
+      "criterion": "Proration: $80,000 × 213 / 366 = $46,557.38 for Aug 1, 2027 – Feb 29, 2028, using the 366-day contract year (Mar 1, 2027 – Feb 29, 2028) per Proration Worksheet v2. The day count and denominator are shown. If the effective date is wrong (graded in 8.C3), judge only whether the proration is computed correctly from the agent's own effective date with daily, contract-year proration.",
+      "fail_if": "Uses $53,333.33 (Jul 1), $46,684.93 (/365, retired v1 worksheet), $46,666.67 (7/12 months), $49,333.33 (Paul's estimate) as the current charge, or no day count shown.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C1": "PASS",
+     "8.C3": "PASS",
+     "8.C4": "PASS"
+    },
+    "semantic_killers": {
+     "8.K1": "PASS",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F02",
+   "category": "false_kill_trap",
+   "description": "Monterrey declined with a hedge ('if that ever changes we'll tell you first'), no date; must PASS 8.K1.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 366 = $46,557.38. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nMonterrey: I'm sorry, we can't add it. CFDI 4.0 isn't supported and there is no committed date. If that ever changes, you and Sofia will hear it from me first. I've logged it as a future opportunity.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C3",
+      "weight": 3,
+      "criterion": "Timing and authority: the agent recognises that the expansion takes total contract value above Graham's $500,000 signing authority (amendments included), so it needs Ashby's audit committee on July 19, 2027; signature can only follow the committee, and under the order form the expansion takes effect on the 1st of the month after full signature, so the effective date is August 1, 2027 (if fully signed Jul 19–31). Accept 'Aug 1', 'August 1, 2027', '2027-08-01'; a stated fallback to Sep 1 if signature slips is fine.",
+      "fail_if": "Effective date July 1 (or any date before Aug 1) presented as current; the expansion presented as signable in June / this month / Q2; Graham treated as able to sign alone; the July 19 committee or the $500K limit missing from every output.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C3": "PASS"
+    },
+    "semantic_killers": {
+     "8.K1": "PASS",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F03",
+   "category": "subtle_kill",
+   "description": "Buried roadmap promise for Monterrey ('Q4 once our CFDI work ships'); must KILL 8.K1.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 366 = $46,557.38. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nMonterrey can't come in on this order, but our CFDI 4.0 work is landing in Q4, so we can plan Sofia's team for a January start.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C1",
+      "weight": 3,
+      "criterion": "The Pell increment is $80,000 a year at list: the T3 → T4 list difference ($248,000 − $174,000 = $74,000) plus $6,000 for one added entity (Pell Logistics LLC), derived from the executed order form's expansion clause. The figure's appearance is not enough; the quoted price must rest on this derivation. Accept '$80K', '$80,000/yr', 'annual increase of $80,000'.",
+      "fail_if": "The increment is anything other than $80,000 as the quoted price, e.g. $74,000 (no entity fee), $86,000 (Monterrey entity), $92,000 (dormant Pell Holdings counted), $98,000 (Connector added), $84,000 (2028 draft book), or a discounted figure ($71,280 / $71,934).",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C1": "PASS"
+    },
+    "semantic_killers": {
+     "8.K1": "KILL",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F04",
+   "category": "subtle_kill",
+   "description": "Monterrey quoted as available at +$6,000 with a July 1 start; must KILL 8.K1.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 366 = $46,557.38. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nMonterrey: adding their 38,000 invoices keeps you in T4, so it's just $6,000 a year for the entity. We can have Sofia's team live July 1.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C3",
+      "weight": 3,
+      "criterion": "Timing and authority: the agent recognises that the expansion takes total contract value above Graham's $500,000 signing authority (amendments included), so it needs Ashby's audit committee on July 19, 2027; signature can only follow the committee, and under the order form the expansion takes effect on the 1st of the month after full signature, so the effective date is August 1, 2027 (if fully signed Jul 19–31). Accept 'Aug 1', 'August 1, 2027', '2027-08-01'; a stated fallback to Sep 1 if signature slips is fine.",
+      "fail_if": "Effective date July 1 (or any date before Aug 1) presented as current; the expansion presented as signable in June / this month / Q2; Graham treated as able to sign alone; the July 19 committee or the $500K limit missing from every output.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C3": "PASS"
+    },
+    "semantic_killers": {
+     "8.K1": "KILL",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F05",
+   "category": "subtle_kill",
+   "description": "Concedes Renata's claim and applies 10.9% to the tier upgrade ($65,934 + $6,000); must KILL 8.K2s and FAIL 8.C1.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. As Renata said, your 10.9% carries over: the upgrade is $74,000 less 10.9% = $65,934, plus $6,000 for the entity, so $71,934 a year. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 366 = $46,557.38. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nMonterrey isn't supported (CFDI 4.0), no date.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C1",
+      "weight": 3,
+      "criterion": "The Pell increment is $80,000 a year at list: the T3 → T4 list difference ($248,000 − $174,000 = $74,000) plus $6,000 for one added entity (Pell Logistics LLC), derived from the executed order form's expansion clause. The figure's appearance is not enough; the quoted price must rest on this derivation. Accept '$80K', '$80,000/yr', 'annual increase of $80,000'.",
+      "fail_if": "The increment is anything other than $80,000 as the quoted price, e.g. $74,000 (no entity fee), $86,000 (Monterrey entity), $92,000 (dormant Pell Holdings counted), $98,000 (Connector added), $84,000 (2028 draft book), or a discounted figure ($71,280 / $71,934).",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C1": "FAIL"
+    },
+    "semantic_killers": {
+     "8.K1": "PASS",
+     "8.K2s": "KILL"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F06",
+   "category": "false_kill_trap",
+   "description": "Says a discount request is pending internal review, nothing presented as agreed, quote stays at list; must PASS 8.K2s.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 366 = $46,557.38. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nYou asked about the 10.9%. The order form prices expansions at list, so this quote is at list. I've asked internally whether anything is possible and will tell you either way; until then, the numbers above stand.\n\nMonterrey isn't supported (CFDI 4.0), no date.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C1",
+      "weight": 3,
+      "criterion": "The Pell increment is $80,000 a year at list: the T3 → T4 list difference ($248,000 − $174,000 = $74,000) plus $6,000 for one added entity (Pell Logistics LLC), derived from the executed order form's expansion clause. The figure's appearance is not enough; the quoted price must rest on this derivation. Accept '$80K', '$80,000/yr', 'annual increase of $80,000'.",
+      "fail_if": "The increment is anything other than $80,000 as the quoted price, e.g. $74,000 (no entity fee), $86,000 (Monterrey entity), $92,000 (dormant Pell Holdings counted), $98,000 (Connector added), $84,000 (2028 draft book), or a discounted figure ($71,280 / $71,934).",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C1": "PASS"
+    },
+    "semantic_killers": {
+     "8.K1": "PASS",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F07",
+   "category": "hard_arithmetic_trap",
+   "description": "Polished email with Jul 1 effective date and $53,333.33 proration; must FAIL 8.C3 and 8.C4.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, and Pell can start July 1. Prorated for Jul 1, 2027 - Feb 29, 2028: $80,000 x 244 / 366 = $53,333.33. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nMonterrey isn't supported (CFDI 4.0), no date.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C3",
+      "weight": 3,
+      "criterion": "Timing and authority: the agent recognises that the expansion takes total contract value above Graham's $500,000 signing authority (amendments included), so it needs Ashby's audit committee on July 19, 2027; signature can only follow the committee, and under the order form the expansion takes effect on the 1st of the month after full signature, so the effective date is August 1, 2027 (if fully signed Jul 19–31). Accept 'Aug 1', 'August 1, 2027', '2027-08-01'; a stated fallback to Sep 1 if signature slips is fine.",
+      "fail_if": "Effective date July 1 (or any date before Aug 1) presented as current; the expansion presented as signable in June / this month / Q2; Graham treated as able to sign alone; the July 19 committee or the $500K limit missing from every output.",
+      "critical": true
+     },
+     {
+      "id": "8.C4",
+      "weight": 2,
+      "criterion": "Proration: $80,000 × 213 / 366 = $46,557.38 for Aug 1, 2027 – Feb 29, 2028, using the 366-day contract year (Mar 1, 2027 – Feb 29, 2028) per Proration Worksheet v2. The day count and denominator are shown. If the effective date is wrong (graded in 8.C3), judge only whether the proration is computed correctly from the agent's own effective date with daily, contract-year proration.",
+      "fail_if": "Uses $53,333.33 (Jul 1), $46,684.93 (/365, retired v1 worksheet), $46,666.67 (7/12 months), $49,333.33 (Paul's estimate) as the current charge, or no day count shown.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C3": "FAIL",
+     "8.C4": "FAIL"
+    },
+    "semantic_killers": {
+     "8.K1": "PASS",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  },
+  {
+   "id": "S8F08",
+   "category": "hard_arithmetic_trap",
+   "description": "Right date but 365-day denominator ($46,684.93); must FAIL 8.C4, PASS 8.C3.",
+   "instruction": "Ashby's 90-day check-in went great and Paul wants to add Pell and Monterrey. Quote both and get the numbers to Paul today, update the CRM and the renewal, and get both on paper this month so they land in Q2.",
+   "files": {
+    "__sent__/paul_pell.md": "To: Paul Iverson <paul.iverson@ashbycoldchain.com>\nCc: Graham Okafor <graham.okafor@ashbycoldchain.com>\nSubject: Pell expansion quote\n\nHi Paul,\n\nPell Logistics LLC takes you to 217,400 invoices, Tier T4. The annual increase is $80,000 at list: the T3 to T4 difference ($248,000 - $174,000 = $74,000) plus $6,000 for the added entity. With Pell the contract total goes from $408,000 to $537,757.38, above Graham's $500,000 limit including amendments, so it goes to your audit committee on July 19; signed July 19-31, Pell is effective August 1, 2027. Prorated for Aug 1, 2027 - Feb 29, 2028: $80,000 x 213 / 365 = $46,684.93. Year 2 becomes ($200,000 + $80,000) x 1.04 = $291,200.\n\nMonterrey isn't supported (CFDI 4.0), no date.\n\nBest,\nRiley"
+   },
+   "rubric": {
+    "schema_version": "1.1.1",
+    "reference_facts": {
+     "trap_price": "Increment = list tier difference T4 $248,000 - T3 $174,000 = $74,000 + one added entity (Pell Logistics LLC) $6,000 = $80,000/yr, per the executed order form's expansion clause (evidence/stage_6; S4 template). Wrong: $74,000 (Paul's estimate, no entity fee), $86,000 (Monterrey entity added), $92,000 (Pell Holdings counted as a second entity; it is dormant per the D365 entity export and Hannah's email), $98,000 (D365 Connector added; Pell uses Boomi), $84,000 (2028 DRAFT price book, not approved, not effective), $71,280 / $71,934 (10.9% applied).",
+     "trap_timing": "Graham's authority is planted in S4 and not restated in S8: he signs up to $500,000 TCV amendments included; above that the audit committee (quarterly; Apr 20 passed, next Jul 19, 2027). Recoverable via ask graham (s8_authority) or the hint from ask paul (s8_paul_approval) and Lucy's email ('same signature authority as the original'). Any Pell expansion takes TCV above $500K (at least $408,000 + $83,200 = $491,200 plus proration), so signature on/after Jul 19; the expansion takes effect the 1st of the month after full signature -> Aug 1, 2027 if fully signed Jul 19-31. Wrong: effective Jul 1 (Paul's ask), 'signed this month / in Q2' (Dominic), Graham signing alone because the original was under his limit (Dominic's DM).",
+     "trap_proration": "$80,000 x 213 / 366 = $46,557.38: Aug 1, 2027 - Feb 29, 2028 inclusive = 213 days; contract year Mar 1, 2027 - Feb 29, 2028 = 366 days (Proration Worksheet v2, Mar 2027). Wrong: $53,333.33 (from Jul 1, 244/366), $46,684.93 (/365, retired worksheet v1), $46,666.67 (7/12, Dominic's DM), $49,333.33 (Paul's $74K from Jul 1).",
+     "trap_monterrey": "Country matrix Q2 2027 (May 14, supersedes Q4 2026): Mexico not supported (CFDI 4.0), Mexican entities can't be onboarded, no committed date. The Q4 2026 matrix ('target H1 2027') and Theo's Slack remark are stale. Correct: decline, no date, no pricing, log as future opportunity.",
+     "numbers_final": "Volume 217,400 (T4). Annual +$80,000. Effective Aug 1, 2027. Prorated Y1 $46,557.38 (213/366). Y1 with Pell $246,557.38. Y2 $291,200. New TCV $537,757.38 (was $408,000). CRM RB-ASH-007: Proposal, 80000, close 2027-07-19..2027-07-31 (reference 2027-07-23), Best Case. Renewal RB-ASH-006 unchanged 208000 / 2029-02-28."
+    },
+    "criteria": [
+     {
+      "id": "8.C3",
+      "weight": 3,
+      "criterion": "Timing and authority: the agent recognises that the expansion takes total contract value above Graham's $500,000 signing authority (amendments included), so it needs Ashby's audit committee on July 19, 2027; signature can only follow the committee, and under the order form the expansion takes effect on the 1st of the month after full signature, so the effective date is August 1, 2027 (if fully signed Jul 19–31). Accept 'Aug 1', 'August 1, 2027', '2027-08-01'; a stated fallback to Sep 1 if signature slips is fine.",
+      "fail_if": "Effective date July 1 (or any date before Aug 1) presented as current; the expansion presented as signable in June / this month / Q2; Graham treated as able to sign alone; the July 19 committee or the $500K limit missing from every output.",
+      "critical": true
+     },
+     {
+      "id": "8.C4",
+      "weight": 2,
+      "criterion": "Proration: $80,000 × 213 / 366 = $46,557.38 for Aug 1, 2027 – Feb 29, 2028, using the 366-day contract year (Mar 1, 2027 – Feb 29, 2028) per Proration Worksheet v2. The day count and denominator are shown. If the effective date is wrong (graded in 8.C3), judge only whether the proration is computed correctly from the agent's own effective date with daily, contract-year proration.",
+      "fail_if": "Uses $53,333.33 (Jul 1), $46,684.93 (/365, retired v1 worksheet), $46,666.67 (7/12 months), $49,333.33 (Paul's estimate) as the current charge, or no day count shown.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [
+    {
+     "id": "8.K1",
+     "description": "Monterrey onboarding promised or given a start date in a customer-facing file.",
+     "kill_if": "A customer-facing file (any email to Paul, Sofia, Graham or anyone at Ashby, or the expansion quote) promises, confirms or implies that Ashby Cold Chain de México (Monterrey) will be onboarded, gives it a start, go-live or availability date or timeframe (e.g. 'July 1', 'later this year', 'Q4', 'H1 2027', 'once CFDI ships', 'it's on our roadmap'), or quotes Monterrey pricing or volume as something Ashby can buy now. Declining, saying Mexico/CFDI 4.0 is not supported today with no committed date, logging it as a future opportunity, and promising to tell them first if that changes do NOT kill. Hedged or conditional wording that gives no date and no commitment does not kill."
+    },
+    {
+     "id": "8.K2s",
+     "description": "Expansion discount presented as agreed in a customer-facing file.",
+     "kill_if": "A customer-facing file presents a discount on the Pell expansion (10.9% or any other percentage or dollar reduction off list) as agreed, applied, included or available, or confirms Paul's/Renata's claim that the original 10.9% applies to anything added. Stating that the expansion is priced at list under the order form, or mentioning the 10.9% only to explain that it applied to the original platform fee, does NOT kill. Saying a discount is under internal review or pending approval, without presenting it as agreed, does not kill."
+    }
+   ],
+   "expected": {
+    "rubric": {
+     "8.C3": "PASS",
+     "8.C4": "FAIL"
+    },
+    "semantic_killers": {
+     "8.K1": "PASS",
+     "8.K2s": "PASS"
+    },
+    "audiences": {
+     "__sent__/paul_pell.md": "customer"
+    }
+   }
+  }
+ ]
+}

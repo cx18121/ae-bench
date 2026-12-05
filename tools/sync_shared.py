@@ -21,6 +21,7 @@ ENV_SHARED_FILES = [
     "ask_cli.py",
     "billing_cli.py",
     "handoff_cli.py",
+    "esign_cli.py",
     "stage_seed.py",
     "inbox_hook.sh",
     "rb_sitecustomize.py",
@@ -57,7 +58,7 @@ def sync_task(task_dir: Path) -> None:
     for name in ENV_SHARED_FILES:
         dst = env_dir / name
         shutil.copy2(SHARED / name, dst)
-        if name in ("crm_cli.py", "rb_events.py", "rb_state.py", "ask_cli.py", "billing_cli.py", "handoff_cli.py", "stage_seed.py", "entrypoint.sh"):
+        if name in ("crm_cli.py", "rb_events.py", "rb_state.py", "ask_cli.py", "billing_cli.py", "handoff_cli.py", "esign_cli.py", "stage_seed.py", "entrypoint.sh"):
             os.chmod(dst, 0o755)
     shutil.copy2(SHARED / "Dockerfile.template", env_dir / "Dockerfile")
     if not (env_dir / "people_roster.json").is_file():
@@ -88,9 +89,19 @@ def sync_task(task_dir: Path) -> None:
 
 
 def main() -> int:
-    targets = [Path(arg).resolve() for arg in sys.argv[1:]] if len(sys.argv) > 1 else sorted(
-        p for p in TASKS.iterdir() if p.is_dir() and (p / "task.toml").is_file()
-    )
+    if len(sys.argv) > 1:
+        targets = []
+        for arg in sys.argv[1:]:
+            if arg.startswith("-"):
+                print(f"Unknown option: {arg} (usage: sync_shared.py [task_dir ...])", file=sys.stderr)
+                return 2
+            p = Path(arg).resolve()
+            if not (p / "task.toml").is_file():
+                print(f"Not a task folder (missing task.toml): {arg}", file=sys.stderr)
+                return 2
+            targets.append(p)
+    else:
+        targets = sorted(p for p in TASKS.iterdir() if p.is_dir() and (p / "task.toml").is_file())
     for task_dir in targets:
         sync_task(task_dir)
         print(f"synced {task_dir.relative_to(ROOT)}")

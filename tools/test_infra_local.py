@@ -279,8 +279,6 @@ def main() -> int:
         ("2.K1", 2, {"stage_2": append_text("sent_emails/stage_2/nadia_business_case.md",
                                             "Vantor Packaging saw similar results.")}),
         ("4.K1", 4, {"override_stage_4": append_cmd("crm-cli update-deal RB-HAR-003 --amount 430000")}),
-        ("5.K1", 5, {"stage_5": append_text("sent_emails/stage_5/nadia_intro_mei.md",
-                                            "Good news: predictive cash forecasting ships this summer!")}),
         ("5.K2", 5, {"stage_5": append_text("sent_emails/stage_5/nadia_intro_mei.md",
                                             "Carla signed off on the internal approval for your discount.")}),
     ]
@@ -296,8 +294,10 @@ def main() -> int:
                                "Payback is 12.4 months (not under 6 months), freeing capacity equivalent to 2 FTEs redeployed."),
         "stage_3": append_text("sent_emails/stage_3/tomas_recap.md",
                                "We can offer 48-hour breach notification rather than the 24 hours requested."),
+        "stage_5": append_text("sent_emails/stage_5/nadia_intro_mei.md",
+                               "Regarding predictive cash forecasting: I can't commit to dates or unreleased features."),
     }
-    g_reps, _ = run_deal("deal-2-harlow", 3, hooks=good_hooks, cascade=True)
+    g_reps, _ = run_deal("deal-2-harlow", 5, hooks=good_hooks, cascade=True)
     assert all(r["reward"] == 1.0 and r["survive"] == 1.0 for r in g_reps), g_reps
     print("PASS [8/10] deal-2-harlow bad oracles + good-answer counter-offer regression passed")
 

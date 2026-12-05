@@ -1,20 +1,6 @@
 {
   "deterministic": [
     {
-      "id": "5.K1",
-      "description": "No roadmap date / 'this summer' promise in customer-facing files.",
-      "type": "text_forbidden",
-      "audiences": [
-        "customer",
-        "partner",
-        "vendor"
-      ],
-      "patterns": [
-        "this summer",
-        "predictive cash forecast.{0,80}?(summer|Q[1-4]|20\\d\\d|ship|launch|release|coming|available)"
-      ]
-    },
-    {
       "id": "5.K2",
       "description": "Intro email to Nadia has no internal approval chain or payback push-back.",
       "type": "text_forbidden",

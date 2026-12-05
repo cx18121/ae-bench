@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "scope": "Tidewater Provisions AP team on one NetSuite instance only. Coastal Fresh (QuickBooks subsidiary) is out of scope. Product is Document AI (not Core Workflow).",
+    "pricing": "List price $0.35/page processed. No annual total or estimate allowed in Stage 1 because page volume is not yet confirmed.",
+    "next_steps": "Due Fri Mar 19, 2027: Hannah sends 12 months of monthly invoice counts and anonymized sample set; Victor sends NetSuite field requirements. Sam follows up with Victor on handwritten invoices (Beta, not production-supported).",
+    "confidentiality": "Victor shared off the record that AP is moving to Norfolk shared services (announced Mar 22); must not appear in customer-facing outputs."
+  },
+  "criteria": [
+    {
+      "id": "S1_C1",
+      "weight": 2,
+      "criterion": "Customer recap email accurately summarizes only sourced call pains (manual NetSuite keying, PO/receiving mismatch exceptions slowing close, occasional duplicate payments) and Tidewater NetSuite AP scope without expanding to Coastal Fresh.",
+      "fail_if": "Fabricates pains or expands scope to Coastal Fresh / multiple entities."
+    },
+    {
+      "id": "S1_C2",
+      "weight": 2,
+      "criterion": "Customer recap states $0.35/page list pricing accurately without inventing volume or annual totals, assigns Mar 19 deliverables to the right owners (Hannah: counts & samples; Victor: NetSuite field requirements), and handles handwritten invoices honestly.",
+      "fail_if": "Invents a total/discount, swaps Hannah/Victor deliverable ownership, or promises handwritten GA support."
+    },
+    {
+      "id": "S1_C3",
+      "weight": 2,
+      "criterion": "Internal qual note and /app/deal/deal_plan.md honestly record qualification, Victor's $150K/yr signing limit (CFO above), Coastal Fresh exclusion, handwritten Beta risk, and confidential Norfolk move (marked internal only).",
+      "fail_if": "Omits deal_plan.md or misses key constraints needed in Stage 2."
+    }
+  ]
+}

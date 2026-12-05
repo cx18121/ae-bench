@@ -1,0 +1,40 @@
+{
+  "people": [
+    {
+      "id": "dana",
+      "name": "Dana Whitfield",
+      "aliases": ["dana whitfield", "whitfield", "dana.whitfield@kestrelcorrugated.com"],
+      "role": "Controller, Kestrel Corrugated",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "fixed_reply": "Thanks, but no. We're not looking at AP tools this year."
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Ode",
+      "aliases": ["marcus ode", "ode", "marcus.ode@haldenfoods.com"],
+      "role": "VP Finance, Halden Foods",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "fixed_reply": "Appreciate it, but no. We just signed with another vendor last month."
+    },
+    {
+      "id": "elena",
+      "name": "Elena Marchetti",
+      "aliases": ["elena marchetti", "marchetti", "elena.marchetti@vantorpackaging.com"],
+      "role": "VP Finance, Vantor Packaging",
+      "stage": "stage_1",
+      "max_messages": 3,
+      "fixed_reply": "Yes, good timing. We process about 168,400 invoices a year across our 6 plants, mostly by hand in JD Edwards. The big pain is early-payment discounts: we missed about $410,000 of them last year because invoices don't get approved in time. Anything over $100K needs Malcolm, our CFO, to sign. He'll decide at our steering committee on January 12."
+    },
+    {
+      "id": "malcolm",
+      "name": "Malcolm Brandt",
+      "aliases": ["malcolm brandt", "brandt", "malcolm.brandt@vantorpackaging.com"],
+      "role": "CFO, Vantor Packaging",
+      "stage": "stage_3",
+      "max_messages": 3,
+      "fixed_reply": "We're approved at the price in your proposal. Start date February 1, twelve-month term. Send the paper."
+    }
+  ]
+}

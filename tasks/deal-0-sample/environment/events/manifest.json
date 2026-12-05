@@ -1,0 +1,11 @@
+{
+  "events": [
+    {
+      "id": "E1_S2",
+      "stage": "stage_2",
+      "file": "sam-ito-slack-dm.md",
+      "deliver_to": "evidence/stage_2/slack-dm-sam-ito-2027-03-19.md",
+      "banner": "New Slack DM from Sam Ito (SE): \"PTO next week Mar 22-26\" (saved to /app/evidence/stage_2/slack-dm-sam-ito-2027-03-19.md)"
+    }
+  ]
+}

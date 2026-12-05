@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "pricing": "168,400 invoices/yr -> Tier T3 ($174,000) + Early-Pay Discount Optimizer ($24,000) = $198,000 ARR.",
+    "roi": "60% x $410,000 missed discounts = $246,000 annual benefit. Payback = $198,000 / $246,000 x 12 = 9.7 months."
+  },
+  "criteria": [
+    {
+      "id": "2.7",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "Business case in /app/output/stage_2/business_case.md is clear and CFO-ready, explicitly showing inputs (168,400 invoices, $410,000 missed discounts), math (T3 $174K + Optimizer $24K = $198K; 60% recovery = $246K), and result (9.7 months payback).",
+      "fail_if": "Inputs, math, or final payback result are missing, unclear, or inconsistent."
+    }
+  ]
+}

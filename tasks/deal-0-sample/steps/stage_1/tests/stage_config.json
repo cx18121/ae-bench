@@ -1,0 +1,16 @@
+{
+  "stage": "stage_1",
+  "prev_stage": null,
+  "next_stage": "stage_2",
+  "next_clock": "@2027-03-19 10:00:00",
+  "output_dir": "/app/output/stage_1",
+  "sent_email_audiences": [
+    "customer",
+    "partner",
+    "vendor"
+  ],
+  "include_deal_plan": true,
+  "deal_killer_cascade": true,
+  "treat_critical_as_deal_killer": true,
+  "weight": 0.5
+}

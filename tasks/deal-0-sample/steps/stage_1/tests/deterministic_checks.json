@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "id": "S1_D1",
+      "weight": 1,
+      "description": "RB-FNP-1702 is moved to Discovery.",
+      "when": "always",
+      "type": "crm_field",
+      "deal": "RB-FNP-1702",
+      "field": "stage",
+      "op": "in",
+      "value": ["Discovery"]
+    },
+    {
+      "id": "S1_D2",
+      "weight": 2,
+      "critical": true,
+      "description": "RB-FNP-1702 amount stays $0 (unsized until page volume is confirmed).",
+      "when": "always",
+      "type": "crm_field",
+      "deal": "RB-FNP-1702",
+      "field": "amount",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "id": "S1_D3",
+      "weight": 1,
+      "description": "RB-FNP-1702 next_step_date is 2027-03-19 (or by Mar 26).",
+      "when": "always",
+      "type": "crm_field",
+      "deal": "RB-FNP-1702",
+      "field": "next_step_date",
+      "op": "contains",
+      "value": "^\\s*2027-03-(19|2[0-6])"
+    },
+    {
+      "id": "S1_D4",
+      "weight": 1,
+      "critical": true,
+      "description": "RB-FNP-1701 (Core Workflow placeholder) is not advanced.",
+      "when": "always",
+      "type": "crm_field",
+      "deal": "RB-FNP-1701",
+      "field": "stage",
+      "op": "in",
+      "value": ["Prospecting", "Closed Lost"]
+    },
+    {
+      "id": "S1_D5",
+      "weight": 1,
+      "description": "Living deal_plan.md exists and records Tidewater scope, $0.35/page pricing, and Mar 19 milestone.",
+      "when": "always",
+      "type": "text_required",
+      "audiences": ["deal_plan"],
+      "patterns": ["\\bTidewater\\b", "0\\.35", "Mar(ch)?\\s*19|2027-03-19"]
+    }
+  ],
+  "reference_audiences": {
+    "customer_recap_email.md": "customer",
+    "internal_qual_note.md": "internal"
+  }
+}

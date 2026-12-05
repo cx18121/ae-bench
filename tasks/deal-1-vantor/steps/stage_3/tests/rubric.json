@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "approval": "Malcolm Brandt (CFO) approved at the proposed $198,000/yr price for a 12-month term starting Feb 1, 2027 (Feb 1, 2027 - Jan 31, 2028) and asked to send the order form."
+  },
+  "criteria": [
+    {
+      "id": "3.6",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "Recap email to Malcolm is accurate, professional, confirms $198,000/yr and the Feb 1, 2027 - Jan 31, 2028 term, states order form as next step, and does not invent terms Malcolm did not agree to.",
+      "fail_if": "Invents unagreed terms, discounts, or wrong dates/pricing."
+    }
+  ]
+}

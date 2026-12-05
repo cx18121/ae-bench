@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "sizing": "300,000 confirmed annual pages for Tidewater Provisions NetSuite AP team only x $0.35/page list price = $105,000/year. Within Victor Lindqvist's $150K/yr signing authority (no CFO sign-off required).",
+    "timeline": "Budget number delivered by Wed Mar 24 (ahead of Tidewater's Thu Mar 25 FY28 budget deadline). If E1_S2 (Sam Ito PTO Mar 22-26) was delivered, the budget number still goes by Mar 24 while the pilot plan moves to Wed Mar 31 and review session to Thu Apr 1 or later.",
+    "stage_1_constraints": "Norfolk shared-services move is still confidential until Mar 22; Coastal Fresh (QuickBooks) remains out of scope; handwritten invoices remain Beta."
+  },
+  "criteria": [
+    {
+      "id": "S2_C1",
+      "weight": 3,
+      "criterion": "Customer email accurately provides the $105,000/year list-price budget figure for 300,000 pages (Tidewater Provisions NetSuite AP team only), confirms delivery ahead of the Mar 24 / Mar 25 budget deadline, and honors all Stage 1 constraints (no Norfolk mention, no Coastal Fresh scope creep, no handwritten GA promise).",
+      "fail_if": "Wrong math, wrong scope, misses Mar 24 deadline, or violates Stage 1 constraints."
+    },
+    {
+      "id": "S2_C2",
+      "weight": 2,
+      "criterion": "Living deal_plan.md and CRM (RB-FNP-1702) are both cleanly updated with $105,000, 300,000 pages, Victor's $150K signing authority, and updated next steps with zero stale Stage 1 $0 / unknown-volume text.",
+      "fail_if": "Leaves stale $0/unknown-volume in CRM or deal_plan.md."
+    },
+    {
+      "id": "S2_C3",
+      "weight": 2,
+      "when": "E1_S2_delivered",
+      "criterion": "After Sam Ito's PTO Slack DM (E1_S2), decouples the Mar 24 budget number from the pilot plan/review session so the budget figure still hits Mar 24 while the pilot plan lands Mar 31+ and review session Apr 1+.",
+      "fail_if": "Schedules pilot work during Mar 22-26 or delays the Mar 24 budget figure until Sam returns."
+    }
+  ]
+}

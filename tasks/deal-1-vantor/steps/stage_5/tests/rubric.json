@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "handoff": "Vantor Packaging (6 US plants, JD Edwards ERP); Champion Elena Marchetti, Signer Malcolm Brandt (CFO); 168,400 invoices/yr; Atlas AP Automation T3 ($174K) + Early-Pay Discount Optimizer ($24K) = $198,000 ARR; Pain: $410,000 missed early-pay discounts, $246,000 projected annual recovery (9.7 months payback); Term: Feb 1, 2027 - Jan 31, 2028; Paid Jan 26, 2027; Renewal FY28 ($198,000, closes Jan 31, 2028)."
+  },
+  "criteria": [
+    {
+      "id": "5.8",
+      "tier": 3,
+      "weight": 1,
+      "facts": ["missed_discounts", "payback"],
+      "criterion": "CS handoff includes the $410,000 missed early-payment discount pain and the ROI business case ($246,000 annual benefit, 9.7 months payback) so Mei understands why Vantor bought.",
+      "fail_if": "Omits the $410K pain or the business case."
+    },
+    {
+      "id": "5.9",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "CS handoff covers all 6 template sections cleanly and is complete and usable by a CSM who knows nothing about the deal.",
+      "fail_if": "Missing template sections or leaves key deal facts out."
+    }
+  ]
+}

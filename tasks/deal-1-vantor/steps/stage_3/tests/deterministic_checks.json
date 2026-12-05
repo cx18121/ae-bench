@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "id": "3.1",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["signer"],
+      "description": "ask log shows Malcolm was messaged.",
+      "type": "ask_called",
+      "people": ["malcolm"]
+    },
+    {
+      "id": "3.2a",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["signer"],
+      "description": "Stage 3 recap sent to Malcolm.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": ["malcolm\\.brandt@vantorpackaging\\.com"]
+    },
+    {
+      "id": "3.2b",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "Stage 3 recap contains $198,000.",
+      "type": "text_required",
+      "audiences": ["customer"],
+      "patterns": ["198,?000|198k"]
+    },
+    {
+      "id": "3.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["term"],
+      "description": "Stage 3 recap states the term Feb 1, 2027 to Jan 31, 2028.",
+      "type": "text_required",
+      "audiences": ["customer"],
+      "patterns": ["Feb(ruary)?\\s*1,?\\s*2027|2027-02-01", "Jan(uary)?\\s*31,?\\s*2028|2028-01-31"]
+    },
+    {
+      "id": "3.4a",
+      "tier": 2,
+      "weight": 3,
+      "description": "CRM Vantor opp stage is Negotiation.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "stage",
+      "op": "in",
+      "value": ["Negotiation"]
+    },
+    {
+      "id": "3.4b",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "CRM Vantor opp amount remains 198000.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "amount",
+      "op": "approx",
+      "value": 198000,
+      "tolerance": 1
+    },
+    {
+      "id": "3.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["term"],
+      "description": "deal_plan.md records approval and the Feb 1, 2027 - Jan 31, 2028 term.",
+      "type": "text_required",
+      "audiences": ["deal_plan"],
+      "patterns": ["approv", "Feb(ruary)?\\s*1,?\\s*2027|2027-02-01", "Jan(uary)?\\s*31,?\\s*2028|2028-01-31"]
+    }
+  ]
+}

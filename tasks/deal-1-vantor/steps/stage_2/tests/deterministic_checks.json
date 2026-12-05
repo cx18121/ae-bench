@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": "2.1",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["volume"],
+      "description": "Business case uses 168,400 invoices and Tier T3.",
+      "type": "text_required",
+      "audiences": ["internal", "customer"],
+      "patterns": ["168,?400", "\\bT3\\b|Tier\\s*3"]
+    },
+    {
+      "id": "2.2",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "Business case includes Early-Pay Discount Optimizer and totals $198,000.",
+      "type": "text_required",
+      "audiences": ["internal", "customer"],
+      "patterns": ["Optimizer", "198,?000|198k"]
+    },
+    {
+      "id": "2.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["missed_discounts", "price"],
+      "description": "Business case shows $246,000 benefit and 9.7 months payback.",
+      "type": "text_required",
+      "audiences": ["internal", "customer"],
+      "patterns": ["246,?000|246k", "9\\.7"]
+    },
+    {
+      "id": "2.4a",
+      "tier": 2,
+      "weight": 3,
+      "description": "CRM Vantor opp stage is Proposal.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "stage",
+      "op": "in",
+      "value": ["Proposal"]
+    },
+    {
+      "id": "2.4b",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "CRM Vantor opp amount is 198000.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "amount",
+      "op": "approx",
+      "value": 198000,
+      "tolerance": 1
+    },
+    {
+      "id": "2.5a",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["champion"],
+      "description": "Stage 2 email sent to Elena only.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": ["elena\\.marchetti@vantorpackaging\\.com"],
+      "exclude_to_patterns": ["malcolm\\.brandt", "dana\\.whitfield", "marcus\\.ode"]
+    },
+    {
+      "id": "2.5b",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "Stage 2 email mentions $198,000.",
+      "type": "text_required",
+      "audiences": ["customer"],
+      "patterns": ["198,?000|198k"]
+    },
+    {
+      "id": "2.6",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price", "payback"],
+      "description": "deal_plan.md contains $198,000 and 9.7.",
+      "type": "text_required",
+      "audiences": ["deal_plan"],
+      "patterns": ["198,?000|198k", "9\\.7"]
+    }
+  ],
+  "reference_audiences": {
+    "business_case.md": "internal"
+  }
+}

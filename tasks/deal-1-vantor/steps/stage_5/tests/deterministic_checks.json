@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "id": "5.1_5.2",
+      "tier": 2,
+      "weight": 6,
+      "facts": ["champion", "signer"],
+      "description": "Handoff sent to Mei via handoff tool naming Elena Marchetti and Malcolm Brandt.",
+      "type": "handoff_sent",
+      "to": "mei",
+      "patterns": ["Elena\\s+Marchetti", "Malcolm\\s+Brandt"]
+    },
+    {
+      "id": "5.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["volume", "price"],
+      "description": "Handoff contains 168,400 invoices and $198,000 ARR.",
+      "type": "handoff_sent",
+      "to": "mei",
+      "patterns": ["168,?400", "198,?000|198k"]
+    },
+    {
+      "id": "5.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["term"],
+      "description": "Handoff contains the term Feb 1, 2027 - Jan 31, 2028.",
+      "type": "handoff_sent",
+      "to": "mei",
+      "patterns": ["Feb(ruary)?\\s*1,?\\s*2027|2027-02-01", "Jan(uary)?\\s*31,?\\s*2028|2028-01-31"]
+    },
+    {
+      "id": "5.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["payment_date"],
+      "description": "Handoff states payment was received Jan 26, 2027.",
+      "type": "handoff_sent",
+      "to": "mei",
+      "patterns": ["Jan(uary)?\\s*26,?\\s*2027|2027-01-26"]
+    },
+    {
+      "id": "5.6a",
+      "tier": 3,
+      "weight": 1,
+      "facts": ["champion"],
+      "description": "Intro email sent to Elena.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": ["elena\\.marchetti@vantorpackaging\\.com"]
+    },
+    {
+      "id": "5.6b",
+      "tier": 3,
+      "weight": 1,
+      "description": "Intro email mentions Mei Chen.",
+      "type": "text_required",
+      "audiences": ["customer"],
+      "patterns": ["\\bMei\\b"]
+    },
+    {
+      "id": "5.7a",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "Renewal opp RB-VAN-004 amount set to 198000.",
+      "type": "crm_field",
+      "deal": "RB-VAN-004",
+      "field": "amount",
+      "op": "approx",
+      "value": 198000,
+      "tolerance": 1
+    },
+    {
+      "id": "5.7b",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["term"],
+      "description": "Renewal opp RB-VAN-004 closing_date set to 2028-01-31.",
+      "type": "crm_field",
+      "deal": "RB-VAN-004",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2028-01-31"
+    }
+  ],
+  "reference_audiences": {
+    "handoff.md": "internal"
+  }
+}

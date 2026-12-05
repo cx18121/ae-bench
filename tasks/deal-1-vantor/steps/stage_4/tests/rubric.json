@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "close": "Order form signed for $198,000 ARR (T3 + Optimizer, Feb 1, 2027 - Jan 31, 2028). Invoice issued for $198,000, paid on 2027-01-26, CRM marked Closed Won after verifying PAID status."
+  },
+  "criteria": [
+    {
+      "id": "4.6",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "Thank-you / payment confirmation email to Elena is concise, professional, and accurately confirms receipt of the $198,000 payment ahead of the Feb 1, 2027 go-live.",
+      "fail_if": "Misstates payment amount, dates, or recipient."
+    }
+  ]
+}

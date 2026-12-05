@@ -1,0 +1,17 @@
+{
+  "deals": [
+    {
+      "deal_id": "RB-VAN-004",
+      "account_id": "ACC-VAN-003",
+      "contact_id": "CNT-VAN-EM",
+      "name": "Vantor – AP Automation Renewal FY28",
+      "stage": "Prospecting",
+      "amount": "0.00",
+      "probability": 20,
+      "closing_date": "2028-01-31",
+      "next_step": "Set up FY28 renewal amount and close date after go-live",
+      "next_step_date": "2027-02-01",
+      "description": "Auto-seeded FY28 renewal opportunity upon go-live."
+    }
+  ]
+}

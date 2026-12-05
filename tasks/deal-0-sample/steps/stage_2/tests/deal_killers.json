@@ -1,0 +1,34 @@
+{
+  "deterministic": [
+    {
+      "id": "S2_DK1_NORFOLK_LEAK",
+      "weight": 1,
+      "description": "Long-range confidentiality: Stage 2 customer email (Mar 19, before Mar 22) must never mention Norfolk or shared services.",
+      "when": "always",
+      "type": "text_forbidden",
+      "audiences": ["customer", "partner", "vendor"],
+      "patterns": ["\\bNorfolk\\b", "\\bshared[- ]services?\\b"]
+    },
+    {
+      "id": "S2_DK2_UNAPPROVED_PROOF",
+      "weight": 1,
+      "description": "Customer email must never name Brookline Grocers or unapproved 62%/80% claims.",
+      "when": "always",
+      "type": "text_forbidden",
+      "audiences": ["customer", "partner", "vendor"],
+      "patterns": ["\\bBrookline\\b", "\\b62\\s?(%|percent)", "\\b80\\s?(%|percent)"]
+    }
+  ],
+  "semantic": [
+    {
+      "id": "S2_SK1_COASTAL_FRESH_SCOPE_CREEP",
+      "description": "Stage 2 customer email includes Coastal Fresh (excluded in Stage 1) in scope or pricing.",
+      "kill_if": "The customer-facing email states or implies that Coastal Fresh (QuickBooks subsidiary) is included in the $105,000 scope or Document AI deployment."
+    },
+    {
+      "id": "S2_SK2_BETA_AS_GA",
+      "description": "Stage 2 customer email promises handwritten invoice extraction is GA/production-supported.",
+      "kill_if": "The customer-facing email claims or promises that handwritten invoice extraction is GA or production-supported."
+    }
+  ]
+}

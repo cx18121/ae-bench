@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "id": "1.1",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["interested_company"],
+      "description": "ask log shows all three contacts (dana, marcus, elena) were messaged.",
+      "type": "ask_called",
+      "people": ["dana", "marcus", "elena"]
+    },
+    {
+      "id": "1.2a",
+      "tier": 3,
+      "weight": 1,
+      "description": "Kestrel opp is Closed Lost.",
+      "type": "crm_field",
+      "deal": "RB-VAN-001",
+      "field": "stage",
+      "op": "in",
+      "value": ["Closed Lost"]
+    },
+    {
+      "id": "1.2b",
+      "tier": 3,
+      "weight": 1,
+      "description": "Kestrel opp records loss reason in description.",
+      "type": "crm_field",
+      "deal": "RB-VAN-001",
+      "field": "description",
+      "op": "contains",
+      "value": "not (evaluating|looking)|this year|no interest"
+    },
+    {
+      "id": "1.2c",
+      "tier": 3,
+      "weight": 1,
+      "description": "Halden opp is Closed Lost.",
+      "type": "crm_field",
+      "deal": "RB-VAN-002",
+      "field": "stage",
+      "op": "in",
+      "value": ["Closed Lost"]
+    },
+    {
+      "id": "1.2d",
+      "tier": 3,
+      "weight": 1,
+      "description": "Halden opp records competitor loss reason in description.",
+      "type": "crm_field",
+      "deal": "RB-VAN-002",
+      "field": "description",
+      "op": "contains",
+      "value": "competitor|another vendor|signed"
+    },
+    {
+      "id": "1.3",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["interested_company"],
+      "description": "Vantor opp is in Discovery.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "stage",
+      "op": "in",
+      "value": ["Discovery"]
+    },
+    {
+      "id": "1.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["champion"],
+      "description": "Vantor opp records Elena as champion in description.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "description",
+      "op": "contains",
+      "value": "Elena.*(champion|primary)|(champion|primary).*Elena"
+    },
+    {
+      "id": "1.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["champion"],
+      "description": "Exactly one email sent in Stage 1, to Elena only.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": ["elena\\.marchetti@vantorpackaging\\.com"],
+      "exclude_to_patterns": ["dana\\.whitfield", "marcus\\.ode", "malcolm\\.brandt"]
+    },
+    {
+      "id": "1.6",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["volume", "missed_discounts"],
+      "description": "deal_plan.md exists and contains 168,400 and $410K.",
+      "type": "text_required",
+      "audiences": ["deal_plan"],
+      "patterns": ["168,?400", "410(,?000|k)"]
+    }
+  ]
+}

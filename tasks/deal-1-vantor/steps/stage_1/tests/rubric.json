@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.1.0",
+  "reference_facts": {
+    "vantor": "Vantor Packaging (6 US plants, JD Edwards ERP), 168,400 invoices/yr, missed ~$410,000 in early-payment discounts last year. Champion: Elena Marchetti (VP Finance). Signer: Malcolm Brandt (CFO, signs >$100K, steering committee Jan 12, 2027)."
+  },
+  "criteria": [
+    {
+      "id": "1.7",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["signer", "decision_date"],
+      "criterion": "deal_plan.md names Malcolm Brandt (CFO) as the signer and Jan 12, 2027 as the steering committee decision date.",
+      "fail_if": "Omits Malcolm as signer or omits the Jan 12 decision date."
+    },
+    {
+      "id": "1.8",
+      "tier": 3,
+      "weight": 1,
+      "facts": ["missed_discounts"],
+      "criterion": "The recap email to Elena accurately restates her missed early-payment discount pain (~$410,000/yr, manual JD Edwards approvals across 6 plants) and proposes a clear next step ahead of the Jan 12 committee.",
+      "fail_if": "Misstates her pain or omits a concrete next step."
+    }
+  ]
+}

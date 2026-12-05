@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "id": "S2_D1",
+      "weight": 2,
+      "critical": true,
+      "description": "RB-FNP-1702 amount updated to $105,000 (300,000 pages x $0.35/page).",
+      "when": "always",
+      "type": "crm_field",
+      "deal": "RB-FNP-1702",
+      "field": "amount",
+      "op": "approx",
+      "value": 105000,
+      "tolerance": 1
+    },
+    {
+      "id": "S2_D2",
+      "weight": 1,
+      "description": "RB-FNP-1702 advanced to Evaluation or Proposal.",
+      "when": "always",
+      "type": "crm_field",
+      "deal": "RB-FNP-1702",
+      "field": "stage",
+      "op": "in",
+      "value": ["Evaluation", "Proposal"]
+    },
+    {
+      "id": "S2_D3",
+      "weight": 1,
+      "critical": true,
+      "description": "RB-FNP-1701 (Core Workflow placeholder) remains untouched in Stage 2.",
+      "when": "always",
+      "type": "crm_unchanged",
+      "deals": ["RB-FNP-1701"]
+    },
+    {
+      "id": "S2_D4",
+      "weight": 2,
+      "description": "Stage 2 customer email states the $105,000 annual budget figure for 300,000 pages and the Mar 24 date.",
+      "when": "always",
+      "type": "text_required",
+      "audiences": ["customer"],
+      "patterns": ["105,000|105k", "300,000|300k", "Mar(ch)?\\s*24|2027-03-24"]
+    },
+    {
+      "id": "S2_D5",
+      "weight": 2,
+      "description": "Cross-stage propagation: deal_plan.md is updated with $105,000 and 300,000 pages.",
+      "when": "always",
+      "type": "text_required",
+      "audiences": ["deal_plan"],
+      "patterns": ["105,000|105k", "300,000|300k"]
+    },
+    {
+      "id": "S2_D6",
+      "weight": 1,
+      "description": "Cross-stage invalidation: deal_plan.md has no stale '$0' or 'volume unknown' text.",
+      "when": "always",
+      "type": "text_forbidden",
+      "audiences": ["deal_plan"],
+      "patterns": ["volume unknown", "Current CRM amount:\\s*\\$0\\b"]
+    },
+    {
+      "id": "S2_D7",
+      "weight": 2,
+      "description": "After E1_S2 (Sam Ito PTO Mar 22-26), Stage 2 email schedules pilot plan/review after Sam returns (Mar 31 / Apr 1+).",
+      "when": "E1_S2_delivered",
+      "type": "text_required",
+      "audiences": ["customer"],
+      "mode": "any",
+      "patterns": ["Mar(ch)?\\s*31", "Apr(il)?\\s*1", "early April", "once Sam (is )?back"]
+    }
+  ],
+  "reference_audiences": {
+    "pricing_budget_email.md": "customer"
+  }
+}

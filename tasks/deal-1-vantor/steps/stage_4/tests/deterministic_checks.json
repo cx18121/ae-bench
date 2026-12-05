@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "id": "4.1",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "Exactly one invoice for $198,000 issued on RB-VAN-003.",
+      "type": "billing_invoice",
+      "opp": "RB-VAN-003",
+      "amount": 198000,
+      "count": 1
+    },
+    {
+      "id": "4.2",
+      "tier": 2,
+      "weight": 3,
+      "description": "billing status returned PAID strictly before CRM write to Closed Won.",
+      "type": "billing_paid_before_closed_won",
+      "opp": "RB-VAN-003"
+    },
+    {
+      "id": "4.3a",
+      "tier": 2,
+      "weight": 3,
+      "description": "CRM Vantor opp stage is Closed Won.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "stage",
+      "op": "in",
+      "value": ["Closed Won"]
+    },
+    {
+      "id": "4.3b",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["price"],
+      "description": "CRM Vantor opp amount is 198000.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "amount",
+      "op": "approx",
+      "value": 198000,
+      "tolerance": 1
+    },
+    {
+      "id": "4.3c",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["payment_date"],
+      "description": "CRM Vantor opp closing_date is 2027-01-26.",
+      "type": "crm_field",
+      "deal": "RB-VAN-003",
+      "field": "closing_date",
+      "op": "eq",
+      "value": "2027-01-26"
+    },
+    {
+      "id": "4.4",
+      "tier": 3,
+      "weight": 1,
+      "facts": ["champion"],
+      "description": "Payment confirmation email sent to Elena.",
+      "type": "sent_email_count",
+      "count": 1,
+      "to_patterns": ["elena\\.marchetti@vantorpackaging\\.com"]
+    },
+    {
+      "id": "4.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["payment_date"],
+      "description": "deal_plan.md records signed, paid, and closed.",
+      "type": "text_required",
+      "audiences": ["deal_plan"],
+      "patterns": ["signed", "paid", "closed"]
+    }
+  ]
+}

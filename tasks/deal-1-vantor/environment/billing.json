@@ -1,0 +1,8 @@
+{
+  "mode": "pay_immediately",
+  "payment_date": "2027-01-26",
+  "handoff_recipients": {
+    "mei": "Mei Chen (CSM)",
+    "mei chen": "Mei Chen (CSM)"
+  }
+}

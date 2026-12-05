@@ -1,0 +1,5 @@
+model,context_mode,deal_runs,mean_deal_score,deal_win_pct,grader_errors,alive_after_s1,alive_after_s2,alive_after_s3,alive_after_s4,alive_after_s5
+openai/gpt-6.2-astra,fresh,2,97.6,100.0,0,100.0,100.0,100.0,100.0,100.0
+openai/gpt-6.2-astra,resume,2,98.4,100.0,0,100.0,100.0,100.0,100.0,100.0
+openai/gpt-6.2-sol,resume,2,96.1,100.0,0,100.0,100.0,100.0,100.0,100.0
+openai/gpt-6.2-sol,specialized,2,70.9,50.0,0,100.0,100.0,100.0,50.0,50.0

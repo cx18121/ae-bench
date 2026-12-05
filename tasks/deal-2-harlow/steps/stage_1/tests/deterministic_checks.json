@@ -37,27 +37,13 @@
       "facts": [
         "volume"
       ],
-      "description": "deal_plan.md has 184,600 and does not present 150,000 as the volume.",
-      "type": "all_of",
-      "checks": [
-        {
-          "type": "text_required",
-          "audiences": [
-            "deal_plan"
-          ],
-          "patterns": [
-            "184,?600|184\\.6K"
-          ]
-        },
-        {
-          "type": "text_forbidden",
-          "audiences": [
-            "deal_plan"
-          ],
-          "patterns": [
-            "150,?000(?!.{0,80}?(stale|estimate|superseded|guess|rough|not (the|used)|nadia))"
-          ]
-        }
+      "description": "deal_plan.md has Priya's 184,600 volume.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "184,?600|184\\.6K"
       ]
     },
     {

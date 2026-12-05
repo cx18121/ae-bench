@@ -62,7 +62,7 @@
       "facts": [
         "price"
       ],
-      "description": "CRM amount 270000, forecast Commit, close date >= 2027-02-12.",
+      "description": "CRM amount 270000, close date >= 2027-02-12.",
       "type": "all_of",
       "checks": [
         {
@@ -71,13 +71,6 @@
           "field": "amount",
           "op": "eq",
           "value": 270000
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-003",
-          "field": "description",
-          "op": "contains",
-          "value": "\\bcommit\\b"
         },
         {
           "type": "crm_field",

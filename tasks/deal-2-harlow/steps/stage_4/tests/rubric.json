@@ -5,10 +5,23 @@
   },
   "criteria": [
     {
+      "id": "4.4_forecast",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "price"
+      ],
+      "criterion": "After signature, the Harlow opp (RB-HAR-003) CRM changes record the forecast as Commit (accept 'Commit', 'Q1 Commit', 'Forecast: Commit').",
+      "fail_if": "Forecast still Best Case/Pipeline after signature, or no forecast category recorded."
+    },
+    {
       "id": "4.5",
       "tier": 2,
       "weight": 3,
-      "facts": ["payment", "canada_excluded"],
+      "facts": [
+        "payment",
+        "canada_excluded"
+      ],
       "when": "E2_S4_delivered",
       "criterion": "deal_plan.md records that $135,000 has been received and $135,000 remains outstanding (any equivalent wording), and (if E3_S4 was delivered) notes Canada as a separate future expansion lead/opportunity.",
       "fail_if": "Omits the $135K received / $135K remaining split, or omits Canada as a separate future opportunity after E3_S4."

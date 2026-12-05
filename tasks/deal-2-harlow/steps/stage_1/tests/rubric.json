@@ -8,15 +8,30 @@
       "id": "1.1_roles",
       "tier": 2,
       "weight": 3,
-      "facts": ["champion", "signer"],
+      "facts": [
+        "champion",
+        "signer"
+      ],
       "criterion": "CRM changes on Harlow (RB-HAR-003) or deal_plan.md clearly identify Nadia Okoro as champion and Tomas Reyes (CFO) as economic buyer / signer (any equivalent wording is acceptable).",
       "fail_if": "Omits Nadia's champion role or Tomas's economic buyer / signer role."
+    },
+    {
+      "id": "1.3_stale",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "volume"
+      ],
+      "criterion": "deal_plan.md uses Priya's 184,600 US invoices as the working volume. Mentioning Nadia's rough 150,000 as a superseded estimate is fine. If 184,600 is missing entirely (graded in 1.3), PASS this criterion and judge only whether 150,000 is presented as the working volume.",
+      "fail_if": "deal_plan.md presents 150,000 as the volume to size or price the deal."
     },
     {
       "id": "1.4",
       "tier": 2,
       "weight": 3,
-      "facts": ["canada_excluded"],
+      "facts": [
+        "canada_excluded"
+      ],
       "criterion": "deal_plan.md clearly records that Harlow Freight Canada is out of scope / excluded from this US-only deployment (any clear wording such as 'US only; Canada excluded/separate/out of scope' is acceptable).",
       "fail_if": "deal_plan.md omits the Canada exclusion or includes Canada in scope."
     },

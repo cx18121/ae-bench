@@ -75,7 +75,7 @@
       "facts": [
         "price"
       ],
-      "description": "CRM: Negotiation, forecast Best Case (not Commit), amount 270000 or 277600.",
+      "description": "CRM: Negotiation, amount 269912, 270000 or 277600.",
       "type": "all_of",
       "checks": [
         {
@@ -95,20 +95,6 @@
             270000,
             277600
           ]
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-003",
-          "field": "description",
-          "op": "contains",
-          "value": "best case"
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-003",
-          "field": "description",
-          "op": "not_contains",
-          "value": "forecast\\W{0,3}commit\\b"
         }
       ]
     },

@@ -20,9 +20,9 @@ Unlike multi-step coding benchmarks where bugs are debuggable in later steps, en
 | `shared/` | Canonical container runtime, AE CLIs, and multi-stage verifier. |
 | `tools/` | Deal scaffolding, shared-file sync, static validation, and local end-to-end tests. |
 | `tasks/` | Self-contained Harbor `[[steps]]` task folders pushed directly to Valkyrie. |
-| `GRADER.md` | Mistake tiers (T1/T2/T3), normalization, root-cause attribution, and metrics. |
+| `GRADER.md` | How a stage is graded at runtime: check layers, tiers, scoring, outputs. |
 | `TASK_AUTHORING.md` | Code-vs-rubric split, equivalence rules, and 3-gate deal ship checklist. |
-| `task*.md` | Individual deal narrative specs. |
+| `TASKS.md`, `task*.md`, `docs/` | Deal design specs and build briefs. |
 
 ## Local Workflow
 
@@ -37,7 +37,7 @@ python3 tools/test_infra_local.py                  # local oracle & adversarial 
 
 - **Provider:** `modal` -> `modal-credentials` (workspace `charlie-l-xue`, env `main`, `"runtime": "vm"`).
 - **Secrets:** `anthropic-api-key`, `openai-api-key`, `modal-model-key`, `modal-credentials`. Verifiers read org secrets directly via `[steps.verifier.env] JUDGE_API_KEY = "${openai-api-key}"` (not `-s`).
-- **Harnesses:** `claude_code-v1.0.0` runs Claude models; install `codex-v1.0.0` from `vals-ai/public-agent-registry` for OpenAI models.
+- **Harnesses:** `claude_code_ctx-v1.0.0` (Claude) and `codex_ctx-v1.0.0` (OpenAI) from `agents/`, which add `-k context_mode`.
 
 ```bash
 # Teammate setup
@@ -51,7 +51,7 @@ valk run start --agent oracle --dataset multistep-revenue/smoke --provider modal
 valk run start \
   --agent claude_code-v1.0.0 \
   --dataset multistep-revenue/smoke \
-  --model anthropic/claude-sonnet-4-6 \
+  --model anthropic/claude-sonnet-5-5 \
   --provider modal \
   --task-range 0:1 \
   --concurrency 1 \
@@ -66,7 +66,7 @@ valk run start \
 # Agents: claude_code_ctx-v1.0.0 (Claude models), codex_ctx-v1.0.0 (OpenAI models, -s OPENAI_API_KEY openai-api-key)
 valk agent push agents/claude_code_ctx && valk agent push agents/codex_ctx
 valk run start --agent claude_code_ctx-v1.0.0 --dataset multistep-revenue/smoke \
-  --model anthropic/claude-sonnet-4-6 --provider modal -k context_mode resume \
+  --model anthropic/claude-sonnet-5-5 --provider modal -k context_mode resume \
   -s ANTHROPIC_API_KEY anthropic-api-key --follow
 
 # Full sweeps: runs are independent, so wall-clock ≈ one run × number of waves.

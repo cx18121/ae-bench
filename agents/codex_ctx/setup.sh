@@ -34,13 +34,13 @@ fi
 npm i -g @openai/codex --before="$(node -p 'new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()')"
 
 mkdir -p "$HOME/.codex"
-if [ -n "$OPENAI_API_KEY" ]; then
+if [ -n "${OPENAI_API_KEY:-}" ]; then
 cat <<EOF >"$HOME/.codex/auth.json"
 {
   "OPENAI_API_KEY": "${OPENAI_API_KEY}"
 }
 EOF
-elif [ -n "$OPENROUTER_API_KEY" ]; then
+elif [ -n "${OPENROUTER_API_KEY:-}" ]; then
 cat <<EOF >"$HOME/.codex/config.toml"
 model_provider = "openrouter"
 [model_providers.openrouter]
@@ -60,6 +60,6 @@ curl -LsSf https://astral.sh/uv/0.13.5/install.sh -o "$uv_installer"
 printf '%s  %s\n' '1c6e7f025499664633ac2dce43a210800510e9ef0625c52e034a8afdf8bf177a' "$uv_installer" | sha256sum -c -
 UV_UNMANAGED_INSTALL="$HOME/.local/bin" sh "$uv_installer"
 export PATH="$HOME/.local/bin:$PATH"
-cd /bundle/codex_ctx-v1.1.0 && "$HOME/.local/bin/uv" sync --locked
+cd /bundle/codex_ctx-v1.1.1 && "$HOME/.local/bin/uv" sync --locked
 
 mkdir -p /logs

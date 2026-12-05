@@ -741,7 +741,7 @@ def check_results() -> dict:
                 continue
             for sname, sdir in stage_dirs(tdir):
                 report = read_json(sdir / "verifier_output" / "verifier" / "grading_report.json", {}) or {}
-                if report.get("skipped_reason"):
+                if report.get("skipped_reason") or report.get("error"):
                     continue
                 for c in collect_checks(report, tdir.name, sname, {}):
                     results.setdefault(tdir.name, {}).setdefault(sname, {}).setdefault(c["id"], []).append({
@@ -911,9 +911,11 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
                             t = str(tier_of(c) or 3)
                             fails[t] = fails.get(t, 0) + 1
                 killed_by = report.get("confirmed_killers") or []
+                killed = bool(killed_by) and not report.get("skipped_reason")
                 stages.append({
                     "name": sname,
                     "reward": reward.get("reward"),
+                    "grader_error": bool(report.get("error")) and not killed,
                     "ungated": report.get("ungated_reward"),
                     "skipped": bool(report.get("skipped_reason")),
                     "killed": bool(killed_by) and not report.get("skipped_reason"),
@@ -933,6 +935,7 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
         planned = planned_map.get(row["task"]) or len(stages)
         graded = [s for s in stages if s["reward"] is not None]
         killed = next((s for s in stages if s["killed"]), None)
+        valid = not any(s.get("grader_error") for s in stages)
         variant = variant_of(meta.get("agent"), meta.get("label"), row["context_mode"])
         out.append({
             "run": rdir.name,
@@ -952,7 +955,8 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
             "task": row["task"],
             "planned": planned,
             "graded_stages": len(graded),
-            "score": (sum(s["reward"] or 0 for s in stages) / planned) if planned and graded else None,
+            "score": (sum(s["reward"] or 0 for s in stages) / planned) if planned and graded and valid else None,
+            "grader_error": not valid,
             "survived": killed is None and len(graded) > 0,
             "killed_stage": killed["name"] if killed else None,
             "killed_by": killed["killed_by"] if killed else [],

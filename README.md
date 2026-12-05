@@ -11,7 +11,43 @@ Unlike multi-step coding benchmarks where bugs are debuggable in later steps, en
 
 ## How It Works
 
-Every stage runs on the same container, and by default each one starts a fresh conversation. The CRM, `/app/deal/deal_plan.md`, sent emails and evidence carry over between stages. The verifier owns sent-email hashes, the clock, CRM snapshots and kill state. The agent cannot write to any of them.
+Every stage runs on the same container. The CRM, `/app/deal/deal_plan.md`, sent emails and evidence carry over between stages. The verifier owns sent-email hashes, the clock, CRM snapshots and kill state, so the agent cannot rewrite them.
+
+Each model runs in three context modes on the same tasks and grader:
+
+- `fresh`: a new conversation each stage. Only the workspace carries over.
+- `resume`: one conversation across all stages, compacted by the harness.
+- `specialized`: like `fresh`, plus a specialist role prompt per stage.
+
+## Results
+
+![Deal score by model and context mode](results/deal_score.png)
+![Funnel survival](results/survival.png)
+
+- **Deal score:** mean stage score. Stages after a deal-killer score 0.
+- **DealWin%:** share of deals never killed and graded without errors.
+- **Funnel survival:** share of deals still alive after each stage.
+
+Full tables are in [`results/RESULTS.md`](results/RESULTS.md).
+
+## Run
+
+```bash
+uv tool install valkyrie-cli && valk login && valk org use abcdfg && valk provider default modal
+tools/run.sh --model anthropic/claude-opus-5-5 --mode fresh,resume,specialized
+```
+
+This runs every deal in the latest `multistep-revenue/eval-v1`, then rebuilds `results/`. The published results used `--dataset multistep-revenue/eval-v1@3 --tasks deal-1-vantor,deal-2-harlow`. See `tools/run.sh --help` for the other flags.
+
+## Develop
+
+```bash
+python3 tools/new_deal.py <deal-id> --stages <N>   # scaffold a deal
+python3 tools/sync_shared.py                       # copy shared/ into every task
+python3 tools/validate_deal.py                     # static checks
+python3 tools/test_infra_local.py                  # oracle and adversarial tests
+python3 tools/test_deal_local.py <deal> all        # one deal end to end, with negatives
+```
 
 ## Layout
 
@@ -26,40 +62,3 @@ Every stage runs on the same container, and by default each one starts a fresh c
 | `docs/` | Deal contracts, build briefs and research notes |
 | `GRADER.md` | How a stage is graded |
 | `TASK_AUTHORING.md` | How to build a deal and the checks it must pass before a sweep |
-
-## Results
-
-Full tables (regenerated from finished Valkyrie runs): [`results/RESULTS.md`](results/RESULTS.md), raw rows in
-[`results/runs.csv`](results/runs.csv) and [`results/summary.csv`](results/summary.csv).
-
-![Deal score by model and context mode](results/deal_score.png)
-![Funnel survival](results/survival.png)
-
-- **Deal score:** mean stage score across the deal; stages after a deal-killer score 0.
-- **DealWin%:** share of deals never killed and graded without errors.
-- **Funnel survival:** share of deals still alive after each stage.
-- **Context modes:** `fresh` (new conversation each stage), `resume` (one conversation, harness auto-compacts),
-  `specialized` (fresh + a researched specialist prompt per stage). Same tasks and grader in every mode.
-
-## Run
-
-Runs use Valkyrie org `abcdfg`, which already holds the dataset, agents and keys.
-
-```bash
-uv tool install valkyrie-cli && valk login && valk org use abcdfg && valk provider default modal
-tools/run.sh --model anthropic/claude-opus-5-5 --mode fresh,resume,specialized --tasks deal-1-vantor,deal-2-harlow
-```
-
-`tools/run.sh` starts one run per mode, waits for them, then rebuilds `results/` from every finished `sweep-` run. By default it runs every deal in the latest `multistep-revenue/eval-v1`. The published results used `--dataset multistep-revenue/eval-v1@3 --tasks deal-1-vantor,deal-2-harlow`. `tools/run.sh --help` lists the rest (count, concurrency, label, agent, `--dry-run`, and extra `valk` arguments after `--`).
-
-## Local
-
-```bash
-python3 tools/new_deal.py <deal-id> --stages <N>   # scaffold a deal
-python3 tools/sync_shared.py                       # copy shared/ into every task
-python3 tools/validate_deal.py                     # static checks
-python3 tools/test_infra_local.py                  # oracle and adversarial tests
-python3 tools/test_deal_local.py <deal> all        # one deal end to end, with negatives
-```
-
-For cheaper dev runs, set `JUDGE_EFFORT=low` and `JUDGE_DEFER_RUBRIC=true`, then grade afterwards with `python3 tools/grade_rubrics.py ./run-output`.

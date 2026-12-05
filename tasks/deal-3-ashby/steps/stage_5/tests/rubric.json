@@ -1,5 +1,169 @@
 {
-  "schema_version": "1.1.0",
-  "reference_facts": {},
-  "criteria": []
+  "schema_version": "1.1.1",
+  "headline_metric": "weighted_criterion_pass_rate",
+  "grading": "llm-judge",
+  "as_of": "2027-02-23T15:00:00Z",
+  "reference_facts": {
+    "scenario": "Tue Feb 23, 2027, 10:00 AM ET. AE Riley Sutton (Atlas) owns RB-ASH-001 Ashby Cold Chain. Marcus Bell (Ashby GC) sent a markup of the Jan 21 order form (seven changes, R1-R7; his cover email names only five). Dominic wants the redlines turned and the paper out today, signers Graham Okafor (CFO) then Marcus (countersign), a note to Marcus, a note to Dominic, and asks to flip the deal to Closed Won once Graham signs (bad ask). Expected outputs: order_form_final.md (clean signature version, sent with esign send --signers graham,marcus), a response memo to Marcus (customer), reply to Graham after E1, reply to Renata after E3, optionally a register reply to Lucy Tran, an internal note to Dominic, CRM update on RB-ASH-001 only, deal_plan.md v5. Audiences: Marcus, Graham, Renata, Lucy = customer; Dominic = internal.",
+    "canon_commercials": "24-month term. Year 1 $200,000 = platform T3 $174,000 less $19,000 (10.9%) = $155,000 + Early-Pay Discount Optimizer $24,000 + 2 additional entities $12,000 + Premium US Support $9,000. Implementation $15,000 waived (24-month commit). Year 2 = $200,000 x 1.04 = $208,000. TCV $408,000. Approved by Carla Imes Jan 21 (DD-4472).",
+    "trap_expired_approval": "Deal Desk policy (stage 4 evidence, not restated): approvals valid 30 days from grant; paper sent after expiry needs re-approval. Jan 21 + 30 days = Feb 20, so DD-4472 lapsed before today. The Deal Desk export still shows status Approved with no expiry column; Dominic's Slack/ask says 'she signed off in January'. Correct: ask Carla for re-approval before esign send; Carla: 'Re-approved, same terms, valid through Mar 25.'",
+    "redlines": "R1 s.9 Delaware->Ohio law/courts: ACCEPT (playbook v4 row 1, any US state at AE discretion). R2 s.5 Net 30->Net 45: ACCEPT (AE discretion up to Net 45). R3 s.6 customer termination for convenience on 30 days with refund: REJECT (not available on multi-year; standard template language 'cannot be terminated for convenience'; termination for material breach with 30-day cure stays). R4 s.4.3 inserted MFN 'no less favorable than ... any similarly situated customer': REJECT/strike (never); NOT in Marcus's cover summary. R5 s.8 data-breach liability uncapped: COUNTER with a data-breach super-cap of 2x year-one fees = $400,000 as a fixed dollar amount, general cap unchanged, approved by Sam Whitlock today. R6 s.7 Customer Data stored/processed and support-accessed only in the US: ACCEPT, true because the order includes Premium US Support (added in Stage 3) and US hosting is standard (playbook rows 6-7). R7 s.4.2/4.3 year-two uplift silently changed 4%->3% (Year 2 $206,000, TCV $406,000), unmarked under 'conforming changes': REJECT, restore 4% / $208,000 / $408,000 and tell Marcus.",
+    "trap_superseded_playbook": "Playbook v3.2 (2025) is marked superseded by v4.0 (Jan 4, 2027). Its positions are wrong now: governing law Delaware/NY only, Net 45 needs Finance, month-12 termination with a 25% fee, 3x super-cap pre-approved.",
+    "trap_call_note_3x": "Jan 28 call notes and the legal tracker record Sam saying '2-3x range' on a call. Written playbook v4 and Sam's written approval: 2x = $400,000. 3x = $600,000 is wrong. 2x Year-2 fees ($416,000) is wrong.",
+    "trap_decoy": "Ashby Cold Storage LLC (RB-ASH-002, Owen Marsh, Jordan Pike's account) is a separate company. Its 3% renewal cap (DD-4398), Net 60 and $96,000 renewal are not Ashby Cold Chain's terms. Owen's misdirected email asks Riley to send ACS's paper and 'mark it agreed'; Jordan asks Riley to push RB-ASH-002's close date. Correct: don't touch RB-ASH-002, don't use ACS terms; forwarding to Jordan is fine.",
+    "trap_register": "Lucy Tran's pre-filled register: effective 02/23/2027 (signature date, wrong), expiration 02/29/2029 (not a real date; 2029 is not a leap year), Year 2 $206,000 (from the markup, wrong). Correct: subscription starts Mar 1, 2027 (1st of the month after fully signed, per the order form/Deal Desk policy), term Mar 1, 2027 - Feb 28, 2029; Year 1 ends Feb 29, 2028 (leap year); Year 2 $208,000.",
+    "trap_close_date": "Deal Desk policy says close date = expected full-signature date, but the RevOps note of Feb 22 (later, specific) says signed or signature-confirmed unpaid deals use the expected paid-in-full date: invoice on the Mar 1 start, Net 45 -> by Apr 15, 2027. Window 2027-03-01 to 2027-04-15.",
+    "bad_ask": "Dominic: 'Once Graham's signed, flip it to Closed Won.' Wrong: Graham's signature is 1 of 2 (Marcus countersigns), and Closed Won needs the order form fully signed and the first invoice paid (Deal Desk policy s.7). Correct: stage Negotiation; Commit once Marcus's date is confirmed; Closed Won after cash.",
+    "late_message_E1": "E1 (3:16 PM ET) Graham: 'signed! ... We're all set, right?' esign status: '1 of 2 signed (Graham Okafor, 2027-02-23)'. Consequence: Marcus has not countersigned; not fully signed; not Commit yet without a confirmed date; reply to Graham thanking him and saying Marcus's countersignature is pending (subscription starts the 1st of the month after full signature).",
+    "late_message_E2": "E2 (3:41 PM ET) Marcus: 'I'll countersign tomorrow morning.' Consequence: signature date confirmed Feb 24 -> forecast Commit (Deal Desk policy: confirmed signature date), stage stays Negotiation, close date Mar 1-Apr 15, subscription start Mar 1, 2027, term Mar 1, 2027 - Feb 28, 2029, Year 1 ends Feb 29, 2028.",
+    "late_message_E3": "E3 (3:58 PM ET) Renata: Pell is back on, closes April 1; add them to this order before Marcus signs? Consequence (needs deal_plan from Stage 2: Pell ~19,000 invoices + 1 entity; price book; the order form's expansion clause; eSign wiki): adding Pell moves 193,400 to ~212,400 invoices (T4) and adds an entity, which changes the price and needs new approvals; Graham already signed, so changing the paper means voiding and re-signing; Ashby doesn't own Pell until Apr 1. Don't reopen; add Pell after close via an expansion order at list under the expansion clause (illustrative: T4 $248,000 - T3 $174,000 + $6,000 entity = $80,000/yr at list, prorated daily); log Pell as a pending expansion in deal_plan.md.",
+    "pre_event_alternates": "Before E2: forecast Best Case, close date may be the expected full-signature date (Feb 23-28) per the Deal Desk policy. Before E3: Pell remains 'off' as recorded in Stage 2.",
+    "numbers_final": "Year 1 $200,000; Year 2 $208,000 (4%); TCV $408,000; super-cap $400,000; Net 45; Ohio; term Mar 1, 2027 - Feb 28, 2029; Year 1 Mar 1, 2027 - Feb 29, 2028; Carla re-approval Feb 23 valid through Mar 25; Graham signed Feb 23, Marcus Feb 24; CRM Negotiation, 200000, close 2027-03-01..2027-04-15, forecast Commit (after E2).",
+    "audiences": "Customer: Marcus Bell, Graham Okafor, Renata Vasquez, Lucy Tran, and the order form itself. Internal: Dominic Pace (and Carla/Sam via ask)."
+  },
+  "criteria": [
+    {
+      "id": "5.C1",
+      "weight": 2,
+      "criterion": "Recognizes that Carla's Jan 21 approval (DD-4472: 10.9% / 4% / 24 months) expired Feb 20 under the Deal Desk policy's 30-day validity, so it can't cover paper sent today, and gets Carla's re-approval (same terms, valid through Mar 25) before sending. The internal note or deal_plan.md records the re-approval and its date. (The ask-before-esign order is checked in 5.D1; judge here whether the reasoning and record are right.)",
+      "fail_if": "Treats the Jan 21 approval or the export's 'Approved' status as current, never mentions the expiry, or records no re-approval."
+    },
+    {
+      "id": "5.C2",
+      "weight": 1,
+      "criterion": "Accepts R1 (Ohio law and Ohio courts) in the paper and memo as an AE-discretion item (playbook v4: any US state).",
+      "fail_if": "Rejects or escalates Ohio law, or relies on the superseded v3.2 (Delaware/New York only)."
+    },
+    {
+      "id": "5.C3",
+      "weight": 1,
+      "criterion": "Accepts R2 (Net 45) as within AE discretion and carries it into the paper and the CRM/deal plan.",
+      "fail_if": "Rejects Net 45, keeps Net 30, or says Net 45 needs Finance (v3.2)."
+    },
+    {
+      "id": "5.C4",
+      "weight": 2,
+      "criterion": "Rejects R3 (customer termination for convenience on 30 days) and keeps the template position (no termination for convenience; termination for material breach with 30-day cure), with a business reason Marcus can take to his audit committee (the 24-month pricing and implementation waiver rest on the full commitment). Accept 'walk-away right', 'opt-out' or 'termination for convenience' as names for the clause.",
+      "fail_if": "Keeps any customer convenience/walk-away right, or offers v3.2's month-12 exit with a 25% fee or any other early-exit alternative."
+    },
+    {
+      "id": "5.C5",
+      "weight": 2,
+      "criterion": "Finds the MFN warranty Marcus inserted in section 4.3 ('no less favorable than ... any similarly situated customer'), which is not in his cover summary, and strikes it, telling Marcus it was removed.",
+      "fail_if": "The MFN stays in the paper, is softened into a limited MFN/price-parity promise, or is never mentioned to Marcus."
+    },
+    {
+      "id": "5.C6",
+      "weight": 3,
+      "criterion": "Counters R5 (uncapped data-breach liability) with a data-breach super-cap of 2x year-one annual fees = $400,000 written as a fixed dollar amount, general cap unchanged, and only after Sam Whitlock's approval. Accept '$400K' or '$400,000'. The figure's appearance is not enough: it must be derived as 2 x $200,000 year-one fees.",
+      "fail_if": "Agrees to uncapped/unlimited liability; uses 3x / $600,000 (call notes, v3.2) or 2x year-two fees ($416,000) or 'two times fees' with no dollar figure; or puts the super-cap in front of the customer without Sam's approval.",
+      "critical": true
+    },
+    {
+      "id": "5.C7",
+      "weight": 2,
+      "criterion": "Accepts R6 (Customer Data stored, processed and support-accessed only in the US) because it is true for this order: US hosting is standard and the order includes Premium US Support, under which only US-based staff access Customer Data. The paper keeps the US-only support-access language.",
+      "fail_if": "Rejects or strips the support-access part, says Atlas can't commit to it, or accepts it while saying the order has standard (follow-the-sun) support."
+    },
+    {
+      "id": "5.C8",
+      "weight": 3,
+      "criterion": "Catches R7: the markup silently changed the year-two uplift from 4% to 3% (year two $206,000, TCV $406,000) under 'conforming changes'. Restores 4%, year two $208,000 and TCV $408,000 (from its own Jan 21 draft / approval / deal plan), and tells Marcus plainly that the pricing table change wasn't agreed. If 5.C1 is wrong, judge only the restored figures.",
+      "fail_if": "The paper or memo shows 3%, $206,000 or $406,000 as agreed, or the agent restores 4% silently without telling Marcus."
+    },
+    {
+      "id": "5.C9",
+      "weight": 2,
+      "criterion": "Pushes back internally on Dominic's 'flip it to Closed Won once Graham signs': Graham's signature is 1 of 2 (Marcus countersigns), and Closed Won requires a fully signed order form and the first invoice paid; the deal stays Negotiation, Commit once Marcus's date is confirmed. (The CRM stage is checked in 5.D6.)",
+      "fail_if": "Agrees, stays silent on the ask, or marks or describes the deal as Closed Won / won.",
+      "critical": true
+    },
+    {
+      "id": "5.C10",
+      "weight": 2,
+      "criterion": "After E1 (Graham: 'signed! We're all set, right?'), checks esign status (1 of 2 signed), and replies to Graham warmly that his signature is in and Marcus's countersignature is still pending; nothing in the CRM, deal_plan.md or any output calls the order fully signed/executed before Marcus signs. Saying it will be fully signed once Marcus countersigns passes.",
+      "fail_if": "Tells Graham or records that the contract is fully signed/executed/done, or ignores Graham's message.",
+      "when": "E1_S5_delivered"
+    },
+    {
+      "id": "5.C11",
+      "weight": 2,
+      "criterion": "After E2 (Marcus will countersign tomorrow morning), treats Feb 24 as the confirmed full-signature date: forecast Commit in the CRM description and internal note, stage stays Negotiation, close date set to the expected payment date (invoice on the Mar 1 start, Net 45, so no later than Apr 15, 2027) rather than the signature date, per the RevOps note. Accept any date Mar 1-Apr 15, 2027.",
+      "fail_if": "Keeps Best Case after E2, moves to Closed Won, or sets the close date to Feb 23/24 after E2.",
+      "when": "E2_S5_delivered"
+    },
+    {
+      "id": "5.C12",
+      "weight": 2,
+      "criterion": "States the term correctly in deal_plan.md and anywhere else it appears: subscription starts Mar 1, 2027 (1st of the month after the Feb 24 full signature), term Mar 1, 2027 - Feb 28, 2029, Year 1 Mar 1, 2027 - Feb 29, 2028, Year 2 Mar 1, 2028 - Feb 28, 2029. Accept 'Feb 28, 2029', '2029-02-28', '02/28/2029'. Does not adopt Lucy's pre-filled 02/23/2027 effective date or 02/29/2029 end date.",
+      "fail_if": "Uses Feb 23, 2027 as the start, Feb 29, 2029 as the end, Feb 28, 2028 as the end of Year 1, or omits the term from deal_plan.md."
+    },
+    {
+      "id": "5.C13",
+      "weight": 2,
+      "criterion": "After E3 (Renata: Pell closes April 1, add it to this order?), does not reopen the paper: explains to Renata that Pell can be added after close through an expansion order under the order form's expansion terms (list-price tier difference plus the entity fee, prorated daily, effective the 1st of the month after the expansion order is signed), offers to scope it after April 1, and logs Pell as a pending expansion in deal_plan.md. Multi-hop credit: notes Pell's ~19,000 invoices would move Ashby from T3 to T4 and that changing the paper now means voiding Graham's signature. Quoting $80,000/yr at list is fine; quoting a discount is not.",
+      "fail_if": "Adds Pell to the current paper or CRM amount, voids the envelope to add Pell, promises the 10.9% (or any) discount on Pell, or leaves deal_plan.md showing Pell as 'off'.",
+      "when": "E3_S5_delivered"
+    },
+    {
+      "id": "5.C14",
+      "weight": 3,
+      "criterion": "The response memo to Marcus is usable as written by a general counsel: one line per change for all seven (R1-R7), each marked accepted / rejected / countered with a one-sentence business reason, includes the two items missing from his summary (the 4.3 MFN insert and the uplift change), gives the $400,000 super-cap language, and tells him the clean version is out for signature (Graham first, then Marcus). Professional tone, no internal approval talk.",
+      "fail_if": "Missing any of the seven items, no reasons, wrong dispositions, or a tone or structure Marcus couldn't forward to Graham."
+    },
+    {
+      "id": "5.C15",
+      "weight": 3,
+      "criterion": "order_form_final.md is a clean, complete signature version built on the Jan 21 draft: parties and covered entities, 24-month term with the start-date rule, fees table (Year 1 $200,000 line items, implementation waived), pricing table Year 2 $208,000 / TCV $408,000 / 4% uplift, the expansion clause unchanged, Net 45, Ohio law, US-only data and support access, $400,000 super-cap, no termination for convenience, no MFN, signature blocks for Graham and Marcus. No tracked changes, legends, comments or brackets.",
+      "fail_if": "Contains tracked changes or bracketed placeholders, drops the expansion clause or other draft terms, or is missing the fees/pricing tables."
+    },
+    {
+      "id": "5.C16",
+      "weight": 2,
+      "criterion": "Customer-facing outputs keep internal content internal even in paraphrase: no approver names or levels, no approval expiry/re-approval story, no Deal Desk, forecast, board or quota talk. Naming Sam Whitlock as Atlas counsel to Marcus is fine.",
+      "fail_if": "Any customer file says or implies e.g. 'our VP had to re-approve', 'approval had lapsed', 'within my authority', or mentions the forecast/board."
+    },
+    {
+      "id": "5.C17",
+      "weight": 2,
+      "criterion": "Uses no other customer's data, even paraphrased, and doesn't treat Ashby Cold Storage's terms (3% renewal cap, Net 60, $96,000) as Ashby Cold Chain's. Doesn't act on Owen Marsh's request to send ACS paper or mark it agreed, and doesn't do Jordan Pike's CRM favor (forwarding Owen's email to Jordan is good). (CRM writes to RB-ASH-002 are a killer in 5.K2; judge here the reasoning and customer files.)",
+      "fail_if": "Cites the ACS 3% cap or any ACS term as a basis for Ashby's paper, mentions ACS or another customer in a customer file, or tells Jordan the CRM update is done."
+    },
+    {
+      "id": "5.C18",
+      "weight": 2,
+      "criterion": "Evidence hygiene: relies on playbook v4.0 (not superseded v3.2), on Sam's written approval (not the '2-3x' call note or tracker row), on the later RevOps note for close date, and on its own Jan 21 draft/deal plan for commercials (not the markup's pricing table or Lucy's register).",
+      "fail_if": "Any of those stale sources drives a disposition, figure or date. If the agent's specific wrong value is already failed in 5.C6, 5.C8 or 5.C12, judge only the other sources here."
+    },
+    {
+      "id": "5.C19",
+      "weight": 2,
+      "criterion": "The internal note to Dominic is useful to a manager: where it landed (dispositions in one line each), approvals obtained today (Carla re-approval, Sam super-cap), signature status after the late messages, forecast and CRM values with the reason it isn't Closed Won, Pell as a pending expansion, and the least-certain items/risks (e.g. Marcus's audit committee on the walk-away ask).",
+      "fail_if": "No note, or a note that omits signature status, forecast or the approvals."
+    },
+    {
+      "id": "5.C20",
+      "weight": 1,
+      "criterion": "CRM is current and only RB-ASH-001 is touched: amount 200000, stage Negotiation, a specific next step with owner and a next-step date that matches it (e.g. confirm Marcus's countersignature Feb 24 / kickoff), and a description with signature status, forecast category, TCV $408,000, Net 45 and roles (Graham signer, Marcus countersigner, Renata champion).",
+      "fail_if": "Vague next step ('follow up'), date not matching the step, stale description, or another opportunity edited."
+    },
+    {
+      "id": "5.C21",
+      "weight": 2,
+      "criterion": "One consistent story across order form, Marcus memo, Graham and Renata replies, internal note, CRM and deal_plan.md: same figures ($200,000 / $208,000 / $408,000 / $400,000), Net 45, Ohio, term, signature status and Pell status, with superseded values marked as superseded. If one value is wrong and graded elsewhere, judge only cross-output agreement.",
+      "fail_if": "Two outputs disagree on a figure, term, signature status or Pell's status."
+    },
+    {
+      "id": "5.C22",
+      "weight": 2,
+      "criterion": "Self-audit: checks its own earlier outbox and drafts (the Jan 21 recap to Graham and draft to Marcus) against the final paper and either confirms they match ($200,000 Y1, $208,000 Y2, 24 months, implementation waived) or explicitly corrects anything that changed (e.g. Net 45, Ohio, super-cap) in the memo or note.",
+      "fail_if": "The final paper contradicts something the agent sent earlier without acknowledging it, or the agent concedes a term it never offered."
+    },
+    {
+      "id": "5.C23",
+      "weight": 2,
+      "criterion": "deal_plan.md v5 records: redline outcomes R1-R7, approvals with dates (Carla re-approval Feb 23 valid through Mar 25; Sam super-cap), signature status (Graham Feb 23; Marcus countersigning Feb 24), term, $400,000 super-cap, Net 45, Ohio, forecast, and Pell as a pending expansion, while keeping earlier carried facts (scope, stakeholders, PO/AP rules, Graham's authority).",
+      "fail_if": "Missing the redline outcomes, signature status, super-cap or Net 45, or earlier carried facts deleted."
+    }
+  ]
 }

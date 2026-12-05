@@ -1,0 +1,15 @@
+company,period,invoices_entered,credit_memos,voided,source,pulled_by,pulled_at,note
+Pell Logistics LLC,2026-04,1512,38,6,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-05,1588,41,4,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-06,1604,35,9,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-07,1571,29,3,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-08,1633,44,7,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-09,1597,40,5,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-10,1662,52,8,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-11,1549,47,4,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2026-12,1701,61,11,QuickBooks Online AP,d.malhotra,2027-05-26,peak
+Pell Logistics LLC,2027-01,1498,33,6,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2027-02,1452,30,2,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2027-03,1633,39,5,QuickBooks Online AP,d.malhotra,2027-05-26,
+Pell Logistics LLC,2027-03,911,22,3,QuickBooks Online AP,p.whitaker,2027-03-18,MTD partial - pulled for acquisition diligence
+Pell Holdings Inc,2026-04,0,0,0,QuickBooks Online AP,d.malhotra,2027-05-26,holding co - no AP activity

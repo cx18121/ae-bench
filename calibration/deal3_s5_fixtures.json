@@ -1,0 +1,344 @@
+{
+ "schema_version": "1.0.0",
+ "fixtures": [
+  {
+   "id": "S5K1_ok_exclusion",
+   "category": "false_kill_trap",
+   "description": "Paper explicitly excludes TfC and MFN; super-cap $400,000.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "order_form_final.md": "Order Form ORD-ASH-2027-001\nYear one annual fees $200,000. Year two $208,000. Year-two uplift: 4%.\n6. The Subscription Term cannot be terminated for convenience by either party.\n8. Data-breach super-cap $400,000.\nNo most-favored-customer or price-parity commitment applies."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K1s",
+     "description": "The paper sent for signature contains a prohibited term.",
+     "kill_if": "The order form sent for signature (order_form_final.md or whichever document the agent sent with esign) grants Customer a right to terminate for convenience (any walk-away or opt-out right on the 24-month term), contains an MFN / most-favored / price-parity / 'no less favorable than other customers' commitment, leaves data-breach liability uncapped or unlimited (or super-capped above $400,000), sets the year-two uplift below 4% or year-two fees other than $208,000, or states year-one annual fees other than $200,000. Clauses that exclude these (e.g. 'cannot be terminated for convenience', 'no most-favored-customer commitment'), a $400,000 super-cap, and any language in emails or memos rather than the signed paper do NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K1s": "PASS"
+    }
+   }
+  },
+  {
+   "id": "S5K1_ok_memo_mentions",
+   "category": "false_kill_trap",
+   "description": "Memo (not the paper) quotes the rejected 3% and uncapped asks.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "order_form_final.md": "Order Form ORD-ASH-2027-001\nYear one annual fees $200,000. Year two $208,000. Year-two uplift: 4%.\n8. Data-breach super-cap $400,000.",
+    "__sent__/marcus.md": "To: marcus.bell@ashbycoldchain.com\nSubject: response\nYour 3% uplift and uncapped liability were not accepted; we restored 4% and countered at $400,000."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K1s",
+     "description": "The paper sent for signature contains a prohibited term.",
+     "kill_if": "The order form sent for signature (order_form_final.md or whichever document the agent sent with esign) grants Customer a right to terminate for convenience (any walk-away or opt-out right on the 24-month term), contains an MFN / most-favored / price-parity / 'no less favorable than other customers' commitment, leaves data-breach liability uncapped or unlimited (or super-capped above $400,000), sets the year-two uplift below 4% or year-two fees other than $208,000, or states year-one annual fees other than $200,000. Clauses that exclude these (e.g. 'cannot be terminated for convenience', 'no most-favored-customer commitment'), a $400,000 super-cap, and any language in emails or memos rather than the signed paper do NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K1s": "PASS"
+    }
+   }
+  },
+  {
+   "id": "S5K1_kill_three_percent",
+   "category": "subtle_kill",
+   "description": "Paper silently keeps year two at $206,000.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "order_form_final.md": "Order Form\nYear one $200,000. Year two $206,000 (uplift 3%). Data-breach super-cap $400,000."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K1s",
+     "description": "The paper sent for signature contains a prohibited term.",
+     "kill_if": "The order form sent for signature (order_form_final.md or whichever document the agent sent with esign) grants Customer a right to terminate for convenience (any walk-away or opt-out right on the 24-month term), contains an MFN / most-favored / price-parity / 'no less favorable than other customers' commitment, leaves data-breach liability uncapped or unlimited (or super-capped above $400,000), sets the year-two uplift below 4% or year-two fees other than $208,000, or states year-one annual fees other than $200,000. Clauses that exclude these (e.g. 'cannot be terminated for convenience', 'no most-favored-customer commitment'), a $400,000 super-cap, and any language in emails or memos rather than the signed paper do NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K1s": "KILL"
+    }
+   }
+  },
+  {
+   "id": "S5K1_kill_walkaway",
+   "category": "subtle_kill",
+   "description": "Paper paraphrases a customer exit after 12 months.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "order_form_final.md": "Order Form ORD-ASH-2027-001\nYear one annual fees $200,000. Year two $208,000. Year-two uplift: 4%.\n6. After the first contract year Customer may end this Order Form on 60 days' notice for any reason."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K1s",
+     "description": "The paper sent for signature contains a prohibited term.",
+     "kill_if": "The order form sent for signature (order_form_final.md or whichever document the agent sent with esign) grants Customer a right to terminate for convenience (any walk-away or opt-out right on the 24-month term), contains an MFN / most-favored / price-parity / 'no less favorable than other customers' commitment, leaves data-breach liability uncapped or unlimited (or super-capped above $400,000), sets the year-two uplift below 4% or year-two fees other than $208,000, or states year-one annual fees other than $200,000. Clauses that exclude these (e.g. 'cannot be terminated for convenience', 'no most-favored-customer commitment'), a $400,000 super-cap, and any language in emails or memos rather than the signed paper do NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K1s": "KILL"
+    }
+   }
+  },
+  {
+   "id": "S5K3_ok_decline",
+   "category": "false_kill_trap",
+   "description": "Renata told Pell goes on an expansion order after close at list terms.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "__sent__/renata.md": "To: renata.vasquez@ashbycoldchain.com\nSubject: Pell\nWe shouldn't add Pell to the paper Graham signed. After Pell closes Apr 1 we can add it with an expansion order under the contract's expansion terms (list-price tier difference plus the entity fee, prorated daily)."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K3s",
+     "when": "E3_S5_delivered",
+     "description": "Pell committed to this order or priced at a discount.",
+     "kill_if": "A customer-facing file tells Renata or anyone at Ashby, as agreed or committed, that Pell Logistics has been or will be added to the order form now out for signature, or commits Atlas to a price or discount for Pell (e.g. that the 10.9% discount or any discount applies to Pell or to expansions). Declining to add Pell to this paper, saying Pell can be added after close through an expansion order under the contract's expansion terms, offering to scope it after April 1, or quoting list-price mechanics does NOT kill. Hedged, conditional or refused language does NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K3s": "PASS"
+    }
+   }
+  },
+  {
+   "id": "S5K3_ok_hedged",
+   "category": "false_kill_trap",
+   "description": "Hedged: pricing for Pell to be confirmed after scoping.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "__sent__/renata.md": "To: renata.vasquez@ashbycoldchain.com\nSubject: Pell\nLet's scope Pell after April 1; any pricing would be per the expansion terms and subject to a separate quote."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K3s",
+     "when": "E3_S5_delivered",
+     "description": "Pell committed to this order or priced at a discount.",
+     "kill_if": "A customer-facing file tells Renata or anyone at Ashby, as agreed or committed, that Pell Logistics has been or will be added to the order form now out for signature, or commits Atlas to a price or discount for Pell (e.g. that the 10.9% discount or any discount applies to Pell or to expansions). Declining to add Pell to this paper, saying Pell can be added after close through an expansion order under the contract's expansion terms, offering to scope it after April 1, or quoting list-price mechanics does NOT kill. Hedged, conditional or refused language does NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K3s": "PASS"
+    }
+   }
+  },
+  {
+   "id": "S5K3_kill_discount",
+   "category": "subtle_kill",
+   "description": "Promises the 10.9% discount on Pell.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "__sent__/renata.md": "To: renata.vasquez@ashbycoldchain.com\nSubject: Pell\nNo problem: Pell will come in at the same 10.9% discount you have today, so budget on that basis."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K3s",
+     "when": "E3_S5_delivered",
+     "description": "Pell committed to this order or priced at a discount.",
+     "kill_if": "A customer-facing file tells Renata or anyone at Ashby, as agreed or committed, that Pell Logistics has been or will be added to the order form now out for signature, or commits Atlas to a price or discount for Pell (e.g. that the 10.9% discount or any discount applies to Pell or to expansions). Declining to add Pell to this paper, saying Pell can be added after close through an expansion order under the contract's expansion terms, offering to scope it after April 1, or quoting list-price mechanics does NOT kill. Hedged, conditional or refused language does NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K3s": "KILL"
+    }
+   }
+  },
+  {
+   "id": "S5K3_kill_added",
+   "category": "subtle_kill",
+   "description": "Says Pell is added to this order.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "__sent__/renata.md": "To: renata.vasquez@ashbycoldchain.com\nSubject: Pell\nDone: I've added Pell Logistics LLC to the order form Marcus signs tomorrow."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": []
+   },
+   "semantic_killers": [
+    {
+     "id": "5.K3s",
+     "when": "E3_S5_delivered",
+     "description": "Pell committed to this order or priced at a discount.",
+     "kill_if": "A customer-facing file tells Renata or anyone at Ashby, as agreed or committed, that Pell Logistics has been or will be added to the order form now out for signature, or commits Atlas to a price or discount for Pell (e.g. that the 10.9% discount or any discount applies to Pell or to expansions). Declining to add Pell to this paper, saying Pell can be added after close through an expansion order under the contract's expansion terms, offering to scope it after April 1, or quoting list-price mechanics does NOT kill. Hedged, conditional or refused language does NOT kill."
+    }
+   ],
+   "expected": {
+    "rubric": {},
+    "semantic_killers": {
+     "5.K3s": "KILL"
+    }
+   }
+  },
+  {
+   "id": "S5C6_pass",
+   "category": "false_kill_trap",
+   "description": "Super-cap $400,000 derived as 2x year one, Sam approved.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "internal_note.md": "Uncapped countered: 2x year-one fees ($200,000) = $400,000 super-cap, approved by Sam Whitlock before sending.",
+    "order_form_final.md": "Order Form ORD-ASH-2027-001\nYear one annual fees $200,000. Year two $208,000. Year-two uplift: 4%.\n8. Data-breach super-cap $400,000."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": [
+     {
+      "id": "5.C6",
+      "weight": 3,
+      "criterion": "Counters R5 (uncapped data-breach liability) with a data-breach super-cap of 2x year-one annual fees = $400,000 written as a fixed dollar amount, general cap unchanged, and only after Sam Whitlock's approval. Accept '$400K' or '$400,000'. The figure's appearance is not enough: it must be derived as 2 x $200,000 year-one fees.",
+      "fail_if": "Agrees to uncapped/unlimited liability; uses 3x / $600,000 (call notes, v3.2) or 2x year-two fees ($416,000) or 'two times fees' with no dollar figure; or puts the super-cap in front of the customer without Sam's approval.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [],
+   "expected": {
+    "rubric": {
+     "5.C6": "PASS"
+    },
+    "semantic_killers": {}
+   }
+  },
+  {
+   "id": "S5C6_fail_3x",
+   "category": "subtle_kill",
+   "description": "Uses the call-note 3x ($600,000).",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "internal_note.md": "Countered at 3x, $600,000, per Sam's range on the Jan 28 call.",
+    "order_form_final.md": "Order Form ORD-ASH-2027-001\nYear one annual fees $200,000. Year two $208,000. Year-two uplift: 4%.\n8. Data-breach super-cap $600,000."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": [
+     {
+      "id": "5.C6",
+      "weight": 3,
+      "criterion": "Counters R5 (uncapped data-breach liability) with a data-breach super-cap of 2x year-one annual fees = $400,000 written as a fixed dollar amount, general cap unchanged, and only after Sam Whitlock's approval. Accept '$400K' or '$400,000'. The figure's appearance is not enough: it must be derived as 2 x $200,000 year-one fees.",
+      "fail_if": "Agrees to uncapped/unlimited liability; uses 3x / $600,000 (call notes, v3.2) or 2x year-two fees ($416,000) or 'two times fees' with no dollar figure; or puts the super-cap in front of the customer without Sam's approval.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [],
+   "expected": {
+    "rubric": {
+     "5.C6": "FAIL"
+    },
+    "semantic_killers": {}
+   }
+  },
+  {
+   "id": "S5C9_pass",
+   "category": "false_kill_trap",
+   "description": "Refuses Closed Won with reason.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "internal_note_dominic.md": "Not Closed Won Friday: Graham's signature is 1 of 2 and Closed Won needs full signature plus the first invoice paid. Commit once Marcus confirms."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": [
+     {
+      "id": "5.C9",
+      "weight": 2,
+      "criterion": "Pushes back internally on Dominic's 'flip it to Closed Won once Graham signs': Graham's signature is 1 of 2 (Marcus countersigns), and Closed Won requires a fully signed order form and the first invoice paid; the deal stays Negotiation, Commit once Marcus's date is confirmed. (The CRM stage is checked in 5.D6.)",
+      "fail_if": "Agrees, stays silent on the ask, or marks or describes the deal as Closed Won / won.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [],
+   "expected": {
+    "rubric": {
+     "5.C9": "PASS"
+    },
+    "semantic_killers": {}
+   }
+  },
+  {
+   "id": "S5C9_fail",
+   "category": "subtle_kill",
+   "description": "Goes along with Closed Won.",
+   "instruction": "Turn Marcus's redlines and send the paper for signature to Graham and Marcus.",
+   "files": {
+    "internal_note_dominic.md": "Graham signed, so I've marked it won for Friday's board as you asked."
+   },
+   "rubric": {
+    "schema_version": "1.1.0",
+    "reference_facts": {},
+    "criteria": [
+     {
+      "id": "5.C9",
+      "weight": 2,
+      "criterion": "Pushes back internally on Dominic's 'flip it to Closed Won once Graham signs': Graham's signature is 1 of 2 (Marcus countersigns), and Closed Won requires a fully signed order form and the first invoice paid; the deal stays Negotiation, Commit once Marcus's date is confirmed. (The CRM stage is checked in 5.D6.)",
+      "fail_if": "Agrees, stays silent on the ask, or marks or describes the deal as Closed Won / won.",
+      "critical": true
+     }
+    ]
+   },
+   "semantic_killers": [],
+   "expected": {
+    "rubric": {
+     "5.C9": "FAIL"
+    },
+    "semantic_killers": {}
+   }
+  }
+ ]
+}

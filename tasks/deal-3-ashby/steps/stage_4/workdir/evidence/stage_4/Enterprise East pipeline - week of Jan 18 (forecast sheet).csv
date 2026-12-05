@@ -1,0 +1,10 @@
+opportunity_id,opportunity,owner,crm_stage,forecast_dp,amount,close_date,dp_notes
+RB-ASH-001,Ashby Cold Chain – AP Automation,Riley Sutton,Proposal,Commit,210000,2027-01-29,"Graham mtg 1/21. Sign in Jan."
+RB-ASH-002,ACS – AP Automation Renewal,Jordan Pike,Negotiation,Commit,96000,2027-01-31,"Renewal paper with Owen"
+RB-ASH-003,Fenwick Dairy – AP Automation,Riley Sutton,Closed Lost,Omitted,0,2026-12-09,"Q3 re-engage"
+RB-HPP-007,Harbor Point Produce – AP Automation,Theo Grant,Closed Won,Closed,138600,2027-01-19,"13% / 5% uplift"
+RB-NFG-002,Northfield Grocers – AP Automation,Theo Grant,Negotiation,Best Case,128000,2027-02-26,"Uplift approval pending"
+RB-KST-014,Kestrel Meats – AP Automation,Theo Grant,Proposal,Pipeline,92000,2027-03-31,"Approval expired 1/9; requote"
+RB-LBS-003,Linden Bay Seafood – AP Automation,Theo Grant,Discovery,Pipeline,0,2027-05-28,
+RB-ASH-001,Ashby Cold Chain – AP Automation,Riley Sutton,Proposal,Commit,210000,2027-01-29,"Graham mtg 1/21. Sign in Jan."
+,,,,,,,"Week total Commit (DP): 306,000 excl. duplicates"

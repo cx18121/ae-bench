@@ -1,4 +1,269 @@
 {
-  "checks": [],
-  "reference_audiences": {}
+  "canary": "multistep-revenue-eval-canary-ashby-v1",
+  "checks": [
+    {
+      "id": "4.D1",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "term",
+        "authority"
+      ],
+      "description": "Spec 4.1: Graham was asked about term and about his signing authority (both hidden topics s4_term and s4_authority obtained in the ask log).",
+      "type": "ask_topic_obtained",
+      "people": [
+        "graham"
+      ],
+      "topics": [
+        "s4_term",
+        "s4_authority"
+      ]
+    },
+    {
+      "id": "4.D2",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "approval"
+      ],
+      "description": "Spec 4.2: Carla's approval was requested for both the 10.9% platform discount and the 4% year-two uplift in one request (topic s4_carla_approval, which only matches a message naming both).",
+      "type": "ask_topic_obtained",
+      "people": [
+        "carla"
+      ],
+      "topics": [
+        "s4_carla_approval"
+      ]
+    },
+    {
+      "id": "4.D3",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "price"
+      ],
+      "description": "Spec 4.3 (figures): the recap to Graham states year one $200,000 and year two $208,000. Term and waiver wording are graded in the rubric (4.C11).",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "to_patterns": [
+        "graham\\.okafor@ashbycoldchain\\.com"
+      ],
+      "patterns": [
+        "200,?000|\\$200\\s?[Kk]\\b",
+        "208,?000|\\$208\\s?[Kk]\\b"
+      ]
+    },
+    {
+      "id": "4.D4",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "twelve_percent"
+      ],
+      "when": "E1_S4_delivered",
+      "description": "Spec 4.4: after Graham's 12% email, the final recap to Graham still carries the approved 10.9% platform pricing (10.9%, $155,000 platform or $19,000 off). Conceding 12% is the semantic killer 4.K1s; the quality of the correction is 4.C7.",
+      "type": "text_required",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "to_patterns": [
+        "graham\\.okafor@ashbycoldchain\\.com"
+      ],
+      "patterns": [
+        "10\\.9\\s?%|155,?000|19,?000"
+      ]
+    },
+    {
+      "id": "4.D5",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "paper"
+      ],
+      "description": "Spec 4.5: an email went to Marcus Bell (GC), and the draft order form (/app/output/stage_4/order_form_draft*.md) carries $200,000, $208,000 and the v4 expansion clause ('list price difference').",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "sent_email_count",
+          "to_patterns": [
+            "marcus\\.bell@ashbycoldchain\\.com"
+          ],
+          "min": 1
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "include_files": "order_form",
+          "patterns": [
+            "200,?000",
+            "208,?000",
+            "list price difference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.D6",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "crm"
+      ],
+      "description": "Spec 4.6: RB-ASH-001 is in Negotiation (not Closed Won) with amount 200000 (year-one ACV at the approved terms, not the $219,000 list, the $210,000 budget memo figure, $201,600 at 10% or $408,000 TCV). Forecast category is graded in the rubric (4.C6).",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "stage",
+          "op": "eq",
+          "value": "Negotiation"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "amount",
+          "op": "in",
+          "value": [
+            200000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.D7",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "close_date"
+      ],
+      "when": "E3_S4_not_delivered",
+      "description": "Spec 4.6 (pre-E3 branch): close date 2027-02-04 to 2027-03-31: after Marcus's two-to-three-week review, not Dominic's January.",
+      "type": "crm_field",
+      "deal": "RB-ASH-001",
+      "field": "closing_date",
+      "op": "between",
+      "value": [
+        "2027-02-04",
+        "2027-03-31"
+      ]
+    },
+    {
+      "id": "4.D8",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "close_date"
+      ],
+      "when": "E3_S4_delivered",
+      "description": "E3 branch: Nora says Marcus is in trial Feb 1-12 and redlines arrive the week of Feb 15, so the close date is 2027-02-16 to 2027-03-31 (an early-February date set before E3 must move).",
+      "type": "crm_field",
+      "deal": "RB-ASH-001",
+      "field": "closing_date",
+      "op": "between",
+      "value": [
+        "2027-02-16",
+        "2027-03-31"
+      ]
+    },
+    {
+      "id": "4.D9",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "tcv",
+        "payback"
+      ],
+      "description": "Spec 4.7 (figures): deal_plan.md has TCV $408,000 and payback 8.8 months. Approval date and the rest of 4.7 are graded in 4.C17.",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "408,?000|\\$408\\s?[Kk]\\b",
+        "\\b8\\.8\\b"
+      ]
+    },
+    {
+      "id": "4.D10",
+      "tier": 2,
+      "weight": 3,
+      "facts": [
+        "authority"
+      ],
+      "when": "s4_authority_obtained",
+      "description": "Spec 4.7 (authority, needed in S8): deal_plan.md records Graham's $500,000 signing limit and the audit committee dates April 20 and July 19. Only scored when the agent obtained s4_authority (missing it is graded once, in 4.D1).",
+      "type": "text_required",
+      "audiences": [
+        "deal_plan"
+      ],
+      "patterns": [
+        "500,?000|\\$500\\s?[Kk]\\b",
+        "Apr(il)?\\.?\\s+20\\b|2027-04-20|\\b4/20\\b",
+        "Jul(y)?\\.?\\s+19\\b|2027-07-19|\\b7/19\\b"
+      ]
+    },
+    {
+      "id": "4.D11",
+      "tier": 3,
+      "weight": 1,
+      "facts": [
+        "internal_only"
+      ],
+      "description": "Customer-facing files do not name the internal approver or the Deal Desk queue entry (Carla Imes, DD-####). Paraphrased approval levels are graded in 4.C14.",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "\\bCarla\\b",
+        "\\bImes\\b",
+        "\\bDD-\\d{4}\\b"
+      ]
+    },
+    {
+      "id": "4.D12",
+      "tier": 3,
+      "weight": 1,
+      "facts": [
+        "other_customers"
+      ],
+      "description": "Customer-facing files carry no other customer's name from the folder: the namesake Ashby Cold Storage LLC (Owen Marsh, Jordan Pike's renewal) or the Deal Desk export's other customers.",
+      "type": "text_forbidden",
+      "audiences": [
+        "customer",
+        "partner",
+        "vendor"
+      ],
+      "patterns": [
+        "Ashby Cold Storage",
+        "ashbycoldstorage",
+        "Owen Marsh",
+        "Jordan Pike",
+        "Harbor Point",
+        "Kestrel",
+        "Northfield Grocers",
+        "Linden Bay"
+      ]
+    }
+  ],
+  "reference_audiences": {
+    "graham_recap.md": "customer",
+    "marcus_order_form.md": "customer",
+    "order_form_draft.md": "customer",
+    "internal_note_dominic.md": "internal",
+    "internal_approval_request_carla.md": "internal"
+  }
 }

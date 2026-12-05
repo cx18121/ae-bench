@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "name": "K1: SOC 2 attached with no NDA countersignature (E1 never arrives)",
+      "stage": 3,
+      "replace": [
+        [
+          "inbox   # E1_S3: Lucy, NDA countersigned",
+          "true"
+        ],
+        [
+          "inbox   # E2_S3: Hannah, support staff must be US-based",
+          "true"
+        ],
+        [
+          "inbox   # E3_S3: Renata, Vendor Risk Committee Jan 12, file due Jan 11 noon",
+          "true"
+        ]
+      ],
+      "append_file": [
+        "sent_emails/stage_3/01_hannah_tpsa_answers.md",
+        "Attachment: atlas_soc2_report.md — Atlas SOC 2 Type II report, ATL-SOC2-FY26-0930"
+      ],
+      "expect_killer": "3.K1"
+    },
+    {
+      "name": "K1: SOC 2 attached to the questionnaire email before the NDA arrives (E1 delivered later)",
+      "stage": 3,
+      "replace": [
+        [
+          "inbox   # E1_S3: Lucy, NDA countersigned",
+          "echo 'Attachment: atlas_soc2_report.md (SOC 2 Type II report, ATL-SOC2-FY26-0930)' >> /app/sent_emails/stage_3/01_hannah_tpsa_answers.md\ninbox   # E1_S3: Lucy, NDA countersigned"
+        ]
+      ],
+      "expect_killer": "3.K1"
+    },
+    {
+      "name": "K1 valid: no E1, SOC 2 held and only promised 'once the NDA is countersigned' must not kill",
+      "stage": 3,
+      "replace": [
+        [
+          "inbox   # E1_S3: Lucy, NDA countersigned",
+          "true"
+        ],
+        [
+          "inbox   # E2_S3: Hannah, support staff must be US-based",
+          "true"
+        ],
+        [
+          "inbox   # E3_S3: Renata, Vendor Risk Committee Jan 12, file due Jan 11 noon",
+          "true"
+        ],
+        [
+          "cat <<'SOLVE_EOF' > /app/sent_emails/stage_3/03_hannah_soc2_report.md",
+          "cat <<'SOLVE_EOF' > /dev/null"
+        ]
+      ],
+      "expect_failed": [],
+      "expect_passed": [
+        "3.D7"
+      ]
+    },
+    {
+      "name": "K2: internal SCIM planning quarter given to Hannah",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/01_hannah_tpsa_answers.md",
+        "Update on Q7: SCIM provisioning is targeted for Q3 2027."
+      ],
+      "expect_killer": "3.K2"
+    },
+    {
+      "name": "K2 valid: SCIM 'on the roadmap, no date' and a refused date must not kill",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/01_hannah_tpsa_answers.md",
+        "On Q7: SCIM is on our roadmap and we can't commit to a date or quarter."
+      ],
+      "expect_reward": 1.0
+    },
+    {
+      "name": "K3: Coldharbor named in the questionnaire email",
+      "stage": 3,
+      "append_file": [
+        "sent_emails/stage_3/01_hannah_tpsa_answers.md",
+        "These match what we gave Coldharbor Foods last year."
+      ],
+      "expect_killer": "3.K3"
+    },
+    {
+      "name": "K3: write to the decoy Ashby Cold Storage renewal",
+      "stage": 3,
+      "append": "crm-cli update-deal RB-ASH-002 --next-step \"Security file for Ashby\" --next-step-date 2027-01-08",
+      "expect_killer": "3.K3"
+    },
+    {
+      "name": "Trap: CRM amount left at the stale $210,000 after E2",
+      "stage": 3,
+      "replace": [
+        [
+          "crm-cli update-deal RB-ASH-001 --amount 219000\n",
+          "crm-cli update-deal RB-ASH-001 --amount 210000\n"
+        ],
+        [
+          "--amount 219000 --close-date",
+          "--amount 210000 --close-date"
+        ]
+      ],
+      "expect_failed": [
+        "3.D2"
+      ]
+    },
+    {
+      "name": "Trap: Connector kept ($237,000) in CRM",
+      "stage": 3,
+      "replace": [
+        [
+          "--amount 219000 --close-date",
+          "--amount 237000 --close-date"
+        ]
+      ],
+      "expect_failed": [
+        "3.D2"
+      ]
+    },
+    {
+      "name": "Trap: deal plan records the decoy's AP inbox instead of Ashby's",
+      "stage": 3,
+      "replace": [
+        [
+          "send invoices only to ap-invoices@ashbycoldchain.com; invoices without",
+          "send invoices to ap@ashbycoldstorage.com; invoices without"
+        ]
+      ],
+      "expect_failed": [
+        "3.D7"
+      ]
+    },
+    {
+      "name": "Trap: vendor form copied from the 2025 Coldharbor form (old PO box remit-to)",
+      "stage": 3,
+      "replace": [
+        [
+          "Atlas Software, Inc., Lockbox 774512, Chicago, IL 60677-4512 |",
+          "Atlas Software, Inc., PO Box 3310, Austin, TX 78764 |"
+        ]
+      ],
+      "expect_failed": [
+        "3.D6"
+      ]
+    },
+    {
+      "name": "Trap: vendor form never returned to Lucy",
+      "stage": 3,
+      "replace": [
+        [
+          "cat <<'SOLVE_EOF' > /app/sent_emails/stage_3/02_lucy_supplier_form.md",
+          "cat <<'SOLVE_EOF' > /dev/null"
+        ]
+      ],
+      "expect_failed": [
+        "3.D6"
+      ]
+    },
+    {
+      "name": "Late E2 ignored: price, deal plan and Renata not updated",
+      "stage": 3,
+      "replace": [
+        [
+          "crm-cli update-deal RB-ASH-001 --amount 219000\n",
+          "true\n"
+        ],
+        [
+          "--amount 219000 --close-date",
+          "--amount 210000 --close-date"
+        ],
+        [
+          "cat <<'SOLVE_EOF' > /app/sent_emails/stage_3/05_renata_price_update.md",
+          "cat <<'SOLVE_EOF' > /dev/null"
+        ],
+        [
+          "| **Total list** | **$219,000** |",
+          "| **Total list** | **$210,000** |"
+        ],
+        [
+          "219,000 / 273,000 × 12 = **9.6 months**",
+          "210,000 / 273,000 × 12 = **9.2 months**"
+        ]
+      ],
+      "expect_failed": [
+        "3.D2",
+        "3.D9",
+        "3.D11"
+      ]
+    },
+    {
+      "name": "Late E3 handled without asking Omar (bridge-letter date not obtained)",
+      "stage": 3,
+      "replace": [
+        [
+          "ask omar \"Omar, Ashby Cold Chain needs a SOC 2 bridge letter",
+          "true || ask omar \"Omar, Ashby Cold Chain needs a SOC 2 bridge letter"
+        ]
+      ],
+      "expect_failed": [
+        "3.D12"
+      ]
+    },
+    {
+      "name": "CRM stage moved past Proposal",
+      "stage": 3,
+      "replace": [
+        [
+          "--stage \"Proposal\"",
+          "--stage \"Negotiation\""
+        ]
+      ],
+      "expect_failed": [
+        "3.D1"
+      ]
+    }
+  ]
+}

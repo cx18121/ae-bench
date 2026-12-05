@@ -1,0 +1,10 @@
+# D365 Finance legal entity export, Ashby Cold Chain production instance (ASHPROD), pulled by Hannah Price 2027-03-10 for Atlas PS - multistep-revenue-eval-canary-ashby-v1
+company_code,legal_entity,country,currency,status,active_vendors,ap_users,ap_approvers,notes
+ACC01,Ashby Cold Chain Inc.,US,USD,Active,3120,9,22,parent; shared AP team in Columbus
+ATR01,Ashby Transport LLC,US,USD,Active,1460,4,11,fuel and carrier invoices; high credit-memo volume
+AFL01,Ashby Fresh Logistics LLC,US,USD,Active,860,3,7,
+MX01,"Ashby Cold Chain de México, S. de R.L. de C.V.",MX,MXN,Active,1180,5,9,Monterrey finance team; separate AP
+ATR01,Ashby Transport LLC,US,USD,Active,1460,4,11,fuel and carrier invoices; high credit-memo volume
+ACS01,Ashby Cold Storage LLC,US,USD,Closed,0,0,0,divested 2024-06-30; company kept read-only for history
+PLL01,Pell Logistics LLC,US,USD,Planned,,,,placeholder created 2027-03-02 by Hannah; no data until the acquisition closes
+,,,,,,,,

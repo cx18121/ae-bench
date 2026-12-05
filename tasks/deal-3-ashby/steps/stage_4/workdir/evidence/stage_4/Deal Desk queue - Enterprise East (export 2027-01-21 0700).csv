@@ -1,0 +1,9 @@
+request_id,created,customer,opportunity,request,requested_by,approver,status,decided,valid_through
+DD-4429,2026-12-18,Ashby Cold Chain,RB-ASH-001,"Platform discount 12% (hold for exec meeting)",Dominic Pace,,Draft,,
+DD-4438,2026-12-08,Kestrel Meats,RB-KST-014,"Platform discount 8%",Theo Grant,Dominic Pace,Approved,2026-12-10,2027-01-09
+DD-4441,2026-12-14,Linden Bay Seafood,RB-LBS-003,"Payment terms Net 60",Theo Grant,Finance (Controller),Rejected,2026-12-15,
+DD-4451,2027-01-11,Harbor Point Produce,RB-HPP-007,"Platform discount 13%; year-two uplift 5%; 24 months",Theo Grant,Carla Imes,Approved,2027-01-12,2027-02-11
+DD-4460,2027-01-19,Ashby Cold Storage LLC,RB-ASH-002,"Renewal platform discount 8%; 12 months",Jordan Pike,Dominic Pace,Approved,2027-01-19,2027-02-18
+DD-4460,2027-01-19,Ashby Cold Storage LLC,RB-ASH-002,"Renewal platform discount 8%; 12 months",Jordan Pike,Dominic Pace,Approved,2027-01-19,2027-02-18
+DD-4463,2027-01-20,Northfield Grocers,RB-NFG-002,"Year-two uplift 4%; 24 months",Theo Grant,Carla Imes,Pending,,
+DD-4466,2027-01-18,Ashby Cold Storage LLC,RB-ASH-002,"Payment terms Net 45",Jordan Pike,Dominic Pace,Approved,2027-01-18,2027-02-17

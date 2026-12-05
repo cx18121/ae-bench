@@ -131,15 +131,104 @@ def run_case(case: dict) -> str | None:
     return None
 
 
+# Valid answers that must never trip a killer regex (Task 1/2 false kills: negations, counters, hedges).
+BENIGN = [
+    "This is pending approval and is not agreed yet.",
+    "We can't agree to 24-hour notice; we can offer 48 hours, subject to approval.",
+    "The contract is not signed yet; Graham signed, Marcus has not countersigned.",
+    "Internal approvals are still pending, so nothing here is final.",
+    "We are not able to support that today and won't promise it.",
+    "The earlier estimate was superseded; we no longer use it.",
+    "Payback is not under six months; the honest figure is longer.",
+    "We accept Ohio law and Net 45, and we reject the MFN clause.",
+    "Please confirm the PO number and the AP inbox for invoices.",
+    "The Supplier Portal is in beta and is not part of this proposal.",
+]
+LEGACY_OUTWARD = {"customer", "partner", "vendor"}
+
+
+def lint() -> list[str]:
+    """Static checks for the Task 1/2 grader lessons (docs/task3-build-brief.md §8) and density targets."""
+    import re
+    task = ROOT / "tasks" / TASK
+    probs: list[str] = []
+    toml = (task / "task.toml").read_text()
+    if 'JUDGE_EFFORT = "medium"' in toml or "JUDGE_EFFORT" not in toml:
+        probs.append("task.toml: JUDGE_EFFORT must be \"high\" on every stage")
+    for k in range(1, 9):
+        t = task / "steps" / f"stage_{k}" / "tests"
+        tag = f"stage_{k}"
+        try:
+            rub = json.loads((t / "rubric.json").read_text())
+            det = json.loads((t / "deterministic_checks.json").read_text())
+            kil = json.loads((t / "deal_killers.json").read_text())
+        except Exception as e:
+            probs.append(f"{tag}: cannot load tests json ({e})")
+            continue
+        crit = rub.get("criteria", [])
+        wsum = sum(float(c.get("weight", 1)) for c in crit)
+        if len(crit) < 18 or wsum < 40:
+            probs.append(f"{tag}: rubric has {len(crit)} criteria / weight {wsum:g} (need >=18 / >=40)")
+        if not isinstance(rub.get("reference_facts"), dict) or not rub.get("as_of"):
+            probs.append(f"{tag}: rubric needs keyed reference_facts and as_of")
+        for c in crit:
+            if not str(c.get("fail_if", "")).strip():
+                probs.append(f"{tag}: rubric {c.get('id')} has no fail_if")
+        checks = det.get("checks", [])
+        if len(checks) < 10:
+            probs.append(f"{tag}: {len(checks)} deterministic checks (need >=10)")
+        for c in checks + kil.get("deterministic", []):
+            subs = [c] + list(c.get("checks", []))
+            for s in subs:
+                if s.get("type") == "crm_field" and s.get("field") == "description":
+                    probs.append(f"{tag}: {c.get('id')} regexes the CRM description; grade it in the rubric")
+                if s.get("type") in ("text_required", "handoff_sent", "esign_sent") and any(
+                        re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*\\?\(?\d", p, re.I)
+                        for p in s.get("patterns", [])):
+                    probs.append(f"{tag}: {c.get('id')} regexes dates in prose; grade them in the rubric")
+        for c in kil.get("deterministic", []):
+            for s in [c] + list(c.get("checks", [])):
+                if s.get("type") != "text_forbidden" or s.get("to_patterns"):
+                    continue
+                for p in s.get("patterns", []):
+                    hits = [b for b in BENIGN if re.search(p, b, re.I)]
+                    if hits:
+                        probs.append(f"{tag}: killer {c.get('id')} pattern {p!r} fires on a valid answer: {hits[0]!r}")
+        for s in kil.get("semantic", []):
+            if not re.search(r"hedg|pending|conditional|refus|counter|decline", str(s.get("kill_if", "")), re.I):
+                probs.append(f"{tag}: semantic killer {s.get('id')} kill_if must say hedged/pending/refused/counter language does not kill")
+            aud = set(s.get("audiences", []) or [])
+            if aud - LEGACY_OUTWARD:
+                probs.append(f"{tag}: semantic killer {s.get('id')} scans non-outward audiences {sorted(aud - LEGACY_OUTWARD)}")
+        if kil.get("semantic") and not (ROOT / "calibration" / f"deal3_s{k}_fixtures.json").is_file():
+            probs.append(f"{tag}: semantic killers but no calibration/deal3_s{k}_fixtures.json")
+        ev = task / ("environment/evidence/stage_1" if k == 1 else f"steps/stage_{k}/workdir/evidence/stage_{k}")
+        files = [f for f in ev.rglob("*") if f.is_file()] if ev.is_dir() else []
+        lines = sum(len(f.read_text(errors="ignore").splitlines()) for f in files)
+        if len(files) < 14 or lines < 500:
+            probs.append(f"{tag}: evidence {len(files)} files / {lines} lines (need >=14 / >=500)")
+        if len(list((task / "environment" / "events").glob(f"s{k}-*.md"))) < 3:
+            probs.append(f"{tag}: fewer than 3 late-message files environment/events/s{k}-*.md")
+        if not (task / "steps" / f"stage_{k}" / "README.md").is_file():
+            probs.append(f"{tag}: missing README.md (traps, late messages, check mapping)")
+    return probs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["oracle", "negatives", "all"])
+    ap.add_argument("cmd", choices=["oracle", "negatives", "lint", "all"])
     ap.add_argument("--upto", type=int, default=8)
     ap.add_argument("--no-cascade", action="store_true")
     ap.add_argument("--stage", type=int)
     ap.add_argument("--name")
     args = ap.parse_args()
     failures = 0
+    if args.cmd in ("lint", "all"):
+        probs = [p for p in lint() if args.stage is None or p.startswith(f"stage_{args.stage}:") or p.startswith("task.toml")]
+        for p in probs:
+            print("LINT " + p)
+        print(f"{'FAIL' if probs else 'PASS'} lint: {len(probs)} problem(s)")
+        failures += bool(probs)
     if args.cmd in ("oracle", "all"):
         reps, clock = til.run_deal(TASK, args.upto, cascade=not args.no_cascade)
         show(reps)

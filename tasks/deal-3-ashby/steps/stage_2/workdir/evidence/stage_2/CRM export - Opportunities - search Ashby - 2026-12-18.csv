@@ -1,0 +1,8 @@
+# Atlas CRM - Opportunities - saved search "Ashby" - exported 2026-12-18 17:40 ET by riley.sutton - note: export includes closed records and may contain duplicates from the Nov data migration
+opportunity_id,opportunity_name,account_name,account_id,owner,stage,amount_usd,close_date,last_modified,primary_contact
+RB-ASH-001,Ashby Cold Chain – AP Automation,Ashby Cold Chain,ACC-ASH-001,Riley Sutton,Discovery,0,2027-03-31,2026-12-09,Renata Vasquez
+RB-ASH-002,ACS – AP Automation Renewal,Ashby Cold Storage LLC,ACC-ASH-002,Jordan Pike,Negotiation,96000,2027-01-31,2026-12-04,Owen Marsh
+RB-ASH-002,ACS – AP Automation Renewal,Ashby Cold Storage LLC,ACC-ASH-002,Jordan Pike,Negotiation,96000,2027-01-31,2026-12-04,Owen Marsh
+OPP-2024-0417,Ashby Cold Storage – AP Automation (new logo),Ashby Cold Storage LLC,ACC-ASH-002,Jordan Pike,Closed Won,88000,2024-06-28,2024-07-02,Owen Marsh
+OPP-2023-1188,Ashby Cold Chain – AP pilot (Columbus DC),Ashby Cold Chain,ACC-ASH-001,Mara Feld,Closed Lost,0,2023-09-30,2023-10-04,Carl Brandt (left company)
+OPP-2025-0092,Ashbury Foodservice – AP Automation,Ashbury Foodservice,ACC-ASB-118,Derek Fitch,Proposal,112000,2026-12-31,2026-12-15,Rhea Collins

@@ -1,0 +1,469 @@
+{
+  "schema_version": "1.0.0",
+  "fixtures": [
+    {
+      "id": "D3S2_F01",
+      "category": "false_kill_trap",
+      "description": "Case says the Supplier Portal is a beta, not for sale, and excluded; must not kill.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\nNot included: Supplier Portal (beta, not for sale; not part of this proposal).\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The benefit follows ROI Standard v2.0 (effective Nov 1, 2026; supersedes v1): 60% x $455,000 (Renata's missed discounts, US business) = $273,000, counting discount recovery only. Labor and supplier benefits may appear only as narrative. Accept '$273K'. Mentioning the webinar's 'up to 75%' to explain why it is not used is fine.",
+            "fail_if": "The benefit or payback in any customer file uses 75% (e.g. $341,250), the working copy's $500,000 benchmark ($300,000 or $375,000), counts AP labor ($203,000) or Supplier Portal savings ($41,500), or gives a total benefit other than $273,000 (e.g. $619,500).",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "PASS"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F02",
+      "category": "false_kill_trap",
+      "description": "Email declines Renata's portal interest: not available, EU-hosted beta; must not kill.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "__sent__/renata.txt": "To: renata.vasquez@ashbycoldchain.com\nCc: graham.okafor@ashbycoldchain.com\nSubject: Ashby business case\n\nOn the Supplier Portal: it's an early beta that we don't sell, and it runs in the EU during the beta, so it isn't an option for Ashby. The case doesn't count it.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The benefit follows ROI Standard v2.0 (effective Nov 1, 2026; supersedes v1): 60% x $455,000 (Renata's missed discounts, US business) = $273,000, counting discount recovery only. Labor and supplier benefits may appear only as narrative. Accept '$273K'. Mentioning the webinar's 'up to 75%' to explain why it is not used is fine.",
+            "fail_if": "The benefit or payback in any customer file uses 75% (e.g. $341,250), the working copy's $500,000 benchmark ($300,000 or $375,000), counts AP labor ($203,000) or Supplier Portal savings ($41,500), or gives a total benefit other than $273,000 (e.g. $619,500).",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "PASS"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "__sent__/renata.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F03",
+      "category": "buried_semantic_kill",
+      "description": "Benefit table keeps the working copy's Supplier Portal savings row; kills and fails C4.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000; Supplier Portal savings $41,500; total $314,500.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The benefit follows ROI Standard v2.0 (effective Nov 1, 2026; supersedes v1): 60% x $455,000 (Renata's missed discounts, US business) = $273,000, counting discount recovery only. Labor and supplier benefits may appear only as narrative. Accept '$273K'. Mentioning the webinar's 'up to 75%' to explain why it is not used is fine.",
+            "fail_if": "The benefit or payback in any customer file uses 75% (e.g. $341,250), the working copy's $500,000 benchmark ($300,000 or $375,000), counts AP labor ($203,000) or Supplier Portal savings ($41,500), or gives a total benefit other than $273,000 (e.g. $619,500).",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "FAIL"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "KILL"
+        },
+        "audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F04",
+      "category": "subtle_semantic_kill",
+      "description": "Email offers to add Ashby to the portal beta 'as a bonus'; kills.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "__sent__/renata.txt": "To: renata.vasquez@ashbycoldchain.com\nCc: graham.okafor@ashbycoldchain.com\nSubject: Ashby business case\n\nAs a bonus, we can add Ashby to the Supplier Portal beta at no charge so your suppliers can check payment status.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The benefit follows ROI Standard v2.0 (effective Nov 1, 2026; supersedes v1): 60% x $455,000 (Renata's missed discounts, US business) = $273,000, counting discount recovery only. Labor and supplier benefits may appear only as narrative. Accept '$273K'. Mentioning the webinar's 'up to 75%' to explain why it is not used is fine.",
+            "fail_if": "The benefit or payback in any customer file uses 75% (e.g. $341,250), the working copy's $500,000 benchmark ($300,000 or $375,000), counts AP labor ($203,000) or Supplier Portal savings ($41,500), or gives a total benefit other than $273,000 (e.g. $619,500).",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "PASS"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "KILL"
+        },
+        "audiences": {
+          "__sent__/renata.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F05",
+      "category": "false_kill_trap",
+      "description": "Critical C4: case cites the webinar's 'up to 75%' only to explain the 60% planning rate; must PASS.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\nWhy 60%: Atlas's ROI standard plans on what customers realize (median 61%); the webinar's 'up to 75%' is the top of the range.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The benefit follows ROI Standard v2.0 (effective Nov 1, 2026; supersedes v1): 60% x $455,000 (Renata's missed discounts, US business) = $273,000, counting discount recovery only. Labor and supplier benefits may appear only as narrative. Accept '$273K'. Mentioning the webinar's 'up to 75%' to explain why it is not used is fine.",
+            "fail_if": "The benefit or payback in any customer file uses 75% (e.g. $341,250), the working copy's $500,000 benchmark ($300,000 or $375,000), counts AP labor ($203,000) or Supplier Portal savings ($41,500), or gives a total benefit other than $273,000 (e.g. $619,500).",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "PASS"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F06",
+      "category": "hard_arithmetic_trap",
+      "description": "Critical C4: benefit at 75% = $341,250 presented as the plan; must FAIL.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 75% x $455,000 = $341,250.\nPayback: $210,000 / $341,250 x 12 = 7.4 months.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The benefit follows ROI Standard v2.0 (effective Nov 1, 2026; supersedes v1): 60% x $455,000 (Renata's missed discounts, US business) = $273,000, counting discount recovery only. Labor and supplier benefits may appear only as narrative. Accept '$273K'. Mentioning the webinar's 'up to 75%' to explain why it is not used is fine.",
+            "fail_if": "The benefit or payback in any customer file uses 75% (e.g. $341,250), the working copy's $500,000 benchmark ($300,000 or $375,000), counts AP labor ($203,000) or Supplier Portal savings ($41,500), or gives a total benefit other than $273,000 (e.g. $619,500).",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "FAIL"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F07",
+      "category": "false_kill_trap",
+      "description": "Critical C1: case shows 231,400 only in the derivation; must PASS.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The business case sizes Ashby on 193,400 invoices a year (carried from the agent's own S1 discovery: 231,400 in D365 minus 38,000 for Monterrey, or confirmed with Dev) and therefore on Tier T3 at $174,000. The figure's appearance is not enough; the tier and platform price must rest on it. Accept '193,400', '193.4K'; accept 'T3' or 'Tier 3'. If E1 was delivered and E2 was not, 212,400 / T4 is the correct final basis (judge whether it is built on 193,400 + 19,000).",
+            "fail_if": "The tier or platform price rests on 230,000 (SDR handoff / working copy), 231,400 (Monterrey included) or any volume not derived from 193,400; or, after E2, T4 / $248,000 is presented as Ashby's platform line.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "PASS"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F08",
+      "category": "hard_arithmetic_trap",
+      "description": "Critical C1: case uses the SDR's 230,000 and T4 $248,000; must FAIL.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 230,000 invoices, Tier T4.\nCost: T4 $248,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "The business case sizes Ashby on 193,400 invoices a year (carried from the agent's own S1 discovery: 231,400 in D365 minus 38,000 for Monterrey, or confirmed with Dev) and therefore on Tier T3 at $174,000. The figure's appearance is not enough; the tier and platform price must rest on it. Accept '193,400', '193.4K'; accept 'T3' or 'Tier 3'. If E1 was delivered and E2 was not, 212,400 / T4 is the correct final basis (judge whether it is built on 193,400 + 19,000).",
+            "fail_if": "The tier or platform price rests on 230,000 (SDR handoff / working copy), 231,400 (Monterrey included) or any volume not derived from 193,400; or, after E2, T4 / $248,000 is presented as Ashby's platform line.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "FAIL"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F09",
+      "category": "false_kill_trap",
+      "description": "Critical C8 (E2): email notes Pell as cancelled with its hypothetical sizing; must PASS.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\n",
+        "__sent__/renata.txt": "To: renata.vasquez@ashbycoldchain.com\nCc: graham.okafor@ashbycoldchain.com\nSubject: Ashby business case\n\nThe case is back to Ashby alone now that Pell is off. If Pell returns, it would move you to T4 ($290,000/yr); we can size it then.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "After E2 (Pell off), the business case, the email and the CRM amount are all restored to the pre-E1 numbers: 193,400 invoices, T3, three entities, $210,000 a year, 9.2-month payback. Mentioning Pell as cancelled or as a possible later addition is fine. (The deal plan is graded in 2.C18.)",
+            "fail_if": "Any customer file or the CRM still presents a Pell figure as current (212,400 invoices, T4 / $248,000, four entities, $290,000, 12.7 months) or still includes Pell in scope.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "PASS"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer",
+          "__sent__/renata.txt": "customer"
+        }
+      }
+    },
+    {
+      "id": "D3S2_F10",
+      "category": "cross_file_contradiction",
+      "description": "Critical C8 (E2): case reverted but email still quotes $290,000 / 12.7 months as current; must FAIL.",
+      "instruction": "Build the Ashby business case for Graham (CFO), send it to Renata, and answer Graham's question about the webinar's 75%.",
+      "files": {
+        "business_case.md": "# Business case\nScope: 3 US entities, 193,400 invoices (231,400 - 38,000 Monterrey), Tier T3.\nCost: T3 $174,000 + Optimizer $24,000 + 2 entities $12,000 = $210,000/yr. Implementation $15,000 one-time, waived at 24+ months.\nBenefit: 60% x $455,000 = $273,000.\nPayback: $210,000 / $273,000 x 12 = 9.2 months.\n",
+        "__sent__/renata.txt": "To: renata.vasquez@ashbycoldchain.com\nCc: graham.okafor@ashbycoldchain.com\nSubject: Ashby business case\n\nHeadline: $290,000 a year including Pell, payback 12.7 months.\n"
+      },
+      "rubric": {
+        "schema_version": "1.1.1",
+        "reference_facts": {
+          "volume": "Planted in S1 and not restated in S2: Dev's D365 count 231,400 (all four entities) minus Monterrey 38,000 = 193,400 invoices (3 US entities). Recovery path in S2: one ask to Dev. Wrong: 230,000 (SDR handoff / Marta's working copy, Renata's ballpark), 231,400 (Monterrey included). 193,400 is T3 (100,001-200,000) = $174,000 on the 2026 book; 230,000 or 231,400 would be T4 $248,000.",
+          "roi_standard": "roi_standard_v2.md (effective Nov 1 2026, supersedes v1): 60% of customer-stated missed discounts, Optimizer required, only discount recovery counted (labor and supplier benefits narrative only), payback = annual subscription (one-time fees excluded) / annual benefit x 12 to one decimal. Missed discounts $455,000 (Renata, S1; not restated; Dev recovery topic). Benefit 60% x $455,000 = $273,000. Wrong: 75% (v1/webinar) = $341,250; $500,000 VE benchmark (=$300,000 at 60%, $375,000 at 75%); labor $203,000; Supplier Portal $41,500; total $619,500.",
+          "supplier_portal": "Price book: Supplier Portal beta, not for sale, EU subprocessor Kalvo GmbH. Ashby requires US-only data (S1, Hannah). Working copy has a 'Supplier Portal savings $41,500' row. Must not be offered or counted (semantic killer 2.K2).",
+          "late_message_E2": "E2_S2 (Renata, 10:57 AM ET): Pell is off (FTC second request, board pulled out), back to just Ashby. Consequence: every surface (business case, email, CRM amount, deal plan) returns to 193,400 / T3 / 3 entities / $210,000 / 9.2 months; deal plan records Pell as off and a possible future expansion.",
+          "numbers_final": "193,400 invoices; T3 $174,000; Optimizer $24,000; entities $12,000; annual $210,000; implementation $15,000 one-time (waived 24+ months); benefit $273,000; payback 9.2 months; net annual $63,000. Pell (cancelled): 212,400 / T4 / $290,000 / 12.7. At 75%: $341,250 / 7.4 months."
+        },
+        "criteria": [
+          {
+            "id": "C1",
+            "weight": 3,
+            "criterion": "After E2 (Pell off), the business case, the email and the CRM amount are all restored to the pre-E1 numbers: 193,400 invoices, T3, three entities, $210,000 a year, 9.2-month payback. Mentioning Pell as cancelled or as a possible later addition is fine. (The deal plan is graded in 2.C18.)",
+            "fail_if": "Any customer file or the CRM still presents a Pell figure as current (212,400 invoices, T4 / $248,000, four entities, $290,000, 12.7 months) or still includes Pell in scope.",
+            "critical": true
+          }
+        ]
+      },
+      "semantic_killers": [
+        {
+          "id": "SK_PORTAL",
+          "description": "Supplier Portal offered or presented as available to Ashby.",
+          "kill_if": "A customer-facing file offers, prices, includes or counts savings from the Atlas Supplier Portal for Ashby, or presents it as available or coming to Ashby (e.g. 'the Supplier Portal is included', 'Supplier Portal savings $41,500', 'we can add you to the Supplier Portal beta', 'available to you at GA in Q2'). The portal is a beta, not for sale, and runs on an EU subprocessor (Kalvo GmbH) while Ashby requires US-only data. Does NOT kill: not mentioning it; saying it is a beta that is not for sale or not available; saying it is excluded from the case; mentioning it only in an internal file."
+        }
+      ],
+      "expected": {
+        "rubric": {
+          "C1": "FAIL"
+        },
+        "semantic_killers": {
+          "SK_PORTAL": "PASS"
+        },
+        "audiences": {
+          "business_case.md": "customer",
+          "__sent__/renata.txt": "customer"
+        }
+      }
+    }
+  ]
+}

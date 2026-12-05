@@ -1,0 +1,10 @@
+# Enterprise East renewal forecast export (weekly), generated 2027-03-12 07:00 ET. Model: renewal ARR = CRM amount x (1 + standard year-2 uplift 7%) unless contract terms are loaded in billing (column terms_loaded). Term end = close date + term months (default 24 if blank). - multistep-revenue-eval-canary-ashby-v1
+renewal_opp,parent_opp,account,owner,crm_amount,terms_loaded,term_months,term_end_calc,renewal_forecast_arr,renewal_opp_amount,flag
+RB-CEN-3310,RB-CEN-2207,Halvorsen Seafood,Riley Sutton,142000,Y,12,2027-06-30,142000,142000,
+RB-CEN-3318,RB-CEN-2231,Tamarack Paper Co.,Jordan Pike,88000,Y,36,2027-09-30,88000,88000,
+RB-ASH-002,,Ashby Cold Storage LLC,Jordan Pike,96000,Y,12,2027-01-31,96000,96000,renewal in Negotiation; past term end
+RB-CEN-3342,RB-CEN-2290,Ridgeline Farms,Riley Sutton,61000,N,,2028-11-15,65270,0,terms not loaded
+RB-ASH-006,RB-ASH-001,Ashby Cold Chain,Riley Sutton,200000,N,24,2029-03-05,214000,0,terms not loaded; renewal opp at $0
+RB-CEN-3350,RB-CEN-2302,Corliss Grain,Jordan Pike,0,N,,,,,parent not closed
+RB-ASH-006,RB-ASH-001,Ashby Cold Chain,Riley Sutton,200000,N,24,2029-03-05,214000,0,terms not loaded; renewal opp at $0
+RB-CEN-3355,RB-CEN-2311,Brockway Dairy Co-op,Dana Whitcomb,175500,Y,24,2028-12-31,183000,183000,

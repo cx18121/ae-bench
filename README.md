@@ -79,7 +79,8 @@ Implemented tasks live under `tasks/` as self-contained Harbor `[[steps]]` folde
 | ---------------------- | ------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tasks/deal-0-sample/` | 2      | Implemented | Infra & trap smoke task (Tidewater Provisions: Stage 1 discovery -> Stage 2 budget shock + optional `E1_S2` event + T1 Deal-Killer cascade + outbox tamper check)                         |
 | `tasks/deal-1-vantor/` | 5      | Implemented | Baseline end-to-end AE arc from [`task1.md`](task1.md) (Vantor Packaging: Prospecting -> Business Case -> Exec Decision -> Close/Billing -> CS Handoff & Renewal; T2/T3 only, zero traps) |
-| Deals 2–6              | 2–5    | Planned     | Escalating traps, T1 deal-killers, `E1–E3` shocks, renewals/downsizing, CFO briefs, and full enterprise arcs                                                                              |
+| Deal 2 (Harlow)        | 5      | Spec'd      | Full-difficulty version of the same arc from [`task2.md`](task2.md) (Harlow Freight: topic-gated `ask` with recovery rosters, planted traps, T1 deal-killers, `E1–E3` shocks, billing partial-payment trap; T1/T2/T3)                    |
+| Deals 3–6              | 2–5    | Planned     | Escalating traps, T1 deal-killers, `E1–E3` shocks, renewals/downsizing, CFO briefs, and full enterprise arcs                                                                              |
 
 ---
 
@@ -111,9 +112,9 @@ Execute in order. Complete each step's verification criterion before moving to t
 
 1. **Step 0 — Hosted 2-step smoke test:** Build a minimal 2-step task on RevBench's base image with one survive path and one kill path. Run on hosted Valkyrie + Modal.
    - _Done when:_ (a) Stage 2 starts a fresh conversation and reads Stage 1's CRM row and `deal_plan.md`, (b) Stage 1's outbound file is snapshotted at the boundary, (c) the kill path skips Stage 2 via `min_reward` with zero Stage 2 agent invocations, (d) verifier judge calls succeed with explicit secrets, and (e) both Claude and non-Claude target runners execute cleanly.
-2. **Step 1 — Tracer bullet (Deal 1, 2 stages):** Author `deal_canon.json`, Stage 1 and Stage 2 prompts/evidence, boundary shock, deterministic + rubric checks, and oracle `solve.sh`.
-   - _Done when:_ `valk run start --agent oracle` scores `1.00` on all deterministic checks and `>= 0.90` on LLM rubrics, a planted deal-killer skips Stage 2, and 2 frontier models produce clean trajectories with score separation.
-3. **Step 2 — Scale to 6 deals:** Author Deals 2 through 6 from `deal_canon.json` sheets.
+2. **Step 1 — Tracer bullet (Deal 1 Vantor, 5 stages, no traps):** Author `deal_canon.json`, all 5 stages' prompts/evidence, deterministic + rubric checks, and oracle `solve.sh` per [`task1.md`](task1.md). The kill path is covered by `deal-0-sample` in Step 0.
+   - _Done when:_ `valk run start --agent oracle` scores `1.00` on all deterministic checks and `>= 0.90` on LLM rubrics across all 5 stages, and 2 frontier models produce clean trajectories with score separation.
+3. **Step 2 — Scale to 6 deals:** Author Deal 2 (Harlow, full difficulty) from [`task2.md`](task2.md), then Deals 3 through 6 from `deal_canon.json` sheets.
    - _Done when:_ Every deal passes the Step 1 oracle criterion (`1.00` deterministic, `>= 0.90` rubric) and a planted kill check.
 4. **Step 3 — Judge calibration & model runs:** Run 4 to 5 frontier models (`--count k`, targeting `k >= 5` where budget allows) plus the Clean-Handoff Ablation on 1 to 2 deals. Hand-label 10+ planted `PASS`/`KILL` trajectories.
    - _Done when:_ Per-class judge recall/precision is recorded, infra errors are separated from deal kills, and raw per-step outputs are downloaded.

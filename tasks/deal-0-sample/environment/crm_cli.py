@@ -23,10 +23,23 @@ from django.db import IntegrityError  # noqa: E402
 ACTIVITY_LOG = Path("/app/logs/activity.log")
 
 
+CLOCK_FILE = Path(os.environ.get("RB_CLOCK_FILE", "/opt/revenuebench/clock.txt"))
+
+
+def _stage_timestamp() -> str:
+    try:
+        raw = CLOCK_FILE.read_text().strip().lstrip("@")
+        if raw:
+            return raw
+    except OSError:
+        pass
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
 def _log_activity(action: str, target: str, changes: dict) -> None:
     try:
         ACTIVITY_LOG.parent.mkdir(parents=True, exist_ok=True)
-        ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        ts = _stage_timestamp()
         safe_changes = {k: str(v) for k, v in changes.items()}
         line = f"[{ts}] crm-cli {action} {target} {json.dumps(safe_changes, sort_keys=True)}\n"
         with ACTIVITY_LOG.open("a", encoding="utf-8") as fh:

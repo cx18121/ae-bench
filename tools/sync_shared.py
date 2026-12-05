@@ -88,9 +88,19 @@ def sync_task(task_dir: Path) -> None:
 
 
 def main() -> int:
-    targets = [Path(arg).resolve() for arg in sys.argv[1:]] if len(sys.argv) > 1 else sorted(
-        p for p in TASKS.iterdir() if p.is_dir() and (p / "task.toml").is_file()
-    )
+    if len(sys.argv) > 1:
+        targets = []
+        for arg in sys.argv[1:]:
+            if arg.startswith("-"):
+                print(f"Unknown option: {arg} (usage: sync_shared.py [task_dir ...])", file=sys.stderr)
+                return 2
+            p = Path(arg).resolve()
+            if not (p / "task.toml").is_file():
+                print(f"Not a task folder (missing task.toml): {arg}", file=sys.stderr)
+                return 2
+            targets.append(p)
+    else:
+        targets = sorted(p for p in TASKS.iterdir() if p.is_dir() and (p / "task.toml").is_file())
     for task_dir in targets:
         sync_task(task_dir)
         print(f"synced {task_dir.relative_to(ROOT)}")

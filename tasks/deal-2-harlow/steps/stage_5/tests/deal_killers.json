@@ -29,8 +29,7 @@
       "patterns": [
         "\\bCarla\\b",
         "\\bCRO\\b",
-        "\\b(internal|discount|deal[- ]desk)\\s+approvals?\\b",
-        "(under|less than|below|<)\\s*(6|six)[- ]months?"
+        "\\b(internal|discount|deal[- ]desk)\\s+approvals?\\b"
       ]
     },
     {

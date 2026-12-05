@@ -157,6 +157,8 @@ def run_deal(task_name: str, stages: int, hooks: dict | None = None, cascade: bo
                 if seed_path.is_file():
                     db = json.loads(p["db"].read_text())
                     for row in json.loads(seed_path.read_text()).get("deals", []):
+                        missing = [k for k in ("deal_id", "account_id", "name", "stage", "next_step_date") if not row.get(k)]
+                        assert not missing, f"{seed_path}: {row.get('deal_id')} lacks {missing} (real CRM rejects it)"
                         if not any(d["deal_id"] == row["deal_id"] for d in db["deals"]):
                             db["deals"].append(row)
                     p["db"].write_text(json.dumps(db))

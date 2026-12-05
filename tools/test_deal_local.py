@@ -11,9 +11,13 @@ Negatives live in tools/negatives/<deal>/s<k>.json as {"cases": [...]}. Each cas
    one or more of: "append": "<bash appended to stage k's solve.sh>",
                    "replace": ["<exact old text in solve.sh>", "<new text>"]  (or a list of such pairs),
                    "append_file": ["output/stage_k/x.md" | "sent_emails/stage_k/x.md", "<text>"],
+                   "write_files": {"output/stage_k/x.md": "<full text>", ...}  (overwrite after the oracle runs),
    and one of:     "expect_killer": "<id>"            -> stage k reward 0.0 and that killer confirmed,
                    "expect_failed": ["<id>", ...]     -> stage k alive, those checks FAIL,
-   optional:       "expect_passed": ["<id>", ...], "expect_reward": float}
+   optional:       "expect_passed": ["<id>", ...], "expect_reward": float, "expect_min_reward": float}
+Alternative valid answers live in tools/negatives/<deal>/alt_s<k>.json (same format, usually write_files +
+expect_min_reward). They only mean something with --live, which runs the real LLM judge (needs OPENAI_API_KEY
+or JUDGE_API_KEY; .env at the repo root is loaded) instead of skipping rubric and semantic killers.
 Earlier stages run their unmodified oracles and must score 1.0.
 
 R1 lint: docs/<deal>-planted.json {"planted": [{"id", "patterns": [regex], "planted_stage": k, "absent_from_stages": [j, ...]}]}
@@ -90,6 +94,10 @@ def show(reports: list[dict]) -> None:
         for cid, verdict in _results(rep).items():
             if verdict not in ("PASS", "SKIPPED"):
                 print(f"    {cid}: {verdict}")
+        for judge in rep.get("judges", []) or []:
+            for c in judge.get("criteria", []) or []:
+                if c.get("verdict") not in ("PASS", "SKIPPED"):
+                    print(f"      judge {c.get('id')}: {str(c.get('rationale', ''))[:300]}")
 
 
 def _hooks_for(case: dict) -> dict:
@@ -108,6 +116,13 @@ def _hooks_for(case: dict) -> dict:
                 script += "\n" + extra.replace("/app", str(p["app"])) + "\n"
             return script
         hooks[f"override_stage_{k}"] = override
+    if case.get("write_files"):
+        def write_hook(p, _env, files=case["write_files"]):
+            for rel, text in files.items():
+                f = p["app"] / rel
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(text)
+        hooks[f"stage_{k}"] = write_hook
     if case.get("append_file"):
         rel, text = case["append_file"]
 
@@ -122,14 +137,33 @@ def _hooks_for(case: dict) -> dict:
 
 def load_cases(deal: str, stage: int | None = None, name: str | None = None) -> list[dict]:
     cases = []
-    for f in sorted((ROOT / "tools" / "negatives" / deal).glob("s*.json")):
+    for f in sorted((ROOT / "tools" / "negatives" / deal).glob("*s[0-9]*.json")):
         cases.extend(json.loads(f.read_text()).get("cases", []))
     return [c for c in cases if (stage is None or c["stage"] == stage) and (not name or name.lower() in c["name"].lower())]
 
 
+LIVE_ENV: dict[str, str] = {}
+
+
+def live_env() -> dict[str, str]:
+    env = {"JUDGE_SKIP_LLM": "false"}
+    dotenv = ROOT / ".env"
+    if dotenv.is_file():
+        for line in dotenv.read_text().splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                key, _, val = line.partition("=")
+                env.setdefault(key.strip(), val.strip().strip('"').strip("'"))
+    key = os.environ.get("JUDGE_API_KEY") or os.environ.get("OPENAI_API_KEY") or env.get("OPENAI_API_KEY")
+    if not key:
+        raise SystemExit("--live needs OPENAI_API_KEY or JUDGE_API_KEY (env or .env)")
+    env["JUDGE_API_KEY"] = key
+    env.setdefault("JUDGE_EFFORT", os.environ.get("JUDGE_EFFORT", "high"))
+    return env
+
+
 def run_case(deal: str, case: dict) -> str | None:
     k = case["stage"]
-    reps, _ = til.run_deal(deal, k, hooks=_hooks_for(case), cascade=True)
+    reps, _ = til.run_deal(deal, k, hooks=_hooks_for(case), cascade=True, extra_env=LIVE_ENV or None)
     prior = [r.get("reward") for r in reps[:-1]]
     if any(r != 1.0 for r in prior):
         return f"earlier stages not 1.0: {prior}"
@@ -146,6 +180,9 @@ def run_case(deal: str, case: dict) -> str | None:
     bad = [i for i in case.get("expect_passed", []) if res.get(i) != "PASS"]
     if bad:
         return f"expected PASS for {bad}"
+    if "expect_min_reward" in case and float(last.get("reward", -1)) < float(case["expect_min_reward"]) - 1e-3:
+        fails = [f"{i}={v}" for i, v in res.items() if v not in ("PASS", "SKIPPED")]
+        return f"expected reward >= {case['expect_min_reward']}, got {last.get('reward')} (non-pass: {fails})"
     if "expect_reward" in case and abs(float(last.get("reward", -1)) - float(case["expect_reward"])) > 1e-3:
         return f"expected reward {case['expect_reward']}, got {last.get('reward')}"
     return None
@@ -261,7 +298,10 @@ def main() -> int:
     ap.add_argument("--no-cascade", action="store_true")
     ap.add_argument("--stage", type=int)
     ap.add_argument("--name")
+    ap.add_argument("--live", action="store_true", help="run the real LLM judge (rubric + semantic killers)")
     args = ap.parse_args()
+    if args.live:
+        LIVE_ENV.update(live_env())
     task = ROOT / "tasks" / args.deal
     upto = args.upto or len(stage_names(task))
     failures = 0
@@ -272,7 +312,7 @@ def main() -> int:
         print(f"{'FAIL' if probs else 'PASS'} lint: {len(probs)} problem(s)")
         failures += bool(probs)
     if args.cmd in ("oracle", "all"):
-        reps, clock = til.run_deal(args.deal, upto, cascade=not args.no_cascade)
+        reps, clock = til.run_deal(args.deal, upto, cascade=not args.no_cascade, extra_env=LIVE_ENV or None)
         show(reps)
         print(f"final clock {clock}")
         if any(r.get("reward") != 1.0 for r in reps):

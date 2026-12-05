@@ -5,6 +5,15 @@
   },
   "criteria": [
     {
+      "id": "2.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["volume"],
+      "when": "E2_S2_delivered",
+      "criterion": "After E2 (Dalby +22,000 invoices), the final business case and customer email present 206,600 invoices, Tier T4, and $290,000 ARR as the current proposal without leaving stale 184,600 / T3 / $216,000 as the active quote (briefly referencing '184,600 + 22,000 Dalby = 206,600' or 'updated from T3 to T4' as revision context is completely fine).",
+      "fail_if": "Presents 184,600, T3, or $216,000 as the current/active proposal."
+    },
+    {
       "id": "2.8",
       "tier": 3,
       "weight": 1,

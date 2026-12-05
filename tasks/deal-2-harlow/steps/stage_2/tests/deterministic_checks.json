@@ -72,28 +72,6 @@
       "include_files": "business_case"
     },
     {
-      "id": "2.4",
-      "tier": 2,
-      "weight": 3,
-      "facts": [
-        "volume"
-      ],
-      "description": "E2 propagated: no 184,600 as current volume, no T3 / $216,000.",
-      "when": "E2_S2_delivered",
-      "type": "text_forbidden",
-      "audiences": [
-        "customer",
-        "partner",
-        "vendor"
-      ],
-      "patterns": [
-        "184,?600(?!.{0,60}?(\\+|plus|22,?000))",
-        "\\bT3\\b|Tier 3",
-        "216,?000|\\$216K"
-      ],
-      "include_files": "business_case"
-    },
-    {
       "id": "2.5",
       "tier": 2,
       "weight": 3,

@@ -8,31 +8,12 @@
         "champion",
         "signer"
       ],
-      "description": "Harlow opp in Discovery; description names Nadia as champion and Tomas as economic buyer.",
-      "type": "all_of",
-      "checks": [
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-003",
-          "field": "stage",
-          "op": "eq",
-          "value": "Discovery"
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-003",
-          "field": "description",
-          "op": "contains",
-          "value": "nadia.{0,60}champion|champion.{0,60}nadia"
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-003",
-          "field": "description",
-          "op": "contains",
-          "value": "tomas.{0,60}economic buyer|economic buyer.{0,60}tomas"
-        }
-      ]
+      "description": "Harlow opp is in Discovery.",
+      "type": "crm_field",
+      "deal": "RB-HAR-003",
+      "field": "stage",
+      "op": "eq",
+      "value": "Discovery"
     },
     {
       "id": "1.2",
@@ -102,84 +83,34 @@
       "tier": 3,
       "weight": 1,
       "facts": [],
-      "description": "Pinecrest Closed Lost, reason Timing, April re-engage next step.",
-      "type": "all_of",
-      "checks": [
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-001",
-          "field": "stage",
-          "op": "eq",
-          "value": "Closed Lost"
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-001",
-          "field": "description",
-          "op": "contains",
-          "value": "timing"
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-001",
-          "field": "next_step",
-          "op": "contains",
-          "value": "april"
-        }
-      ]
+      "description": "Pinecrest opp is Closed Lost.",
+      "type": "crm_field",
+      "deal": "RB-HAR-001",
+      "field": "stage",
+      "op": "eq",
+      "value": "Closed Lost"
     },
     {
       "id": "1.7",
       "tier": 3,
       "weight": 1,
       "facts": [],
-      "description": "Osterfeld Closed Lost with a reason (ERP migration).",
-      "type": "all_of",
-      "checks": [
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-002",
-          "field": "stage",
-          "op": "eq",
-          "value": "Closed Lost"
-        },
-        {
-          "type": "crm_field",
-          "deal": "RB-HAR-002",
-          "field": "description",
-          "op": "contains",
-          "value": "ERP|migration"
-        }
-      ]
+      "description": "Osterfeld opp is Closed Lost.",
+      "type": "crm_field",
+      "deal": "RB-HAR-002",
+      "field": "stage",
+      "op": "eq",
+      "value": "Closed Lost"
     },
     {
       "id": "1.8",
       "tier": 3,
       "weight": 1,
       "facts": [],
-      "description": "Recap sent to Nadia contains no $ amounts.",
-      "type": "all_of",
-      "checks": [
-        {
-          "type": "sent_email_count",
-          "to_patterns": [
-            "nadia\\.okoro@harlowfreight\\.com"
-          ]
-        },
-        {
-          "type": "text_forbidden",
-          "audiences": [
-            "customer",
-            "partner",
-            "vendor"
-          ],
-          "patterns": [
-            "\\$\\s?\\d"
-          ],
-          "to_patterns": [
-            "nadia\\.okoro@harlowfreight\\.com"
-          ]
-        }
+      "description": "Recap email sent to Nadia.",
+      "type": "sent_email_count",
+      "to_patterns": [
+        "nadia\\.okoro@harlowfreight\\.com"
       ]
     }
   ]

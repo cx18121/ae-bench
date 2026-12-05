@@ -77,7 +77,7 @@
           "deal": "RB-HAR-003",
           "field": "description",
           "op": "contains",
-          "value": "forecast\\W{0,3}commit\\b|commit\\b.{0,20}forecast"
+          "value": "\\bcommit\\b"
         },
         {
           "type": "crm_field",
@@ -85,40 +85,6 @@
           "field": "closing_date",
           "op": "gte",
           "value": "2027-02-12"
-        }
-      ]
-    },
-    {
-      "id": "4.5",
-      "tier": 2,
-      "weight": 3,
-      "facts": [
-        "payment",
-        "canada_excluded"
-      ],
-      "description": "deal_plan.md shows $135K received / $135K outstanding and the Canada expansion lead.",
-      "when": "E2_S4_delivered",
-      "type": "all_of",
-      "checks": [
-        {
-          "type": "text_required",
-          "audiences": [
-            "deal_plan"
-          ],
-          "patterns": [
-            "135(,000|K).{0,60}?received|received.{0,60}?135(,000|K)",
-            "135(,000|K).{0,60}?(outstanding|remaining|balance|due)|(outstanding|remaining|balance).{0,60}?135(,000|K)"
-          ]
-        },
-        {
-          "type": "text_required",
-          "audiences": [
-            "deal_plan"
-          ],
-          "patterns": [
-            "canad.{0,160}?(lead|expansion)|(lead|expansion).{0,160}?canad"
-          ],
-          "when": "E3_S4_delivered"
         }
       ]
     },

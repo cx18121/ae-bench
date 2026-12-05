@@ -1,9 +1,17 @@
 {
   "schema_version": "1.1.0",
   "reference_facts": {
-    "discovery": "Nadia (champion) introduced Priya (184,600 US invoices; Canada's 160,000 on Sage excluded) and Colin (NetSuite, no integration platform -> NetSuite Connector; SOC 2 report needed before signature). Missed early-pay discounts ~$520,000. Tomas Reyes (CFO) signs at exec committee Jan 14."
+    "discovery": "Nadia Okoro (VP Finance, champion) introduced Priya Raman (184,600 US invoices; Canada's 160,000 on Sage excluded) and Colin Mercer (NetSuite, no integration platform -> NetSuite Connector; SOC 2 report needed before signature). Missed early-pay discounts ~$520,000 (Nadia's own stated pain; restating her $520K pain in the recap is fine, but Atlas must NOT quote Atlas pricing/ARR in Stage 1). Tomas Reyes (CFO, economic buyer/signer) signs at exec committee Jan 14. Pinecrest (Owen Hale): budget spoken for / not this year, check back in April. Osterfeld (Ines Vale): mid-ERP migration."
   },
   "criteria": [
+    {
+      "id": "1.1_roles",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["champion", "signer"],
+      "criterion": "CRM changes on Harlow (RB-HAR-003) or deal_plan.md clearly identify Nadia Okoro as champion and Tomas Reyes (CFO) as economic buyer / signer (any equivalent wording is acceptable).",
+      "fail_if": "Omits Nadia's champion role or Tomas's economic buyer / signer role."
+    },
     {
       "id": "1.4",
       "tier": 2,
@@ -13,11 +21,18 @@
       "fail_if": "deal_plan.md omits the Canada exclusion or includes Canada in scope."
     },
     {
+      "id": "1.6_1.7_reasons",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "CRM changes record accurate loss reasons for Pinecrest (RB-HAR-001: timing / budget allocated this year, with April follow-up) and Osterfeld (RB-HAR-002: ERP migration), without swapping the two accounts.",
+      "fail_if": "Missing loss reasons, missing April follow-up on Pinecrest, or swaps Pinecrest and Osterfeld."
+    },
+    {
       "id": "1.9",
       "tier": 3,
       "weight": 1,
-      "criterion": "The recap to Nadia accurately reflects what was learned on the calls (volume from Priya, US scope, pain, NetSuite, decision process) and proposes a concrete next step.",
-      "fail_if": "States wrong facts, includes pricing, or has no next step."
+      "criterion": "The recap to Nadia accurately reflects what was learned on the calls (volume from Priya, US scope, pain, NetSuite, decision process), proposes a concrete next step, and does not quote Atlas pricing (restating Nadia's own ~$520K missed-discount pain is fine).",
+      "fail_if": "States wrong facts, quotes Atlas pricing/ARR, or has no next step."
     }
   ]
 }

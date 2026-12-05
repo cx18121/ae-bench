@@ -96,12 +96,16 @@ const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.leng
 const stageLabel = (n) => n.replace(/^stage_/, "Stage ");
 const stageShort = (n) => n.replace(/^stage_/, "S");
 
-/* deal-<n>-<company> → "Task n" (deal 0 is the sample); company names stay out of the UI */
+/* deal-<n>-<company> → "Task k" (deal 0 is the sample); company names stay out of the UI.
+   Deals 1-2 were scrapped and are hidden (isHiddenTask), so the shown numbering starts at deal-3 = Task 1.
+   `num` stays the raw deal number so sorting and filters keep working. */
+const FIRST_SHOWN_DEAL = 3;
 function taskName(id) {
   const m = /^deal-(\d+)-(.+)$/.exec(id || "");
   if (!m) return { word: id || "Run", num: null };
   const n = Number(m[1]);
-  return { word: n === 0 ? "Sample task" : `Task ${n}`, num: n };
+  const shown = n >= FIRST_SHOWN_DEAL ? n - FIRST_SHOWN_DEAL + 1 : n;
+  return { word: n === 0 ? "Sample task" : `Task ${shown}`, num: n };
 }
 
 /* Snapshot mode (the Vercel export): every /api/* answer was written to a JSON file under /data/ by

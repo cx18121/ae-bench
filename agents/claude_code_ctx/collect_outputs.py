@@ -34,24 +34,16 @@ CLAUDE_HOME = Path.home() / ".claude"
 CTX_STATE_PATH = Path.home() / ".rb_agent_ctx" / "session_id"
 
 
-# context_mode=specialized: fresh context + one specialist role per stage, chosen from the
+# context_mode=specialized: fresh context + one specialist system prompt per stage
+# (roles/*.md, from reports/Specialized sales agent system prompts.md), chosen from the
 # stage title ("# Stage N — Title"). Checked in order, so handoff wins over close.
+ROLES_DIR = Path(__file__).resolve().parent / "roles"
 STAGE_ROLES = [
-    (("handoff", "renewal", "customer success", "close-out", "onboard"),
-     "Customer Success Manager. You take over a signed account: confirm what was sold, "
-     "hand it off cleanly to delivery, and set up the renewal."),
-    (("prospect", "discovery", "first conversation", "follow-up"),
-     "Sales Development Representative / discovery rep. You find and qualify the right account "
-     "and buyer, run discovery, and record what you learn for the colleagues who come after you."),
-    (("business case", "budget", "roi", "value"),
-     "Value Engineer. You turn discovery findings into a priced, quantified business case "
-     "that follows the company's price book and ROI standard."),
-    (("exec", "decision", "negotiat", "approval", "procurement", "legal", "security"),
-     "Account Executive (deal strategy). You run the executive decision and negotiation, "
-     "protecting margin and making only commitments the company can keep."),
-    (("close", "billing", "invoice", "contract", "order"),
-     "Deal Desk / Revenue Operations specialist. You execute the close: contract, billing "
-     "and CRM bookkeeping, booking revenue only when the facts support it."),
+    (("handoff", "renewal", "customer success", "close-out", "onboard"), "handoff"),
+    (("prospect", "discovery", "first conversation", "follow-up"), "discovery"),
+    (("business case", "budget", "roi", "value"), "value"),
+    (("exec", "decision", "negotiat", "approval", "procurement", "legal", "security"), "negotiation"),
+    (("close", "billing", "invoice", "contract", "order"), "close"),
 ]
 
 
@@ -60,12 +52,16 @@ def specialist_preamble(prompt_text: str) -> str:
     match = re.search(r"^#\s*Stage\s*(\d+)\s*[—:\-–]*\s*(.*)$", prompt_text, re.MULTILINE)
     number = match.group(1) if match else "?"
     title = (match.group(2).strip() if match else "").lower()
-    role = next((r for keys, r in STAGE_ROLES if any(k in title for k in keys)), None)
-    role = role or f"Stage {number} specialist on this deal team."
-    return (
-        f"Your role for this stage: {role}\n"
-        "Colleagues in other roles handled the earlier stages of this deal; you own only this stage.\n\n"
-    )
+    role = next((name for keys, name in STAGE_ROLES if any(k in title for k in keys)), None)
+    if role and (ROLES_DIR / f"{role}.md").is_file():
+        body = (ROLES_DIR / f"{role}.md").read_text(encoding="utf-8").strip()
+    else:
+        body = (
+            f"# Role\nYou are the Stage {number} specialist on this deal team. Colleagues in other roles "
+            "handled the earlier stages; you own only this stage. Read the deal plan, CRM, sent emails and "
+            "evidence before acting, and leave a clear handoff in the deal plan and CRM."
+        )
+    return f"<role_instructions>\n{body}\n</role_instructions>\n\n# Your task for this stage\n\n"
 
 
 def prepare_context(mode: str) -> Optional[str]:

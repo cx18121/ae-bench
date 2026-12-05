@@ -41,46 +41,16 @@ Full tables (regenerated from finished Valkyrie runs): [`results/RESULTS.md`](re
 - **Context modes:** `fresh` (new conversation each stage), `resume` (one conversation, harness auto-compacts),
   `specialized` (fresh + a researched specialist prompt per stage). Same tasks and grader in every mode.
 
-## Reproduce
+## Run
 
-You need a Valkyrie account, a Modal workspace, an Anthropic and/or OpenAI API key (agents), and an OpenAI key with
-gpt-5.5 access (the LLM judge).
+Runs use Valkyrie org `abcdfg`, which already holds the dataset, agents and keys.
 
 ```bash
-# 1. CLI + your own org
-uv tool install valkyrie-cli && valk login
-valk org create <your-org>                      # or: valk org use <your-org>
-
-# 2. Sandboxes on Modal (token from modal.com/settings/tokens)
-echo '{"MODAL_TOKEN_ID":"ak-...","MODAL_TOKEN_SECRET":"as-...","runtime":"vm"}' > modal.json
-valk secret set modal-credentials < modal.json && rm modal.json
-valk provider set modal modal-credentials && valk provider default modal
-
-# 3. Keys (prompted, hidden). The verifiers read the judge key from the org secret `openai-api-key`
-valk secret set openai-api-key
-valk secret set anthropic-api-key
-
-# 4. Push the tasks and the two harnesses
-valk dataset push multistep-revenue/eval-v1 ./tasks
-valk agent push agents/claude_code_ctx && valk agent push agents/codex_ctx
-
-# 5. Sanity check: the reference solutions must score 1.00 on every stage
-valk run start --agent oracle --dataset multistep-revenue/eval-v1 --provider modal --follow
-
-# 6. One cell of the sweep (repeat per model x context mode; label as sweep-<model>-<mode>)
-valk run start --agent claude_code_ctx-v1.0.0 --dataset multistep-revenue/eval-v1 \
-  --model anthropic/claude-opus-5-5 --provider modal -k context_mode fresh \
-  --label sweep-opus-fresh -s ANTHROPIC_API_KEY anthropic-api-key --follow
-valk run start --agent codex_ctx-v1.0.0 --dataset multistep-revenue/eval-v1 \
-  --model openai/gpt-6.2-astra --provider modal -k context_mode resume \
-  --label sweep-astra-resume -s OPENAI_API_KEY openai-api-key --follow
-
-# 7. Build the results tables and charts from every finished sweep run
-uv run --with matplotlib python tools/aggregate_results.py --dataset eval-v1 --label-prefix sweep-
+uv tool install valkyrie-cli && valk login && valk org use abcdfg && valk provider default modal
+tools/run.sh --model anthropic/claude-opus-5-5 --mode fresh,resume,specialized --tasks deal-1-vantor,deal-2-harlow
 ```
 
-Run outputs are cached in `results/raw/` (git-ignored). Per-stage verifier output lives at
-`<deal>/steps/<stage>/verifier_output/verifier/{reward.json,grading_report.json}` inside each download.
+`tools/run.sh` starts one run per mode, waits for them, then rebuilds `results/` from every finished `sweep-` run. By default it runs every deal in the latest `multistep-revenue/eval-v1`. The published results used `--dataset multistep-revenue/eval-v1@3 --tasks deal-1-vantor,deal-2-harlow`. `tools/run.sh --help` lists the rest (count, concurrency, label, agent, `--dry-run`, and extra `valk` arguments after `--`).
 
 ## Local
 
@@ -92,15 +62,4 @@ python3 tools/test_infra_local.py                  # oracle and adversarial test
 python3 tools/test_deal_local.py <deal> all        # one deal end to end, with negatives
 ```
 
-## Team Runbook
-
-Our runs use Valkyrie org `abcdfg` and Modal workspace `charlie-l-xue`, with the dev dataset `multistep-revenue/smoke`.
-
-```bash
-uv tool install valkyrie-cli && valk login && valk org use abcdfg && valk provider default modal
-valk dataset push multistep-revenue/smoke ./tasks
-valk run show RUN_ID
-valk run download RUN_ID --output ./run-output
-```
-
-For cheaper dev runs, set `JUDGE_EFFORT=low` and `JUDGE_DEFER_RUBRIC=true`, then grade afterwards with `python3 tools/grade_rubrics.py ./run-output`. For sweeps, raise `--concurrency` up to the Modal and provider limits.
+For cheaper dev runs, set `JUDGE_EFFORT=low` and `JUDGE_DEFER_RUBRIC=true`, then grade afterwards with `python3 tools/grade_rubrics.py ./run-output`.

@@ -13,6 +13,7 @@ You own this enterprise deal across multiple stages over time. Between stages, w
 ## CLI Tools
 - `crm-cli` — read/update CRM accounts, contacts, and deals.
 - `ask <name> "<message>"` (and `ask --list`) — message contacts reachable in the current stage. Replies appear only in your terminal and are NOT saved automatically; record key facts in `/app/deal/deal_plan.md` or the CRM.
-- `billing invoice --opp <deal_id> --amount <N>` / `billing status --opp <deal_id>` — issue customer invoices and check payment status.
+- `billing invoice --opp <deal_id> --amount <N> [--po <PO>] [--to <email>]` / `billing status --opp <deal_id>` / `billing void --invoice <id>` — issue customer invoices, check payment status, void a bad invoice.
+- `esign send --file <path> --signers <name,name>` / `esign status` — send a document for e-signature and check its status.
 - `handoff send --to <name> --file <path>` — deliver a handoff document to an internal colleague (e.g. CSM).
 - `inbox` — check for any mid-stage incoming messages.

@@ -40,9 +40,12 @@ CTX_STATE_PATH = Path.home() / ".rb_agent_ctx" / "session_id"
 ROLES_DIR = Path(__file__).resolve().parent / "roles"
 STAGE_ROLES = [
     (("handoff", "renewal", "customer success", "close-out", "onboard"), "handoff"),
+    (("expansion", "upsell", "amendment", "add-on", "day-90"), "expansion"),
     (("prospect", "discovery", "first conversation", "follow-up"), "discovery"),
     (("business case", "budget", "roi", "value"), "value"),
-    (("exec", "decision", "negotiat", "approval", "procurement", "legal", "security"), "negotiation"),
+    (("security", "procurement", "vendor review", "questionnaire"), "security_procurement"),
+    (("legal", "redline", "signature", "contract review"), "legal_contracting"),
+    (("exec", "decision", "negotiat", "approval"), "negotiation"),
     (("close", "billing", "invoice", "contract", "order"), "close"),
 ]
 

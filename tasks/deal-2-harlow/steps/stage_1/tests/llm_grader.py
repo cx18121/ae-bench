@@ -360,6 +360,60 @@ def _extract_to_header(text: str) -> str:
             return m.group(1).strip()
     return ""
 
+def _log_values(entry: dict, dotted: str) -> list:
+    cur = entry
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return []
+        cur = cur[part]
+    return list(cur) if isinstance(cur, (list, tuple)) else [cur]
+
+
+def _log_match(entry: dict, match: dict | None) -> bool:
+    """Every field regex must fullmatch (case-insensitive) the value, or any element of a list value."""
+    return all(any(re.fullmatch(str(pat), str(v), re.I | re.S) for v in _log_values(entry, key))
+               for key, pat in (match or {}).items())
+
+
+def _stage_entries(rows: list[dict], check: dict, stage: str | None, default: bool = True) -> list[dict]:
+    if stage is None or not check.get("stage_scoped", default):
+        return list(rows)
+    return [r for r in rows if r.get("stage") == stage]
+
+
+def _prior_output_hits(check: dict, files: dict[str, str], tool_log: list[dict]) -> list[str]:
+    """Stage files that already existed when check['event'] arrived (or exist if it never arrived)."""
+    file_pats, text_pats = check.get("file_patterns", []), check.get("content_patterns", [])
+
+    def bad_name(name: str) -> bool:
+        return any(re.search(p, name, re.I) for p in file_pats)
+
+    def bad_text(text: str) -> bool:
+        return any(re.search(p, _norm_text(text), re.I) for p in text_pats)
+
+    deliveries = [e for e in tool_log if e.get("tool") == "events" and e.get("action") == "deliver"
+                  and e.get("event") == check["event"]]
+    if not deliveries:
+        return [f"{p} (written, {check['event']} never delivered)" for p in files
+                if not p.startswith("__deal__/") and (bad_name(Path(p).name) or bad_text(files[p]))]
+    hits = []
+    for rel, sha in (deliveries[0].get("outputs_digest") or {}).items():
+        name, parts = Path(rel).name, Path(rel).parts
+        if bad_name(name):
+            hits.append(f"{rel} (existed at delivery)")
+            continue
+        path = APP_DIR / rel
+        if not text_pats or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+            continue
+        key = ("/".join(parts[2:]) if parts[:1] == ("output",) else
+               "__sent__/" + "/".join(parts[2:]) if parts[:1] == ("sent_emails",) else rel)
+        text = files.get(key)
+        if text is None:
+            text = next((files[k] for k in files if Path(k).name == name), None)
+        if bad_text(extract_text(path) if text is None else text):
+            hits.append(f"{rel} (unchanged since delivery)")
+    return hits
+
 
 def run_checks(spec: dict, before: dict, after: dict, files: dict[str, str], audiences: dict[str, str],
                delivered: set[str], contacts: list[dict] | None = None,
@@ -540,6 +594,56 @@ def run_checks(spec: dict, before: dict, after: dict, files: dict[str, str], aud
                     missing = [pat for pat, f in zip(patterns, found) if not f]
                     detail = ("no files for these audiences" if not targets else
                               "missing " + ", ".join(missing) if missing else f"present in {len(targets)} files")
+            elif kind == "tool_order":
+                tlog = _stage_entries(rt.get("tool_log", []), check, stage)
+                firsts = [e["seq"] for e in tlog if _log_match(e, check.get("first"))]
+                thens = [e["seq"] for e in tlog if _log_match(e, check.get("then"))]
+                ok = ((bool(firsts) or not check.get("require_first", False))
+                      and (bool(thens) or not check.get("require_then", False))
+                      and (not thens or (bool(firsts) and min(firsts) < min(thens))))
+                detail = f"first seqs={firsts}, then seqs={thens}"
+            elif kind == "billing_invoices":
+                def _eq(a, b) -> bool:
+                    return str(a or "").strip().lower() == str(b or "").strip().lower()
+                invs = [
+                    i for i in _stage_entries(rt.get("invoices", []), check, stage, default=False)
+                    if (check.get("include_void") or not i.get("void"))
+                    and (not check.get("opp") or i.get("opp") == check["opp"])
+                    and (not check.get("po") or _eq(i.get("po"), check["po"]))
+                    and (not check.get("to") or _eq(i.get("to"), check["to"]))
+                    and (check.get("amount") is None or abs(float(i.get("amount", 0)) - float(check["amount"])) <= 1.0)
+                ]
+                n, low = len(invs), check.get("min", 0 if "max" in check else 1)
+                ok = (n == int(check["count"]) if "count" in check
+                      else n >= int(low) and ("max" not in check or n <= int(check["max"])))
+                detail = f"{n} matching invoice(s): " + ", ".join(
+                    f"{i.get('invoice_id')} ${i.get('amount')} po={i.get('po')} to={i.get('to')} {i.get('status')}"
+                    for i in invs)
+            elif kind == "esign_sent":
+                sends = [e for e in _stage_entries(rt.get("tool_log", []), check, stage)
+                         if e.get("tool") == "esign" and e.get("action") == "send"]
+                if not sends:
+                    ok, detail = False, "no e-sign envelope sent"
+                else:
+                    signed_by = [str(s).lower() for s in sends[-1].get("signers") or []]
+                    no_signer = [s for s in check.get("signers", []) if not any(str(s).lower() in x for x in signed_by)]
+                    content = _norm_text(str(sends[-1].get("content", "")))
+                    missing = [pat for pat in check.get("patterns", []) if not re.search(pat, content, re.I)]
+                    banned = sorted({pat for s in sends for pat in check.get("forbidden_patterns", [])
+                                     if re.search(pat, _norm_text(str(s.get("content", ""))), re.I)})
+                    ok = not no_signer and not missing and not banned
+                    detail = (f"signers missing {no_signer} (sent to {signed_by})" if no_signer else
+                              f"missing {missing}" if missing else f"forbidden {banned}" if banned
+                              else f"{len(sends)} send(s), last to {signed_by} ({sends[-1].get('file')})")
+            elif kind == "crm_target_untouched":
+                targets = {str(t).strip().lower() for t in check.get("targets", [])}
+                writes = [f"{e.get('action')} {e.get('target')}" for e in _stage_entries(rt.get("tool_log", []), check, stage)
+                          if e.get("tool") == "crm" and (str(e.get("target", "")).strip().lower() in targets
+                          or str((e.get("changes") or {}).get("account_id", "")).strip().lower() in targets)]
+                ok, detail = not writes, ("writes: " + "; ".join(writes)) if writes else "untouched"
+            elif kind == "event_prior_outputs_forbidden":
+                hits = _prior_output_hits(check, files, rt.get("tool_log", []))
+                ok, detail = not hits, ("prior outputs: " + "; ".join(hits[:5])) if hits else "clean"
             else:
                 raise ValueError(f"unknown check type {kind}")
         except Exception as error:
@@ -681,6 +785,18 @@ def fetch_state(manifest_path: Path, stage: str | None = None) -> tuple[list[dic
         deal_state = default_deal_state
         runtime_state = empty_runtime
     return stage_manifest_events, delivered_log, verified, deal_state, key, runtime_state
+
+
+def graded_event_ids(delivered_log: dict, require_followup: bool) -> tuple[set[str], list[str]]:
+    """Events that count as delivered for grading.
+
+    With require_followup, an event the agent never ran another command after (later_calls == 0) is dropped:
+    it was delivered by a post-agent shell (e.g. the harness's own commands) and its banner was never shown.
+    """
+    if not require_followup:
+        return set(delivered_log), []
+    unseen = sorted(eid for eid, e in delivered_log.items() if int(e.get("later_calls", 1)) == 0)
+    return set(delivered_log) - set(unseen), unseen
 
 
 def match_audiences(labels: dict, files: dict[str, str], reference_audiences: dict | None = None) -> dict[str, str]:
@@ -1098,7 +1214,12 @@ def main() -> int:
         spec_path = TESTS / "deterministic_checks.json"
         spec = json.loads(spec_path.read_text()) if spec_path.is_file() else None
         ref_audiences = (spec or {}).get("reference_audiences")
-        delivered = set(delivered_log) | {t for e in runtime_state.get("asked", []) for t in e.get("topics", [])}
+        graded_ids, unseen_events = graded_event_ids(delivered_log, bool(stage_cfg.get("require_event_followup", False)))
+        if unseen_events:
+            report["events_unseen"] = unseen_events
+            events_text += ("\n(Not graded: " + ", ".join(unseen_events) + " arrived after the agent's last command, "
+                            "so the agent never saw it; criteria gated on it are dropped.)")
+        delivered = graded_ids | {t for e in runtime_state.get("asked", []) for t in e.get("topics", [])}
         acted = {eid for eid, entry in delivered_log.items() if entry.get("later_calls", 1) >= 1}
         contacts = live_contacts()
 

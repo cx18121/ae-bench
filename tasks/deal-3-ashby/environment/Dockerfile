@@ -9,16 +9,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+        ca-certificates \
         curl \
         default-libmysqlclient-dev \
         gcc \
         git \
         pkg-config \
-        faketime \
-        libfaketime \
         tzdata \
-    && rm -rf /var/lib/apt/lists/* \
-    && ln -s "$(find /usr/lib -name libfaketime.so.1 | head -1)" /usr/local/lib/libfaketime.so.1
+    && rm -rf /var/lib/apt/lists/*
 
 RUN git clone --filter=blob:none https://github.com/DjangoCRM/django-crm.git /opt/django-crm \
     && cd /opt/django-crm \
@@ -62,9 +60,7 @@ COPY evidence/ /app/evidence/
 
 ENV BASH_ENV=/opt/revenuebench/inbox_hook.sh \
     TZ=America/New_York \
-    FAKETIME_TIMESTAMP_FILE=/opt/revenuebench/clock.txt \
-    FAKETIME_NO_CACHE=1 \
-    LD_PRELOAD=/usr/local/lib/libfaketime.so.1
+    RB_CLOCK_FILE=/opt/revenuebench/clock.txt
 
 WORKDIR /app
 

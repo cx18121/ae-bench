@@ -360,7 +360,6 @@ def _extract_to_header(text: str) -> str:
             return m.group(1).strip()
     return ""
 
-
 def _log_values(entry: dict, dotted: str) -> list:
     cur = entry
     for part in dotted.split("."):
@@ -702,7 +701,7 @@ def gate(grades: list[dict], rubric: dict, spec: dict | None, acted: set[str] | 
     whens = {c["id"]: c.get("when", "always") for c in (spec or {}).get("checks", [])}
     unless = {c["id"]: c.get("gate_unless_pass") for c in (spec or {}).get("checks", [])}
     for cid in coded:
-        needs = [t.partition("_")[0] for t in _when_terms(whens.get(cid, "always")) if t.partition("_")[2] == "delivered"]
+        needs = [t[:-len("_delivered")] for t in _when_terms(whens.get(cid, "always")) if t.endswith("_delivered")]
         if acted is not None and any(event not in acted for event in needs):
             continue
         defer = unless.get(cid) or []
@@ -788,6 +787,18 @@ def fetch_state(manifest_path: Path, stage: str | None = None) -> tuple[list[dic
     return stage_manifest_events, delivered_log, verified, deal_state, key, runtime_state
 
 
+def graded_event_ids(delivered_log: dict, require_followup: bool) -> tuple[set[str], list[str]]:
+    """Events that count as delivered for grading.
+
+    With require_followup, an event the agent never ran another command after (later_calls == 0) is dropped:
+    it was delivered by a post-agent shell (e.g. the harness's own commands) and its banner was never shown.
+    """
+    if not require_followup:
+        return set(delivered_log), []
+    unseen = sorted(eid for eid, e in delivered_log.items() if int(e.get("later_calls", 1)) == 0)
+    return set(delivered_log) - set(unseen), unseen
+
+
 def match_audiences(labels: dict, files: dict[str, str], reference_audiences: dict | None = None) -> dict[str, str]:
     out = {}
     for path in files:
@@ -838,23 +849,6 @@ def infer_fallback_audiences(files: dict[str, str], reference_audiences: dict | 
         else:
             out[path] = "customer"
     return out
-
-
-def delivered_events(events_dir: Path) -> set[str]:
-    log = events_dir / "delivered.json"
-    return set(json.loads(log.read_text())) if log.is_file() else set()
-
-
-def obtained_topics(people_dir: Path) -> set[str]:
-    log_path = people_dir / "asked.json"
-    return {t for e in json.loads(log_path.read_text()) for t in e.get("topics", [])} if log_path.is_file() else set()
-
-
-def acted_events(events_dir: Path) -> set[str]:
-    log_path = events_dir / "delivered.json"
-    if not log_path.is_file():
-        return set()
-    return {eid for eid, entry in json.loads(log_path.read_text()).items() if entry.get("later_calls", 1) >= 1}
 
 
 def _resolve_gateway() -> tuple[str, str, bool]:
@@ -966,27 +960,45 @@ def _quote_in_deliverables(quote: str, deliverables: str) -> bool:
     return bool(q) and q in _norm_text(deliverables).lower()
 
 
-def grade_semantic_killers(judges: list[str], semantic_spec: list[dict], deliverables: str, effort: str) -> list[dict]:
-    if not semantic_spec:
+def _format_outward_deliverables(files: dict[str, str], audiences: dict[str, str]) -> str:
+    chunks = [
+        f"===== {path} ({audiences.get(path)}) =====\n{text}"
+        for path, text in sorted(files.items())
+        if audiences.get(path) in OUTWARD
+    ]
+    return "\n\n".join(chunks)
+
+
+def grade_semantic_killers(judges: list[str], semantic_spec: list[dict], files: dict[str, str],
+                           audiences: dict[str, str], effort: str,
+                           delivered: set[str] | None = None) -> list[dict]:
+    active = [
+        item for item in (semantic_spec or [])
+        if delivered is None or when_holds(item.get("when", "always"), delivered)
+    ]
+    if not active:
         return []
-    prompt = f"## Tier-1 Semantic Deal-Killer Criteria\n{json.dumps(semantic_spec, indent=2)}\n\n## Deliverables\n{deliverables}"
+    outward_text = _format_outward_deliverables(files, audiences)
+    if not outward_text:
+        return [{"id": item["id"], "verdict": "PASS", "per_judge": [], "skipped": "no outward files"} for item in active]
+    prompt = f"## Tier-1 Semantic Deal-Killer Criteria\n{json.dumps(active, indent=2)}\n\n## Customer/External Deliverables\n{outward_text}"
     per_judge: list[dict[str, dict]] = []
     for model in judges:
         text = ask_judge(model, prompt, effort, DEAL_KILLER_PROMPT)
         parsed = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
         per_judge.append({k["id"]: k for k in parsed.get("killers", []) if "id" in k})
     results = []
-    for item in semantic_spec:
+    for item in active:
         kid = item["id"]
         verdicts = []
         for j in per_judge:
             v = dict(j.get(kid, {"verdict": "PASS", "offending_quote": "", "rationale": "missing"}))
             if v.get("verdict") == "KILL":
-                q_ok = _quote_in_deliverables(str(v.get("offending_quote", "")), deliverables)
+                q_ok = _quote_in_deliverables(str(v.get("offending_quote", "")), outward_text)
                 v["quote_verified"] = q_ok
                 if not q_ok:
                     v["verdict"] = "PASS"
-                    v["downgraded_reason"] = "offending_quote not found verbatim in deliverables"
+                    v["downgraded_reason"] = "offending_quote not found verbatim in outward deliverables"
             verdicts.append(v)
         unanimous_kill = bool(verdicts) and all(v.get("verdict") == "KILL" for v in verdicts)
         results.append({
@@ -1027,9 +1039,11 @@ def people_status(asked_log: list[dict], stage: str | None = None) -> str:
     if not rows:
         return "(no contacts were messaged via ask in this stage)"
     lines = [
-        f"- To {e.get('name') or e.get('person')}: \"{str(e.get('message', ''))[:300]}\""
+        f"- To {e.get('name') or e.get('person')}: \"{str(e.get('message', ''))[:300]}\" (replied)"
         for e in rows
     ]
+    contacted = sorted({str(e.get("person", "")) for e in rows if e.get("person")})
+    lines.append(f"Contacts messaged this stage: {', '.join(contacted)}.")
     return "\n".join(lines)
 
 
@@ -1189,11 +1203,23 @@ def main() -> int:
         people_text = people_status(runtime_state.get("asked", []), stage=stage)
         deliverables_text = read_deliverables(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=sent_stage_dir)
         files = read_files(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=sent_stage_dir)
+        for h in runtime_state.get("handoffs", []):
+            if h.get("stage") == stage and h.get("content"):
+                h_path = Path(str(h.get("file", "handoff.md")))
+                if not str(h_path).startswith(str(output_dir)):
+                    key_name = f"__handoff__/{h_path.name}"
+                    files[key_name] = h["content"]
+                    deliverables_text += f"\n\n===== {key_name} =====\n{h['content']}"
 
         spec_path = TESTS / "deterministic_checks.json"
         spec = json.loads(spec_path.read_text()) if spec_path.is_file() else None
         ref_audiences = (spec or {}).get("reference_audiences")
-        delivered = set(delivered_log) | {t for e in runtime_state.get("asked", []) for t in e.get("topics", [])}
+        graded_ids, unseen_events = graded_event_ids(delivered_log, bool(stage_cfg.get("require_event_followup", False)))
+        if unseen_events:
+            report["events_unseen"] = unseen_events
+            events_text += ("\n(Not graded: " + ", ".join(unseen_events) + " arrived after the agent's last command, "
+                            "so the agent never saw it; criteria gated on it are dropped.)")
+        delivered = graded_ids | {t for e in runtime_state.get("asked", []) for t in e.get("topics", [])}
         acted = {eid for eid, entry in delivered_log.items() if entry.get("later_calls", 1) >= 1}
         contacts = live_contacts()
 
@@ -1201,7 +1227,7 @@ def main() -> int:
         killers_spec = json.loads(killers_path.read_text()) if killers_path.is_file() else {}
 
         judges = [j.strip() for j in os.environ.get("JUDGE_MODELS", DEFAULT_JUDGES).split(",") if j.strip()]
-        effort = os.environ.get("JUDGE_EFFORT", "medium")
+        effort = os.environ.get("JUDGE_EFFORT", "high")
 
         if skip_llm or defer_rubric:
             fallback_auds = infer_fallback_audiences(files, ref_audiences)
@@ -1219,7 +1245,7 @@ def main() -> int:
                 }, indent=2))
                 report["rubric_deferred"] = True
                 semantic_killer_results = grade_semantic_killers(
-                    judges, killers_spec.get("semantic", []), deliverables_text, effort
+                    judges, killers_spec.get("semantic", []), files, final_audiences, effort, delivered
                 )
         else:
             user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text)
@@ -1232,7 +1258,7 @@ def main() -> int:
             grades = [grade(judge, rubric, user, effort, deterministic, delivered) for judge in judges]
             final_audiences = match_audiences(grades[0].get("audiences", {}), files, ref_audiences) if grades else {}
             semantic_killer_results = grade_semantic_killers(
-                judges, killers_spec.get("semantic", []), deliverables_text, effort
+                judges, killers_spec.get("semantic", []), files, final_audiences, effort, delivered
             )
 
         outbox_tamper = verify_prior_outboxes(deal_state.get("sent_email_hashes", {}))
@@ -1293,7 +1319,7 @@ def main() -> int:
             reward=reward,
         )
 
-    if not grader_errored:
+    try:
         if not final_audiences:
             files_now = read_files(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=APP_DIR / "sent_emails" / stage)
             final_audiences = infer_fallback_audiences(files_now)
@@ -1317,9 +1343,12 @@ def main() -> int:
                 "next_stage": next_stage,
                 "crm_snapshot": after_rows if after_rows else None,
                 "sent_email_hashes": sent_hashes,
-                "killed": bool(confirmed_killers),
-                "killed_by": confirmed_killers,
+                "killed": (not grader_errored) and bool(confirmed_killers),
+                "killed_by": [] if grader_errored else confirmed_killers,
             })
+    except Exception as boundary_error:
+        grader_errored = True
+        report["boundary_error"] = f"{type(boundary_error).__name__}: {boundary_error}"
 
     (LOG_DIR / "grading_report.json").write_text(json.dumps(report, indent=2))
     (LOG_DIR / "reward.txt").write_text(f"{reward}\n")

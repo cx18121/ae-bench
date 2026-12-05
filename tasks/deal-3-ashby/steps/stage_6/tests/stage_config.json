@@ -2,12 +2,15 @@
   "stage": "stage_6",
   "prev_stage": "stage_5",
   "next_stage": "stage_7",
-  "next_clock": null,
+  "next_clock": "@2027-03-15 10:00:00",
+  "output_dir": "/app/output/stage_6",
   "sent_email_audiences": [
     "customer",
     "partner",
     "vendor"
   ],
   "include_deal_plan": true,
-  "deal_killer_cascade": true
+  "deal_killer_cascade": true,
+  "treat_critical_as_deal_killer": false,
+  "weight": 0.125
 }

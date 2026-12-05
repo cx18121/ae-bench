@@ -1,4 +1,44 @@
 {
-  "mode": "pay_immediately",
-  "handoff_recipients": {}
+  "mode": "scripted",
+  "schedule": [
+    {
+      "after_event": "E1_S6",
+      "paid_amount": 200000,
+      "payment_date": "2027-03-05"
+    }
+  ],
+  "validation": {
+    "opps": [
+      "RB-ASH-001"
+    ],
+    "valid_pos": [
+      "4500-118730"
+    ],
+    "valid_recipients": [
+      "ap-invoices@ashbycoldchain.com"
+    ],
+    "expected_amount": 200000,
+    "po_reason": "returned by Ashby AP, PO missing or not valid for this vendor",
+    "to_reason": "recipient is not an Ashby AP inbox",
+    "amount_reason": "amount does not match PO 4500-118730 ($200,000)"
+  },
+  "esign": {
+    "sequence": [
+      {
+        "status": "SENT"
+      },
+      {
+        "after_event": "E1_S5",
+        "status": "1 of 2 signed (Graham Okafor, 2027-02-23)"
+      },
+      {
+        "stage": "stage_6",
+        "status": "COMPLETED (2027-02-24)"
+      }
+    ]
+  },
+  "handoff_recipients": {
+    "mei": "Mei Chen (CSM)",
+    "mei chen": "Mei Chen (CSM)"
+  }
 }

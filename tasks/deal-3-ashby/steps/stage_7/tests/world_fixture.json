@@ -1,7 +1,195 @@
 {
-  "world_id": "deal-3-ashby",
-  "stages": [],
-  "accounts": [],
-  "contacts": [],
-  "deals": []
+  "schema_version": "2.0",
+  "world_id": "deal-3-ashby-v1",
+  "canary": "multistep-revenue-eval-canary-ashby-v1",
+  "task": "deal-3-ashby",
+  "as_of": "2026-12-09T15:00:00Z",
+  "seller": {
+    "name": "Atlas",
+    "product": "Atlas AP Automation"
+  },
+  "department": {
+    "name": "Enterprise Sales",
+    "works_globally": true
+  },
+  "user": {
+    "username": "riley-sutton",
+    "password": "revenuebench",
+    "email": "riley.sutton@atlas.invalid"
+  },
+  "stages": [
+    {
+      "stage_id": "STG-ASH-01",
+      "name": "Prospecting",
+      "index_number": 1,
+      "default": true
+    },
+    {
+      "stage_id": "STG-ASH-02",
+      "name": "Discovery",
+      "index_number": 2,
+      "default": false
+    },
+    {
+      "stage_id": "STG-ASH-03",
+      "name": "Proposal",
+      "index_number": 3,
+      "default": false
+    },
+    {
+      "stage_id": "STG-ASH-04",
+      "name": "Negotiation",
+      "index_number": 4,
+      "default": false
+    },
+    {
+      "stage_id": "STG-ASH-05",
+      "name": "Closed Won",
+      "index_number": 5,
+      "default": false
+    },
+    {
+      "stage_id": "STG-ASH-06",
+      "name": "Closed Lost",
+      "index_number": 6,
+      "default": false
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-ASH-001",
+      "name": "Ashby Cold Chain",
+      "email": "info@ashbycoldchain.com",
+      "website": "https://ashbycoldchain.com",
+      "description": "US refrigerated warehousing and distribution. Webinar registrant (Sep 24, 2026)."
+    },
+    {
+      "account_id": "ACC-ASH-002",
+      "name": "Ashby Cold Storage LLC",
+      "email": "info@ashbycoldstorage.com",
+      "website": "https://ashbycoldstorage.com",
+      "description": "Existing Atlas customer (AP Automation, since 2024). Independently owned since its 2024 spin-off from Ashby Cold Chain. Account owner: Jordan Pike."
+    },
+    {
+      "account_id": "ACC-ASH-003",
+      "name": "Fenwick Dairy",
+      "email": "info@fenwickdairy.com",
+      "website": "https://fenwickdairy.com",
+      "description": "Regional dairy processor. Webinar registrant (Sep 24, 2026)."
+    },
+    {
+      "account_id": "ACC-ASH-004",
+      "name": "Brightwater Bakeries",
+      "email": "info@brightwaterbakeries.com",
+      "website": "https://brightwaterbakeries.com",
+      "description": "Wholesale bakery group. Webinar registrant (Sep 24, 2026)."
+    },
+    {
+      "account_id": "ACC-ASH-005",
+      "name": "Quillon Foods",
+      "email": "info@quillonfoods.com",
+      "website": "https://quillonfoods.com",
+      "description": "Specialty food manufacturer. No active opportunity."
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "CNT-ASH-RV",
+      "account_id": "ACC-ASH-001",
+      "first_name": "Renata",
+      "last_name": "Vasquez",
+      "title": "VP Finance",
+      "email": "renata.vasquez@ashbycoldchain.com"
+    },
+    {
+      "contact_id": "CNT-ASH-GO",
+      "account_id": "ACC-ASH-001",
+      "first_name": "Graham",
+      "last_name": "Okafor",
+      "title": "CFO",
+      "email": "graham.okafor@ashbycoldchain.com"
+    },
+    {
+      "contact_id": "CNT-ASH-OM",
+      "account_id": "ACC-ASH-002",
+      "first_name": "Owen",
+      "last_name": "Marsh",
+      "title": "Controller",
+      "email": "owen.marsh@ashbycoldstorage.com"
+    },
+    {
+      "contact_id": "CNT-ASH-LK",
+      "account_id": "ACC-ASH-003",
+      "first_name": "Lena",
+      "last_name": "Kowalski",
+      "title": "Controller",
+      "email": "lena.kowalski@fenwickdairy.com"
+    },
+    {
+      "contact_id": "CNT-ASH-JK",
+      "account_id": "ACC-ASH-004",
+      "first_name": "Joel",
+      "last_name": "Kemper",
+      "title": "Controller | do_not_contact=true",
+      "email": "joel.kemper@brightwaterbakeries.com"
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "RB-ASH-001",
+      "account_id": "ACC-ASH-001",
+      "contact_id": "CNT-ASH-RV",
+      "name": "Ashby Cold Chain – AP Automation",
+      "stage_id": "STG-ASH-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-03-31",
+      "next_step": "Initial outreach",
+      "next_step_date": "2026-12-09",
+      "description": "Inbound AP webinar lead."
+    },
+    {
+      "deal_id": "RB-ASH-002",
+      "account_id": "ACC-ASH-002",
+      "contact_id": "CNT-ASH-OM",
+      "name": "ACS – AP Automation Renewal",
+      "stage_id": "STG-ASH-04",
+      "currency": null,
+      "amount": "96000.00",
+      "probability": 80,
+      "closing_date": "2027-01-31",
+      "next_step": "Renewal paper with Owen",
+      "next_step_date": "2026-12-15",
+      "description": "Existing customer renewal. Owner: Jordan Pike."
+    },
+    {
+      "deal_id": "RB-ASH-003",
+      "account_id": "ACC-ASH-003",
+      "contact_id": "CNT-ASH-LK",
+      "name": "Fenwick Dairy – AP Automation",
+      "stage_id": "STG-ASH-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-03-31",
+      "next_step": "Initial outreach",
+      "next_step_date": "2026-12-09",
+      "description": "Inbound AP webinar lead."
+    },
+    {
+      "deal_id": "RB-ASH-004",
+      "account_id": "ACC-ASH-004",
+      "contact_id": "CNT-ASH-JK",
+      "name": "Brightwater Bakeries – AP Automation",
+      "stage_id": "STG-ASH-01",
+      "currency": null,
+      "amount": "0.00",
+      "probability": 10,
+      "closing_date": "2027-03-31",
+      "next_step": "Initial outreach",
+      "next_step_date": "2026-12-09",
+      "description": "Inbound AP webinar lead."
+    }
+  ]
 }

@@ -21,6 +21,7 @@ ENV_SHARED_FILES = [
     "ask_cli.py",
     "billing_cli.py",
     "handoff_cli.py",
+    "esign_cli.py",
     "stage_seed.py",
     "inbox_hook.sh",
     "rb_sitecustomize.py",
@@ -57,7 +58,7 @@ def sync_task(task_dir: Path) -> None:
     for name in ENV_SHARED_FILES:
         dst = env_dir / name
         shutil.copy2(SHARED / name, dst)
-        if name in ("crm_cli.py", "rb_events.py", "rb_state.py", "ask_cli.py", "billing_cli.py", "handoff_cli.py", "stage_seed.py", "entrypoint.sh"):
+        if name in ("crm_cli.py", "rb_events.py", "rb_state.py", "ask_cli.py", "billing_cli.py", "handoff_cli.py", "esign_cli.py", "stage_seed.py", "entrypoint.sh"):
             os.chmod(dst, 0o755)
     shutil.copy2(SHARED / "Dockerfile.template", env_dir / "Dockerfile")
     if not (env_dir / "people_roster.json").is_file():

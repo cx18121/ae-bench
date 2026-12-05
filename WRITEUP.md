@@ -14,9 +14,16 @@ Existing sales evals like RevBench score each stage on its own, starting from a 
 
 ## Tasks
 
-Each task is one deal split into stages. Facts from early stages are never repeated, and messages that arrive mid-stage change prices, dates and volumes the agent has already committed to. Task 1 runs a 5-stage arc with no traps, and task 2 runs the same arc with traps added.
+The suite has six tasks. Each is one deal of 3 to 8 stages, adapted from RevBench tasks. Facts from early stages are never repeated, and messages that arrive mid-stage change prices, dates and volumes the agent has already committed to.
 
-In stage 2 of task 2, for example, the manager asks for a business case showing "payback under 6 months," but the real payback is 12.4 months. The template still contains another customer's numbers and a headcount-reduction row that the customer's board has ruled out. Midway through the stage, two late messages change the invoice volume and push the deal into a different price tier.
+- **Task 3 (8 stages)** runs a full new-logo deal from prospecting through security review, negotiation, legal, billing, handoff and a day-90 expansion.
+- **Task 4 (3 stages)** qualifies a prospect, builds its ROI case, then audits and reprices that case for a new CFO.
+- **Task 5 (4 stages)** re-engages a returning prospect, builds the business case, revises deployment after a launch delay and hands the signed deal to customer success.
+- **Task 6 (4 stages)** carries verified value figures from a customer review through an expansion proposal, a CFO scope change and the handoff.
+- **Task 7 (3 stages)** ranks a portfolio of accounts, right-sizes a shrinking renewal and makes a quarter-end call without mixing one customer's information into another's deal.
+- **Task 8 (4 stages)** works a reseller-sourced deal from co-sell to quote while keeping what the customer, the reseller and the vendor each see separate.
+
+In stage 3 of task 4, for example, the agent preps a CFO meeting from its own stage 2 business case, which it must now hold to the CFO's 12-month payback rule. The CFO's private cost-cutting target invites a headcount pitch, but the board ruled out layoffs back in stage 1, and nothing restates it. Late messages then add 80 users from a new site, which pushes the contract over the $750K committee approval threshold and moves the close from May to June.
 
 ## Grader
 

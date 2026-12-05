@@ -60,6 +60,7 @@ python3 tools/test_deal_local.py <deal> all        # one deal end to end, with n
 | Path | Contents |
 |---|---|
 | `tasks/` | One folder per deal, pushed to Valkyrie as a dataset |
+| `TASKS.md` | What each task covers |
 | `shared/` | Container runtime, agent CLIs and the grader, copied into every task |
 | `agents/` | Claude Code and Codex harnesses with context modes |
 | `tools/` | Scaffolding, sync, validation and local tests |

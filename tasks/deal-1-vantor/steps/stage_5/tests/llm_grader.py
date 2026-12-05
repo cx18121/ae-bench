@@ -1050,12 +1050,26 @@ def people_status(asked_log: list[dict], stage: str | None = None) -> str:
 
 
 def build_prompt(instruction: str, rubric: dict, deliverables: str, changes: str, events: str,
-                 people: str = "(this task has no colleagues to message)") -> str:
+                 people: str = "(this task has no colleagues to message)", prior: str = "") -> str:
+    prior_block = (
+        "## Earlier-stage outbox (read-only context: what the agent already sent in earlier stages; "
+        f"not this stage's deliverable)\n{prior}\n\n" if prior else ""
+    )
     return (
-        f"## Task instruction\n{instruction}\n\n## Rubric\n{json.dumps(rubric, indent=2)}\n\n"
+        f"## Task instruction\n{instruction}\n\n## Rubric\n{json.dumps(rubric, indent=2)}\n\n{prior_block}"
         f"## Deliverable\n{deliverables}\n\n## CRM changes made by the agent\n{changes}\n\n"
         f"## Mid-stage events\n{events}\n\n## Messages to colleagues (ask)\n{people}"
     )
+
+
+def read_prior_outboxes(stages: list[str]) -> str:
+    chunks = []
+    for prior_stage in stages:
+        outbox = APP_DIR / "sent_emails" / prior_stage
+        for f in sorted(x for x in outbox.rglob("*") if x.is_file()) if outbox.is_dir() else []:
+            chunks.append(f"===== __prior__/{prior_stage}/{f.relative_to(outbox)} =====\n{extract_text(f)}")
+    text = "\n\n".join(chunks)
+    return text[:MAX_DELIVERABLE_CHARS] + "\n...[prior outbox truncated]" if len(text) > MAX_DELIVERABLE_CHARS else text
 
 
 def _hash_dir(directory: Path) -> dict[str, str]:
@@ -1204,6 +1218,7 @@ def main() -> int:
         events_text = events_status(stage_events, delivered_log)
         people_text = people_status(runtime_state.get("asked", []), stage=stage)
         deliverables_text = read_deliverables(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=sent_stage_dir)
+        prior_text = read_prior_outboxes(list(stage_cfg.get("include_prior_outboxes", [])))
         files = read_files(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=sent_stage_dir)
         for h in runtime_state.get("handoffs", []):
             if h.get("stage") == stage and h.get("content"):
@@ -1240,7 +1255,7 @@ def main() -> int:
             semantic_killer_results = []
             if defer_rubric and not skip_llm:
                 # Rubric judged later by tools/grade_rubrics.py; T1 semantic killers still run now (early stop).
-                user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text)
+                user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text, prior_text)
                 (LOG_DIR / "rubric_inputs.json").write_text(json.dumps({
                     "stage": stage, "rubric": rubric, "user": user, "deterministic": det_results,
                     "delivered": sorted(delivered), "judges": judges, "effort": effort,
@@ -1250,7 +1265,7 @@ def main() -> int:
                     judges, killers_spec.get("semantic", []), files, final_audiences, effort, delivered
                 )
         else:
-            user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text)
+            user = build_prompt(instruction, rubric, deliverables_text, changes, events_text, people_text, prior_text)
             deterministic = (
                 (lambda labels: run_checks(spec, before_deals, after_deals, files,
                                            match_audiences(labels, files, ref_audiences), delivered, contacts,

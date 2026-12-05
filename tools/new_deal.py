@@ -23,12 +23,14 @@ timeout_sec = 1200.0
 
 [steps.verifier]
 timeout_sec = 600.0
-models = ["openai/{judge_model}"]
+network_mode = "allowlist"
+allowed_hosts = ["api.openai.com"]
 
 [steps.verifier.env]
+JUDGE_API_KEY = "${{openai-api-key}}"
 JUDGE_MODELS = "{judge_model}"
 JUDGE_EFFORT = "medium"
-DEAL_KILLER_CASCADE = "${{DEAL_KILLER_CASCADE:-true}}"
+DEAL_KILLER_CASCADE = "true"
 """)
     steps_toml = "\n".join(step_blocks)
     return f"""schema_version = "1.4"

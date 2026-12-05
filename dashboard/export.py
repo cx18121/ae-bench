@@ -7,7 +7,7 @@
 The live dashboard asks the logged-in `valk` CLI for runs and reads the local cache; a static host can do
 neither. This script calls the same functions server.py serves its /api/* routes from and writes every
 answer to a JSON file under data/. The front end sees window.AEBENCH_STATIC and reads those files instead,
-so the site behaves like localhost, frozen at export time. The sample deal (deal-0-*) is left out, as in the UI.
+so the site behaves like localhost, frozen at export time. The sample deal and Tasks 1-2 are left out, as in the UI.
 
 The output lives under run-output/ (gitignored) because it holds full traces and check definitions.
 A .vercel/ link folder inside it survives re-exports.
@@ -44,8 +44,9 @@ def fnv1a(text: str) -> str:
     return f"{h:08x}"
 
 
-def is_sample(task_id: str | None) -> bool:
-    return bool(task_id) and task_id.startswith("deal-0-")
+def is_hidden(task_id: str | None) -> bool:
+    """The sample deal and Tasks 1-2 are left out, as in the UI."""
+    return bool(task_id) and re.match(r"deal-[0-2]-", task_id) is not None
 
 
 def write(path: Path, obj) -> int:
@@ -88,21 +89,23 @@ def main():
         ],
     }, indent=2) + "\n")
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    # `vercel link` drops a .env.local holding an OIDC token next to .vercel/: never upload it
+    (out / ".vercelignore").write_text(".env*\n.gitignore\n")
 
     print("Listing runs…", flush=True)
     runs = S.list_runs(force=True)
-    runs_list = [r for r in runs["runs"] if not (r.get("tasks") and all(is_sample(t) for t in r["tasks"]))]
+    runs_list = [r for r in runs["runs"] if not (r.get("tasks") and all(is_hidden(t) for t in r["tasks"]))]
     total += write(data / "runs.json", {"runs": runs_list, "fetched_at": runs["at"], "error": runs["error"]})
 
     print("Summarizing saved runs…", flush=True)
     summary = S.run_summary()
-    summary["rows"] = [r for r in summary.get("rows", []) if not is_sample(r.get("task"))]
+    summary["rows"] = [r for r in summary.get("rows", []) if not is_hidden(r.get("task"))]
     total += write(data / "summary.json", summary)
     total += write(data / "sync.json", {"running": False, "done": 0, "total": 0, "current": None, "errors": [], "static": True})
 
     print("Reading task definitions…", flush=True)
-    defs = {k: v for k, v in S.load_definitions().items() if not is_sample(k)}
-    results = {k: v for k, v in S.check_results().items() if not is_sample(k)}
+    defs = {k: v for k, v in S.load_definitions().items() if not is_hidden(k)}
+    results = {k: v for k, v in S.check_results().items() if not is_hidden(k)}
     total += write(data / "tasks.json", {"tasks": defs, "results": results})
 
     skipped = []
@@ -114,7 +117,7 @@ def main():
         except Exception as exc:  # not downloadable (errored before output, etc.): the UI shows its error
             skipped.append(f"{rid[:8]}: {exc}")
             continue
-        detail["tasks"] = [t for t in detail["tasks"] if not is_sample(t.get("id"))]
+        detail["tasks"] = [t for t in detail["tasks"] if not is_hidden(t.get("id"))]
         for t in detail["tasks"]:
             for st in t["stages"]:
                 st["artifacts"] = [a for a in st.get("artifacts", []) if keep_artifact(a["path"])]

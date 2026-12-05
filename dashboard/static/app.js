@@ -11,7 +11,7 @@ const state = {
   runCache: new Map(),
   traceCache: new Map(),
   fileCache: new Map(),
-  ov: { task: null, dataset: "all", agg: "mean", oracle: false, focus: null },
+  ov: { task: "all", agg: "mean", focus: null },
   cardDefs: new Map(),
   cardTab: {},
   cardTable: {},
@@ -64,6 +64,7 @@ const MAKERS = [
   ["MiniMax", ["minimax", "minimaxai"], /minimax/],
   ["xAI", ["xai", "x-ai"], /grok/],
   ["NVIDIA", ["nvidia"], /nemotron/],
+  ["Tencent", ["tencent"], /hunyuan|^hy\d/],
 ];
 function makerOf(model) {
   if (!model) return "Oracle";
@@ -77,7 +78,9 @@ function prettyModel(m) {
   const id = m.split("/").pop();
   const c = /^claude-([a-z]+)-(\d+)-(\d+)(.*)$/.exec(id);
   if (c) return `${c[1][0].toUpperCase()}${c[1].slice(1)} ${c[2]}.${c[3]}${c[4]}`;
-  if (/^gpt-/i.test(id)) return "GPT-" + id.slice(4);
+  const g = /^gpt-([\d.]+)(?:-(.+))?$/i.exec(id);   // gpt-6.2-astra → "GPT-6.2 Astra"
+  if (g) return `GPT-${g[1]}${g[2] ? " " + g[2].split("-").map(nameWord).join(" ") : ""}`;
+  if (/^gpt-/i.test(id)) { const [v, ...rest] = id.split("-").slice(1); return "GPT-" + [nameWord(v), ...rest.map(nameWord)].join(" "); }
   if (/^glm-/i.test(id)) return "GLM-" + id.slice(4).split("-").map(nameWord).join(" ");
   return id.split("-").map(nameWord).join(" ");
 }
@@ -165,16 +168,16 @@ function el(tag, cls, text) {
    tooltips and table views every chart ships. A fourth provider folds into neutral "Other". */
 /* (previous note kept for history) Validated on #ebebec:
    all checks pass, all-pairs included; teal & amber sit below 3:1 so every chart ships labels + a table view. */
-/* Maker identity: Anthropic orange, OpenAI near-black, Google blue, DeepSeek indigo, Kimi light blue, and one
-   teal shared by the other open-weight makers (Qwen, Llama, Mistral, GLM, MiniMax, Nemotron); xAI is mid gray.
-   The five hues pass all-pairs on white (worst normal-vision ΔE 18.3, CVD 8.8). Kimi's light blue is under 3:1
+/* Maker identity: Anthropic orange, OpenAI near-black, Google blue, DeepSeek indigo, Kimi light blue, MiniMax
+   magenta, and one teal shared by the other open-weight makers (Qwen, GLM, Tencent, Llama, Mistral, Nemotron);
+   xAI is mid gray. The six hues pass all-pairs on white (worst normal-vision ΔE 18.1, CVD 8.1). Kimi's light blue is under 3:1
    on white, so every mark also carries a logo or a direct label, and text inside it is dark. Within the teal
    group the logo and the name tell makers apart. The oracle reference run keeps its hatch. */
 const OPEN_WEIGHT = "#00a88a";
 const PROVIDER_COLOR = {
   Anthropic: "#d97757", OpenAI: "#1f1f1f", Google: "#4285f4", xAI: "#8a8a8a",
-  DeepSeek: "#4338ca", Kimi: "#86c1f5", Alibaba: OPEN_WEIGHT, Meta: OPEN_WEIGHT, Mistral: OPEN_WEIGHT,
-  "Z.ai": OPEN_WEIGHT, MiniMax: OPEN_WEIGHT, NVIDIA: OPEN_WEIGHT,
+  DeepSeek: "#4338ca", Kimi: "#86c1f5", MiniMax: "#c2378a", Alibaba: OPEN_WEIGHT, Tencent: OPEN_WEIGHT, Meta: OPEN_WEIGHT, Mistral: OPEN_WEIGHT,
+  "Z.ai": OPEN_WEIGHT, NVIDIA: OPEN_WEIGHT,
 };
 const OTHER_COLOR = "#737373";
 const providerColor = (p) => (p === "Oracle" ? null : PROVIDER_COLOR[p] || OTHER_COLOR);
@@ -199,6 +202,7 @@ const LOGO_PATHS = {
   "Z.ai": "M12.105 2L9.927 4.953H.653L2.83 2h9.276zM23.254 19.048L21.078 22h-9.242l2.174-2.952h9.244zM24 2L9.264 22H0L14.736 2H24z",
   "MiniMax": "M16.278 2c1.156 0 2.093.927 2.093 2.07v12.501a.74.74 0 00.744.709.74.74 0 00.743-.709V9.099a2.06 2.06 0 012.071-2.049A2.06 2.06 0 0124 9.1v6.561a.649.649 0 01-.652.645.649.649 0 01-.653-.645V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v7.472a2.037 2.037 0 01-2.048 2.026 2.037 2.037 0 01-2.048-2.026v-12.5a.785.785 0 00-.788-.753.785.785 0 00-.789.752l-.001 15.904A2.037 2.037 0 0113.441 22a2.037 2.037 0 01-2.048-2.026V18.04c0-.356.292-.645.652-.645.36 0 .652.289.652.645v1.934c0 .263.142.506.372.638.23.131.514.131.744 0a.734.734 0 00.372-.638V4.07c0-1.143.937-2.07 2.093-2.07zm-5.674 0c1.156 0 2.093.927 2.093 2.07v11.523a.648.648 0 01-.652.645.648.648 0 01-.652-.645V4.07a.785.785 0 00-.789-.78.785.785 0 00-.789.78v14.013a2.06 2.06 0 01-2.07 2.048 2.06 2.06 0 01-2.071-2.048V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v3.8a2.06 2.06 0 01-2.071 2.049A2.06 2.06 0 010 12.9v-1.378c0-.357.292-.646.652-.646.36 0 .653.29.653.646V12.9c0 .418.343.757.766.757s.766-.339.766-.757V9.099a2.06 2.06 0 012.07-2.048 2.06 2.06 0 012.071 2.048v8.984c0 .419.343.758.767.758.423 0 .766-.339.766-.758V4.07c0-1.143.937-2.07 2.093-2.07z",
   "xAI": "M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z",
+  "Tencent": "M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zm1.652 1.123l-.01-.001c.533.097 1.023.233 1.41.404 6.084 2.683 7.396 9.214 1.601 14.338a3.781 3.781 0 01-5.337-.328 3.654 3.654 0 01-.884-3.044c-1.934.6-3.295 2.305-3.524 4.45-.204 1.912.324 4.044 2.056 5.634l.245.067C10.1 22.876 11.036 23 12 23c6.075 0 11-4.925 11-11 0-5.513-4.056-10.08-9.348-10.877zM2.748 6.21c-.178.269-.348.536-.51.803l-.235.394.078-.167A10.957 10.957 0 001 12c0 4.919 3.228 9.083 7.682 10.49l.214.065C3.523 18.528 2.84 14.149 6.47 8.68A2.234 2.234 0 102.748 6.21zm10.157-5.172c4.408 1.33 3.61 5.41 2.447 6.924-.86 1.117-2.922 1.46-3.708 2.238-.666.657-1.077 1.462-1.212 2.291A5.303 5.303 0 0112 12.258a5.672 5.672 0 001.404-11.169 10.51 10.51 0 00-.5-.052z",
   "NVIDIA": "M10.212 8.976V7.62c.127-.01.256-.017.388-.021 3.596-.117 5.957 3.184 5.957 3.184s-2.548 3.647-5.282 3.647a3.227 3.227 0 01-1.063-.175v-4.109c1.4.174 1.681.812 2.523 2.258l1.873-1.627a4.905 4.905 0 00-3.67-1.846 6.594 6.594 0 00-.729.044m0-4.476v2.025c.13-.01.259-.019.388-.024 5.002-.174 8.261 4.226 8.261 4.226s-3.743 4.69-7.643 4.69c-.338 0-.675-.031-1.007-.092v1.25c.278.038.558.057.838.057 3.629 0 6.253-1.91 8.794-4.169.421.347 2.146 1.193 2.501 1.564-2.416 2.083-8.048 3.763-11.24 3.763-.308 0-.603-.02-.894-.048V19.5H24v-15H10.21zm0 9.756v1.068c-3.356-.616-4.287-4.21-4.287-4.21a7.173 7.173 0 014.287-2.138v1.172h-.005a3.182 3.182 0 00-2.502 1.178s.615 2.276 2.507 2.931m-5.961-3.3c1.436-1.935 3.604-3.148 5.961-3.336V6.523C5.81 6.887 2 10.723 2 10.723s2.158 6.427 8.21 7.015v-1.166C5.77 16 4.25 10.958 4.25 10.958h-.002z",
   Oracle: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z",
   Other: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z",
@@ -720,19 +724,14 @@ async function loadSummary() {
 const AGG_WORD = { mean: "Mean", best: "Best", latest: "Latest" };
 
 /* the sample deal (deal-0-*) is a scaffold, not a benchmark task: it stays out of filters, charts and test cases */
-const isSample = (t) => /^deal-0-/.test(t || "");
+/* The sample deal and Tasks 1–2 are left out of the dashboard; Task 3 onward is shown. */
+const isHiddenTask = (t) => /^deal-[0-2]-/.test(t || "");
+const byTaskNum = (a, b) => (taskName(a).num ?? 1e9) - (taskName(b).num ?? 1e9) || a.localeCompare(b);
 
 function knownTasks() {
-  const names = state.summary?.stage_names || {};
+  // from the runs, not the local task definitions: a task can be run before its definition is pulled
   const withRows = new Set((state.summary?.rows || []).map((r) => r.task));
-  return Object.keys(names).filter((t) => names[t].length && withRows.has(t) && !isSample(t)).sort();
-}
-
-function defaultTask() {
-  const counts = {};
-  (state.summary?.rows || []).forEach((r) => { if (r.provider !== "Oracle" && r.status === "FINISHED") counts[r.task] = (counts[r.task] || 0) + 1; });
-  const known = knownTasks();
-  return known.sort((a, b) => (counts[b] || 0) - (counts[a] || 0))[0] || "all";
+  return [...withRows].filter((t) => /^deal-\d+-/.test(t) && !isHiddenTask(t)).sort(byTaskNum);
 }
 
 function scopeRows(ignoreFocus = true) {
@@ -741,8 +740,7 @@ function scopeRows(ignoreFocus = true) {
   return (state.summary?.rows || []).filter((r) =>
     r.status === "FINISHED" && r.score != null && known.has(r.task) &&
     (f.task === "all" || r.task === f.task) &&
-    (f.dataset === "all" || r.dataset === f.dataset) &&
-    (f.oracle || r.provider !== "Oracle") &&
+    r.provider !== "Oracle" &&
     (ignoreFocus || rowInFocus(r)));
 }
 
@@ -797,9 +795,7 @@ function paintIndex(isPoll) {
   }
   const f = state.ov;
   const tasks = knownTasks();
-  if (f.task == null || (f.task !== "all" && !tasks.includes(f.task))) f.task = defaultTask();
-  const datasets = [...new Set((state.summary?.rows || []).filter((r) => (f.task === "all" ? tasks.includes(r.task) : r.task === f.task)).map((r) => r.dataset).filter(Boolean))].sort();
-  if (f.dataset !== "all" && !datasets.includes(f.dataset)) f.dataset = "all";
+  if (f.task !== "all" && !tasks.includes(f.task)) f.task = "all";
 
   const rows = scopeRows();
   const configs = byConfig(rows);
@@ -818,15 +814,13 @@ function paintIndex(isPoll) {
        <div class="sec-head">
          <div>
            <h1 class="sec-title">Overview</h1>
-           <p class="sec-sub">How each model handles ${esc(taskWord)}: score, survival and spend, from ${runsWord(rows.length)}. Click a bar or point to focus that model or configuration everywhere on this page.</p>
+           <p class="sec-sub">How each model handles ${esc(taskWord)}: score, survival and spend, from ${runsWord(rows.length)}. Click a bar or point to focus that configuration everywhere on this page.</p>
            ${state.runsError ? `<p class="sec-sub red">Showing the last good run list. valk returned: ${esc(state.runsError)}</p>` : ""}
          </div>
        </div>
        <div class="filters">
-         <div class="filter-group"><span class="flabel">Task</span>${seg("task", [...tasks.map((t) => [t, taskName(t).word.replace(" task", "")]), ["all", "All tasks"]], f.task, true)}</div>
-         <div class="filter-group"><span class="flabel">Dataset</span>${seg("dataset", [["all", "All"], ...datasets.map((d) => [d, d])], f.dataset)}</div>
+         <div class="filter-group"><span class="flabel">Task</span>${seg("task", [["all", "All tasks"], ...tasks.map((t) => [t, taskName(t).word])], f.task, true)}</div>
          <div class="filter-group"><span class="flabel">Per config</span>${seg("agg", [["mean", "Mean"], ["best", "Best"], ["latest", "Latest"]], f.agg)}</div>
-         <div class="filter-group"><span class="flabel">Oracle</span>${seg("oracle", [["0", "Hide"], ["1", "Show"]], f.oracle ? "1" : "0")}</div>
          ${focusLabel ? `<span class="focus-chip"><span>Focus: <b>${esc(focusLabel)}</b></span><button id="clear-focus" aria-label="Clear focus">Clear</button></span>` : ""}
        </div>
        <div class="cards">
@@ -856,7 +850,7 @@ function paintIndex(isPoll) {
 
   app.querySelectorAll("[data-seg]").forEach((b) => (b.onclick = () => {
     const k = b.dataset.seg, v = b.dataset.v;
-    if (k === "oracle") f.oracle = v === "1"; else f[k] = v;
+    f[k] = v;
     if (k !== "agg") f.focus = null;
     paintIndex(true);
   }));
@@ -918,91 +912,70 @@ function defineOverviewCards(rows, configs) {
   const agentOf = (c) => shortAgent(c.agent);
 
 
-  /* --- AEBench Score: the full-width leaderboard, one bar per model ---
-     Each configuration (model × harness × context mode) gets its mean/best/latest score — averaged over
-     tasks when "All tasks" is on — and a model's score is the plain average of its configurations. */
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+
+  /* --- AEBench Score: the full-width leaderboard, one bar per configuration ---
+     fresh, resume and specialized are separate entries. On one task an entry scores its mean/best/latest run;
+     with "All tasks" it is the average of its per-task scores over the tasks it finished: tasks are averaged,
+     context modes never are. */
   defineCard("index", {
     title: "AEBench Score",
     size: "wide hero",
     build: () => {
       const multi = f.task === "all";
-      const taskSet = [...new Set(rows.map((r) => r.task))];
-      const cfgScore = (c) => {
-        if (!multi) return agg(c.rows, (r) => r.score, mode).v;
-        const per = taskSet.map((t) => agg(c.rows.filter((r) => r.task === t), (r) => r.score, mode).v).filter((v) => v != null);
-        return per.length ? per.reduce((x, y) => x + y, 0) / per.length : null;
-      };
-      const models = new Map();
-      configs.forEach((c) => {
-        const v = cfgScore(c);
-        if (v == null) return;
-        const name = modelOfCfg(c);
-        if (!models.has(name)) models.set(name, { name, provider: c.provider, cfgs: [], runs: 0, tasks: new Set() });
-        const m = models.get(name);
-        m.cfgs.push({ c, v });
-        m.runs += c.rows.length;
-        c.rows.forEach((r) => m.tasks.add(r.task));
-      });
-      const list = [...models.values()].map((m) => ({ ...m, v: m.cfgs.reduce((a, x) => a + x.v, 0) / m.cfgs.length }))
-        .sort((a, b) => b.v - a.v);
-      list.forEach((m) => m.cfgs.sort((a, b) => b.v - a.v));
-      const uneven = multi && list.some((m) => m.tasks.size !== taskSet.length);
-      const label = (m) => (m.name === "Oracle" ? "Oracle (reference)" : m.name);
+      const taskSet = [...new Set(rows.map((r) => r.task))].sort(byTaskNum);
+      const list = configs.map((c) => {
+        const tasks = taskSet.map((t) => ({ t, v: agg(c.rows.filter((r) => r.task === t), (r) => r.score, mode).v })).filter((x) => x.v != null);
+        return tasks.length ? { c, tasks, v: mean(tasks.map((x) => x.v)), runs: c.rows.length } : null;
+      }).filter(Boolean).sort((a, b) => b.v - a.v);
+      const uneven = multi && list.some((x) => x.tasks.length !== taskSet.length);
       return {
         title: multi ? "AEBench Score" : `AEBench Score · ${taskName(f.task).word}`,
         sub: multi
-          ? `Average over every task and each model's agent configurations · Higher is better`
-          : `${W} score on ${esc(taskName(f.task).word)}, averaged over each model's agent configurations · Higher is better`,
-        legend: oracleLegend(providers),
-        note: uneven ? `Not every model ran all ${taskSet.length} tasks. Hover a bar to see its coverage, or pick one task for a like-for-like comparison.` : "",
+          ? `Each configuration's task scores averaged over the tasks it finished · Higher is better`
+          : `${W} score on ${esc(taskName(f.task).word)} per agent configuration · Higher is better`,
+        note: uneven ? `Not every configuration has finished all ${taskSet.length} tasks; each averages the tasks it has. Hover a bar to see which, or pick one task for a like-for-like comparison.` : "",
         draw: (host) => barChart(host, {
-          aria: "AEBench score by model", big: true, height: 300, barMax: 92, barFrac: 0.5, labelMax: 30,
+          aria: "AEBench score by configuration", big: true, height: 300, barMax: 92, barFrac: 0.5, labelMax: 30,
           max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: num1, valCompact: (v) => String(Math.round(v * 100)),
-          items: list.map((m) => ({
-            key: `model:${m.name}`, label: label(m), line1: label(m), logo: m.provider,
-            color: providerColor(m.provider), texture: m.provider === "Oracle",
-            dim: !!f.focus && !m.cfgs.some((x) => inFocus(x.c)), value: m.v,
+          items: list.map(({ c, tasks, v, runs }) => ({
+            key: c.key, label: c.label, line1: c.modelName, line2: c.variant, logo: c.provider,
+            color: providerColor(c.provider), dim: dim(c), value: v,
             tip: {
-              title: label(m),
-              rows: [{ value: pct(m.v), label: "AEBench score", color: providerColor(m.provider) || INK },
-                ...m.cfgs.slice(0, 6).map((x) => ({ value: pct(x.v), label: x.c.variant || x.c.label }))],
-              note: `Average of ${m.cfgs.length} configuration${m.cfgs.length === 1 ? "" : "s"} · ${runsWord(m.runs)}${multi ? ` · ${m.tasks.size} of ${taskSet.length} tasks` : ""}`,
+              title: c.label,
+              rows: [{ value: pct(v), label: "AEBench score", color: providerColor(c.provider) || INK },
+                ...(multi ? tasks.map((x) => ({ value: pct(x.v), label: taskName(x.t).word })) : [])],
+              note: multi ? `Average of ${tasks.length} of ${taskSet.length} task${taskSet.length === 1 ? "" : "s"} · ${runsWord(runs)}` : runsWord(runs),
             },
           })),
           onClick: (it) => toggleFocus(it.key),
         }),
-        table: { cols: [{ label: "Rank", num: true }, { label: "Model" }, { label: "Configurations", num: true }, { label: "Runs", num: true }, ...(multi ? [{ label: "Tasks", num: true }] : []), { label: "AEBench score", num: true }],
-          rows: list.map((m, i) => [i + 1, label(m), m.cfgs.length, m.runs, ...(multi ? [`${m.tasks.size}/${taskSet.length}`] : []), pct(m.v)]) },
+        table: multi
+          ? { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, ...taskSet.map((t) => ({ label: taskName(t).word, num: true })), { label: "Runs", num: true }, { label: "AEBench score", num: true }],
+              rows: list.map((x, i) => [i + 1, x.c.label, ...taskSet.map((t) => { const y = x.tasks.find((z) => z.t === t); return y ? pct(y.v) : "—"; }), x.runs, pct(x.v)]) }
+          : { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, { label: "Runs", num: true }, { label: "AEBench score", num: true }],
+              rows: list.map((x, i) => [i + 1, x.c.label, x.runs, pct(x.v)]) },
       };
     },
   });
 
-  /* The three small cards share the leaderboard's grain, as on AA: one bar per model, the plain average of
-     its configurations. Per-configuration detail lives in the scatter, the stage heatmap and the runs table. */
-  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  /* The three small cards share the leaderboard's grain: one bar per configuration, so fresh, resume and
+     specialized stay separate entries. */
   const mLabel = (name) => (name === "Oracle" ? "Oracle (reference)" : name);
-  const byModel = (vals) => {
-    const m = new Map();
-    vals.forEach((x) => {
-      const name = modelOfCfg(x.c);
-      if (!m.has(name)) m.set(name, { name, provider: x.c.provider, items: [] });
-      m.get(name).items.push(x);
-    });
-    return [...m.values()].map((g) => ({ ...g, runs: g.items.reduce((a, x) => a + x.c.rows.length, 0) }));
-  };
+  const perCfg = (vals) => vals.map((x) => ({ name: x.c.label, provider: x.c.provider, c: x.c, items: [x], runs: x.c.rows.length }));
   const mIdent = (g) => ({
-    key: `model:${g.name}`, label: mLabel(g.name), line1: mLabel(g.name), logo: g.provider,
-    color: providerColor(g.provider), texture: g.provider === "Oracle", dim: !!f.focus && !g.items.some((x) => inFocus(x.c)),
+    key: g.c.key, label: g.c.label, line1: g.c.modelName, line2: g.c.variant, logo: g.provider,
+    color: providerColor(g.provider), texture: g.provider === "Oracle", dim: dim(g.c),
   });
-  const avgNote = (g) => `Average of ${g.items.length} configuration${g.items.length === 1 ? "" : "s"} · ${runsWord(g.runs)}`;
-  const cfgRows = (g, val, fmtV) => [...g.items].sort((a, b) => val(b) - val(a)).slice(0, 6).map((x) => ({ value: fmtV(val(x)), label: x.c.variant || x.c.label }));
+  const avgNote = (g) => runsWord(g.runs);
+  const cfgRows = () => [];
 
   /* --- agent time per task --- */
   defineCard("time", {
     title: "Agent Time per Task",
     build: () => {
       const per = configs.map((c) => ({ c, a: agg(c.rows, (r) => r.duration, mode, false) })).filter((x) => x.a.v != null);
-      const list = byModel(per).map((g) => ({ g, v: mean(g.items.map((x) => x.a.v)) })).sort((a, b) => a.v - b.v);
+      const list = perCfg(per).map((g) => ({ g, v: mean(g.items.map((x) => x.a.v)) })).sort((a, b) => a.v - b.v);
       return {
         sub: `${W} agent wall-clock time (minutes) per task · Lower is better`,
         legend: oracleLegend(providers),
@@ -1026,7 +999,7 @@ function defineOverviewCards(rows, configs) {
     title: "Deals Survived",
     build: () => {
       const per = configs.map((c) => ({ c, a: agg(c.rows, (r) => (r.survived ? 1 : 0), mode), score: agg(c.rows, (r) => r.score, mode).v })).filter((x) => x.a.v != null);
-      const list = byModel(per).map((g) => {
+      const list = perCfg(per).map((g) => {
         const kills = g.items.flatMap((x) => x.c.rows.filter((r) => !r.survived));
         return { g, v: mean(g.items.map((x) => x.a.v)), kills, score: mean(g.items.map((x) => x.score ?? 0)) };
       }).sort((a, b) => b.v - a.v || b.score - a.score);
@@ -1072,16 +1045,16 @@ function defineOverviewCards(rows, configs) {
         }
         per.push({ c, segs, total: segs.reduce((a, b) => a + b, 0) });
       });
-      const list = byModel(per).map((g) => {
+      const list = perCfg(per).map((g) => {
         const segs = Array.from({ length: nStages }, (_, i) => mean(g.items.map((x) => x.segs[i])));
         return { g, segs, total: segs.reduce((a, b) => a + b, 0) };
       }).sort((a, b) => a.total - b.total);
-      const charted = new Set(list.map((x) => x.g.name));
+      const charted = new Set(list.map((x) => modelOfCfg(x.g.c)));
       const missingModels = [...new Set(noCost.map(modelOfCfg))].filter((m) => !charted.has(m));
       const partial = noCost.filter((c) => charted.has(modelOfCfg(c))).map((c) => c.label);
       const notes = [];
       if (missingModels.length) notes.push(`Cost not reported for ${missingModels.join(", ")}: the agent harness doesn't record spend.`);
-      if (partial.length) notes.push(`Left out of the average for lack of cost data: ${partial.join(", ")}.`);
+      if (partial.length) notes.push(`No cost data for ${partial.join(", ")}.`);
       return {
         sub: `${W} agent spend (USD) per task · Segmented by stage · Lower is better`,
         legend: colors.map((col, i) => legendItem(`background:${col}`, `S${i + 1}`)).join(""),
@@ -1148,9 +1121,10 @@ function defineOverviewCards(rows, configs) {
     size: "wide",
     tabs: [["reward", "Reward per stage"], ["survival", "Still alive after stage"]],
     build: (tab) => {
-      const taskList = f.task === "all" ? [...new Set(rows.map((r) => r.task))].sort() : [f.task];
+      const taskList = f.task === "all" ? [...new Set(rows.map((r) => r.task))].sort(byTaskNum) : [f.task];
       const blocks = taskList.map((task) => {
-        const names = state.summary.stage_names[task] || [];
+        const names = (state.summary.stage_names[task] || []).length ? state.summary.stage_names[task]
+          : [...new Set(rows.filter((r) => r.task === task).flatMap((r) => r.stages.map((x) => x.name)))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
         const cfgs = byConfig(rows.filter((r) => r.task === task))
           .map((c) => ({ c, s: agg(c.rows, (r) => r.score, mode).v }))
           .sort((a, b) => b.s - a.s);
@@ -1206,18 +1180,16 @@ function runsTable() {
   const f = state.ov;
   const rowOfRun = new Map((state.summary?.rows || []).map((r) => [r.run, r]));
   const list = state.runs.filter((r) => {
-    const isOracle = !r.model;
-    if (!f.oracle && isOracle) return false;
-    if (f.dataset !== "all" && r.dataset !== f.dataset) return false;
+    if (!r.model) return false;   // oracle reference runs
     if (f.task !== "all" && !(r.tasks || []).includes(f.task)) return false;
-    if (f.task === "all" && (r.tasks || []).length && (r.tasks || []).every(isSample)) return false;
+    if (f.task === "all" && (r.tasks || []).length && (r.tasks || []).every(isHiddenTask)) return false;
     if (f.focus) { const sr = rowOfRun.get(r.id); if (!sr || !rowInFocus(sr)) return false; }
     return true;
   });
   const scoreOf = new Map((state.summary?.rows || []).filter((r) => f.task === "all" || r.task === f.task).map((r) => [r.run, r.score]));
   return `<table>
     <thead><tr>
-      <th scope="col">Run</th><th scope="col">Model</th><th scope="col" class="hide-sm">Agent · dataset</th>
+      <th scope="col">Run</th><th scope="col">Model</th><th scope="col" class="hide-sm">Agent</th>
       <th scope="col">Status</th><th scope="col" class="c-num">${f.task === "all" ? "Score" : "Score"}</th><th scope="col" class="hide-sm">Started</th>
     </tr></thead>
     <tbody id="runs-body">${list.map((r) => {
@@ -1227,12 +1199,12 @@ function runsTable() {
       return `<tr class="row ${fail ? "fail" : ""}" data-id="${esc(r.id)}" tabindex="0">
         <td class="c-id">${esc(r.short)}</td>
         <td class="c-main"><span class="mname">${logoChip(providerOfRun(r), 20)}<span>${esc(prettyModel(r.model))}</span></span>${r.label ? `<span class="c-sub">${esc(r.label)}</span>` : ""}</td>
-        <td class="c-meta hide-sm">${esc(shortAgent(r.agent))}<span class="c-sub">${esc((r.dataset_version || r.dataset || "—").replace(/^[^/]+\//, ""))}</span></td>
+        <td class="c-meta hide-sm">${esc(shortAgent(r.agent))}</td>
         <td class="c-meta ${fail ? "red" : ""}">${live ? "● " : ""}${esc(statusWord(r.status))}${live && r.total_tasks ? `<span class="c-sub">${r.finished_tasks} of ${r.total_tasks} tasks</span>` : ""}</td>
         <td class="c-meta c-num ${fail ? "red" : ""}">${sc}</td>
         <td class="c-meta hide-sm">${fmtShort(r.started_at)}</td>
       </tr>`;
-    }).join("") || `<tr><td colspan="6" class="empty">No runs match these filters. Switch the task or dataset above to see more.</td></tr>`}</tbody>
+    }).join("") || `<tr><td colspan="6" class="empty">No runs on this task yet. Pick another task above.</td></tr>`}</tbody>
   </table>`;
 }
 
@@ -1678,8 +1650,8 @@ async function renderTests(taskId) {
 function paintTests(taskId) {
   teardown();
   const { tasks, results } = state.tasks;
-  const ids = Object.keys(tasks).filter((i) => !isSample(i));
-  const tid = tasks[taskId] && !isSample(taskId) ? taskId : ids.find((i) => results[i]) || ids.find((i) => tasks[i].stages.some((s) => s.checks.length)) || ids[0];
+  const ids = Object.keys(tasks).filter((i) => !isHiddenTask(i)).sort(byTaskNum);
+  const tid = tasks[taskId] && !isHiddenTask(taskId) ? taskId : ids.find((i) => results[i]) || ids.find((i) => tasks[i].stages.some((s) => s.checks.length)) || ids[0];
   const task = tid ? tasks[tid] : null;
   if (!task) {
     app.innerHTML = topBar("tests") + stateBlock("No tasks found", "No task folders with steps were found under <code>tasks/</code>.") + foot();

@@ -802,6 +802,7 @@ MAKERS = [
     ("MiniMax", ("minimax", "minimaxai"), r"minimax"),
     ("xAI", ("xai", "x-ai"), r"grok"),
     ("NVIDIA", ("nvidia",), r"nemotron"),
+    ("Tencent", ("tencent",), r"hunyuan|^hy\d"),
 ]
 NAME_WORDS = {"deepseek": "DeepSeek", "minimax": "MiniMax", "glm": "GLM", "gpt": "GPT", "qwq": "QwQ", "oss": "OSS", "vl": "VL", "it": "IT"}
 
@@ -836,9 +837,13 @@ def pretty_model(model: str | None) -> str:
     mm = re.fullmatch(r"claude-(opus|sonnet|haiku|fable)-(\d+)-(\d+)(.*)", m)
     if mm:
         return f"{mm.group(1).title()} {mm.group(2)}.{mm.group(3)}{mm.group(4)}"
-    mm = re.fullmatch(r"gpt-(.+)", m)
-    if mm:
-        return "GPT-" + mm.group(1)
+    mm = re.fullmatch(r"gpt-([\d.]+)(?:-(.+))?", m)
+    if mm:  # gpt-6.2-astra → "GPT-6.2 Astra", gpt-oss-120b → "GPT-OSS 120B"
+        rest = " ".join(_name_word(t) for t in (mm.group(2) or "").split("-") if t)
+        return f"GPT-{mm.group(1)}" + (f" {rest}" if rest else "")
+    if m.lower().startswith("gpt-"):
+        parts = m.split("-")[1:]
+        return "GPT-" + _name_word(parts[0]) + "".join(" " + _name_word(t) for t in parts[1:])
     if m.lower().startswith("glm-"):
         return "GLM-" + " ".join(_name_word(t) for t in m[4:].split("-"))
     return " ".join(_name_word(t) for t in m.split("-"))
@@ -856,6 +861,12 @@ def variant_of(agent: str | None, label: str | None, context_mode: str | None) -
         version = "-" + m.group(1)
     if context_mode:
         return context_mode + version
+    if agent_base(agent) == "oracle":
+        return "reference"
+    # sweep labels such as "deal3-sonnet-specialized" or "sweep-kimi-fresh-v2": the context mode is the variant
+    m = re.search(r"(?:^|-)(fresh|resume|specialized)(?:-v\d+)?$", label or "")
+    if m:
+        return m.group(1) + version
     if label:
         return re.sub(r"^((codex|claude|haiku|sonnet|opus|gpt[\w.]*|ctx)-)+", "", label) or label
     base = agent_base(agent)

@@ -59,12 +59,14 @@ python3 tools/test_deal_local.py <deal> all        # one deal end to end, with n
 
 | Path | Contents |
 |---|---|
-| `tasks/` | One folder per deal, pushed to Valkyrie as a dataset |
+| `WRITEUP.md` | What the benchmark measures and what we found |
 | `TASKS.md` | What each task covers |
+| `tasks/` | One folder per task, pushed to Valkyrie as a dataset |
 | `shared/` | Container runtime, agent CLIs and the grader, copied into every task |
 | `agents/` | Claude Code and Codex harnesses with context modes |
-| `tools/` | Scaffolding, sync, validation and local tests |
+| `tools/` | Run, scaffolding, sync, validation and local tests |
 | `results/` | Aggregated sweep results and charts |
+| `dashboard/` | Local run tracker |
 | `calibration/` | Hand-labelled examples for checking the LLM judge |
 | `GRADER.md` | How a stage is graded |
-| `TASK_AUTHORING.md` | How to build a deal and the checks it must pass before a sweep |
+| `TASK_AUTHORING.md` | How to build a task and the checks it must pass before a sweep |

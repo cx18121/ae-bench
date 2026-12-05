@@ -1,6 +1,6 @@
-# Multi-Step Revenue Eval
+# ae-bench
 
-**Event:** Cornell Frontier AI Evals Hackathon (Revenue Track, sponsored by Rox)  
+Built for the Cornell Frontier AI Evals Hackathon for the Revenue track.
 **Base Runtime:** [`snorkel-ai/RevBench`](https://github.com/snorkel-ai/RevBench) (Harbor `[[steps]]` + DjangoCRM)
 
 ## Core Premise

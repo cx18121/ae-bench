@@ -179,23 +179,7 @@ Canon: existing customer, renewal Nov 30, 2027. The expansion adds Exception Int
 
 ## 3. Recipe: Adapting a RevBench Task into Stage k
 
-1. **Copy** `tasks/<source>/` → `deals/<deal>/stage_<k>/`.
-2. **Re-skin** company, cast, product, pricing unit, prices and dates from `deal_canon.json`. Use a string map plus a manual pass for arithmetic: every derived number (true-ups, paybacks, prorations) must be recomputed, not substituted.
-3. **Strip** any evidence that restates a planted constraint (R1 grep).
-4. **Rebase** pre-authored "prior work" files onto `/app/output/stage_<j>/` (R3).
-5. **Seed:** Stage 1 reseeds. Stage ≥ 2 never reseeds; it applies a delta seed only (new contacts, activities).
-6. **Events:** keep E1 → E2 → E3, re-skinned. Scope `rb_events.py` to `/app/output/stage_<k>/` (README §5.3).
-7. **Answer key:** re-derive the reference outputs. Stage k's oracle `solve.sh` runs from Stage k−1's oracle end state, and the whole chain must score 1.00.
-8. **Grading:** the re-skinned `rubric.json` + `deterministic_checks.json`, deal-killers tagged `"tier": "kill"`, plus `xs_checks.json` for R1/R2.
-
-Layout:
-
-```
-deals/<deal>/
-  deal_canon.json
-  xs_checks.json          # cross-stage checks (R1 grep, R2 three-surface)
-  stage_1/ … stage_N/     # adapted RevBench task dirs
-```
+See [TASK_AUTHORING.md §6](TASK_AUTHORING.md#6-building-a-deal-from-revbench-source-tasks).
 
 ---
 

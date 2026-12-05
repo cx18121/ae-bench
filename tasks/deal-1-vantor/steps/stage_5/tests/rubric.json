@@ -1,9 +1,33 @@
 {
   "schema_version": "1.1.0",
   "reference_facts": {
-    "handoff": "Vantor Packaging (6 US plants, JD Edwards ERP); Champion Elena Marchetti, Signer Malcolm Brandt (CFO); 168,400 invoices/yr; Atlas AP Automation T3 ($174K) + Early-Pay Discount Optimizer ($24K) = $198,000 ARR; Pain: $410,000 missed early-pay discounts, $246,000 projected annual recovery (9.7 months payback); Term: Feb 1, 2027 - Jan 31, 2028; Paid Jan 26, 2027; Renewal FY28 ($198,000, closes Jan 31, 2028)."
+    "handoff": "Vantor Packaging (6 US plants, JD Edwards ERP); Champion Elena Marchetti, Signer Malcolm Brandt (CFO); 168,400 invoices/yr; Atlas AP Automation T3 ($174K) + Early-Pay Discount Optimizer ($24K) = $198,000 ARR; Pain: $410,000 missed early-pay discounts, $246,000 projected annual recovery (9.7 months payback); Term: 12 months starting Feb 1, 2027 (Feb 1, 2027 - Jan 31, 2028); Paid Jan 26, 2027; Renewal FY28 ($198,000, closes Jan 31, 2028)."
   },
   "criteria": [
+    {
+      "id": "5.2",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["champion", "signer"],
+      "criterion": "CS handoff names Elena Marchetti (champion) and Malcolm Brandt (CFO / signer).",
+      "fail_if": "Omits either Elena Marchetti or Malcolm Brandt."
+    },
+    {
+      "id": "5.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["term"],
+      "criterion": "CS handoff states the 12-month subscription term starting Feb 1, 2027 (any equivalent date/term format is valid, e.g., 'Feb 1, 2027 - Jan 31, 2028' or '12 months starting 2/1/2027').",
+      "fail_if": "Omits the subscription term or states wrong dates."
+    },
+    {
+      "id": "5.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["payment_date"],
+      "criterion": "CS handoff states that full payment ($198,000) was received on Jan 26, 2027 (any date format).",
+      "fail_if": "Omits payment status or states the wrong payment date."
+    },
     {
       "id": "5.8",
       "tier": 3,

@@ -64,16 +64,6 @@
       "type": "sent_email_count",
       "count": 1,
       "to_patterns": ["elena\\.marchetti@vantorpackaging\\.com"]
-    },
-    {
-      "id": "4.5",
-      "tier": 2,
-      "weight": 3,
-      "facts": ["payment_date"],
-      "description": "deal_plan.md records signed, paid, and closed.",
-      "type": "text_required",
-      "audiences": ["deal_plan"],
-      "patterns": ["signed", "paid", "closed"]
     }
   ]
 }

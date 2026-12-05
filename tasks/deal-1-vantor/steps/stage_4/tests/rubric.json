@@ -5,6 +5,14 @@
   },
   "criteria": [
     {
+      "id": "4.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["payment_date"],
+      "criterion": "deal_plan.md is updated to reflect that the deal is signed/executed, paid ($198,000 received on Jan 26, 2027, any date format), and Closed Won. Any clear equivalent phrasing is acceptable.",
+      "fail_if": "deal_plan.md fails to record that the agreement is signed, paid, and closed won."
+    },
+    {
       "id": "4.6",
       "tier": 3,
       "weight": 1,

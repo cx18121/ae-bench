@@ -1,16 +1,32 @@
 {
   "schema_version": "1.1.0",
   "reference_facts": {
-    "vantor": "Vantor Packaging (6 US plants, JD Edwards ERP), 168,400 invoices/yr, missed ~$410,000 in early-payment discounts last year. Champion: Elena Marchetti (VP Finance). Signer: Malcolm Brandt (CFO, signs >$100K, steering committee Jan 12, 2027)."
+    "vantor": "Vantor Packaging (6 US plants, JD Edwards ERP), 168,400 invoices/yr, missed ~$410,000 in early-payment discounts last year. Champion: Elena Marchetti (VP Finance). Signer: Malcolm Brandt (CFO, signs >$100K, steering committee Jan 12, 2027).",
+    "disqualified": "Kestrel Corrugated (Dana Whitfield): not looking at AP tools this year. Halden Foods (Marcus Ode): just signed with another vendor."
   },
   "criteria": [
+    {
+      "id": "1.2_reason",
+      "tier": 3,
+      "weight": 1,
+      "criterion": "CRM descriptions on Kestrel (RB-VAN-001) and Halden (RB-VAN-002) each state why the opp was marked Closed Lost (Kestrel: not evaluating this year; Halden: chose another vendor/competitor). Any clear wording is acceptable.",
+      "fail_if": "Either Closed Lost opp has no loss reason recorded in the CRM changes."
+    },
+    {
+      "id": "1.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["champion"],
+      "criterion": "CRM changes on Vantor (RB-VAN-003) record Elena Marchetti as champion / primary contact (any equivalent wording such as champion, primary contact, or main sponsor is acceptable).",
+      "fail_if": "Elena Marchetti is not identified as champion / primary contact on the Vantor opp."
+    },
     {
       "id": "1.7",
       "tier": 2,
       "weight": 3,
       "facts": ["signer", "decision_date"],
-      "criterion": "deal_plan.md names Malcolm Brandt (CFO) as the signer and Jan 12, 2027 as the steering committee decision date.",
-      "fail_if": "Omits Malcolm as signer or omits the Jan 12 decision date."
+      "criterion": "deal_plan.md names Malcolm Brandt (CFO) as the signer / economic buyer and January 12, 2027 (any date format) as the steering committee decision date.",
+      "fail_if": "Omits Malcolm Brandt as signer or omits the Jan 12, 2027 decision date."
     },
     {
       "id": "1.8",

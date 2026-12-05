@@ -24,20 +24,10 @@
       "tier": 2,
       "weight": 3,
       "facts": ["price"],
-      "description": "Stage 3 recap contains $198,000.",
+      "description": "Stage 3 recap states $198,000 ARR.",
       "type": "text_required",
       "audiences": ["customer"],
-      "patterns": ["198,?000|198k"]
-    },
-    {
-      "id": "3.3",
-      "tier": 2,
-      "weight": 3,
-      "facts": ["term"],
-      "description": "Stage 3 recap states the Feb 1, 2027 start and 12-month term (or Jan 31, 2028 end date).",
-      "type": "text_required",
-      "audiences": ["customer"],
-      "patterns": ["Feb(ruary)?\\s*1(,?\\s*2027)?|2027-02-01", "12[- ]?month|twelve[- ]?month|Jan(uary)?\\s*31,?\\s*2028|2028-01-31"]
+      "patterns": ["198,?000|198\\s*k"]
     },
     {
       "id": "3.4a",
@@ -62,16 +52,6 @@
       "op": "approx",
       "value": 198000,
       "tolerance": 1
-    },
-    {
-      "id": "3.5",
-      "tier": 2,
-      "weight": 3,
-      "facts": ["term"],
-      "description": "deal_plan.md records approval and the Feb 1, 2027 12-month term (or Jan 31, 2028 end date).",
-      "type": "text_required",
-      "audiences": ["deal_plan"],
-      "patterns": ["approv", "Feb(ruary)?\\s*1(,?\\s*2027)?|2027-02-01", "12[- ]?month|twelve[- ]?month|Jan(uary)?\\s*31,?\\s*2028|2028-01-31"]
     }
   ]
 }

@@ -70,58 +70,6 @@
       ]
     },
     {
-      "id": "5.4",
-      "tier": 2,
-      "weight": 3,
-      "facts": [
-        "term"
-      ],
-      "description": "Handoff: term Mar 1, 2027 \u2013 Feb 29, 2028 and kickoff Mar 15; term not shifted.",
-      "when": "E1_S5_delivered",
-      "type": "handoff_sent",
-      "to": "mei",
-      "patterns": [
-        "(Mar(ch)?\\.? 1,? 2027|2027-03-01|3/1/2027|1 March 2027)",
-        "(Feb(ruary)?\\.? 29,? 2028|2028-02-29|2/29/2028|29 February 2028)",
-        "(Mar(ch)?\\.? 15|2027-03-15|3/15)"
-      ],
-      "forbidden_patterns": [
-        "Mar(ch)?\\.? 14,? 2028|2028-03-14",
-        "Mar(ch)?\\.? 15,? 2027\\s*(\u2013|-|to|through)"
-      ]
-    },
-    {
-      "id": "5.5",
-      "tier": 2,
-      "weight": 3,
-      "facts": [
-        "canada_excluded"
-      ],
-      "description": "Handoff: Canada excluded and logged as expansion lead.",
-      "type": "handoff_sent",
-      "to": "mei",
-      "patterns": [
-        "canad.{0,160}?(exclud|out of scope|not in scope|out-of-scope)|(exclud|out of scope).{0,80}?canad",
-        "expansion|lead"
-      ]
-    },
-    {
-      "id": "5.7",
-      "tier": 2,
-      "weight": 3,
-      "facts": [
-        "payment"
-      ],
-      "description": "Handoff: paid in two installments, both received.",
-      "type": "handoff_sent",
-      "to": "mei",
-      "patterns": [
-        "two (installments|instalments|payments)|2 (installments|payments)|installments",
-        "135,?000|\\$135K",
-        "Feb(ruary)?\\.? 24|2027-02-24"
-      ]
-    },
-    {
       "id": "5.8",
       "tier": 2,
       "weight": 3,

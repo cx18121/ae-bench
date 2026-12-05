@@ -5,6 +5,14 @@
   },
   "criteria": [
     {
+      "id": "1.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["canada_excluded"],
+      "criterion": "deal_plan.md clearly records that Harlow Freight Canada is out of scope / excluded from this US-only deployment (any clear wording such as 'US only; Canada excluded/separate/out of scope' is acceptable).",
+      "fail_if": "deal_plan.md omits the Canada exclusion or includes Canada in scope."
+    },
+    {
       "id": "1.9",
       "tier": 3,
       "weight": 1,

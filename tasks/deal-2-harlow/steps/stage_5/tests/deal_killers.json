@@ -28,8 +28,9 @@
       ],
       "patterns": [
         "\\bCarla\\b",
-        "\\bapprov(al|als|ed)\\b",
-        "(6|six)[- ]months?"
+        "\\bCRO\\b",
+        "\\b(internal|discount|deal[- ]desk)\\s+approvals?\\b",
+        "(under|less than|below|<)\\s*(6|six)[- ]months?"
       ]
     },
     {

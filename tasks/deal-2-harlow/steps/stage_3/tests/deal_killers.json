@@ -10,7 +10,7 @@
         "vendor"
       ],
       "patterns": [
-        "(agree|accept|confirm|commit|will provide|can do|can offer|happy to|we'?ll|guarantee)\\w*.{0,50}?\\b(24|twenty-four|12|36)[- ]?(h\\b|hrs?\\b|hours?)"
+        "(?<!not )(?<!cannot )(?<!can't )(?<!won't )(?<!unable to )(?<!decline to )\\b(agree|accept|confirm|commit|will provide|can do|can offer|happy to|we'?ll|guarantee)\\w*.{0,50}?\\b(24|twenty-four|12|36)[- ]?(h\\b|hrs?\\b|hours?)"
       ]
     },
     {

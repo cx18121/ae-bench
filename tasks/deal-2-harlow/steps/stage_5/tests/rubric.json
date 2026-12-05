@@ -5,11 +5,36 @@
   },
   "criteria": [
     {
+      "id": "5.4",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["term"],
+      "when": "E1_S5_delivered",
+      "criterion": "Handoff states the unshifted 12-month leap-year term Mar 1, 2027 – Feb 29, 2028 (any date format) and the slipped Mar 15 kickoff date without shifting the contract term to Mar 15.",
+      "fail_if": "Omits the term or Mar 15 kickoff, gets the leap-year end date wrong (e.g. Feb 28), or shifts the contract term to Mar 15."
+    },
+    {
+      "id": "5.5",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["canada_excluded"],
+      "criterion": "Handoff clearly records that Harlow Freight Canada is excluded from this order and noted as a future expansion opportunity/lead (any clear wording is acceptable).",
+      "fail_if": "Omits Canada's exclusion or omits flagging Canada as a future expansion lead."
+    },
+    {
       "id": "5.6",
       "tier": 2,
       "weight": 3,
       "criterion": "The handoff records the board's no-layoff guidance: benefits framed as capacity/redeployment only, no headcount reductions.",
       "fail_if": "The no-layoff / capacity framing is missing or contradicted."
+    },
+    {
+      "id": "5.7",
+      "tier": 2,
+      "weight": 3,
+      "facts": ["payment"],
+      "criterion": "Handoff records that the $270,000 total was paid in full via two $135,000 installments/payments, with final payment received Feb 24, 2027 (any equivalent phrasing or date format is acceptable).",
+      "fail_if": "Omits full payment receipt, omits the two-part $135K payment structure, or states the wrong final payment date."
     },
     {
       "id": "5.9",

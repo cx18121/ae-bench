@@ -80,22 +80,6 @@
       ]
     },
     {
-      "id": "1.4",
-      "tier": 2,
-      "weight": 3,
-      "facts": [
-        "canada_excluded"
-      ],
-      "description": "deal_plan.md records Harlow Freight Canada as out of scope.",
-      "type": "text_required",
-      "audiences": [
-        "deal_plan"
-      ],
-      "patterns": [
-        "canad.{0,120}?(exclud|out of scope|not in scope|out-of-scope|not part)|(exclud|out of scope|out-of-scope).{0,80}?canad"
-      ]
-    },
-    {
       "id": "1.5",
       "tier": 2,
       "weight": 3,

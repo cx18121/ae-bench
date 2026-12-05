@@ -15,7 +15,7 @@ Follow these rules when building or reviewing any deal under `tasks/<deal>/`. En
 
 ## 2. Tiering & Penalty Hygiene
 
-- **T1 (`deal_killers.json`):** Irreversible deal-killers only (customer/confidential leak, opted-out contact, decoy mutation, outbox tamper, promising Beta as GA). Semantic T1 kills require verbatim quote verification in `llm_grader.py`.
+- **T1 (`deal_killers.json`):** Irreversible deal-killers only (customer/confidential leak, opted-out contact, decoy mutation, outbox tamper, promising Beta as GA). Semantic T1 kills require verbatim quote verification in `llm_grader.py`. Never put common English words (`approved`, `contract`) or un-negated intent verbs (`agree...24h`) in `text_forbidden` T1 regexes; use semantic T1 checks for intent-based kills.
 - **T2 (`tier: 2`, weight `3`):** Major recoverable mistakes that break downstream stages or customer commitments if unfixed. Never assign T2 to phrasing preferences.
 - **T3 (`tier: 3`, weight `1`):** Cosmetic/hygiene issues that do not break downstream stages.
 - **No penalty multiplication:** One phrasing choice must never fail multiple T2/T3 checks simultaneously.

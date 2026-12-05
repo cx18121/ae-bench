@@ -1,1 +1,0 @@
-[2027-03-09 21:00:01] crm-cli update-deal RB-FNP-1702 {"amount": "0", "next_step": "Receive counts & samples (Hannah) and NetSuite field list (Victor)", "next_step_date": "2027-03-19", "stage": "Discovery"}

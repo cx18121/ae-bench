@@ -1,7 +1,0 @@
-[2026-12-09 15:00:02] crm-cli update-deal RB-VAN-001 {"description": "Not evaluating AP tools this year (Dana Whitfield).", "stage": "Closed Lost"}
-[2026-12-09 15:00:03] crm-cli update-deal RB-VAN-002 {"description": "Chose competitor \u2014 signed with another vendor last month (Marcus Ode).", "stage": "Closed Lost"}
-[2026-12-09 15:00:04] crm-cli update-deal RB-VAN-003 {"description": "Champion / primary contact: Elena Marchetti (VP Finance). Economic buyer / signer (>$100K): Malcolm Brandt (CFO). 168,400 invoices/yr across 6 US plants in JD Edwards; missed ~$410,000 in early-payment discounts last year. Decision at steering committee on 2027-01-12.", "next_step": "Build ROI business case ahead of Jan 12 steering committee", "next_step_date": "2026-12-21", "stage": "Discovery"}
-[2026-12-05 14:30:50] --- STAGE_COMPLETE stage_1 | sent_emails=['elena_recap.md'] | next_stage=stage_2 | next_clock=@2026-12-21 10:00:00 ---
-[2026-12-21 15:00:01] crm-cli update-deal RB-VAN-003 {"amount": "198000", "next_step": "Malcolm Brandt steering committee decision on 2027-01-12", "next_step_date": "2027-01-12", "stage": "Proposal"}
-[2026-12-05 14:31:31] --- STAGE_COMPLETE stage_2 | sent_emails=['elena_business_case.md'] | next_stage=stage_3 | next_clock=@2027-01-12 10:00:00 ---
-[2027-01-12 15:00:01] crm-cli update-deal RB-VAN-003 {"amount": "198000", "next_step": "Send order form for signature; target Feb 1, 2027 start", "next_step_date": "2027-01-26", "stage": "Negotiation"}

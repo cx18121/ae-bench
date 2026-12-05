@@ -1,1 +1,0 @@
-{"stage": "stage_4", "reward": 1.0, "survive": 1.0, "deal_status": "alive", "confirmed_killers": [], "error": null}

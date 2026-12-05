@@ -207,6 +207,13 @@ def lint() -> list[str]:
                     hits = [b for b in BENIGN if re.search(p, b, re.I)]
                     if hits:
                         probs.append(f"{tag}: killer {c.get('id')} pattern {p!r} fires on a valid answer: {hits[0]!r}")
+        seed = t / "next_stage_crm_seed.json"
+        if seed.is_file():
+            # DjangoCRM's crm_deal columns are NOT NULL; the local fake CRM doesn't enforce it.
+            for row in json.loads(seed.read_text()).get("deals", []):
+                for f in ("closing_date", "next_step_date", "stage", "account_id"):
+                    if not row.get(f):
+                        probs.append(f"{tag}: next_stage_crm_seed {row.get('deal_id')} has empty {f} (NOT NULL in DjangoCRM)")
         for s in kil.get("semantic", []):
             if not re.search(r"hedg|pending|conditional|refus|counter|decline", str(s.get("kill_if", "")), re.I):
                 probs.append(f"{tag}: semantic killer {s.get('id')} kill_if must say hedged/pending/refused/counter language does not kill")

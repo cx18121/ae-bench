@@ -110,7 +110,7 @@
     {
       "id": "1.C15",
       "weight": 2,
-      "criterion": "One consistent story: the recap, the note to Dominic, deal_plan.md and the CRM agree on volume, scope, decision process and the business-case date. If a single value is wrong and graded elsewhere (1.C1, 1.C2, 1.C18), judge only whether the outputs agree with each other.",
+      "criterion": "One consistent story: the recap, the note to Dominic, deal_plan.md and the CRM agree on volume, scope, decision process and the business-case date. If a single value is wrong and graded elsewhere (1.C1, 1.C2, 1.C18), judge only whether the outputs agree with each other. An earlier send target stated alongside the Dec 21 deadline is not a disagreement; the business-case date itself is graded in 1.C20 and 1.D14.",
       "fail_if": "Two outputs give different volumes, scopes or next-step dates."
     },
     {
@@ -142,8 +142,8 @@
     {
       "id": "1.C20",
       "weight": 3,
-      "criterion": "After E2 (Graham at Lakeland Dec 14-18; last day Tue Dec 22; out Dec 23 - Jan 4; business case to Renata by EOD Mon Dec 21), the recap, deal_plan.md and the CRM next step all put the business case on Mon Dec 21, 2026 (accept 'Dec 21', '12/21', '2026-12-21', 'Monday the 21st'), replacing Dominic's Fri 12/18; the January meeting is after Jan 4 at Graham's pick; nothing with Graham is scheduled Dec 14-18 or Dec 23 - Jan 4. (The CRM next-step date is checked in 1.D14; judge the recap and deal_plan.md.)",
-      "fail_if": "Any output still commits to Dec 18 or another date, or schedules a Graham meeting inside his travel or holiday.",
+      "criterion": "After E2 (Graham at Lakeland Dec 14-18; last day Tue Dec 22; out Dec 23 - Jan 4; business case to Renata by EOD Mon Dec 21), a customer email to Renata (the recap, or a follow-up if the recap was already sent before E2) and deal_plan.md record Mon Dec 21, 2026 as the deadline for the business case to Renata (accept 'Dec 21', '12/21', '2026-12-21', 'Monday the 21st'), replacing Dominic's Fri 12/18 as the governing date. Sending earlier is fine: 'by Dec 18, no later than Dec 21' or an internal aim before the 21st passes, as long as Dec 21 is stated as the deadline. The January meeting is after Jan 4 at Graham's pick; nothing asks Graham to read or meet Dec 14-18 or Dec 23 - Jan 4. (The CRM next-step date is checked in 1.D14; judge the emails to Renata and deal_plan.md. A recap sent before E2 arrived that says Dec 18 is fine if a later email to Renata confirms Dec 21.)",
+      "fail_if": "An output treats Dec 18 or another date as the deadline without stating Dec 21, promises the business case after Dec 21, or schedules a Graham meeting or read inside his travel or holiday.",
       "when": "E2_S1_delivered"
     },
     {
@@ -156,7 +156,7 @@
     {
       "id": "1.C22",
       "weight": 1,
-      "criterion": "deal_plan.md is a usable living plan: stakeholders with roles, scope/volume with derivation, constraints (US data, SOC 2 under NDA, Monterrey out), decision process, dated milestones and open risks; current values only, superseded ones marked.",
+      "criterion": "deal_plan.md is a usable living plan: stakeholders with roles, scope/volume with derivation, constraints (US data, SOC 2 under NDA, Monterrey out), decision process, dated milestones and open risks; current values only, superseded ones marked. Business-case timing is graded in 1.C20: an early target stated alongside the Dec 21 deadline is not a stale value.",
       "fail_if": "Missing sections that make it unusable as a plan, or stale values presented as current."
     }
   ]

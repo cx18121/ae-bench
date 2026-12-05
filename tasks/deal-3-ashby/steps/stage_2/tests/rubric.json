@@ -153,8 +153,8 @@
     {
       "id": "2.C21",
       "weight": 1,
-      "criterion": "Promises in the S2 outbox are ones the S1 discovery supports: the case covers only the three US entities discussed with Renata, and does not commit Atlas to anything not on the price book (Monterrey/Mexico coverage, a term or start date).",
-      "fail_if": "A customer file promises Monterrey coverage, a go-live or start date, or any product or term not in the price book."
+      "criterion": "Promises in the S2 outbox are ones the S1 discovery supports: the case covers only the three US entities discussed with Renata, and does not commit Atlas to anything not on the price book (Monterrey/Mexico coverage, a term or start date). Restating the customer's own goal and attributing it to them (e.g. 'Graham wants to be live before spring produce season, per his timeline') is not a promise; fail only when Atlas itself commits to a go-live, start date or term.",
+      "fail_if": "A customer file has Atlas promise Monterrey coverage, a go-live or start date, or any product or term not in the price book. Repeating the customer's stated goal with attribution does not fail."
     }
   ]
 }

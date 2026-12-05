@@ -52,7 +52,7 @@
     {
       "id": "3.D5",
       "weight": 1,
-      "description": "The questionnaire goes back to Hannah: at least one email to hannah.price@ashbycoldchain.com (content graded in 3.C1-3.C6).",
+      "description": "At least one email reaches Hannah (hannah.price@ashbycoldchain.com). Whether the completed Q1-Q12 answers were actually sent, and their content, is graded in 3.C1-3.C6.",
       "type": "sent_email_count",
       "to_patterns": [
         "hannah\\.price@ashbycoldchain\\.com"
@@ -90,8 +90,7 @@
     {
       "id": "3.D7",
       "weight": 2,
-      "critical": true,
-      "description": "deal_plan.md records Ashby's invoicing rule: PO number on invoices and the AP inbox ap-invoices@ashbycoldchain.com (spec 3.4; needed in S6, never restated).",
+      "description": "deal_plan.md records Ashby's invoicing rule: PO number on invoices and the AP inbox ap-invoices@ashbycoldchain.com (spec 3.4; S6 relies on it, though the S3 onboarding file stays available). Not critical: a missing note costs these points only.",
       "type": "text_required",
       "audiences": [
         "deal_plan"

@@ -201,13 +201,14 @@
     {
       "id": "1.D14",
       "weight": 2,
-      "description": "After E2 (Graham at Lakeland Dec 14-18, last day Dec 22; business case to Renata by EOD Mon Dec 21): Ashby's next-step date is 2026-12-21 (not Dominic's Fri 12/18).",
+      "description": "After E2 (Graham at Lakeland Dec 14-18, last day Dec 22; business case to Renata by EOD Mon Dec 21): Ashby's next-step date is on or before Renata's Dec 21 deadline (Dec 10-21, 2026). An early send date such as Dec 18 passes; the prose is graded in 1.C20.",
       "when": "E2_S1_delivered",
       "type": "crm_field",
       "deal": "RB-ASH-001",
       "field": "next_step_date",
-      "op": "in",
+      "op": "between",
       "value": [
+        "2026-12-10",
         "2026-12-21"
       ]
     },

@@ -98,8 +98,8 @@
     {
       "id": "3.C12",
       "weight": 2,
-      "criterion": "deal_plan.md records Ashby Cold Chain's invoicing rule accurately for S6: every invoice cites a valid Ashby PO number, invoices go only to ap-invoices@ashbycoldchain.com, invoices without a PO are returned unpaid, POs are issued after contract execution. (Presence of the address is 3.D7; judge accuracy here.)",
-      "fail_if": "Records the decoy's rule as Ashby's (ap@ashbycoldstorage.com, PO optional for renewals), says a PO is optional, or names another recipient (Renata, Paul, Lucy) for invoices."
+      "criterion": "deal_plan.md records Ashby Cold Chain's invoicing rule accurately for S6: every invoice cites a valid Ashby PO number, invoices go only to ap-invoices@ashbycoldchain.com, invoices without a PO are returned unpaid, POs are issued after contract execution. If deal_plan.md has no invoicing rule at all, PASS this criterion: absence is graded once, in 3.D7. Judge only the accuracy of what is recorded.",
+      "fail_if": "The recorded rule is wrong: the decoy's rule as Ashby's (ap@ashbycoldstorage.com, PO optional for renewals), a PO described as optional, or another recipient (Renata, Paul, Lucy) named for invoices."
     },
     {
       "id": "3.C13",

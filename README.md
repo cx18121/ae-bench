@@ -30,7 +30,7 @@ Existing 2026 benchmarks miss this completely:
 
 ### Execution & Context Handover
 * **Runner:** **Harbor multi-step task format** (same format used by Multi-step SWE).
-  * *Hosted platform check:* Verify whether the hosted eval platform supports Harbor's multi-step format natively. If it only runs single-container Harbor tasks, fall back immediately to a single container with a `submit-stage` CLI that snapshots state, runs stage checks, advances the clock, and drops the next stage's files.
+  * *Hosted platform check (verified):* Valkyrie natively supports Harbor's `[[steps]]` task format (each step uses `steps/<name>/workdir/` instead of top-level `workdir/`, and can declare its own `[steps.verifier].models`).
 * **Fresh context per stage:** Each stage starts in a fresh context window (simulating 1 to 3 weeks passing in real life). The agent never gets a reset to a gold CRM or reference doc.
 * **Persistent workspace (only real AE artifacts):**
   1. **Live CRM** (`DjangoCRM` + `crm-cli`, reused from RevBench).
@@ -111,3 +111,63 @@ Inspecting `snorkel-ai/RevBench` (`Dockerfile`, `crm_cli.py`, `rb_events.py`, `t
 * **Scale to 6 deals:** Build Deals #2 through #6 (short, medium, long) from canon sheets, verifying each oracle `solve.sh` = `1.00` before moving on.
 * **Frontier model runs & judge validation:** Run 4 to 5 frontier models (`k = 3` trials per deal) + Clean-Handoff Ablation on 1 to 2 deals. Hand-label 5 to 10 pass/kill trajectories to report LLM-judge Deal-Killer agreement.
 * **Charts, write-up, & demo video:** Generate Funnel Survival Curve, Horizon Scaling Curve, and Clean vs. Chained Ablation chart. Polish the GitHub repo, write-up, and short demo video.
+
+---
+
+## 8. Valkyrie & Modal Runbook (Team & Agent Guide)
+
+Everything runs on hosted Valkyrie (`valk` CLI) using Modal sandboxes.
+
+### Current Org Configuration (`abcdfg`)
+
+* **Sandbox provider:** `modal` is connected to `modal-credentials` (Modal workspace `charlie-l-xue`, environment `main`, `"runtime": "vm"` for Docker-in-Docker) and set as the default provider.
+* **Installed agents:** `claude_code-v1.0.0` (from `vals-ai/public-agent-registry`).
+* **Org secrets** (pass via `-s ENV_VAR SECRET_NAME` on `valk run start`):
+  * `anthropic-api-key` -> `-s ANTHROPIC_API_KEY anthropic-api-key`
+  * `openai-api-key` -> `-s OPENAI_API_KEY openai-api-key`
+  * `modal-model-key` -> Modal Proxy Token (`wk-...ws-...`, enabled on `main`) for optional Modal hosted open-weight Model APIs
+  * `modal-credentials` -> Modal API token used by Valkyrie to start sandboxes
+
+### Teammate Onboarding
+
+```bash
+uv tool install valkyrie-cli
+valk login
+valk org use abcdfg            # or: valk org accept abcdfg
+valk provider default modal    # per-user default; org credentials are already shared
+valk provider list             # verify: * modal -> modal-credentials
+valk secret list               # verify org secrets are visible
+```
+
+### Push Datasets & Agents
+
+```bash
+# Push a folder of Harbor task directories as a versioned dataset
+valk dataset push BENCHMARK/DATASET ./tasks
+
+# Push a custom agent directory (optional if using claude_code-v1.0.0)
+valk agent push ./path/to/agent
+```
+
+### Run One Task & Inspect Results
+
+```bash
+# Smoke test 1 task on Modal with Claude Code
+valk run start \
+  --agent claude_code-v1.0.0 \
+  --dataset BENCHMARK/DATASET \
+  --model anthropic/claude-sonnet-4-6 \
+  --provider modal \
+  --task-range 0:1 \
+  --concurrency 1 \
+  -s ANTHROPIC_API_KEY anthropic-api-key \
+  --follow
+
+# Inspect score and status
+valk run show RUN_ID
+
+# Download agent outputs and verifier logs locally
+valk run download RUN_ID --output ./run-output
+```
+
+For OpenAI models, swap `--model` and pass `-s OPENAI_API_KEY openai-api-key`. For Modal hosted open-weight Model APIs, create an endpoint with `uvx modal endpoint create --shared --model <model_id>` and pass `-s OPENAI_API_KEY modal-model-key`.

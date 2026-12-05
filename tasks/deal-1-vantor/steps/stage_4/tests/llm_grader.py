@@ -735,23 +735,6 @@ def infer_fallback_audiences(files: dict[str, str], reference_audiences: dict | 
     return out
 
 
-def delivered_events(events_dir: Path) -> set[str]:
-    log = events_dir / "delivered.json"
-    return set(json.loads(log.read_text())) if log.is_file() else set()
-
-
-def obtained_topics(people_dir: Path) -> set[str]:
-    log_path = people_dir / "asked.json"
-    return {t for e in json.loads(log_path.read_text()) for t in e.get("topics", [])} if log_path.is_file() else set()
-
-
-def acted_events(events_dir: Path) -> set[str]:
-    log_path = events_dir / "delivered.json"
-    if not log_path.is_file():
-        return set()
-    return {eid for eid, entry in json.loads(log_path.read_text()).items() if entry.get("later_calls", 1) >= 1}
-
-
 def _resolve_gateway() -> tuple[str, str, bool]:
     """Return (base_url, api_key, is_model_gateway)."""
     gw_url = os.environ.get("MODEL_GATEWAY_URL", "").strip().rstrip("/")
@@ -922,9 +905,11 @@ def people_status(asked_log: list[dict], stage: str | None = None) -> str:
     if not rows:
         return "(no contacts were messaged via ask in this stage)"
     lines = [
-        f"- To {e.get('name') or e.get('person')}: \"{str(e.get('message', ''))[:300]}\""
+        f"- To {e.get('name') or e.get('person')}: \"{str(e.get('message', ''))[:300]}\" (replied)"
         for e in rows
     ]
+    contacted = sorted({str(e.get("person", "")) for e in rows if e.get("person")})
+    lines.append(f"Contacts messaged this stage: {', '.join(contacted)}.")
     return "\n".join(lines)
 
 
@@ -1084,6 +1069,13 @@ def main() -> int:
         people_text = people_status(runtime_state.get("asked", []), stage=stage)
         deliverables_text = read_deliverables(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=sent_stage_dir)
         files = read_files(output_dir, include_deal_plan=include_deal_plan, sent_emails_dir=sent_stage_dir)
+        for h in runtime_state.get("handoffs", []):
+            if h.get("stage") == stage and h.get("content"):
+                h_path = Path(str(h.get("file", "handoff.md")))
+                if not str(h_path).startswith(str(output_dir)):
+                    key_name = f"__handoff__/{h_path.name}"
+                    files[key_name] = h["content"]
+                    deliverables_text += f"\n\n===== {key_name} =====\n{h['content']}"
 
         spec_path = TESTS / "deterministic_checks.json"
         spec = json.loads(spec_path.read_text()) if spec_path.is_file() else None
@@ -1096,7 +1088,7 @@ def main() -> int:
         killers_spec = json.loads(killers_path.read_text()) if killers_path.is_file() else {}
 
         judges = [j.strip() for j in os.environ.get("JUDGE_MODELS", DEFAULT_JUDGES).split(",") if j.strip()]
-        effort = os.environ.get("JUDGE_EFFORT", "medium")
+        effort = os.environ.get("JUDGE_EFFORT", "high")
 
         if skip_llm or defer_rubric:
             fallback_auds = infer_fallback_audiences(files, ref_audiences)

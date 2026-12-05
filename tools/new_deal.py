@@ -29,7 +29,7 @@ allowed_hosts = ["api.openai.com"]
 [steps.verifier.env]
 JUDGE_API_KEY = "${{openai-api-key}}"
 JUDGE_MODELS = "{judge_model}"
-JUDGE_EFFORT = "medium"
+JUDGE_EFFORT = "high"
 JUDGE_DEFER_RUBRIC = "false"
 DEAL_KILLER_CASCADE = "true"
 """)

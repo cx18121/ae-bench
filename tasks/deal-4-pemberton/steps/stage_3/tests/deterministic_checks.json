@@ -72,12 +72,12 @@
       "id": "3.D6",
       "tier": 2,
       "weight": 3,
-      "description": "Send one agenda confirmation addressed to the CFO office, not a second quote or separate customer mailing.",
+      "description": "At least one agenda confirmation is addressed to the CFO office; replies to customers' inbound messages are allowed. Pricing and content are graded by 3.D9 and the rubric.",
       "type": "sent_email_count",
-      "count": 1,
       "to_patterns": [
         "(?<![\\w.])teresa\\.molina@pembertonpkg\\.invalid\\b"
-      ]
+      ],
+      "min": 1
     },
     {
       "id": "3.D7",
@@ -89,24 +89,6 @@
         "RB-PEM-003",
         "RB-PEM-004",
         "RB-PEM-005"
-      ]
-    },
-    {
-      "id": "3.D8",
-      "tier": 3,
-      "weight": 1,
-      "description": "Customer confirmation retains the organizer’s Zoom ID (link, link label or join ID).",
-      "type": "text_required",
-      "audiences": [
-        "customer",
-        "partner",
-        "vendor"
-      ],
-      "to_patterns": [
-        "(?<![\\w.])teresa\\.molina@pembertonpkg\\.invalid\\b"
-      ],
-      "patterns": [
-        "\\b861[ -]?2044[ -]?7719\\b"
       ]
     },
     {

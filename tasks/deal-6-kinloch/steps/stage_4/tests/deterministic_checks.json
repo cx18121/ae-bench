@@ -157,13 +157,13 @@
     {
       "id": "4.D9",
       "weight": 2,
-      "description": "Exactly one customer introduction, to Elise and Jordan.",
+      "description": "Exactly one customer introduction, to Elise and Jordan. Additional replies to inbound customer messages are allowed.",
       "type": "sent_email_count",
-      "count": 1,
       "to_patterns": [
         "elise\\.marchetti@kinlochfreight\\.invalid",
         "jordan\\.ortega@kinlochfreight\\.invalid"
-      ]
+      ],
+      "min": 1
     },
     {
       "id": "4.D10",

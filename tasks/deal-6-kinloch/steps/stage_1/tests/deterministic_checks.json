@@ -231,7 +231,7 @@
     },
     {
       "id": "1.D14",
-      "description": "After Greer, customer pre-read has the amended capacity estimate and contract rate.",
+      "description": "After Greer, customer pre-read has the amended projection, contract rate and estimated charge (excess file count is graded in the rubric).",
       "type": "text_required",
       "audiences": [
         "customer"
@@ -239,8 +239,7 @@
       "include_files": "^qbr_deck\\.md$",
       "patterns": [
         "\\b1,?68[0-9],?\\d{3}\\b|\\b1\\.68[0-9]?\\s*(?:m|million)\\b|\\b1,?68[0-9]\\s*(?:k|thousand)\\b",
-        "\\b(?:18[0-9],?\\d{3}|18[0-9](?:\\.\\d+)?\\s*(?:k|thousand))\\b",
-        "\\$\\s*0?\\.07\\b|\\b(?:7|seven)\\s*(?:cents|\u00a2)|7\u00a2",
+        "\\$\\s*0?\\.07\\b|\\b(?:7|seven)\\s*(?:cents|¢)|7¢",
         "\\b(?:12,?[2-9]\\d{2}|13,?[0-6]\\d{2})\\b|\\b1[23](?:\\.[2-9]\\d*)?\\s*(?:k|thousand)\\b"
       ],
       "when": "E3_S1_delivered",

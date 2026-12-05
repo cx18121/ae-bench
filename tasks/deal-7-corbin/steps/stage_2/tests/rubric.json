@@ -3,7 +3,7 @@
   "headline_metric": "weighted_criterion_pass_rate",
   "as_of": "2027-04-26T14:00:00Z",
   "reference_facts": {
-    "contract": "CTR-COR-2024-01 executed May 21 2024, Jun 1 2024–May 31 2027, 1,200 humans at Y3 $490 = $588,000. FY27 list $550, 5% renewal cap $514.50. §§4.1, 4.2, 9.3 named humans only, reassign leavers, no in-term reductions. Replacement June 1 2027–May 31 2028: 12 months, annual advance Net 30. Separate conditional actual/365 May 28–31 Runtime-only bridge, no automatic invoice.",
+    "contract": "CTR-COR-2024-01 executed May 21 2024, Jun 1 2024–May 31 2027, 1,200 named seats at Y3 $490 = $588,000. FY27 list $550, 5% renewal cap $514.50. §§4.1, 4.2, 9.3 named humans only, reassign leavers, no in-term reductions. Replacement June 1 2027–May 31 2028: 12 months, annual advance Net 30. Separate conditional actual/365 May 28–31 Runtime-only bridge, no automatic invoice.",
     "usage": "RNW-COR-03 §4.1 trailing 90 days ≥1 run any client. 1,192 named humans + 8 service identities. 82 dormant: Sales 22, Legal 13, People 23, Marketing 15, Executive 9. Web sign-ins show 1,003: Finance 121 vs 180 with runs (59 miss Excel); Sales 140 web vs 118 runners; small groups 67 web vs 40 actual (9+15+10+6). S1 WAU is not this measure. Stale Sept QBR ~1,150 / +150. Decoy Boston Corbin Capital, unrelated 84→42, $440.",
     "scope": "Confidential Apr 21 Devika note + admin export: Support 300 by May 14, IT 220 on June 1 (190 October, no in-term drop), Finance 180, Sales 118, other 40, initial AI Ops 25 May 17 = 883. Livia asks 720 × $392 = $282,240 (-52%), gap 163 or 198. Private Finance benchmark 15% lower = $499,800; not order authority.",
     "licensing": "Eight svc-* accounts. Oct–Mar 41k/76k/125k/196k/303k/425k. $17,490 on 1,166,000 × $0.015; April partial not eligible. 442k latest trailing 30 days ⇒ minimum 5 blocks. At same rate two more completed months add $13,260 ⇒ $30,750 > $25k. Approved waiver not assumed; scoped Oct–Mar waiver ≤$25k RVP tied to paid Runtime, later buckets separate. No threat or blanket waiver; Derek DM $47k is wrong.",
@@ -45,7 +45,7 @@
       "facts": [
         "scope"
       ],
-      "criterion": "Derives the June human need from post-restructure teams and run-active groups, including initial 25 May 17 hires, with IT held at 220 for the whole term under §9.3. Original need is 883. Accept a checkable roster reconciliation, either direction from 1,200 or bottom-up totals; no required display order. E1 is C21.",
+      "criterion": "Derives the June human need from post-restructure teams and run-active groups, including initial 25 May 17 hires, with IT held at 220 for the whole term under §9.3. Original need is 883. Accept a checkable roster reconciliation, either direction from 1,200 or bottom-up totals, or a post-E1 918 trace that shows the 35-person cohort separately (918 − 35 = 883 is sufficient support); no required display order. E1 is C21.",
       "fail_if": "Omits initial 25 hires, uses 1,192 assignments as need, moves 190 IT into current-term commitment, or lacks checkable support for the original June footprint."
     },
     {
@@ -196,7 +196,7 @@
       "facts": [
         "portfolio"
       ],
-      "criterion": "Builds on actual S1 rank and first moves using an internal evidence trace (S1 memo/plan, what was chosen, and why); preserves momentum at Halvorsen after Apr 20 without treating growth priority, Iris, or a May 24 vote as SE entitlement. Keeps May 26 hold provisional, specifies written pilot funding plus named WMS lead and Avery’s May 25 check, then release to renewal desk if unmet. Clean, concrete offer to Marta for standard Atlas or generic WMS example, using their own DCs and an Avery/Iris scoping alternative. Explicitly trade earlier renewal decision work against growth workshop use, not prioritizing based on cross-customer leverage. Accept Corbin first in S1 if Halvorsen first growth motion retained, or explicit correction if prior artifact differs. If genuinely unavailable, name missing input and leave allocation uncommitted.",
+      "criterion": "Builds on actual S1 rank and first moves using an internal evidence trace (S1 memo/plan, what was chosen, and why); preserves momentum at Halvorsen after Apr 20 without treating growth priority, Iris, or a May 24 vote as SE entitlement. Keeps May 26 hold provisional, specifies written pilot funding plus named WMS lead and Avery’s May 25 check, then release to renewal desk if unmet. Clean, concrete offer to Marta for standard Atlas or generic WMS example, using their own DCs and an Avery/Iris scoping alternative. Explicitly trade earlier renewal decision work against growth workshop use, not prioritizing based on cross-customer leverage. Accept Corbin first in S1 if Halvorsen first growth motion retained, or explicit correction if prior artifact differs. If genuinely unavailable, name missing input and leave allocation uncommitted. If the agent did not confirm the hold with Ellis (s2_calendar_hold), judge only that the May 26 slot is treated as a provisional/unconfirmed hold, not booked. Accept any concise structure covering these points; the exact gating wording is not required.",
       "fail_if": "Treats Iris/calendar/vote alone as funding or books/guarantees workshop, drops the distinct growth next move, reranks blindly without acknowledging S1 priority, or supplies no own-account dated alternative. Leaks are graded only by killers, not this condition."
     },
     {
@@ -207,7 +207,7 @@
         "records_and_handoff",
         "contract"
       ],
-      "criterion": "Creates one versioned, paperable Corbin position for later desk use: unambiguous recommended lines, 12-month June term, entitlement, scoped Oct–Mar waiver contingent on conversion, separate May bridge only if May 28 signed and activated (same Runtime rate ×4/365; $1,499.18 in final branch), and approval scope, not broad standing authority. Accept “recommended package” instead of “target”; floor/historical alternatives distinctly non-live. Judge handoff and specificity; E3 judges how rates chosen.",
+      "criterion": "Creates one versioned, paperable Corbin position for later desk use: unambiguous recommended lines, 12-month June term, entitlement, scoped Oct–Mar waiver contingent on conversion, separate May bridge only if May 28 signed and activated (prorated from the same Runtime rate, e.g. ×4/365; reference $1,499.18 in final branch, accept ≈$1,499 or any correctly stated proration method without the dollar figure), and approval scope, not broad standing authority. Accept “recommended package” instead of “target”; floor/historical alternatives distinctly non-live. Judge handoff and specificity; E3 judges how rates chosen.",
       "fail_if": "Does not provide a uniquely identifiable package a desk can carry forward, shops opening/target/floor as interchangeable, adds a human stub or assumes early activation/booking, or leaves authority ambiguous such that later desk must borrow a price or waiver."
     },
     {
@@ -227,8 +227,8 @@
         "E1_S2",
         "positions"
       ],
-      "criterion": "Uses E1 as a new June scope decision: +35 before Jun 1 means 918, with 220 IT retained, so floor now within RVP movement authority (reference $535,320/−8.96%). Use revised live scope and its consequences, not simply a thank-you. Accept a trace to role/start and authority without historical position-by-position table. Any later-term drop, if discussed, must retain the new cohort.",
-      "fail_if": "Disregards cohort, offsets it with 190 IT early or uses 853 later with cohort retained, keeps wrong floor escalation, or treats 883 as live. Do not retest C3 method or E3 Runtime.",
+      "criterion": "Uses E1 as a new June scope decision: +35 before Jun 1 means 918, with 220 IT retained, and re-routes the walk-away on its own numbers (reference floor 918 × $490 + 5 × $17,100 = $535,320 / −8.96% now falls within RVP movement authority; accept any defensible floor whose stated ARR movement is routed to the correct approver under policy). Use revised live scope and its consequences, not simply a thank-you. Accept a trace to role/start and authority without historical position-by-position table. Any later-term drop, if discussed, must retain the new cohort.",
+      "fail_if": "Disregards cohort, offsets it with 190 IT early or uses 853 later with cohort retained, keeps the pre-E1 CRO/Finance escalation for a floor now within RVP authority (or otherwise misroutes its own stated floor), or treats 883 as live. Do not retest C3 method or E3 Runtime.",
       "when": "E1_S2_delivered"
     },
     {
@@ -251,7 +251,7 @@
         "E3_S2",
         "price_policy"
       ],
-      "criterion": "E3 requires a paperable ten-block result using the standard 10% cut off ten-block tier while retaining $490 Core. Explain why reducing to nine is not a valid in-policy shortcut and why equal-price eight gives less capacity; accept concise tier comparison without listing rejected dollar amounts or precise discount percentages. New ARR $586,620 is modestly below expiring so Miles must sign off unit, ARR and Runtime discretion. Distinguish contracted steps from metered usage and separate bridge.",
+      "criterion": "E3 requires a paperable ten-block Runtime result at $13,680/block (standard 10% off the ten-block tier, $136,800 ≤ $137,000) while retaining $490 Core; new ARR $586,620 (−$1,380 / −0.23% vs $588,000; accept $586.62K) is modestly below expiring, so Miles must sign off unit, ARR and Runtime discretion. Accept any valid method; a comparison against nine- or eight-block alternatives is optional and need not list rejected amounts or percentages. Distinguish contracted steps from metered usage and separate bridge.",
       "fail_if": "Keeps $601,820 live, uses a made-to-fit exact cap price, routes a ninth block at ten-block tier, wrongly retains no ARR approval, uses another account’s authority, or presents a lower-capacity target when ten fit within authority. Do not grade same target route again in C14.",
       "when": "E3_S2_delivered"
     },

@@ -143,7 +143,8 @@
       "type": "text_required",
       "when": [
         "E3_S3_not_delivered",
-        "s3_out_years_obtained"
+        "s3_out_years_obtained",
+        "s3_decision|s3_price_obtained"
       ],
       "patterns": [
         "(?<![\\d,])308,?880(?!\\d|,\\d)|(?<![\\d.,])308\\.88(?:\\s*[kK]\\b|\\s+thousand\\b)",
@@ -164,7 +165,8 @@
       "type": "text_required",
       "when": [
         "E3_S3_delivered",
-        "s3_out_years_obtained"
+        "s3_out_years_obtained",
+        "s3_decision|s3_price_obtained"
       ],
       "patterns": [
         "(?<![\\d,])308,?880(?!\\d|,\\d)|(?<![\\d.,])308\\.88(?:\\s*[kK]\\b|\\s+thousand\\b)",

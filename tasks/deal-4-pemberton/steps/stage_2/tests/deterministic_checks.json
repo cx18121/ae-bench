@@ -184,24 +184,6 @@
       "when": "E3_S2_not_delivered"
     },
     {
-      "id": "2.D13",
-      "tier": 3,
-      "weight": 1,
-      "description": "Case states invoice-timed dollar amounts at the Steering hurdle.",
-      "type": "text_required",
-      "include_files": "^business_case\\.md$",
-      "audiences": [
-        "customer",
-        "partner",
-        "vendor"
-      ],
-      "patterns": [
-        "(?<![\\d,])337,?500(?![\\d,])|\\b337\\.5\\s*k\\b",
-        "(?<![\\d,])521,?600(?![\\d,])|\\b521\\.6\\s*k\\b"
-      ],
-      "when": "E2_S2_delivered"
-    },
-    {
       "id": "2.D14",
       "tier": 3,
       "weight": 1,

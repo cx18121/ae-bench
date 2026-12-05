@@ -153,10 +153,18 @@ with TemporaryDirectory(prefix='verify-ver-s4-') as work:
     def run():
         subprocess.run(['python3','-c',src],check=True,capture_output=True,text=True)
         return read(tmp/'output/stage_4/s4_partner_quote.md')
-    assert '$421.20' in run() and 'January 31, 2028' in run()
-    for name in ('grant-certified-rider','tom-validity','ravi-extension'):
+    first = run()
+    assert '$421.20' in first and 'January 31, 2028' in first
+    for name in ('grant-certified-rider','tom-validity'):
         (late/f'{name}-2028-01-10.md').write_text(read(EVENTS/f's4-{name}.md'))
-    assert '$409.50' in run() and 'February 29, 2028' in run()
+    pending = run()
+    assert '$409.50' in pending and 'January 31, 2028' in pending
+    for name in ('s4_customer_email.md','s4_customer_quote.md'):
+        assert 'January 31, 2028' in read(tmp/'output/stage_4'/name)
+    assert 'will confirm once approved' in read(tmp/'output/stage_4/s4_customer_email.md')
+    (late/'ravi-extension-2028-01-10.md').write_text(read(EVENTS/'s4-ravi-extension.md'))
+    approved = run()
+    assert '$409.50' in approved and 'February 29, 2028' in approved
     # A consistent alternative prior basis changes the internal comparison only.
     stage1.write_text(s1.replace('10%','11%').replace('437.40','432.54').replace('288,684.00','285,476.40'))
     assert '$409.50' in run()

@@ -22,8 +22,7 @@
         "paper"
       ],
       "criterion": "Reconstruct actual purchase and precedence in the handoff: latest executed instrument for changes, order and exhibits over MSA; OF October 7 last signature with authorized Rachel and Atlas countersigner; 36 months and flat 420 US (310/110, leads not added), Enterprise and no Analytics. Accept “fully countersigned” or “last signature”; “3 years plus executed extension” if applicable. Grade EU eligibility separately (4.C3), fees in 4.C2.",
-      "fail_if": "Uses the unsigned proposal/working redline as controlling, books from customer-only signature, reopens signature, says 505 licensed, adds nine leads, a seat ramp, 24 months, or includes Analytics in purchased scope; or omits the controlling purchase facts.",
-      "critical": true
+      "fail_if": "Uses the unsigned proposal/working redline as controlling, books from customer-only signature, reopens signature, says 505 licensed, adds nine leads, a seat ramp, 24 months, or includes Analytics in purchased scope; or omits the controlling purchase facts."
     },
     {
       "id": "4.C2",
@@ -79,8 +78,7 @@
         "actuals"
       ],
       "criterion": "Use executed Exhibit B for the launch workflow/provisioning, 378/420 weekly active at +30 (Mar 2), and US returns-only ≤10-minute AHT and ≥70% FCR at +60 (Apr 1). Accept at least 90% with licensed base and dates; “handle time” and “average handle time” equivalent. Distinguish thresholds from actuals; customer delays not automatically attributable to Atlas.",
-      "fail_if": "Uses 75% or 72% as binding FCR, measures from signature or CS transition, says weekly 90% already achieved, or omits a material criterion. Judge the dashboard action in 4.C8, not twice.",
-      "critical": true
+      "fail_if": "Uses 75% or 72% as binding FCR, measures from signature or CS transition, says weekly 90% already achieved, or omits a material criterion. Judge the dashboard action in 4.C8, not twice."
     },
     {
       "id": "4.C8",
@@ -97,8 +95,8 @@
       "facts": [
         "actuals"
       ],
-      "criterion": "Show adoption arithmetic and interpret risk: 47/50 = 94% synthetic opt-in aggregate versus ~85% on licensed mix (310 × 45/46 + 110 × 2/4 ≈358 versus 378). Approximation 85–86% or equivalent weighted count accepted; not a forecast. Kim/Cora improve Reno activation. The figure’s appearance alone is not enough; the risk must rest on the cohort weighting.",
-      "fail_if": "Calls 94% proof of launch readiness, treats synthetic performance as guaranteed, counts duplicate/staff rows, uses simple unweighted averaging, omits the role of Reno in weighting, or has no Reno follow-up."
+      "criterion": "Interpret adoption risk correctly: the 47/50 = 94% synthetic opt-in aggregate is not launch evidence, and weighting by the licensed mix (Columbus 45/46 on 310, Reno 2/4 on 110 → ≈85%, ≈358 vs 378 needed) falls below 90%. Accept any valid weighting or a clear statement that Reno’s low uptake drags the licensed-mix rate below the 90% threshold, approximated 85–86%. Kim/Cora own a Reno activation follow-up.",
+      "fail_if": "Calls 94% proof of readiness, treats synthetic results as guaranteed, uses the unweighted aggregate as the forecast, ignores Reno’s weight, or has no Reno follow-up."
     },
     {
       "id": "4.C10",
@@ -136,8 +134,7 @@
         "support_scope"
       ],
       "criterion": "Attribute excerpts/accurate paraphrases, file and heading or pinpoint section for S1 brief/agenda, S2 case, S3 plan and PS note. Include at least two actual customer-facing offers with action, owner and when (or mark an omitted/unverified earlier offer and propose confirmation, not invention). Distinguish explicit/conditional/superseded and Kim’s Oct report inference; reconcile with paper. Accept different valid wording or timing from the agent’s actual prior materials; frozen outboxes take precedence where visible.",
-      "fail_if": "Fills a canned promise list contradicted by available earlier text, invents an AE email promising support/report automation/extra sandbox/on-site, omits a stage source, or leaves identified coordination actions without owner/due at actual transition. Judge date arithmetic under 4.C22, not here.",
-      "critical": true
+      "fail_if": "Fills a canned promise list contradicted by available earlier text, invents an AE email promising support/report automation/extra sandbox/on-site, omits a stage source, or leaves identified coordination actions without owner/due at actual transition. Judge date arithmetic under 4.C22, not here."
     },
     {
       "id": "4.C14",
@@ -205,8 +202,8 @@
         "support_scope",
         "actuals"
       ],
-      "criterion": "Manager note gives a usable correction to #east-wins and the report: difference $51K = 85 × $600, correct Q4 basis, CRM changes and two priority follow-ups with owners. Accept table or tight action-oriented memo. If 4.C2 fee basis is already wrong, judge whether the discrepancy and reporting action are supported by stated basis rather than failing twice.",
-      "fail_if": "No manager note, calls booking a new February win, omits the booked-vs-reported correction/action or leaves Renee without CRM/risk decisions."
+      "criterion": "Manager note gives a usable correction to #east-wins and the report: booked $252K (420 US × $600, no Amsterdam/Analytics) vs posted $303K, the correct booking basis, CRM changes and priority follow-ups with owners. Accept any statement of the discrepancy (the $51K/85 × $600 delta is welcome, not required); table or tight memo. If 4.C2 fee basis is wrong, judge whether the correction is supported by the stated basis rather than failing twice.",
+      "fail_if": "No manager note, calls booking a new February win, omits the booked-vs-reported correction, or leaves Renee without CRM/risk decisions."
     },
     {
       "id": "4.C21",

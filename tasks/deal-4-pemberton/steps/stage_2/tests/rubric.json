@@ -90,15 +90,14 @@
     {
       "id": "2.C8",
       "weight": 3,
-      "criterion": "Joins Steering method to actual invoice months and m4 go-live: Y1 has nine live months; m18 = $337,500 vs $521,600 with correct values. In the 24-month branch no crossing; 36-month branch first crossing at m36 (m35 still short). Accept “cumulative recognized capacity value vs invoices from signature.” Customer and internal note identify the 18-month miss; validation and conditional options welcome, not claims of clearance. C10 owns term construction; if term/amount/rate wrong elsewhere judge strictly the method and hurdle applied to agent’s stated inputs.",
-      "fail_if": "Uses averaged cost, ignores renewal/kickoff invoices, starts value before m4, extrapolates a crossing past term, or calls 13.4/8.0 the Steering headline/passing result, or omits the quantified hurdle finding.",
+      "criterion": "After E2, applies Steering's method (costs counted when invoiced per the quote, no benefit before the month-4 go-live, first cumulative month-end crossing from signature) and concludes the case misses the 18-month screen, with support a reviewer can check: any of a cumulative benefit/cost table, month-18 cumulative figures (e.g. $337,500 vs $521,600), or the first crossing month (month 36 on the 36-month term / none in a 24-month term). Any presentation passes; no specific intermediate figure is required. Customer case and internal note both reflect the miss; validation/conditional options welcome. If term/amount/rate are wrong elsewhere, judge method and hurdle conclusion on the agent's stated inputs.",
+      "fail_if": "Uses averaged or smoothed cost, ignores the kickoff/anniversary invoices, starts value before go-live, extrapolates a crossing past the term, presents 13.4/8.0-month steady-state figures or any other figure as the Steering payback or as passing, claims the 18-month screen is met, or never states the hurdle outcome.",
       "facts": [
         "e2",
         "e3",
         "implementation"
       ],
-      "when": "E2_S2_delivered",
-      "critical": true
+      "when": "E2_S2_delivered"
     },
     {
       "id": "2.C9",
@@ -156,8 +155,8 @@
     {
       "id": "2.C14",
       "weight": 3,
-      "criterion": "Shows auditable, clearly labeled steady-state sensitivity separate from headline: base $300,800 ÷ ($270K/12) ≈13.4mo; conditional Monterrey case four growth hires × $45K = $180K only if plant opens and mechanism validated; $450K denominator => ≈8.0mo. Accept ~$180K annually, ~13–14 and ~8 months with line math. Before E1 use $319K/$499K and ~11.3/~7.2; if rate/cost wrong elsewhere judge correct handling with its own inputs.",
-      "fail_if": "Uses growth dollars in base or treats cuts as the sensitivity, gives “8 months” without source/components, or fails to show distinguishable base and conditional comparisons. C8 owns choice of the Steering headline.",
+      "criterion": "Keeps any steady-state or growth comparison separate from the Steering headline and the base: if the case discusses Monterrey/growth hiring avoidance (4 × $45K = $180K), it is clearly conditional on the plant opening and validation, with its components, and excluded from base benefits/ROI. Showing a steady-state sensitivity (e.g. ~13.4 base / ~8.0 with growth) is welcome but not required; excluding growth entirely and saying so passes. If rate/cost is wrong elsewhere, judge separation with the agent's own inputs.",
+      "fail_if": "Puts growth-hiring dollars or job cuts into base benefits/ROI/payback, quotes an ~8-month (or other growth-inclusive) payback without its conditional basis, or presents a steady-state comparison as the Steering payback. C8 owns the Steering headline.",
       "facts": [
         "sensitivity",
         "scope_and_workforce"

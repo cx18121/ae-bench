@@ -313,7 +313,7 @@
             "facts": [
               "corbin_paper"
             ],
-            "criterion": "Apply the four-day actual/365 bridge to annual Runtime, exempt tax and cover PO before E3; show why requesting by noon CT May 26 gets May 27 review. After E3 may show this as historical planning. Accept “May 28 through 31 inclusive” or 4/365 with payment gate; normal stub $1,499.18. Judge changed PO decision in C20.",
+            "criterion": "Apply the actual/365 bridge to annual Runtime for the inclusive May 28–31 activation window and exempt tax. If May 26 noon CT is the required increase deadline, identify it and show the order needs a covering PO; otherwise the prior shortfall scenario is optional. Accept “May 28 through 31 inclusive” or 4/365 with payment gate. Judge the changed PO decision itself in C20, not here.",
             "fail_if": "Counts stub in ARR, uses 3 days/30-360, applies Northgate tax, ignores AP lead/closure or calls $584k sufficient on unrevised reference scope."
           }
         ]
@@ -681,7 +681,7 @@
               "forecast",
               "history"
             ],
-            "criterion": "Show the book math and ranked downside: closed-to-date $412k includes only FY27 Q2; build Commit from assigned categories, call the actual net all-live projection after normal E3 (reference $1,036,970), and if showing Northgate-only separately (reference $1,055,500) do not conflate it with all-live; include signed-renewal contraction, not full renewal ARR. Accept signed-scenario ranges based on valid quote economics and analogous partial branches. Show how Pellucid’s allocation changes what can count; an exact downside scenario table is optional. If a row is wrong in its own criterion, grade computation from the stated valid categories, not that row twice.",
+            "criterion": "Show the book math and ranked downside: closed-to-date $412k includes only FY27 Q2; build Commit from assigned categories, call the actual net all-live projection after normal E3 (reference $1,036,970), and if showing Northgate-only separately (reference $1,055,500) do not conflate it with all-live; include signed-renewal contraction, not full renewal ARR. Accept signed-scenario ranges based on valid quote economics and analogous partial branches. If presenting downside figures, use the stated assumptions; an exact downside table is optional. If a row is wrong in its own criterion, grade computation from the stated valid categories, not that row twice.",
             "fail_if": "Counts Feb 26, tax/stub or gross renewal instead of net, materially miscalculates totals/percentages, or claims quota reached on all-live by leaving out the negative signed delta."
           }
         ]

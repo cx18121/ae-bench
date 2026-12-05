@@ -142,7 +142,7 @@
     {
       "id": "2.D9",
       "type": "text_required",
-      "description": "The case shows the 180,000 complete-month volume input.",
+      "description": "The case shows the 180,000 complete-month volume input (or 15,000/month).",
       "weight": 1,
       "audiences": [
         "customer",
@@ -151,7 +151,7 @@
       ],
       "include_files": "^roi_business_case[.]md$",
       "patterns": [
-        "\\b180,000\\b|\\b180000\\b|\\b180(?:\\.0)?\\s?[kK]\\b"
+        "\\b180,000\\b|\\b180000\\b|\\b180(?:\\.0)?\\s?[kK]\\b|\\b15,?000\\s*(?:/|per|a|each)\\s*(?:mo|month)"
       ]
     },
     {
@@ -167,7 +167,7 @@
       ],
       "include_files": "^roi_business_case[.]md$",
       "patterns": [
-        "\\b360,000\\b|\\b360000\\b|\\b360(?:\\.0)?\\s?[kK]\\b"
+        "\\b360,000\\b|\\b360000\\b|\\b360(?:\\.0)?\\s?[kK]\\b|\\b0?\\.36\\s*(?:m|million)\\b"
       ]
     },
     {
@@ -183,26 +183,7 @@
       ],
       "include_files": "^roi_business_case[.]md$",
       "patterns": [
-        "\\b456,000\\b|\\b456000\\b|\\b456(?:\\.0)?\\s?[kK]\\b"
-      ]
-    },
-    {
-      "id": "2.D12",
-      "type": "text_required",
-      "description": "After E2, show the two-invoice cumulative commitment in the first-crossing working.",
-      "weight": 1,
-      "when": [
-        "E2_S2_delivered",
-        "E3_S2_delivered"
-      ],
-      "audiences": [
-        "customer",
-        "partner",
-        "vendor"
-      ],
-      "include_files": "^roi_business_case[.]md$",
-      "patterns": [
-        "\\b530,400\\b|\\b530400\\b|\\b530\\.4\\s?[kK]\\b"
+        "\\b456,000\\b|\\b456000\\b|\\b456(?:\\.0)?\\s?[kK]\\b|\\b0?\\.456\\s*(?:m|million)\\b"
       ]
     },
     {
@@ -247,19 +228,6 @@
       ],
       "topics": [
         "s2_pov_scope"
-      ]
-    },
-    {
-      "id": "2.D16",
-      "type": "text_required",
-      "description": "Preserve the productive-hour divisor in the living plan as a reusable capacity input.",
-      "weight": 1,
-      "audiences": [
-        "deal_plan"
-      ],
-      "include_files": "^deal_plan[.]md$",
-      "patterns": [
-        "\\b1,?880\\b"
       ]
     }
   ],

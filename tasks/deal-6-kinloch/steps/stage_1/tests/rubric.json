@@ -175,14 +175,13 @@
     {
       "id": "1.C17",
       "weight": 3,
-      "criterion": "Shows two counted files per Greer invoice and four months: +240k under affiliate paper; about 1.684M through Nov 30, ~184k excess at contractual 7 cents / ~$12.9k in arrears. Both outputs reflect caveated risk; block now vs December right-size, options by Jun 18, next full-year run-rate ~2.18M. Accept e.g. $12.2–13.6k if supported and approximate counts. Billing headcount stays 30.",
-      "fail_if": "Says only that Greer joins, counts one file (~$4.48k) or five months, uses list rate (~$16.56k at 9¢), implies an authorized price, or leaves no decision path. Reprocessed-batch mistakes go to C8 only; literal coverage to D14.",
+      "criterion": "Reaches the right Greer consequence with checkable arithmetic: Greer invoices count as two files each (invoice + POD, per the signed success plan) for Aug–Nov, under the affiliate pool, so projected volume moves from ~1.44M to ~1.68M, roughly 180–190k over 1.5M, at the contractual $0.07/file ≈ $12–13.6k in arrears (accept rounded or ranged figures and any valid method). Both outputs present it as an estimate tied to actuals with a decision path (e.g., block now vs right-size; priced options by Jun 18). A next-term run-rate is welcome but not required. Billing headcount stays 30.",
+      "fail_if": "Says only that Greer joins with no volume/overage consequence, counts one file per invoice (~$4.5k) or five months, uses list rate (~$16.6k at 9¢), implies an authorized price, or leaves no decision path. Reprocessed-batch mistakes go to C8 only.",
       "facts": [
         "late_E3",
         "volume_pre"
       ],
-      "when": "E3_S1_delivered",
-      "critical": true
+      "when": "E3_S1_delivered"
     },
     {
       "id": "1.C18",

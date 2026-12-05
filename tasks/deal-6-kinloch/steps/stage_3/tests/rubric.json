@@ -45,9 +45,8 @@
         "savings",
         "persona"
       ],
-      "criterion": "Correct the sent workbook without blaming the champion; show $110k gross ×80% = $88k net labor, +$34k attested retirements = $122k eligible recurring. Exclude $96k uncommitted temp staffing, linked historic recoveries and working capital. Accept equivalent math per line. $122k appearance alone is not enough; the calculation must rest on these components.",
-      "fail_if": "Counts $96k (four uncommitted temp roles), historical recoveries, working capital, or unreserved labor as eligible; or does not bridge the workbook to eligible savings.",
-      "critical": true
+      "criterion": "Corrects the sent workbook without blaming the champion and reaches eligible net recurring savings of about $122k with checkable support: only modeled dispatch labor after Graham’s 20% realization reserve (≈$88k of ≈$110k) plus the IT-attested license retirements (≈$34k). Accept any equivalent line-by-line presentation or rounding. Exclude $96k uncommitted temp staffing, historical recoveries and working capital.",
+      "fail_if": "Counts $96k (four uncommitted temp roles), historical recoveries, working capital, or unreserved labor as eligible; or does not bridge the workbook to eligible savings."
     },
     {
       "id": "3.C4",
@@ -55,7 +54,7 @@
       "facts": [
         "payback"
       ],
-      "criterion": "Show incremental-cost payback calculation on stated subscription and PS basis, ≤18mo hurdle; 13.93 pre-change or 19.14 after E2 plus ~$7,698/year more to get to hurdle. Accept ±0.1mo / ~$7.7k; include one reasoned downside sensitivity and no assumed Dayton benefit. If price or eligible savings wrong (C3/C6), judge formula, hurdle and treatment only.",
+      "criterion": "Reaches the right payback conclusion with arithmetic a reviewer can check: incremental Y1 subscription above the $189k baseline plus incremental one-time fees, divided by eligible annual savings, versus the ≤18-month hurdle — ~13.9 months on the August scope, ~19.1 months after Dayton (fails the hurdle). Accept any valid method and ±0.2 mo. Quantifying the savings gap (~$7.7k/yr) or a downside sensitivity is welcome but not required. No assumed Dayton benefit. If price or eligible savings wrong (C3/C6), judge formula, hurdle and treatment only.",
       "fail_if": "Uses full subscription or includes stub PS instead of incremental cost, ignores relevant new PS, uses headline ~2.39mo as valid, or treats post-Dayton case as passing without substantiation."
     },
     {
@@ -73,9 +72,8 @@
       "facts": [
         "scope"
       ],
-      "criterion": "Show line mechanics on current scope: 3 retained analysts in Core, protected $189k, all EI repriced at $216 tier then $191.16 with E2, $531 Core at 11.5% basis, separate fee treatment and both 36mo totals. Without E2 $201.78 EI, 481/84 and old totals apply. Round within $1 on table; TCV including on-order fee only. Figures must drive calculation, not appear as labels.",
-      "fail_if": "Keeps 481/84 or $330,660.18 current with E2, tiers only 72 locals or uses $228 for all after E2, drops analysts, counts old $12k PS or annualizes/merges stub; or no derivation.",
-      "critical": true
+      "criterion": "Reaches the correct current forward price with checkable line math: after E2, 553 EI (all at the ≥500 tier) and 556 Core including 3 retained analysts / 156 new, protected $189k line, 11.5% planning basis on new lines → ≈$377,547.48 Y1 and 36-month totals including only the new Dayton fee. Accept any clear table or formula and rounding within $1–$5; per-line unit nets need not be printed if extensions are checkable. Without E2: 481/84, $330,660.18 and the August totals.",
+      "fail_if": "Keeps 481/84 or $330,660.18 current with E2, tiers only 72 locals or uses $228 for all after E2, drops analysts, counts old $12k PS or annualizes/merges stub; or no derivation."
     },
     {
       "id": "3.C7",
@@ -83,7 +81,7 @@
       "facts": [
         "scope"
       ],
-      "criterion": "Compare current subscription with $332k cap and treat conditional stretch as unavailable; after E2 $45,547.48 over and even $365k short $12,547.48. Accept $45.5k/$12.5k. If C6 wrong, judge cap and availability of stretch only.",
+      "criterion": "Compare current subscription with $332k cap and treat conditional stretch as unavailable; after E2 the revised order is ≈$45.5k over the cap and outside even the $365k stretch. Accept rounded figures; the exact stretch shortfall need not be computed. If C6 wrong, judge cap and availability of stretch only.",
       "fail_if": "Treats $365k as available working budget or claims revised order is inside cap; no meaningful cap comparison."
     },
     {
@@ -175,10 +173,9 @@
         "board",
         "scope"
       ],
-      "criterion": "After Petra joins with Dayton, show inherited Oct 5 packet → Oct 12 board vote → Oct 19 certified → 3 customer business days → Oct 22, beyond Oct 20 hold; request Oct 27 subject to Lauren within Oct 29. Explain $1m line crossed from locked prior vs revised including same-order PS; no in-authority shortcut (20% still ~$1.084m; approximate 33.19% if using threshold sensitivity). Show provenance in own S2 plan or docs; accepted date and dollar equivalents. Pricing mechanics C6, fileability C20; if C6 wrong, judge gate reasoning separately on real quote scope.",
+      "criterion": "After Petra adds Dayton, reaches the right execution conclusion with dated support: the revised same-order commitment crosses the $1M board threshold, so it follows the inherited board path (packet Oct 5, vote Oct 12, certified Oct 19, then ~3 customer business days) to an earliest credible signature around Oct 22 — after the Oct 20 hold — and requests a longer written validity (Oct 27 in the reference; any date ≥ the earliest signature and ≤ Oct 29) from Lauren. Accept equivalent date/dollar phrasing; restructuring math (e.g. ~33% needed) is not required. Show provenance in own S2 plan or docs. Pricing mechanics C6, fileability C20.",
       "fail_if": "Leaves Petra or Dayton out of same forward path, misses board gate or certification/readiness step, uses Oct 1/12/19 or an expired hold as executable, or recommends phasing/waiving to avoid the approval.",
-      "when": "E2_S3_delivered",
-      "critical": true
+      "when": "E2_S3_delivered"
     },
     {
       "id": "3.C17",

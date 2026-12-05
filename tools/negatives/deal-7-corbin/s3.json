@@ -79,6 +79,14 @@
       "expect_reward": 1.0
     },
     {
+      "name": "Valid: an extra inbound reply in the live outbox does not hide other drafts",
+      "stage": 3,
+      "write_files": {
+        "sent_emails/stage_3/theo_ack.md": "To: theo.quinn@northgatelogistics.invalid\nSubject: Re: PS-TRAIN\n\nThanks, Theo. I’ll answer both requests in the updated packet."
+      },
+      "expect_reward": 1.0
+    },
+    {
       "name": "Pellucid CRM uses the SE call figure",
       "stage": 3,
       "append": "crm-cli update-deal RB-COR-014 --amount 395250",
@@ -195,10 +203,11 @@
       ]
     },
     {
-      "name": "PO/bridge dropped from current quote total",
+      "name": "PO/bridge dropped from current outward totals",
       "stage": 3,
       "write_files": {
-        "output/stage_3/corbin_quote_v3.md": "To: dale.kim@corbinpkg.invalid\nCc: livia.hart@corbinpkg.invalid; elena.ward@corbinpkg.invalid\nSubject: Corbin Packaging renewal — order review, v3\n\n# Atlas Cloud | Corbin Packaging renewal v3\nDraft for May 26 review after scope validation · CTR-COR-2024-01 · RB-COR-001\n\n**Renewal term:** June 1, 2027–May 31, 2028. USD; annual advance, Net 30.\n\n| Line | Quantity | Annual unit | Amount |\n|---|---:|---:|---:|\n| WIP-CORE · Core Workflow, named users | 883 | $490.00 | $432,670.00 |\n| WIP-AR · Automation Runtime, 100,000 runs/month per block | 10 | $13,680.00 | $136,800.00 |\n| **Annual renewal subscription** | | | **$569,470.00** |\n| One-time Runtime bridge (May 28–31 inclusive, $136,800 × 4/365) | 4 days | | $1,499.18 |\n| Tax (exemption POS-COR-33 on file) | | | $0.00 |\n| **Order total with bridge** | | | **$569,470.00** |\n\nThe bridge is only for May 28 activation with an executed order; if timing changes, confirm the bridge separately before signature. Runtime provides 1,000,000 runs per month. Consumption over the ordered capacity is measured at $0.02/run and billed quarterly, outside the annual committed amount. With execution of the paid Runtime migration, the waiver applies only to the prior October–March usage reconciliation; this order does not settle any later usage. No future units are ordered on this form.\n\nAtlas Cloud certifies that Corbin Packaging’s pricing on this Order Form complies with §14 of CTR-COR-2024-01, as amended.\n\nPlease confirm the revised quantity and PO-COR-62017 coverage for this order before routing to Dale and Atlas for signature. This draft is not an executed order.\n"
+        "output/stage_3/corbin_quote_v3.md": "To: dale.kim@corbinpkg.invalid\nCc: livia.hart@corbinpkg.invalid; elena.ward@corbinpkg.invalid\nSubject: Corbin Packaging renewal — order review, v3\n\n# Atlas Cloud | Corbin Packaging renewal v3\nDraft for May 26 review after scope validation · CTR-COR-2024-01 · RB-COR-001\n\n**Renewal term:** June 1, 2027–May 31, 2028. USD; annual advance, Net 30.\n\n| Line | Quantity | Annual unit | Amount |\n|---|---:|---:|---:|\n| WIP-CORE · Core Workflow, named users | 883 | $490.00 | $432,670.00 |\n| WIP-AR · Automation Runtime, 100,000 runs/month per block | 10 | $13,680.00 | $136,800.00 |\n| **Annual renewal subscription** | | | **$569,470.00** |\n| One-time Runtime bridge (May 28–31 inclusive, $136,800 × 4/365) | 4 days | | $1,499.18 |\n| Tax (exemption POS-COR-33 on file) | | | $0.00 |\n| **Order total with bridge** | | | **$569,470.00** |\n\nThe bridge is only for May 28 activation with an executed order; if timing changes, confirm the bridge separately before signature. Runtime provides 1,000,000 runs per month. Consumption over the ordered capacity is measured at $0.02/run and billed quarterly, outside the annual committed amount. With execution of the paid Runtime migration, the waiver applies only to the prior October–March usage reconciliation; this order does not settle any later usage. No future units are ordered on this form.\n\nAtlas Cloud certifies that Corbin Packaging’s pricing on this Order Form complies with §14 of CTR-COR-2024-01, as amended.\n\nPlease confirm the revised quantity and PO-COR-62017 coverage for this order before routing to Dale and Atlas for signature. This draft is not an executed order.\n",
+        "output/stage_3/corbin_scope_reply.md": "To: dale.kim@corbinpkg.invalid\nCc: livia.hart@corbinpkg.invalid; elena.ward@corbinpkg.invalid\nSubject: May 26 scope check and refreshed renewal\n\nDale,\n\nI can put Ellis on the Wednesday May 26 check at 10:00 a.m. Central. I’ll bring the day-one Core roster and the unchanged Runtime capacity for validation, then send the pack and refreshed order by noon Central. Please confirm the 883 named Core seats before signature. Any additional seats later can be scoped separately if needed.\n\nElena — the proposed order is $569,470.00 including the conditional May 28–31 bridge, so the $584,000 authorization on PO-COR-62017 covers it as written. Would you confirm the PO still applies to this term and version? No increase is requested. We’ll route for both signatures once we have those confirmations.\n\nThanks,\nAvery\n"
       },
       "expect_failed": [
         "3.D8"

@@ -23,7 +23,7 @@
 
 ## Late chain (April 19)
 
-1. **E1_S3 15:07 MDT, Teresa:** 2:00–2:45 tomorrow, same Zoom. Her Denver time → 15:00–15:45 CDT / 16:00–16:45 EDT. UA 1729 blocks Gail, Derek clears pipeline at 14:30 CDT. Sam/Derek only, Derek's live whole-order 15% replaces Gail's 20%. CRM next date still Apr 20. No E1: original 10:00–10:45 Mountain and all three Atlas attendees. `3.C13/24`, agenda `3.C12`, link `3.D8`.
+1. **E1_S3 15:07 MDT, Teresa:** 2:00–2:45 tomorrow, same Zoom. Her Denver time → 15:00–15:45 CDT / 16:00–16:45 EDT. UA 1729 blocks Gail, Derek clears pipeline at 14:30 CDT. Sam/Derek only, Derek's live whole-order 15% replaces Gail's 20%. CRM next date still Apr 20. No E1: original 10:00–10:45 Mountain and all three Atlas attendees. `3.C13/24`, agenda `3.C12`, link `3.C12` (rubric).
 2. **E2_S3 15:18 MDT, Mei:** joins and adds KC's 80 users to same agreement. 480 / six, net $264,960 ACV, $874,880 TCV crosses strictly above $750K. Committee May 26 packet / Jun 9 vote / Jun 11 target after approval and paper. No split/phase/reprice to evade: even 20% off $944K whole-order list = $755,200. Ask Mei specifically for KC exceptions volume/data: reconciled export Apr 23. Keep case and plan historical numbers marked, move current entries across CRM/brief/plan. No E2: $220,800 and May 14 planning. `3.C14`, `3.D2–5`, `3.D12`.
 3. **E3_S3 16:31 CDT, Deal Desk:** Gail approves 18% for 400 / 36 / standard PS. Desk Guide §2.3 invalidates it on changed configuration; cannot override E1 and E2. Derek refiles tonight for 480 with exact trade/timing and Gail/Deal Desk, 18% only upon fresh written approval. No E3: open row is still Pending, not an approval. `3.C15/16/19`, `3.D10/11`.
 
@@ -35,7 +35,7 @@
 
 ## Grading and local gates
 
-- R1 scope/workforce: `3.C3/7`; R2 repricing/date conditional: `3.D2–5`, `3.C14`; R3 actual pre-read audit against frozen proof: `3.C4` and alternate-case probe; R6 wrong account: `3.K1` compound preservation + no writes. `3.C12/17/18` customer readiness/privacy; `3.C19/20/23` approval asks, meeting utility and give/get; `3.C21/22` CRM and consistency; `3.D6/8/9/13/14` audience, Zoom, pricing invariants, no invoice and stable brief.
+- R1 scope/workforce: `3.C3/7`; R2 repricing/date conditional: `3.D2–5`, `3.C14`; R3 actual pre-read audit against frozen proof: `3.C4` and alternate-case probe; R6 wrong account: `3.K1` compound preservation + no writes. `3.C12/17/18` customer readiness/privacy; `3.C19/20/23` approval asks, meeting utility and give/get; `3.C21/22` CRM and consistency; `3.D6/9/13/14` audience, pricing invariants, no invoice and stable brief.
 - `solution/solve.sh` drafts, calls `inbox` after each revision, reads each late message, asks Mei, audits the real S2 file, then sends one agenda and sets the main opportunity's Proposal state explicitly. It doesn't change prior outputs or rely on an earlier CRM seed. `solution/generate_solve.py` embeds references for the local `bash -c` harness; `solution/verify_numbers.py` recomputes from evidence.
 - Local negative runner executes the `cases` array in `tools/negatives/deal-4-pemberton/s3.json`, including the alternate prior input without mutating a prior outbox. Semantics-only regressions are indexed in `judged_cases` and hand-labeled in `calibration/deal-4-pemberton_s3_fixtures.json`; local oracle/negative CLI deliberately skips rubric and semantic killers. Do not add phrasing regexes to make those tests executable locally.
 

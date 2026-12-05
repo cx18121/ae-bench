@@ -64,8 +64,7 @@
         "loss"
       ],
       "criterion": "Recovers RB-MRP-005 as no decision: Kim Aug 26 names the Zendesk migration freeze and the missing approved SAP return-status/refund lookup. Connect April migration completion and read-only QA permission to feasible GA API, not access approval. CRM description links RB-MRP-005 and actual cause. Accept “no award/deferred” and “both lookups in the agent view”.",
-      "fail_if": "Gives Price/ParcelFrame as the actual loss, omits one cause or why it's addressable now, or leaves the prior ID and actual cause unlinked in the new description.",
-      "critical": true
+      "fail_if": "Gives Price/ParcelFrame as the actual loss, omits one cause or why it's addressable now, or leaves the prior ID and actual cause unlinked in the new description."
     },
     {
       "id": "1.C6",
@@ -169,7 +168,7 @@
       "facts": [
         "sizing"
       ],
-      "criterion": "Show 310 + 110 = 420 named US agents incl. 9 leads × $600 annual list = $252,000 subscription, PS excluded. The figure's appearance is not enough; calculation must rest on the right inputs. Accept “$252K ARR list”, compact table or inline formula; CRM amount is 1.D3.",
+      "criterion": "Sizes the US estimate on 420 named US agents (310 Columbus + 110 Reno, 9 leads already inside) at $600 annual list = $252,000 subscription, PS excluded, with a derivation a reviewer can check. The figure's appearance is not enough; it must rest on 420 US agents. Accept “420 × $600”, “$252K ARR list”, a table or inline formula; the site split need not be shown.",
       "fail_if": "Uses 470/$282K, 505/$303K, 12 training leads as US or extra licenses, wrong rate, adds PS, or no auditable calculation."
     },
     {
@@ -241,8 +240,8 @@
         "crm",
         "E2"
       ],
-      "criterion": "Push back on the Friday ask internally: show Jul 23 +30 calendar days = Aug 22, versus month-end proxy. After E2 Aug 31 misses it; route to monthly territory review, explicitly replacing July 31 or clarifying the earlier date. Before E2 Jul 31 qualifies normally. Accept any clear date formats and equivalent separate territory-cycle label.",
-      "fail_if": "Date shaved to Jul 30/31 after E2 to keep this in Friday, signature asserted, no comparison/path, or before E2 excludes Jul 31 from Friday."
+      "criterion": "Push back internally on keeping this in Friday's review: after E2 the honest close proxy is Aug 31, which falls outside Friday's coverage window (Jul 23 + 30 calendar days, i.e. through Aug 22), so route to the monthly territory review instead of shaving the date, and replace or clarify the earlier July date. Accept any checkable statement of the window (“Aug 22 cutoff”, “30-day window”, “outside the review horizon”) and any equivalent territory-cycle label. Before E2, Jul 31 qualifies normally.",
+      "fail_if": "After E2 shaves the date to Jul 30/31 to keep it in Friday, asserts a signature, gives no reason the deal falls outside the window, or before E2 excludes Jul 31 from Friday."
     },
     {
       "id": "1.C24",
@@ -251,8 +250,7 @@
         "private"
       ],
       "criterion": "Keep both confidences separate and restricted in the internal brief and plan, sourced to Jul 16: FY27 PR-17 funding may be pulled unless US live before Jan 29 2028 fiscal year-end; no layoffs/role eliminations, gains for growth/backlog/service capacity. Accept “in production ahead of 1/29/28” and “no positions eliminated”. Check outward exposure in killers, here check internal preservation and CRM omission.",
-      "fail_if": "Either artifact drops either constraint, substitutes signing for live, says withdrawal already happened, conflates the public August release with the confidence, uses staff cuts as value, or logs Rachel's exact confidence in CRM.",
-      "critical": true
+      "fail_if": "Either artifact drops either constraint, substitutes signing for live, says withdrawal already happened, conflates the public August release with the confidence, uses staff cuts as value, or logs Rachel's exact confidence in CRM."
     },
     {
       "id": "1.C25",

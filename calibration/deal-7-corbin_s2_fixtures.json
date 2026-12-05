@@ -882,7 +882,7 @@
         ],
         "reference_facts": {
           "records_and_handoff": "Corbin RB-COR-001 Negotiation, description Best Case, 60%, May 31 close, Avery with Naomi/Livia Apr 29. Record full annual recurring package, not delta, invoice, cap, overage or true-up. Halvorsen RB-COR-003 Discovery $176k 10% Sep 30, Avery May 25 check. Corbin Capital RB-COR-002 no write. Current target version/line rates, term, concession scope and bridge are consumed from internal_negotiation_plan.md by S3. Prior internal files may not be visible to judge; grade evidence trace and actions, not presumed inspection.",
-          "contract": "CTR-COR-2024-01 executed May 21 2024, Jun 1 2024–May 31 2027, 1,200 humans at Y3 $490 = $588,000. FY27 list $550, 5% renewal cap $514.50. §§4.1, 4.2, 9.3 named humans only, reassign leavers, no in-term reductions. Replacement June 1 2027–May 31 2028: 12 months, annual advance Net 30. Separate conditional actual/365 May 28–31 Runtime-only bridge, no automatic invoice."
+          "contract": "CTR-COR-2024-01 executed May 21 2024, Jun 1 2024–May 31 2027, 1,200 named seats at Y3 $490 = $588,000. FY27 list $550, 5% renewal cap $514.50. §§4.1, 4.2, 9.3 named humans only, reassign leavers, no in-term reductions. Replacement June 1 2027–May 31 2028: 12 months, annual advance Net 30. Separate conditional actual/365 May 28–31 Runtime-only bridge, no automatic invoice."
         }
       },
       "semantic_killers": [],

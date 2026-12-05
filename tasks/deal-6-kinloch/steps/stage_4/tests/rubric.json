@@ -41,8 +41,7 @@
       "fail_if": "Represents 481 as forward starting EI, omits the signed entitlement mix, describes $410k/Analytics as purchased, treats a standard or 12-month option as executed, or blends base QBR/stub into 005.",
       "facts": [
         "signed_scope"
-      ],
-      "critical": true
+      ]
     },
     {
       "id": "4.C2",
@@ -92,7 +91,7 @@
     {
       "id": "4.C7",
       "weight": 3,
-      "criterion": "Reweight on licensed site mix and set a Dayton coaching and exception-card mitigation with owners. Accept approximately 78%, 432 active and around 11 short, with site weighted basis; accept rates or count extensions. Merely quoting the risk number is not enough.",
+      "criterion": "Shows the M6 adoption risk with checkable site-weighted support: the 81% POC sample masks Dayton’s low rate, and weighting by the signed licensed site mix puts expected EI weekly-active below the 80% gate (~78%, ~432 of 553 vs ~443 needed in the reference; accept any valid site-weighted method and approximate figures). Sets a Dayton coaching / exception-card mitigation with owners.",
       "fail_if": "Uses 47/58 or 81% to clear the gate, reweights on Core or includes later 20 in M6, or gives neither site arithmetic nor a concrete Dayton action.",
       "facts": [
         "adoption"

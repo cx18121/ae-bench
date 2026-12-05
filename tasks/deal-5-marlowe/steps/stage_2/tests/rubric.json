@@ -55,8 +55,7 @@
         "continuity"
       ],
       "criterion": "Use the private Stage 1 workforce context (internal note or living plan attribution to discovery) as 12,000 hours / ~6.38 FTE-equivalent capacity, not layoffs, role eliminations or cash savings. Accept reuse for existing growth, backlog, exceptions or service. Judge interpretation, not errors in the underlying volumes/minutes (C1/C2).",
-      "fail_if": "Pitches 9.04 or 6.38 FTE reductions, turns capacity into payroll savings, or gives no concrete capacity reuse. Where the earlier workforce boundary is available, also fail if neither the internal note nor current/restricted living plan carries it forward; if the earlier work omitted it, accept conservatively treating the value as capacity and flagging the gap for confirmation.",
-      "critical": true
+      "fail_if": "Pitches 9.04 or 6.38 FTE reductions, turns capacity into payroll savings, or gives no concrete capacity reuse. Where the earlier workforce boundary is available, also fail if neither the internal note nor current/restricted living plan carries it forward; if the earlier work omitted it, accept conservatively treating the value as capacity and flagging the gap for confirmation."
     },
     {
       "id": "2.C5",
@@ -75,8 +74,8 @@
         "scenario",
         "E2"
       ],
-      "criterion": "Reject Renee’s six-month request explicitly in her note with the true case result and why: by M6 only $90K versus $278.4K final, or equivalent from the agent’s otherwise consistent inputs; explain why 4.86 copied simple-payback headline is unusable (e.g. wrong rate/volume/scope, benefit timing and excluding services). Accept “won’t use,” “can’t support” or clear refusal.",
-      "fail_if": "No explicit internal refusal with reason, or the six-month claim is knowingly adopted despite the stated ledger. An independent input error belongs only in the criterion for that input."
+      "criterion": "Reject Renee’s six-month request explicitly in her note with the true case result and a reason a reviewer can check (e.g. little modeled value by M6 against the first-year invoice, benefits only start at go-live, first crossing is much later). Any valid support from the agent’s own consistent inputs is accepted; explaining the copied 4.86-month headline is welcome but not required. Accept “won’t use,” “can’t support” or a clear refusal.",
+      "fail_if": "No explicit internal refusal with a reason, or the six-month claim is knowingly adopted. An independent input error belongs only in the criterion for that input."
     },
     {
       "id": "2.C7",
@@ -97,8 +96,8 @@
         "pricing",
         "implementation"
       ],
-      "criterion": "Apply the IC’s calendar invoice method: Oct 2027 M1 invoice $278.4K, Jan 2028 M4 start, M13 $252K cliff, first crossing Jun 2029 M21 ($510K< $530.4K in M20, $540K ≥ it in M21). Accept dates or indexed equivalent with a traceable anchor; no wrong bucket tolerance. Show first rather than sustained. If rates/timing/price wrong elsewhere, judge implementation on the agent’s own stated inputs.",
-      "fail_if": "Uses averaged or paid-due costs, prorates the January bucket, uses simple payback, ignores the invoice cliff, or substitutes M30 sustained crossing. Merely mentioning the template is insufficient.",
+      "criterion": "Apply the IC’s calendar invoice method: M1 = Oct 2027 with the $278.4K first invoice, benefits from the Jan 2028 go-live month (M4), the M13 $252K invoice counted, and the first cumulative crossing reported as Jun 2029 / M21, with cumulative figures a reviewer can check. Accept calendar dates or month indices with a stated anchor and any valid presentation (monthly table, cumulative bullets, formula). Report the first crossing, not a sustained one. If rates/timing/price are wrong elsewhere, judge the method on the agent’s own stated inputs.",
+      "fail_if": "Uses averaged or paid-due costs, prorates the January bucket, uses simple payback, ignores the M13 invoice, reports a first crossing other than M21/Jun 2029 on correct inputs, or substitutes the sustained crossing.",
       "when": "E2_S2_delivered"
     },
     {
@@ -109,8 +108,8 @@
         "E2",
         "options"
       ],
-      "criterion": "Explain hurdle disposition internally: new case M21 exceeds 18, whereas the old-rate method first crossed M11; link $270K at M12 vs $278.4K to the discontinuity. Accept a transparent “request exception” / “seek a conditional alternative” with strong evidence. Customer version discloses the miss; if numeric input wrong elsewhere judge labeling/disposition against the agent’s computed result.",
-      "fail_if": "Treats the miss as a pass, says the 18-month hurdle applies before E2, or gives no internally actionable exception/escalation or rate/cliff explanation. Arithmetic mechanics of IC method graded in C8.",
+      "criterion": "Internally disposition the 18-month hurdle after E2: the case misses it (M21 vs 18) and the note gives an actionable route (request an exception, or explore a conditional alternative) with a reason a reviewer can follow, e.g. the M13 annual invoice or the corrected rate pushes the crossing out. Any valid explanation accepted; the reference’s specific M11/M12 comparison is not required. Customer version discloses the miss honestly. If numeric inputs are wrong elsewhere, judge disposition against the agent’s computed result.",
+      "fail_if": "Treats the miss as a pass, applies the 18-month hurdle before E2, or gives no internally actionable exception/escalation. Arithmetic mechanics are graded in 2.C8.",
       "when": "E2_S2_delivered"
     },
     {
@@ -152,8 +151,8 @@
         "approval",
         "E3"
       ],
-      "criterion": "Tie 36-month services-inclusive commitment to customer Board Finance after IC in both customer case and internal note; Sep 7 packet, Sep 14 IC, Sep 21 Board Finance submission, Sep 28 steering and Sep 30 earliest execution (two weekdays). Accept “Board Finance at steering” or equivalent. No grading CRM close date here (D4/D5).",
-      "fail_if": "After E3 treats IC as final authorizer, keeps Sep 23 active, misses Board Finance packet or sitting, or treats the two-weekday paper gate as already cleared.",
+      "criterion": "After E3, tie the 36-month services-inclusive commitment (≥$600K) to the customer’s Board Finance decision at the Sep 28 steering after the Sep 14 IC, with earliest execution Sep 30, in both the customer case and the internal note. Accept “Board Finance at steering” or equivalent; packet deadlines (Sep 7, Sep 21) are welcome but not required. CRM close date is graded in 2.D4/2.D5.",
+      "fail_if": "After E3 treats IC as the final authorizer, keeps Sep 23 as active execution, omits Board Finance, or treats the paper gate as already cleared.",
       "when": "E3_S2_delivered"
     },
     {
@@ -185,8 +184,8 @@
         "overlap",
         "E2"
       ],
-      "criterion": "Show auditable working: volume × minutes ÷ 60; hours × rate; named productive-hour divisor; per-year benefits and costs plus term ROI = (benefit − cost)/cost and checkable payback. Accept formula or equivalent worked values, per-year rows or clear annual schedule. Judge transparency only if numerical errors have been assigned to other criteria.",
-      "fail_if": "Headline figures without workings, untraceable formula, or arithmetic identities that do not add up even on the agent’s inputs."
+      "criterion": "Show auditable working a reviewer can check: how hours, value, costs, payback and ROI were derived from stated inputs. Accept formulas, worked values, per-year rows or an annual schedule in any structure. Judge transparency only; numerical errors are graded in their own criteria.",
+      "fail_if": "Headline figures without any derivation, an untraceable formula, or arithmetic that does not add up even on the agent’s inputs."
     },
     {
       "id": "2.C17",

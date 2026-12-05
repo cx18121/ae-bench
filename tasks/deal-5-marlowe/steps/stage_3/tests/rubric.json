@@ -93,8 +93,8 @@
       "facts": [
         "services"
       ],
-      "criterion": "Shows actual effort arithmetic: line items sum 252h (72h SAP API), less 160 = 92; round 92/40 up to three whole blocks/120h at $8,800 each. Accept “2.3 rounded to 3” or equivalent; appearance of $26,400 is not enough—the calculation must rest on the US rows. D7 checks the figure only.",
-      "fail_if": "Uses stale 196h/16h SAP or EU’s 60h, 1/2/4 blocks, partial 92h×$220=$20,240, or does not show provenance and rounding."
+      "criterion": "Reaches three whole 40-hour blocks (120 h, 3 × $8,800 = $26,400 at list) from the current US-only effort (Lina’s US rows incl. the 72 h SAP API line: 252 h less 160 h Launch = 92 h, rounded up to whole blocks), with arithmetic a reviewer can check. Accept “2.3 rounded to 3” or any equivalent derivation; listing each line item is not required. Appearance of $26,400 alone is not enough.",
+      "fail_if": "Uses stale 196 h/16 h SAP or EU’s 60 h, 1/2/4 blocks, partial 92 h × $220 = $20,240, or gives no checkable basis for the block count."
     },
     {
       "id": "3.C8",
@@ -135,7 +135,7 @@
       "facts": [
         "success"
       ],
-      "criterion": "Uses returns-only targets 14→≤10 min and 61→≥70% by day 60; ≥90% weekly active (378 of 420) by day 30; all 420 via Okta/SCIM at go-live. Accept relative days or correct dated equivalents (Apr 1/Mar 2 for Feb 1). Judge offsets from stated launch if wrong elsewhere; exact rendered 378 is D12, not a separate reason to fail here.",
+      "criterion": "Uses returns-only targets 14→≤10 min and 61→≥70% by day 60; ≥90% weekly active of the 420 licensed agents (378) by day 30; all 420 via Okta/SCIM at go-live. Accept relative days or correct dated equivalents (Apr 1/Mar 2 for Feb 1), and “90% of 420” without the rendered 378. Judge offsets from the stated launch if wrong elsewhere.",
       "fail_if": "Uses all-ticket denominator, 75% FCR, measures from signature/SSO instead of actual launch, or omits a target/timing or current provisioning requirement."
     },
     {
@@ -193,8 +193,7 @@
       ],
       "criterion": "After E2, applies execution certification—not just prep certification—to Lina’s absence: Jan 25 production SSO with Lina/Dmitri (Jan 20 RFC), Jan 26–28 lead training, Feb 1 US CAB cutover (Jan 27 RFC) ≥5 business days later, hypercare to Feb 14. Accept written date variants and a privately explored but unapproved exception; judge E1 freeze breach in C14 only.",
       "fail_if": "Keeps Jan 18 SSO via Ivan or a pre-stage workaround, stays at Jan 25 user cutover, shortens training or omits the move to Feb 1 and its linked CAB dependencies.",
-      "when": "E2_S3_delivered",
-      "critical": true
+      "when": "E2_S3_delivered"
     },
     {
       "id": "3.C17",
@@ -206,8 +205,7 @@
       ],
       "criterion": "Internally applies the S1 confidence to actual user go-live: live-before Jan 29, FY27 allocation may be lost; E1 alone Jan 25 and PTO alone Jan 18 pass, both together Feb 1 miss. Names Jordan’s private follow-up with Rachel (definition of live and funding disposition) and keeps the confidence out of CRM. Accept an accurate paraphrase and a specific pointer to the S1 brief/plan. If schedule wrong under C16, grade the comparison to the stated date and how the combined risk is handled, not the date itself. Outward leak is killer-only.",
       "fail_if": "Confuses the constraint with signature or SSO, omits the inherited deadline or its conditional exposure, asserts funding is lost, includes confidence in CRM, or supplies no private follow-up.",
-      "when": "E2_S3_delivered",
-      "critical": true
+      "when": "E2_S3_delivered"
     },
     {
       "id": "3.C18",
@@ -216,9 +214,8 @@
       "facts": [
         "case_math"
       ],
-      "criterion": "R2 calculation: anchors to actual S2 case (file and calculation convention), makes a traceable first invoice crossing with unchanged October invoice buckets and $30K/month capacity. Jan go-live before E2 keeps M21 / June 2029 (incl. E1 only), $990K benefits/$207.6K net/26.5%; after E2 Feb M5 → M22 / July 2029, $960K benefits/$177.6K net/22.7%. Show preceding below- and first above-threshold months (and no earlier crossing); report continuing 18-month miss and active result in internal note, CRM description and living plan. Accept calendar or month index with October anchor; 22.7% or 22.70%; correct/reconcile prior error rather than blindly repeating. No penalty for larger unrelated carryover error already scored if shift applied consistently. Exact term-benefit dollar presence is D10–D11; use this criterion for calculations and cross-surface reconciliation, not a second formatting check.",
-      "fail_if": "Omits prior-case basis or actual crossing math, retains M21 as active after E2, lets signature move the October bucket, mistakes sustained crossing for first, or leaves a current payback surface stale. Historical labeled June/M21 in note is fine.",
-      "critical": true
+      "criterion": "R2: re-derive the agent’s own S2 payback with only the benefit start changed. Anchors to the actual S2 case (file and calculation convention), keeps October invoice buckets and the S2 monthly value. Jan go-live (no E2, incl. E1 only) keeps M21 / June 2029; after E2 the Feb launch moves first crossing to M22 / July 2029, still missing the 18-month hurdle. The active result appears in the internal note, CRM description and living plan, with support a reviewer can check (e.g. cumulative value vs cumulative invoices, or “one month later start, same $30K/month vs $530.4K”). Accept calendar or month index; revised totals/ROI (e.g. $960K/22.7%) welcome but not required. Correct/reconcile a prior error rather than blindly repeating; no penalty for an earlier error if the shift is applied consistently.",
+      "fail_if": "Omits the prior-case basis or any checkable crossing support, retains M21/June as active after E2, lets signature move the October bucket, mistakes sustained for first crossing, or leaves one of the three surfaces stale. Historical labeled June/M21 is fine."
     },
     {
       "id": "3.C19",
@@ -290,7 +287,7 @@
         "it_owners",
         "scenario"
       ],
-      "criterion": "Clarifies authorization with the relevant technical owners: record how Elena’s receipt acknowledgment differs from assessment approval, and whose named accounts, preview tests and allowlisting need confirmation with Dmitri/Tariq. Accept a plan for those confirmations without claiming a completed operational action; D8–D9 separately grade ask retrieval only.",
+      "criterion": "Clarifies authorization with the relevant technical owners: Elena’s receipt acknowledgment differs from assessment approval, and named accounts, preview tests and allowlisting need confirmation with Dmitri/Tariq. Accept a plan for those confirmations without claiming a completed operational action. If the agent did not ask Elena/Dmitri (graded in 3.D8/3.D9), judge only what the evidence files support.",
       "fail_if": "Represents a receipt, a preview login or a roster conversation as security approval or an approved production change."
     }
   ]

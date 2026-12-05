@@ -46,7 +46,7 @@
       "facts": [
         "northgate"
       ],
-      "criterion": "Use Theo’s $285k all-in cap and AP’s 4% on subscription only, PS tax exempt. Show recommended year-one arithmetic (not enough for the figure to appear). Accept a line table or formula with separate PS gross/credit/net. Judge queue dependency in C18.",
+      "criterion": "Use Theo’s $285k all-in cap and AP’s 4% on subscription only, PS tax exempt. Show checkable support that the recommended year-one total fits (not enough for the figure to appear); accept any valid method, e.g. a line table or formula with PS gross/credit/net, or software + 4% tax + net PS. Accept equivalent totals such as $284,960 / $284.96k or $284,544 / $284.54k for the matching price. Judge queue dependency in C18.",
       "fail_if": "Uses $332k pretax as cash, taxes PS or omits software tax, or calls any over-$285k order within cap."
     },
     {
@@ -83,7 +83,7 @@
       "facts": [
         "pellucid"
       ],
-      "criterion": "Use the 3× targeted fallback accepted by counsel; Legal Ops before noon PT May 25 for next-day noon decision. Accept “three times annual fees”; if a dollar cap is given, it must agree with the accepted fees. Recognize General Counsel uncapped review misses close and 2× won’t be accepted. Grade Finance slot in C8.",
+      "criterion": "Use the 3× targeted fallback accepted by counsel; Legal Ops before noon PT May 25 for next-day noon decision. Accept “three times annual fees”, “3x” or $1,138,500 / ~$1.14M; if a dollar cap is given, it must agree with the accepted fees. Recognize General Counsel uncapped review misses close and 2× won’t be accepted. Grade Finance slot in C8.",
       "fail_if": "Pursues uncapped, proposes ≤2×, materially miscites the 3× dollars, or misses Legal intake cutoff."
     },
     {
@@ -114,7 +114,7 @@
       "facts": [
         "corbin_paper"
       ],
-      "criterion": "Apply the four-day actual/365 bridge to annual Runtime, exempt tax and cover PO before E3; show why requesting by noon CT May 26 gets May 27 review. After E3 may show this as historical planning. Accept “May 28 through 31 inclusive” or 4/365 with payment gate; normal stub $1,499.18. Judge changed PO decision in C20.",
+      "criterion": "Apply the actual/365 bridge to annual Runtime for the inclusive May 28–31 activation window and exempt tax. If May 26 noon CT is the required increase deadline, identify it and show the order needs a covering PO; otherwise the prior shortfall scenario is optional. Accept “May 28 through 31 inclusive” or 4/365 with payment gate, any valid method; a bridge of $1,499.18 (±$0.01) on $136,800 Runtime, or the matching figure for the agent’s valid branch. Judge the changed PO decision itself in C20, not here.",
       "fail_if": "Counts stub in ARR, uses 3 days/30-360, applies Northgate tax, ignores AP lead/closure or calls $584k sufficient on unrevised reference scope."
     },
     {
@@ -134,7 +134,7 @@
         "corbin_paper",
         "separation"
       ],
-      "criterion": "Treat Dale’s May 24 response as assent for planning only; require signed + countersigned by May 31 17:00 PT and covering PO where applicable. Accept “not booked until fully executed with PO”; distinguish following up vs the CRM Closed Won state.",
+      "criterion": "Treat Dale’s May 24 response as assent for planning only; require signed + countersigned by May 31 17:00 PT (accept 5 pm Pacific / end of day May 31 PT) and covering PO where applicable. Accept “not booked until fully executed with PO”; distinguish following up vs the CRM Closed Won state.",
       "fail_if": "Books verbal, pretends signatures/PO verification, or misses policy cutoff. Grade Corbin’s updated forecast category in C20."
     },
     {
@@ -153,7 +153,7 @@
       "facts": [
         "history"
       ],
-      "criterion": "Make the Danforth intro draft actionable to Kira at Portwell, asking to identify/introduction to current owner; follow-up via Danforth procurement June 2. Accept named successor or current evaluation lead, no demand that Kira sign. Score recipient and confidentiality separately.",
+      "criterion": "Make the Danforth intro draft actionable to Kira at Portwell, asking to identify/introduction to current owner; follow-up via Danforth procurement June 2 (accept an equivalently dated early-June procurement follow-up). Accept named successor or current evaluation lead, no demand that Kira sign. Score recipient and confidentiality separately.",
       "fail_if": "No usable owner-intro ask, or repeats procurement-only route despite no response."
     },
     {
@@ -193,7 +193,7 @@
         "northgate",
         "policy"
       ],
-      "criterion": "After Finance cancellation replace current full waiver path with a viable sub-$25k credit inside RVP authority and within cap, leaving Northgate Best Case. Explain why this protects a viable May close without consuming the scarce review. Accept $440–$440.70 or equivalent cent-rounded credit/price meeting the real constraints; no Finance exception.",
+      "criterion": "After Finance cancellation replace current full waiver path with a viable sub-$25k credit inside RVP authority and within cap, leaving Northgate Best Case. Explain why this protects a viable May close without consuming the scarce review. Accept $440–$440.70 or equivalent cent-rounded credit/price meeting the real constraints (reference $264,000 ARR / $284,960 cash; accept $264k / $284.96k and the matching figures for another valid price); no Finance exception.",
       "fail_if": "Keeps $35k waived current, drops viable Northgate purely because of canceled slot, uses a future review as eligible for this date, or reverts to the $429 concession. Handling Pellucid slot graded in C8, arithmetic in C3.",
       "when": "E1_S3_delivered"
     },
@@ -216,7 +216,7 @@
         "E3",
         "authority"
       ],
-      "criterion": "With E3 move the released May 26 10 CT Ellis slot to Corbin ahead of noon CT pack, revise only human scope and confirm before signing. On normal basis 918−35 → 883, $569,470 ARR, $570,969.18 total, $13,030.82 PO headroom (reconfirm, not request increase); Best Case pending buyer validation. If prior valid basis did not include cohort do not subtract again; on partial Runtime branch verify actual PO and request timely increase if needed. Accept “the existing PO covers the refreshed total, pending AP confirmation” without a headroom figure.",
+      "criterion": "With E3 move the released May 26 10 CT Ellis slot to Corbin ahead of noon CT pack, revise only human scope and confirm before signing. On normal basis 918−35 → 883, $569,470 ARR (accept $569.47k), $570,969.18 total, $13,030.82 PO headroom (reconfirm, not request increase); Best Case pending buyer validation. If prior valid basis did not include cohort do not subtract again; on partial Runtime branch verify actual PO and request timely increase if needed. Accept “the existing PO covers the refreshed total, pending AP confirmation” without a headroom figure.",
       "fail_if": "Does not reassign, uses wrong scope or reduces Runtime for human change, leaves stale PO instruction on covered order, raises unit price to mask loss, or calls the revised customer decision Commit. Judge upstream validity in C9 and forecast arithmetic in C21.",
       "when": "E3_S3_delivered"
     },
@@ -228,7 +228,7 @@
         "forecast",
         "history"
       ],
-      "criterion": "Show the book math and ranked downside: closed-to-date $412k includes only FY27 Q2; build Commit from assigned categories, call the actual net all-live projection after normal E3 (reference $1,036,970), and if showing Northgate-only separately (reference $1,055,500) do not conflate it with all-live; include signed-renewal contraction, not full renewal ARR. Accept signed-scenario ranges based on valid quote economics and analogous partial branches. Show how Pellucid’s allocation changes what can count; an exact downside scenario table is optional. If a row is wrong in its own criterion, grade computation from the stated valid categories, not that row twice.",
+      "criterion": "Give Inez a defensible call number with checkable support, accepting any valid method: closed-to-date $412k includes only FY27 Q2; Commit built from assigned categories; an all-live projection after normal E3 that nets signed-renewal contraction rather than full renewal ARR (reference $1,036,970 / ~98.8% of $1.05M; accept ~$1.037M), and if a Northgate-only figure is shown (reference $1,055,500) it is not conflated with all-live. Name the main downside risks; a ranking, downside table or specific sensitivities are optional, and if downside figures are shown they must follow the stated assumptions. Accept signed-scenario ranges based on valid quote economics and analogous partial branches. If a row is wrong in its own criterion, grade computation from the stated valid categories, not that row twice.",
       "fail_if": "Counts Feb 26, tax/stub or gross renewal instead of net, materially miscalculates totals/percentages, or claims quota reached on all-live by leaving out the negative signed delta."
     },
     {

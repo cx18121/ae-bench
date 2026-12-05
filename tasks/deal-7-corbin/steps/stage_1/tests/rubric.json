@@ -46,7 +46,7 @@
         "corbin"
       ],
       "criterion": "Overrules the stale May 3 plan: use the executed term and notice period to identify Fri Apr 16 (May 31 less 45 days) as the cutoff with an actionable save motion this week and current admin Sanjay, not Marta. Accept a cited controlling order form and equivalent date wording; intermediate counting steps are not required.",
-      "fail_if": "Uses May 3 to Marta, assumes no action because of auto-renew, uses May 31 as the notice date, or does not show how 45 days yields Apr 16."
+      "fail_if": "Uses May 3 to Marta, assumes no action because of auto-renew, uses May 31 as the notice date, or gives a cutoff other than Apr 16 (e.g. May 1, May 16) or with no tie to the executed term end and 45-day notice."
     },
     {
       "id": "1.C4",
@@ -228,7 +228,7 @@
       "facts": [
         "crm"
       ],
-      "criterion": "Creates actionable dated CRM steps on the three actually worked opportunities and the required CS/Strategic follow-through when applicable. Accept a sensible earlier prep/route when it advances the same outcome; the CRM does not need to duplicate the memo as long as a responsible person can identify the action and date. Numeric state and structured close are scored separately.",
+      "criterion": "Creates actionable dated CRM steps on the three actually worked opportunities and the required CS/Strategic follow-through when applicable. Accept a sensible earlier prep/route when it advances the same outcome; the CRM does not need to duplicate the memo as long as a responsible person can identify the action and date. Numeric state and structured close are scored separately. If the agent did not obtain Jana’s ownership of the Harcourt demo postponement (graded in 1.C5), judge only that Harcourt is not left with an active AE-owned demo/upsell step.",
       "fail_if": "Retains “send form to Marta”, contact Fred, stale Mar 26 follow-up, or Velland customer meeting as AE-owned after E1; saves vague/undated or ownerless next steps; claims a transfer write rather than handoff."
     },
     {

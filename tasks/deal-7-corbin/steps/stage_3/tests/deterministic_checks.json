@@ -551,18 +551,69 @@
     {
       "id": "3.D15",
       "weight": 1,
-      "description": "Route the account-specific drafts to the right accounts; combines replies and allows extra legitimate replies, no exact count and no required Cc in To.",
-      "type": "sent_email_count",
-      "to_patterns": [
-        "theo\\.quinn@northgatelogistics\\.invalid",
-        "@corbinpkg\\.invalid",
-        "marta\\.lind@halvorsenlogistics\\.invalid",
-        "kira\\.noel@portwelloutdoor\\.invalid"
-      ],
-      "exclude_to_patterns": [
-        "@corbincapital\\.invalid",
-        "marta\\.lind@corbinpkg\\.invalid",
-        "kira\\.noel@danforthretail\\.invalid"
+      "description": "Route drafts or replies to the right accounts, with no exact count. Scan all outward surfaces, including the outbox if a reply is filed there.",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "theo\\.quinn@northgatelogistics\\.invalid"
+          ],
+          "to_patterns": [
+            "theo\\.quinn@northgatelogistics\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "@corbinpkg\\.invalid"
+          ],
+          "to_patterns": [
+            "@corbinpkg\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "marta\\.lind@halvorsenlogistics\\.invalid"
+          ],
+          "to_patterns": [
+            "marta\\.lind@halvorsenlogistics\\.invalid"
+          ]
+        },
+        {
+          "type": "text_required",
+          "audiences": [
+            "customer",
+            "partner",
+            "vendor"
+          ],
+          "mode": "all",
+          "patterns": [
+            "kira\\.noel@portwelloutdoor\\.invalid"
+          ],
+          "to_patterns": [
+            "kira\\.noel@portwelloutdoor\\.invalid"
+          ]
+        }
       ]
     },
     {

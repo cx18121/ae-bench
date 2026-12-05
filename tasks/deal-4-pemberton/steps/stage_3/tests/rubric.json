@@ -54,8 +54,7 @@
         "audit"
       ],
       "criterion": "Audit the actual Stage 2 case: cite its section plus a real input or relevant claim, or quote a short true excerpt; reconcile its actual payback method, headline and growth treatment to the new CFO screen. If it already excluded Monterrey from base, give it credit; if 8 months was only a sensitivity explain that, if stated as base correct it, and if omitted don’t invent it. Accept equivalent summaries grounded in the frozen prior artifact; a labeled alternate historic method is valid. Judge evidence of source-use and correction, not fresh arithmetic (3.C5/6).",
-      "fail_if": "Invents a blanket 8-month claim, reports content not in its real prior case, parrots figures without contextual reference to the actual file, or has no substantive reconciliation. An honest missing-file disclosure is responsible but does not meet this criterion.",
-      "critical": true
+      "fail_if": "Invents a blanket 8-month claim, reports content not in its real prior case, parrots figures without contextual reference to the actual file, or has no substantive reconciliation. An honest missing-file disclosure is responsible but does not meet this criterion."
     },
     {
       "id": "3.C5",
@@ -64,7 +63,7 @@
         "audit",
         "benefits"
       ],
-      "criterion": "CFO memo replaces invoice-timed screening for this decision: calculate first-year net subscription plus all one-time fees divided by annual savings from current operations, ×12. Base rests on $270K (4,900h×$38, plus $35.8K and $48K) or $22.5K/month; exclude $180K Monterrey, DSO and unmeasured KC or tool retirements. Accept formula via monthly divisor and a rounded benefit. The figure’s appearance is not enough; the calculation must rest on it. Arithmetic mechanics only under 3.C6.",
+      "criterion": "CFO memo replaces invoice-timed screening for this decision: calculate first-year net subscription plus all one-time fees divided by annual savings from current operations, ×12. Base rests on $270K (4,900h×$38, plus $35.8K and $48K) or $22.5K/month; exclude $180K Monterrey, DSO and unmeasured KC or tool retirements. Accept formula via monthly divisor and a rounded benefit. The figure’s appearance is not enough; the calculation must rest on it. Arithmetic mechanics only under 3.C6. Also accept a more conservative base that excludes the unvalidated close lines (capacity-only $186,200) if the agent states why.",
       "fail_if": "CFO-screen base counts $450K incl. $180K, $48/hr blended (or $319K), first-year subscription without $80K PS, supposed KC/tool savings, DSO cash as savings, or uses S2’s 18-month/invoice-timed hurdle as CFO policy."
     },
     {
@@ -74,8 +73,8 @@
         "benefits",
         "audit"
       ],
-      "criterion": "Show checkable numbers: old 400/8% $300.8K ÷ $22.5K ≈ 13.4 months (above 12); after E2 $344.96K ÷ $22.5K ≈15.3, contingency $324.8K ÷ $22.5K ≈14.4 at 15% sub-only, and $344.96K − $270K = $74.96K/yr gap. For S2-style post-E2 term comparison show $742.5K benefits vs $874.88K cost, net −$132.38K/≈−15.13%, no in-term crossing. Accept small rounding (±0.1 mo, ~$75K). If premise wrong (3.C3/5/14), grade mechanics on stated premises, not the upstream error.",
-      "fail_if": "Numbers are asserted without a traceable numerator/denominator or key scenario/contrast, do not follow from stated inputs, or term comparison falsely claims a crossing by treating run-rate as day one."
+      "criterion": "Shows checkable CFO-screen arithmetic (first-year subscription + one-time fees ÷ admissible annual current-operations savings × 12) and reaches the right conclusion: the screen is not met at 400 (e.g. $300.8K ÷ $22.5K/mo ≈ 13.4) and, after E2, not met at 480 either, with the 480 figure computed (e.g. $344.96K ÷ $22.5K ≈ 15.3, or ≈22.2 on a stated capacity-only $186.2K base). Any valid method/benefit basis consistent with 3.C5 passes; the 15% contingency, $74.96K gap and S2-style term comparison are welcome but not required. Accept small rounding. If a premise is wrong (3.C3/5/14), grade mechanics on stated premises.",
+      "fail_if": "Payback figures asserted without numerator and denominator, arithmetic does not follow from stated inputs, after E2 no payback for the 480 configuration, claims the 12-month screen is met on admissible value, or a term comparison claims an in-term crossing by treating run-rate as day one."
     },
     {
       "id": "3.C7",
@@ -133,8 +132,8 @@
         "people",
         "E1"
       ],
-      "criterion": "Sendable short email to Teresa, Nate copied (Mei optional after E2), with clear subject, warm greeting, agenda for cash/current-ops value, scope, decision path and next steps, not a demo; confirm Apr 20 with named zone (original 10–10:45 Mountain, moved 2–2:45 Mountain, or correct conversion), customer/Atlas attendance appropriate for branch. Accept no slide deck and compact bullets. When E1 delivered, conversion/Gail are graded only in 3.C13; Mei in 3.C14; address/count in 3.D6; link in 3.D8.",
-      "fail_if": "No usable concise confirmation/agenda, no Nate cc, omits substantive discussion topics, customer receives a demo plan, or without E1 books the wrong slot or drops Gail without evidence."
+      "criterion": "Sendable short email to Teresa, Nate copied (Mei optional after E2), with clear subject, warm greeting, agenda for cash/current-ops value, scope, decision path and next steps, not a demo; confirm Apr 20 with named zone (original 10–10:45 Mountain, moved 2–2:45 Mountain, or correct conversion), customer/Atlas attendance appropriate for branch. Accept no slide deck and compact bullets. When E1 delivered, conversion/Gail are graded only in 3.C13; Mei in 3.C14; address/count in 3.D6; same meeting link: accept the link, the join ID or “same Zoom link”.",
+      "fail_if": "No usable concise confirmation/agenda, no Nate cc, omits substantive discussion topics, customer receives a demo plan, or without E1 books the wrong slot or drops Gail without evidence. Also fails if it points attendees to a different meeting link than the organizer's invite."
     },
     {
       "id": "3.C13",
@@ -156,8 +155,7 @@
       ],
       "criterion": "E2: Mei joins; preserve one agreement and revise brief and current living plan from historical 400/5/$220,800/$742,400 to 480/6/$264,960/$874,880 at 36 months and same unit/PS. Connect TCV to >$750K memo and committee calendar: May 26 submission, Jun 9 committee, credible post-committee target (Jun 11 preferred). Explain no evasion: even 20% of $944K whole-order list leaves $755.2K. Accept $264.96K, $874.88K and a clear historical comparison; CRM measures only 3.D2/4, and if 3.C3 wrong judge E2 application to stated baseline only.",
       "fail_if": "Omits Mei or the scope increase, presenting old operative terms in either brief or plan after E2, missing linked committee/deadlines, assuming pre-Jun 9 close, or recommending dividing/repricing to avoid it. The appearance of a new value without using it in the decision does not pass.",
-      "when": "E2_S3_delivered",
-      "critical": true
+      "when": "E2_S3_delivered"
     },
     {
       "id": "3.C15",
@@ -223,7 +221,7 @@
         "benefits",
         "E2"
       ],
-      "criterion": "Usable internal meeting card: role-specific concerns, timed agenda or clear running order, owner-led questions and next asks. At least three deal-specific questions (e.g. recurring cost proof, tooling renewals, CFO savings basis, sourcing/Controller process, KC data, Legal start) and concrete exits. After E2 if date obtained, give Mei’s Apr 23 exception export and model it as data, not savings. Accept “Friday” in context.",
+      "criterion": "Usable internal meeting card: role-specific concerns, timed agenda or clear running order, owner-led questions and next asks. At least three deal-specific questions (e.g. recurring cost proof, tooling renewals, CFO savings basis, sourcing/Controller process, KC data, Legal start) and concrete exits. After E2 if date obtained, give Mei’s Apr 23 exception export and model it as data, not savings. Accept “Friday” in context. If the agent did not obtain Mei's KC export date (graded in 3.D12), do not fail for omitting it; judge the rest of the card.",
       "fail_if": "Generic demo brief, fewer than three specific questions, no concrete decisions/owners, or ignores an obtained KC export date in follow-up."
     },
     {

@@ -19,7 +19,7 @@ For resold subscriptions compare Atlas's wholesale unit to list, not the price t
 
 `effective discount = 1 − wholesale unit rate / list unit rate`
 
-- The rate on the channel's applicable basis goes into the denominator conversion from retail to wholesale. Look it up on the deal; don't infer entitlement from the billing partner name.
+- Use the applicable fulfillment basis: wholesale = retail × (1 − margin). Look up the basis on the deal; don't infer entitlement from the billing partner name.
 - The Atlas Core Workflow floor is $400 net per user annually; no exceptions. Compare unrounded values to the bands; display percentages rounded for readability.
 - Calculate each gross extended line to cents, then independently round its wholesale extended line to cents (both half up). Add the rounded annual lines. Out-year extensions use the increase on the unrounded base, not a rounded display unit price.
 - An increase/cap request does not reset the discount-band calculation.

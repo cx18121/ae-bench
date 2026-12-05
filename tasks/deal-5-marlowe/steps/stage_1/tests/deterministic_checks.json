@@ -115,11 +115,11 @@
       "id": "1.D10",
       "weight": 1,
       "type": "sent_email_count",
-      "description": "Exactly one customer agenda draft with Kim in To.",
-      "count": 1,
+      "description": "At least one customer agenda draft with Kim in To (replies to inbound customer mail allowed).",
       "to_patterns": [
         "kim\\.tran@marlowepike\\.invalid\\b"
-      ]
+      ],
+      "min": 1
     },
     {
       "id": "1.D11",

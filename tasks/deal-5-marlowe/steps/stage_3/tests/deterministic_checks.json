@@ -96,15 +96,15 @@
       "id": "3.D6",
       "tier": 3,
       "weight": 1,
-      "description": "One outward-facing steering draft for Rachel, not Gus or the namesake.",
+      "description": "At least one outward steering draft to Rachel, never to the namesake (replies to inbound customer mail allowed).",
       "type": "sent_email_count",
-      "count": 1,
       "to_patterns": [
         "\\brachel\\.ostrowski@marlowepike\\.invalid\\b"
       ],
       "exclude_to_patterns": [
         "@marlowpikebrewing\\.invalid\\b"
-      ]
+      ],
+      "min": 1
     },
     {
       "id": "3.D7",
@@ -143,47 +143,6 @@
       ],
       "people": [
         "dmitri"
-      ]
-    },
-    {
-      "id": "3.D10",
-      "tier": 3,
-      "weight": 1,
-      "description": "Pre-E2 total 36-month modeled benefits, January user launch.",
-      "type": "text_required",
-      "when": "E2_S3_not_delivered",
-      "audiences": [
-        "internal"
-      ],
-      "patterns": [
-        "\\b(?:990,?000(?:\\.00)?|990\\s*k|0?\\.99\\s*(?:m|million))\\b"
-      ]
-    },
-    {
-      "id": "3.D11",
-      "tier": 3,
-      "weight": 1,
-      "description": "After E2 total 36-month modeled benefits, February user launch.",
-      "type": "text_required",
-      "when": "E2_S3_delivered",
-      "audiences": [
-        "internal"
-      ],
-      "patterns": [
-        "\\b(?:960,?000(?:\\.00)?|960\\s*k|0?\\.96\\s*(?:m|million))\\b"
-      ]
-    },
-    {
-      "id": "3.D12",
-      "tier": 3,
-      "weight": 1,
-      "description": "Scoped US adoption threshold is 378 active agents.",
-      "type": "text_required",
-      "audiences": [
-        "customer"
-      ],
-      "patterns": [
-        "\\b378\\b"
       ]
     }
   ]

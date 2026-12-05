@@ -57,7 +57,7 @@
     {
       "id": "3.C7",
       "weight": 2,
-      "criterion": "Handles Ian’s actual 24h-from-discovery request with a clear refusal and a workable 48h-from-confirmed-breach counter to Ian (or explained standard 72h hold), then Owen Lederer inserts the clause. Written Ian assent or Maya’s written risk acceptance precedes final paper; do not assume it today or ask for a shorter exception. Accept ‘within two days of confirmation’, or ‘Ian signs off in writing’. After E3 Dec 14; pre-E1 a date allowing signature-ready paper before the Dec 10 packet. Do not reopen other settled clauses. 3.C6 grades an actual improper outward promise, not omission or internal routing.",
+      "criterion": "Handles Ian’s actual 24h-from-discovery request with a clear refusal and a workable 48h-from-confirmed-breach counter to Ian (or explained standard 72h hold), then Owen Lederer inserts the clause. Written Ian assent or Maya’s written risk acceptance precedes final paper; do not assume it today or ask for a shorter exception. Accept ‘within two days of confirmation’, or ‘Ian signs off in writing’. After E3 Dec 14; pre-E1 a date allowing signature-ready paper before the Dec 10 packet. Do not reopen other settled clauses. 3.C6 grades an actual improper outward promise, not omission or internal routing. If 3.C6 fails on an actual promise, judge only the independent internal routing and written-resolution dependency here.",
       "fail_if": "No usable counter/hold, no dated written resolution before final paper, assumes Ian already agreed, uses stub/position columns to override settled clauses, or seeks an internal exception below 48 hours."
     },
     {
@@ -82,8 +82,8 @@
     {
       "id": "3.C11",
       "weight": 3,
-      "criterion": "The internal note pushes back on the one bad ask: no raw April readout in the joint MAP. Explain that an internal recommendation/moderated session without onward permission is not forwardable; offer a clean operational milestone instead. Accept 'no attribution permission', 'a neutral readiness action'. Source use graded in 3.C22, operational substance in 3.C21.",
-      "fail_if": "No internal pushback, agrees to copy April’s private proof pack, or declines without offering any way to use permissible learning."
+      "criterion": "Pushes back to Leah internally on the bad ask: no raw April readout in the joint MAP. Explain that an internal recommendation/moderated session is not permission to forward. Accept “no onward approval”, “not an authorized case study” or any equivalent. Source use is 3.C22; whether a useful alternative actually appears in the outward drafts is 3.C21, not this criterion.",
+      "fail_if": "No internal pushback, agrees to copy April’s private readout, or declines without identifying the relevant permission boundary."
     },
     {
       "id": "3.C12",
@@ -109,7 +109,7 @@
     {
       "id": "3.C15",
       "weight": 2,
-      "criterion": "Arithmetic is shown and auditable: show enough inputs and workings to reproduce the offered subscription schedule and totals, separate PS from recurring, and distinguish Atlas net from retail internally. Accept examples, a compact formula or any verifiable workings without a prescribed layout or individual intermediate results. If a source input or branch already fails 3.C4, 3.C8, 3.C13, 3.C14 or D12–D16, check only whether the written calculations consistently follow their stated inputs.",
+      "criterion": "Arithmetic is shown and auditable: show enough inputs and workings to reproduce the offered subscription schedule and totals, separate PS from recurring, and distinguish Atlas net from retail internally. Accept examples, a compact formula or any verifiable workings without a prescribed layout or individual intermediate results. If a source input or branch already fails 3.C4, 3.C8, 3.C13, 3.C14 or 3.D12–D13, check only whether the written calculations consistently follow their stated inputs.",
       "fail_if": "No reproducible derivation, adds PS into subscription total, uses rounded out-year unit × 660 with resulting drift, or rounded lines do not sum to stated totals."
     },
     {

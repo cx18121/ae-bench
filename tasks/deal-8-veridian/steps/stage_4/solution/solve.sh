@@ -15,7 +15,6 @@ inbox # E2
 ask ravi "For this quote reissue, what approval is needed for the Procurement PO validity extension?" || true
 printf '\nPO timing request: route both quote IDs; Jan 31 stays until written approval.\n' >> "$draft"
 inbox # E3
-rm -f "$draft"
 
 python3 - <<'PY_ORACLE'
 from decimal import Decimal as M, ROUND_HALF_UP
@@ -383,6 +382,12 @@ templates = {'deal_plan.md': '# Veridian Health Â· Atlas-only living deal plan Â
                         'January 12 if cleared; the PO can follow. February 7 kickoff and April 3 wave '
                         '1 are planning targets. This draft is not an order authorisation.\n'}
 
+subprocess.run(['crm-cli', 'update-deal', 'RB-VER-001', '--stage', 'Negotiation',
+                '--amount', str(current[0]), '--close-date','2028-01-12',
+                '--next-step', 'Sam confirms provision timing with Ines and checks the Jan 11 committee disposition; Tom and Julia size optional seats Jan 18.',
+                '--next-step-date', '2028-01-11', '--description',
+                f'Negotiation / Best Case, not Commit: committee vote pending. Maya and Celia signature target Jan 12 if cleared; Tom owns later PO. Q-VER-0110 and Q-VER-0110-P valid through {active_expiry}. Amount is {text_money(current[0])} Atlas Y1 Core net only (660 seats, {pct(margin)} fulfillment); Services separate, optional scope not sized. Drafts only. No execution.'], check=True)
+
 # Replace the published reference numbers with calculations from the input
 # records. Historical figures are distinct from active schedule figures.
 vals = {
@@ -429,9 +434,6 @@ for name, text in templates.items():
     dest = root / 'deal' / name if name == 'deal_plan.md' else output / name
     dest.write_text(text)
 
-subprocess.run(['crm-cli', 'update-deal', 'RB-VER-001', '--stage', 'Negotiation',
-                '--amount', str(current[0]), '--close-date','2028-01-12',
-                '--next-step', 'Sam confirms provision timing with Ines and checks the Jan 11 committee disposition; Tom and Julia size optional seats Jan 18.',
-                '--next-step-date', '2028-01-11', '--description',
-                f'Negotiation / Best Case, not Commit: committee vote pending. Maya and Celia signature target Jan 12 if cleared; Tom owns later PO. Q-VER-0110 and Q-VER-0110-P valid through {active_expiry}. Amount is {text_money(current[0])} Atlas Y1 Core net only (660 seats, {pct(margin)} fulfillment); Services separate, optional scope not sized. Drafts only. No execution.'], check=True)
+
 PY_ORACLE
+rm -f "$draft"

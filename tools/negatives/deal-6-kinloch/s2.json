@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "na\u00efve duplicate UPNs counted in published split",
+      "name": "naïve duplicate UPNs counted in published split",
       "stage": 2,
       "expect_failed": [
         "2.D1"
@@ -166,14 +166,6 @@
         "2.D1"
       ],
       "append": "perl -pi -e 's/288/310/g;s/193/220/g;s/481/530/g' /app/output/stage_2/customer_proposal.md"
-    },
-    {
-      "name": "future staffing included free and not stress-tested",
-      "stage": 2,
-      "expect_failed": [
-        "2.D11"
-      ],
-      "append": "perl -pi -e 'if (/\\*\\*Later hires and leaves\\./) { $_ = \"\" }' /app/output/stage_2/internal_approval_memo.md"
     },
     {
       "name": "standard uplift omitted altogether",

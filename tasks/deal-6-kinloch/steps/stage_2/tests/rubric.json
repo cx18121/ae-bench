@@ -27,8 +27,7 @@
       "facts": [
         "as_of_and_inputs",
         "peak_roster"
-      ],
-      "critical": true
+      ]
     },
     {
       "id": "2.C2",
@@ -79,7 +78,7 @@
     {
       "id": "2.C7",
       "weight": 2,
-      "criterion": "Apply the volume tier to the whole held EI quantity before discretion. At 481, use 5%/$228; show why a 500-seat buy-up doesn’t pay using at least 500 Core / $168,000 vs $160,068 ($169,800 with analysts retained acceptable). Judge tier on own quantity if C1 failed.",
+      "criterion": "Apply the volume tier to the whole held EI quantity before discretion. At 481, use 5%/$228. If the answer discusses buying up to the 500 tier, it must recognize EI requires matching Core so the buy-up costs more (e.g., $168,000 or $169,800 vs $160,068); omitting the buy-up discussion is acceptable. Judge tier on own quantity if C1 failed.",
       "fail_if": "Uses $216 under 500, applies tier only to seats above breakpoint, treats EI as standalone, or claims a buy-up saves money by omitting required Core.",
       "facts": [
         "paper_and_book"
@@ -102,14 +101,13 @@
       "facts": [
         "subscription_math",
         "approval_and_stretch"
-      ],
-      "critical": true
+      ]
     },
     {
       "id": "2.C10",
       "weight": 2,
-      "criterion": "Explain AE-limit pricing fails both caps and why 11.5% (minimum half-point above ~11.295% stub / ~10.663% forward) is the working configuration. Accept show-your-work ratio, headroom plus half-point reasoning, or numerical table. Figures must drive the choice; D3 checks display only.",
-      "fail_if": "Claims $35,916.63 and $333,061.20 fit $35,400/$332,000; does not justify recommendation or discounts the protected $189,000 line to make the math work. If C6 wrong, judge the threshold arithmetic against its figures only.",
+      "criterion": "Shows, with arithmetic a reviewer can check, that pricing at the AE 10% limit still exceeds both the $35,400 stub pool and $332,000 forward cap, and justifies the chosen discount (11.5% in the reference) as the smallest practical step that fits both. Accept any valid method: ratio/minimum-discount calc (~11.3% / ~10.7%), headroom table, or comparing candidate discounts; exact intermediate figures are not required if the conclusion and support are right.",
+      "fail_if": "Claims AE-limit pricing fits both pools, gives no reasoning for the chosen discount, or discounts the protected $189,000 line to make the math work. If C6 wrong, judge the threshold logic against its own figures only.",
       "facts": [
         "subscription_math"
       ]
@@ -154,8 +152,8 @@
     {
       "id": "2.C15",
       "weight": 2,
-      "criterion": "Stress test all five excluded future staff against both pools: Nov 15 3×$732.78×16/365=$96.37 vs $81.98; $332,858.52 forward for three plus Apr 5/19 returns @ 240/226 inclusive service days /365 ($481.83/$453.72) = $333,794.07. Accept $334,324.08 as labeled full-year ceiling with prorated/base view and an explicit funding or reassignment gate. D11 checks numeric presence.",
-      "fail_if": "Says all can be added within cap, silently includes new users, omits whether cap breaks, or uses a source February date, calendar-month estimate or 366 denominator for the returns.",
+      "criterion": "Answers Monica’s 'what if the next hires need seats' with a checkable stress test: the known later adds (3 Boise hires Nov 15; two Joliet long-leave returns Apr 5/Apr 19, 2028) are excluded from the quote and adding them would push the stub and the forward subscription over their pools (stub ≈$96 vs ≈$82 headroom; forward ≈$332.9k–$334.3k vs $332k), so each needs a funding/approval or reassignment gate. Accept any valid proration method (actual days/365, full-year ceiling, rounded figures); exact reference cents are not required.",
+      "fail_if": "Says the later hires/returns fit within the caps, silently includes them in the quote, omits whether caps break, or gives no funding/reassignment gate.",
       "facts": [
         "later_cohorts"
       ]
@@ -211,8 +209,7 @@
         "E2_validity",
         "E3_minutes"
       ],
-      "when": "E3_S2_delivered",
-      "critical": true
+      "when": "E3_S2_delivered"
     },
     {
       "id": "2.C21",

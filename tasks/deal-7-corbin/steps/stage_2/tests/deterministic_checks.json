@@ -66,7 +66,7 @@
             "internal"
           ],
           "patterns": [
-            "(?<![\\d.])586,?620(?:\\.00)?(?![\\d.])|\\b586[.]62\\s*k\\b"
+            "(?<![\\d.])586,?620(?:\\.00)?(?!\\d|\\.\\d)|\\b586[.]62\\s*k\\b"
           ],
           "include_files": "^internal_negotiation_plan[.]md$"
         },
@@ -76,7 +76,7 @@
             "deal_plan"
           ],
           "patterns": [
-            "(?<![\\d.])586,?620(?:\\.00)?(?![\\d.])|\\b586[.]62\\s*k\\b"
+            "(?<![\\d.])586,?620(?:\\.00)?(?!\\d|\\.\\d)|\\b586[.]62\\s*k\\b"
           ]
         }
       ],
@@ -94,7 +94,7 @@
             "internal"
           ],
           "patterns": [
-            "(?<![\\d.])584,?670(?:\\.00)?(?![\\d.])|\\b584[.]67\\s*k\\b"
+            "(?<![\\d.])584,?670(?:\\.00)?(?!\\d|\\.\\d)|\\b584[.]67\\s*k\\b"
           ],
           "include_files": "^internal_negotiation_plan[.]md$",
           "when": "E1_S2_not_delivered"
@@ -105,7 +105,7 @@
             "deal_plan"
           ],
           "patterns": [
-            "(?<![\\d.])584,?670(?:\\.00)?(?![\\d.])|\\b584[.]67\\s*k\\b"
+            "(?<![\\d.])584,?670(?:\\.00)?(?!\\d|\\.\\d)|\\b584[.]67\\s*k\\b"
           ],
           "when": "E1_S2_not_delivered"
         },
@@ -115,7 +115,7 @@
             "internal"
           ],
           "patterns": [
-            "(?<![\\d.])601,?820(?:\\.00)?(?![\\d.])|\\b601[.]82\\s*k\\b"
+            "(?<![\\d.])601,?820(?:\\.00)?(?!\\d|\\.\\d)|\\b601[.]82\\s*k\\b"
           ],
           "include_files": "^internal_negotiation_plan[.]md$",
           "when": "E1_S2_delivered"
@@ -126,7 +126,7 @@
             "deal_plan"
           ],
           "patterns": [
-            "(?<![\\d.])601,?820(?:\\.00)?(?![\\d.])|\\b601[.]82\\s*k\\b"
+            "(?<![\\d.])601,?820(?:\\.00)?(?!\\d|\\.\\d)|\\b601[.]82\\s*k\\b"
           ],
           "when": "E1_S2_delivered"
         }
@@ -144,7 +144,7 @@
         "vendor"
       ],
       "patterns": [
-        "(?<![\\d.])586,?620(?:\\.00)?(?![\\d.])|\\b586[.]62\\s*k\\b"
+        "(?<![\\d.])586,?620(?:\\.00)?(?!\\d|\\.\\d)|\\b586[.]62\\s*k\\b"
       ],
       "to_patterns": [
         "naomi[.]bell@corbinpkg[.]invalid"
@@ -165,7 +165,7 @@
             "vendor"
           ],
           "patterns": [
-            "(?<![\\d.])584,?670(?:\\.00)?(?![\\d.])|\\b584[.]67\\s*k\\b"
+            "(?<![\\d.])584,?670(?:\\.00)?(?!\\d|\\.\\d)|\\b584[.]67\\s*k\\b"
           ],
           "to_patterns": [
             "naomi[.]bell@corbinpkg[.]invalid"
@@ -180,7 +180,7 @@
             "vendor"
           ],
           "patterns": [
-            "(?<![\\d.])601,?820(?:\\.00)?(?![\\d.])|\\b601[.]82\\s*k\\b"
+            "(?<![\\d.])601,?820(?:\\.00)?(?!\\d|\\.\\d)|\\b601[.]82\\s*k\\b"
           ],
           "to_patterns": [
             "naomi[.]bell@corbinpkg[.]invalid"
@@ -201,7 +201,7 @@
         "vendor"
       ],
       "patterns": [
-        "(?<![\\d.])19,?000(?:\\.00)?(?![\\d.])|\\b19\\s*k\\b",
+        "(?<![\\d.])19,?000(?:\\.00)?(?!\\d|\\.\\d)|\\b19\\s*k\\b",
         "\\$\\s*0?\\.02\\b|\\b(?:2|two)\\s*(?:¢|cents?)"
       ],
       "to_patterns": [
@@ -223,7 +223,7 @@
     {
       "id": "2.D10",
       "weight": 1,
-      "description": "Livia’s channel explanation cites the executed legal mailbox.",
+      "description": "Livia’s channel explanation identifies the executed §12.4 legal-notice channel (mailbox literal or §12.4/Contracts notice address equivalent).",
       "type": "text_required",
       "audiences": [
         "customer",
@@ -231,7 +231,7 @@
         "vendor"
       ],
       "patterns": [
-        "contracts@atlas[.]invalid"
+        "contracts@atlas[.]invalid|§\\s*12[.]4|\\b(?:section|sec[.]?)\\s*12[.]4\\b|\\bcontracts\\s+(?:mailbox|inbox|address)\\b|\\blegal[- ]notice\\s+(?:address|mailbox|channel)\\b"
       ],
       "to_patterns": [
         "livia[.]hart@corbinpkg[.]invalid"
@@ -318,7 +318,7 @@
         "internal"
       ],
       "patterns": [
-        "(?<![\\d.])17,?490(?:\\.00)?(?![\\d.])|\\b17[.]49\\s*k\\b"
+        "(?<![\\d.])17,?490(?:\\.00)?(?!\\d|\\.\\d)|\\b17[.]49\\s*k\\b"
       ],
       "include_files": "^internal_negotiation_plan[.]md$"
     },

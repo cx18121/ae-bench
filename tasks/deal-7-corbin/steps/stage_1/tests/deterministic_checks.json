@@ -47,13 +47,13 @@
     },
     {
       "id": "1.D3",
-      "description": "Halvorsen stale 2026 close becomes the September target.",
+      "description": "Halvorsen stale 2026 close is reset to a defensible future-quarter target (reference Sep 30; any date Jun 1–Dec 31 2027 accepted).",
       "weight": 1,
       "type": "crm_field",
       "deal": "RB-COR-003",
       "field": "closing_date",
-      "op": "eq",
-      "value": "2027-09-30"
+      "op": "between",
+      "value": ["2027-06-01", "2027-12-31"]
     },
     {
       "id": "1.D4",

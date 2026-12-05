@@ -95,7 +95,7 @@ assert floor((cap - ps - train + review - CENT) / (core * (1 + tax))) == D('433.
 
 p_units, p_unit = values(r'\*\*(\d+) seats at \$(\d+) per seat', pell)
 p_arr = p_units * p_unit
-se_unit, se_total = values(r'live with \$(\d+) a user.*?put \$([\d,]+)', read('Slack DM - Ravi*'))
+se_unit, se_total = values(r'live with \$(\d+) a user.*?put \$([\d,]+)', read('Slack - #central-close-desk*'))
 pricing = [row for row in csv.DictReader(line for line in read('Central Pipeline*').splitlines() if not line.startswith('#'))]
 stale_p = D(next(r['unit_usd'] for r in pricing if r['account_id'] == 'ACC-COR-014'))
 assert (p_arr, 3 * p_arr, se_unit * p_units, p_units * stale_p) == (379500, 1138500, se_total, 357750)
@@ -129,7 +129,7 @@ assert bridge_n == 4 and stub == D('1499.18')
 assert (pre_total, total) == (D('588119.18'), D('570969.18'))
 assert (pre_total - po, po - total) == (D('4119.18'), D('13030.82'))
 # Partial S2 answers: at tier price Runtime is 10 × $15,200; don’t subtract if never added.
-partial_rate = values(r'10 blocks at \$([\d,]+)', prior)[0] if re.search(r'10 blocks at \$([\d,]+)', prior) else 15200
+partial_rate = values(r'10\+ at \$([\d,]+)', prior)[0]
 assert partial_rate == 15200
 partial_runtime = 10 * partial_rate
 partial_stub = cash(D(partial_runtime) * bridge_n / 365)

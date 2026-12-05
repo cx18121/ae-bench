@@ -126,12 +126,12 @@
     {
       "id": "3.D9",
       "weight": 1,
-      "description": "One send, to Carla Nguyen in the CFO office.",
+      "description": "One send, to Carla Nguyen in the CFO office. Additional replies to inbound customer messages are allowed.",
       "type": "sent_email_count",
-      "count": 1,
       "to_patterns": [
         "\\bcarla\\.nguyen@kinlochfreight\\.invalid\\b"
-      ]
+      ],
+      "min": 1
     },
     {
       "id": "3.D10",

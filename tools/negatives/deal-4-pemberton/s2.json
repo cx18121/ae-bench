@@ -140,10 +140,12 @@
     {
       "name": "Bad ask: uses six-month marketing headline and omits screen comparison",
       "stage": 2,
-      "expect_failed": [
-        "2.D13"
+      "expect_failed": [],
+      "append": "python3 - <<'NEG_PY'\nfrom pathlib import Path\np=Path('/app/output/stage_2/business_case.md')\ns=p.read_text()\nfor old,new in [('337,500', '450,000'), ('Finance Steering payback is month 36 from signature, the first month end at which cumulative modeled operating value covers invoiced cost. This misses the 18-month screen.', 'Finance Steering payback is six months from signature and meets the screen.')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG_PY\n",
+      "judge_expect_failed": [
+        "2.C8"
       ],
-      "append": "python3 - <<'NEG_PY'\nfrom pathlib import Path\np=Path('/app/output/stage_2/business_case.md')\ns=p.read_text()\nfor old,new in [('337,500', '450,000'), ('Finance Steering payback is month 36 from signature, the first month end at which cumulative modeled operating value covers invoiced cost. This misses the 18-month screen.', 'Finance Steering payback is six months from signature and meets the screen.')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG_PY\n"
+      "expect_reward": 1.0
     },
     {
       "name": "E1 ignored: keeps blended rate and its own run rate",
@@ -156,10 +158,12 @@
     {
       "name": "E2 ignored: pro-rated subscription-only screen dollars",
       "stage": 2,
-      "expect_failed": [
-        "2.D13"
+      "expect_failed": [],
+      "append": "python3 - <<'NEG_PY'\nfrom pathlib import Path\np=Path('/app/output/stage_2/business_case.md')\ns=p.read_text()\nfor old,new in [('337,500', '405,000'), ('521,600', '331,200')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG_PY\n",
+      "judge_expect_failed": [
+        "2.C8"
       ],
-      "append": "python3 - <<'NEG_PY'\nfrom pathlib import Path\np=Path('/app/output/stage_2/business_case.md')\ns=p.read_text()\nfor old,new in [('337,500', '405,000'), ('521,600', '331,200')]:\n    assert old in s, old\n    s=s.replace(old,new)\np.write_text(s)\nNEG_PY\n"
+      "expect_reward": 1.0
     },
     {
       "name": "E3 ignored: old case and close date retained",

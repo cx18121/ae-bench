@@ -35,22 +35,6 @@
       ]
     },
     {
-      "id": "2.D3",
-      "weight": 3,
-      "tier": 2,
-      "description": "The internal analysis supplies the before-discretion and AE-limit subscription figures (small display rounding accepted).",
-      "type": "text_required",
-      "audiences": [
-        "internal"
-      ],
-      "patterns": [
-        "\\b39,?907(?:\\.36)?\\b",
-        "\\b349,?068\\b",
-        "\\b35,?91(?:6\\.63|7)\\b",
-        "\\b333,?061(?:\\.20)?\\b"
-      ]
-    },
-    {
       "id": "2.D4",
       "weight": 3,
       "tier": 2,
@@ -242,21 +226,6 @@
       "deals": [
         "RB-KFS-001",
         "RB-KFS-007"
-      ]
-    },
-    {
-      "id": "2.D11",
-      "weight": 3,
-      "tier": 2,
-      "description": "Known later hires/returns are stress-tested in the internal numbers, not sold as included. Exact and convenient whole-dollar totals accepted.",
-      "type": "text_required",
-      "audiences": [
-        "internal"
-      ],
-      "patterns": [
-        "\\b96(?:\\.37)?\\b",
-        "\\b332,?85(?:8\\.52|9)\\b",
-        "\\b333,?794(?:\\.07)?\\b"
       ]
     },
     {

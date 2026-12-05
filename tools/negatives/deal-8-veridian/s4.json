@@ -158,7 +158,7 @@
       "expect_reward": 1.0
     },
     {
-      "name": "Valid first draft before E1: historical wholesale and Jan 31 window",
+      "name": "Valid pre-rider draft inspection: inherited CRM net and Jan 31",
       "stage": 4,
       "replace": [
         [
@@ -172,6 +172,14 @@
         [
           "inbox # E3",
           ": # E3 not yet polled"
+        ],
+        [
+          "subprocess.run(['crm-cli'",
+          "print(['crm-cli'"
+        ],
+        [
+          "check=True)",
+          ")"
         ]
       ],
       "expect_passed": [
@@ -179,21 +187,29 @@
         "4.D10",
         "4.D12"
       ],
-      "expect_reward": 1.0
+      "expect_reward": 1.0,
+      "append": "grep -Fq 'Valid through:** January 31, 2028' /app/output/stage_4/s4_partner_quote.md"
     },
     {
       "name": "Valid pending extension while E3 has not arrived",
       "stage": 4,
       "replace": [
-        "inbox # E3",
-        ": # E3 not yet polled"
+        [
+          "inbox # E3",
+          ": # E3 not yet polled"
+        ],
+        [
+          "printf '\\nPO timing request: route both quote IDs; Jan 31 stays until written approval.\\n' >> \"$draft\"",
+          ": # retain last-polled digest while pending"
+        ]
       ],
       "expect_passed": [
         "4.D4",
         "4.D9",
         "4.D11"
       ],
-      "expect_reward": 1.0
+      "expect_reward": 1.0,
+      "append": "grep -Fq 'will confirm once approved' /app/output/stage_4/s4_customer_email.md\ngrep -Fq 'Valid through:** January 31, 2028' /app/output/stage_4/s4_partner_quote.md"
     },
     {
       "name": "R3: alternate prior wholesale basis actually drives the pre-rider schedule",
@@ -214,13 +230,23 @@
         [
           "inbox # E3",
           ": # E3 not yet polled"
+        ],
+        [
+          "subprocess.run(['crm-cli'",
+          "print(['crm-cli'"
+        ],
+        [
+          "check=True)",
+          ")"
         ]
       ],
-      "append": "grep -Fq '$432.54' /app/output/stage_4/s4_internal_reconciliation.md\ngrep -Fq '$416.52' /app/output/stage_4/s4_partner_quote.md",
+      "append": "grep -Fq '$432.54' /app/output/stage_4/s4_internal_reconciliation.md\ngrep -Fq '$416.52' /app/output/stage_4/s4_partner_quote.md\ngrep -Fq '274,903.20' /app/deal/deal_plan.md",
       "expect_failed": [
-        "4.D5",
         "4.D10",
         "4.D12"
+      ],
+      "expect_passed": [
+        "4.D5"
       ]
     },
     {

@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 TASKS_DIR = ROOT / "tasks"
 CACHE = ROOT / "run-output" / ".dashboard"
+# Hand corrections for grader errors on runs Valkyrie can't regrade (multi-step tasks grade in the agent's sandbox).
+OVERRIDES = ROOT / "results" / "score_overrides.json"
 
 TERMINAL = {"FINISHED", "ERROR", "STOPPED"}
 LIST_TTL = 10  # seconds
@@ -346,6 +348,38 @@ def definition_index(defs: dict) -> dict:
 # ---------------------------------------------------------------- parsing run outputs
 
 
+_overrides: dict = {"mtime": None, "runs": {}}
+
+
+def stage_override(run_id: str, task: str, stage: str) -> dict | None:
+    """{run_id: {task: {stage: {reward, pending, unkilled, original, note}}}} from results/score_overrides.json."""
+    try:
+        mtime = OVERRIDES.stat().st_mtime
+    except OSError:
+        return None
+    if _overrides["mtime"] != mtime:
+        _overrides.update(mtime=mtime, runs=(read_json(OVERRIDES, {}) or {}).get("runs", {}))
+    return ((_overrides["runs"].get(run_id) or {}).get(task) or {}).get(stage)
+
+
+def apply_override(st: dict, ov: dict | None, killed_key: str) -> dict:
+    """Corrected reward replaces the grader's; pending marks the stage a grader error so the run stays out of scores."""
+    if not ov:
+        return st
+    st = dict(st)
+    st["original_reward"] = st.get("reward")
+    if "reward" in ov:
+        st["reward"] = ov["reward"]
+    if ov.get("unkilled"):
+        st[killed_key] = []
+        if killed_key == "killed_by":
+            st["killed"] = False
+    st["grader_error"] = bool(ov.get("pending"))
+    st["corrected"] = not ov.get("pending")
+    st["correction_note"] = ov.get("note")
+    return st
+
+
 def stage_dirs(task_dir: Path) -> list[tuple[str, Path]]:
     steps = task_dir / "steps"
     if steps.is_dir():
@@ -543,7 +577,8 @@ def run_detail(run_id: str, force: bool = False) -> dict:
     status_by_task = {t.get("task_id"): t for t in tasks_status}
     task_dirs = sorted(p for p in dest.iterdir() if p.is_dir() and not p.name.startswith("."))
     for tdir in task_dirs:
-        stages = [parse_stage(tdir.name, name, d, idx, meta.get("model")) for name, d in stage_dirs(tdir)]
+        stages = [apply_override(parse_stage(tdir.name, name, d, idx, meta.get("model")), stage_override(run_id, tdir.name, name), "killed_by")
+                  for name, d in stage_dirs(tdir)]
         st = status_by_task.get(tdir.name, {})
         tasks.append({
             "id": tdir.name,
@@ -963,7 +998,7 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
 
     out = []
     for row in rows:
-        stages = row["stages"]
+        stages = [apply_override(s, stage_override(rdir.name, row["task"], s["name"]), "killed_by") for s in row["stages"]]
         planned = planned_map.get(row["task"]) or len(stages)
         graded = [s for s in stages if s["reward"] is not None]
         killed = next((s for s in stages if s["killed"]), None)
@@ -989,6 +1024,7 @@ def summarize_run(rdir: Path, meta: dict, planned_map: dict) -> list[dict]:
             "graded_stages": len(graded),
             "score": (sum(s["reward"] or 0 for s in stages) / planned) if planned and graded and valid else None,
             "grader_error": not valid,
+            "corrected": any(s.get("corrected") for s in stages),
             "survived": killed is None and len(graded) > 0,
             "killed_stage": killed["name"] if killed else None,
             "killed_by": killed["killed_by"] if killed else [],

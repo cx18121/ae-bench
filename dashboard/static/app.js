@@ -1437,6 +1437,7 @@ function paintStage(detail, task, s, tab, onTab) {
         <dl class="stat-lines label">
           <div><dt>Reward</dt><dd class="${killed || s.skipped ? "red" : ""}">${pct(s.reward)}</dd></div>
           ${s.ungated_reward != null && s.ungated_reward !== s.reward ? `<div><dt>Without kill</dt><dd>${pct(s.ungated_reward)}</dd></div>` : ""}
+          ${s.corrected || s.grader_error && s.correction_note ? `<div><dt>${s.corrected ? "Corrected" : "Grader error"}</dt><dd>${s.corrected ? `${pct(s.original_reward)} → ${pct(s.reward)}. ` : ""}${esc(s.correction_note || "")}</dd></div>` : ""}
           ${killed ? `<div><dt>Killed by</dt><dd class="red">${esc(s.killed_by.join(", "))}</dd></div>` : ""}
           <div><dt>Checks failed</dt><dd class="${failed ? "red" : ""}">${failed} of ${checks.length}</dd></div>
           <div><dt>Agent cost</dt><dd>${money(m.cost)}</dd></div>

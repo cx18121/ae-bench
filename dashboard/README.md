@@ -27,3 +27,7 @@ cd run-output/aebench && npx vercel deploy --prod --archive=tgz --yes   # https:
 ```
 
 The project is `aebench` on the `sbasineni1s-projects` Hobby team. It is deployed from the CLI, not connected to the repo, so pushing to GitHub does not update the site. Production is public: anyone with the URL sees every trace and check definition. The export sends `X-Robots-Tag: noindex` and writes a `.vercelignore` that keeps the `.env.local` from `vercel link` out of the upload. To refresh the snapshot, re-run both commands; the `.vercel/` project link survives re-exports.
+
+## Score corrections
+
+Valkyrie can't regrade multi-step tasks, so grader errors found after a run are corrected by hand in `results/score_overrides.json` (run → task → stage: corrected `reward`, `unkilled` for a false kill, `pending` for a grader error with no valid score yet, and a `note`). The server and `export.py` apply them; a run with any pending stage stays out of the scores, and the stage panel shows the original reward and the note. Re-export and redeploy to put corrections on the site.

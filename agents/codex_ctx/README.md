@@ -1,0 +1,16 @@
+# codex_ctx-v1.0.0
+
+Codex agent for Valkyrie (from `codex-v1.0.0` in `vals-ai/public-agent-registry`) with a runtime `context_mode` kwarg. Same tasks and grader in every mode.
+
+| `-k context_mode` | Context across `[[steps]]` |
+|---|---|
+| `fresh` (default) | New Codex session each stage. Earlier sessions (`~/.codex/sessions` etc.) are deleted first, so state comes only from the workspace. |
+| `specialized` | Fresh context each stage (as `fresh`) plus one specialist role per stage, prepended to the instruction and picked from the stage title: discovery rep → value engineer → AE → deal desk → CSM. Unknown titles get a generic "Stage N specialist". |
+| `resume` | One session across all stages: later stages run `codex exec resume <thread id>`. Codex auto-compacts when the context fills. |
+
+```bash
+valk agent push agents/codex_ctx
+valk run start --agent codex_ctx-v1.0.0 --dataset multistep-revenue/smoke \
+  --model openai/gpt-5.5 --provider modal -k context_mode resume \
+  -s OPENAI_API_KEY openai-api-key
+```

@@ -59,6 +59,16 @@ valk run start \
   -s ANTHROPIC_API_KEY anthropic-api-key \
   --follow
 
+# Context mode (runtime setting, same tasks & grader): -k context_mode fresh|specialized|resume
+#   fresh  (default) new conversation each stage; earlier transcripts deleted, handoff only via workspace
+#   specialized  fresh + one role per stage (discovery rep, value engineer, AE, deal desk, CSM)
+#   resume one conversation across all stages; the harness auto-compacts
+# Agents: claude_code_ctx-v1.0.0 (Claude models), codex_ctx-v1.0.0 (OpenAI models, -s OPENAI_API_KEY openai-api-key)
+valk agent push agents/claude_code_ctx && valk agent push agents/codex_ctx
+valk run start --agent claude_code_ctx-v1.0.0 --dataset multistep-revenue/smoke \
+  --model anthropic/claude-sonnet-4-6 --provider modal -k context_mode resume \
+  -s ANTHROPIC_API_KEY anthropic-api-key --follow
+
 # Full sweeps: runs are independent, so wall-clock ≈ one run × number of waves.
 # Raise --concurrency as far as the Modal container limit and provider rate limits allow
 # (e.g. 50). Dev runs: set JUDGE_EFFORT=low and JUDGE_DEFER_RUBRIC=true, then grade

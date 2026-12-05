@@ -1,0 +1,28 @@
+name: codex_ctx-v1.0.0
+
+install_cmd: "bash setup.sh"
+
+final_output: /logs
+
+defaults:
+  model:
+    type: str
+    required: false
+    default: openai/gpt-5.5
+
+kwargs:
+  context_mode:
+    type: str
+    required: false
+    default: fresh
+    choices: ["fresh", "resume", "specialized"]
+    description: >-
+      fresh = new conversation each stage, earlier Codex sessions deleted (handoff only via workspace).
+      specialized = fresh + a role prompt per stage (SDR, value engineer, AE, deal desk, CSM).
+      resume = one Codex session carried across all stages (codex exec resume; Codex auto-compacts).
+
+run_cmd: >-
+  bash -lc 'set -o pipefail && mkdir -p /logs &&
+  AGENT_OUTPUT_ROOT=/logs /bundle/codex_ctx-v1.0.0/.venv/bin/python3
+  /bundle/codex_ctx-v1.0.0/collect_outputs.py {problem_statement_path}
+  --task-id {task_id} --model {model} --context-mode {context_mode}'

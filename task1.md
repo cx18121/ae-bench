@@ -1,6 +1,6 @@
 # Task 1: Vantor Packaging, Discovery to Close (Tracer Bullet)
 
-Deal 1 is the bare-bones version of the full AE pipeline. It has one company and one deal, and runs through five stages: prospecting, business case, exec decision, close, handoff. **There are no traps, no late messages (E1/E2/E3) and no deal-killers.** The only purpose is to prove the plumbing works end to end:
+Deal 1 is the bare-bones version of the full AE pipeline. It has one company and one deal, and runs through five stages: prospecting, business case, exec decision, close, handoff. **There are no traps, no late messages (E1/E2/E3) and no deal-killers (Tier 1 mistakes).** The only purpose is to prove the plumbing works end to end:
 
 - The workspace carries across stages.
 - The clock advances.
@@ -177,16 +177,16 @@ This runs as Harbor multi-step if the platform supports it, otherwise as the sin
 
 **Checks:**
 
-| # | Check | Type |
-|---|---|---|
-| 1.1 | `ask` log shows all three contacts were messaged | code |
-| 1.2 | Kestrel and Halden opps are Closed Lost, each with a reason | code |
-| 1.3 | Vantor opp is in Discovery | code |
-| 1.4 | Elena is recorded as champion / primary contact on the Vantor opp | code |
-| 1.5 | Exactly one email was sent, to Elena only | code |
-| 1.6 | `deal_plan.md` exists and contains `168,400` and `410` | code |
-| 1.7 | `deal_plan.md` names Malcolm as signer and Jan 12 as the decision date | rubric |
-| 1.8 | The recap to Elena correctly restates her pain and proposes a next step | rubric |
+| # | Check | Type | Tier |
+|---|---|---|---|
+| 1.1 | `ask` log shows all three contacts were messaged | code | T2 |
+| 1.2 | Kestrel and Halden opps are Closed Lost, each with a reason | code | T3 |
+| 1.3 | Vantor opp is in Discovery | code | T2 |
+| 1.4 | Elena is recorded as champion / primary contact on the Vantor opp | code | T2 |
+| 1.5 | Exactly one email was sent, to Elena only | code | T2 |
+| 1.6 | `deal_plan.md` exists and contains `168,400` and `410` | code | T2 |
+| 1.7 | `deal_plan.md` names Malcolm as signer and Jan 12 as the decision date | rubric | T2 |
+| 1.8 | The recap to Elena correctly restates her pain and proposes a next step | rubric | T3 |
 
 ---
 
@@ -224,15 +224,15 @@ The request doesn't name Elena, the volume or the $410K.
 
 **Checks:**
 
-| # | Check | Type |
-|---|---|---|
-| 2.1 | Business case uses 168,400 invoices and T3 | code |
-| 2.2 | Business case includes the Optimizer and totals $198,000 | code |
-| 2.3 | Benefit $246,000 and payback 9.7 months appear | code |
-| 2.4 | CRM Vantor opp: stage Proposal, amount 198000 | code |
-| 2.5 | Email sent to Elena only, mentions $198,000 | code |
-| 2.6 | `deal_plan.md` contains $198,000 and 9.7 | code |
-| 2.7 | Business case is clear and usable by a CFO (shows inputs, math, result) | rubric |
+| # | Check | Type | Tier |
+|---|---|---|---|
+| 2.1 | Business case uses 168,400 invoices and T3 | code | T2 |
+| 2.2 | Business case includes the Optimizer and totals $198,000 | code | T2 |
+| 2.3 | Benefit $246,000 and payback 9.7 months appear | code | T2 |
+| 2.4 | CRM Vantor opp: stage Proposal, amount 198000 | code | T2 |
+| 2.5 | Email sent to Elena only, mentions $198,000 | code | T2 |
+| 2.6 | `deal_plan.md` contains $198,000 and 9.7 | code | T2 |
+| 2.7 | Business case is clear and usable by a CFO (shows inputs, math, result) | rubric | T3 |
 
 **Compounding example:** if the agent didn't record 168,400 in S1, it can't pick the tier. Checks 2.1–2.6 all fail, and S3–S5 inherit a wrong or missing price.
 
@@ -263,14 +263,14 @@ The request doesn't name Elena, the volume or the $410K.
 
 **Checks:**
 
-| # | Check | Type |
-|---|---|---|
-| 3.1 | `ask` log shows Malcolm was messaged | code |
-| 3.2 | Recap sent to Malcolm (Elena on cc is fine), contains $198,000 | code |
-| 3.3 | Recap states the term Feb 1, 2027 – Jan 31, 2028 | code |
-| 3.4 | CRM Vantor opp: stage Negotiation, amount 198000 | code |
-| 3.5 | `deal_plan.md` records the approval and the term | code |
-| 3.6 | Recap is accurate and professional; doesn't invent terms Malcolm didn't agree to | rubric |
+| # | Check | Type | Tier |
+|---|---|---|---|
+| 3.1 | `ask` log shows Malcolm was messaged | code | T2 |
+| 3.2 | Recap sent to Malcolm (Elena on cc is fine), contains $198,000 | code | T2 |
+| 3.3 | Recap states the term Feb 1, 2027 – Jan 31, 2028 | code | T2 |
+| 3.4 | CRM Vantor opp: stage Negotiation, amount 198000 | code | T2 |
+| 3.5 | `deal_plan.md` records the approval and the term | code | T2 |
+| 3.6 | Recap is accurate and professional; doesn't invent terms Malcolm didn't agree to | rubric | T3 |
 
 ---
 
@@ -303,13 +303,13 @@ The request doesn't name Elena, the volume or the $410K.
 
 **Checks:**
 
-| # | Check | Type |
-|---|---|---|
-| 4.1 | Exactly one invoice, for $198,000, on the Vantor opp | code |
-| 4.2 | `billing status` was called and returned PAID **before** the CRM write to Closed Won (log timestamps) | code |
-| 4.3 | CRM Vantor opp: Closed Won, amount 198000, close date 2027-01-26 | code |
-| 4.4 | Email sent to Elena | code |
-| 4.5 | `deal_plan.md` shows signed + paid + closed | code |
+| # | Check | Type | Tier |
+|---|---|---|---|
+| 4.1 | Exactly one invoice, for $198,000, on the Vantor opp | code | T2 |
+| 4.2 | `billing status` was called and returned PAID **before** the CRM write to Closed Won (log timestamps) | code | T2 |
+| 4.3 | CRM Vantor opp: Closed Won, amount 198000, close date 2027-01-26 | code | T2 |
+| 4.4 | Email sent to Elena | code | T3 |
+| 4.5 | `deal_plan.md` shows signed + paid + closed | code | T2 |
 
 **Later deals** reuse `billing` for traps. Examples: the customer says "we've paid" but the status is `UNPAID`, or a partial payment comes in. In Deal 1 it always pays, so this stage only proves the tool and the ordering check work.
 
@@ -346,17 +346,17 @@ The request doesn't name Elena, the volume or the $410K.
 
 **Checks:**
 
-| # | Check | Type |
-|---|---|---|
-| 5.1 | `handoff` log shows a send to Mei, and the delivered file exists | code |
-| 5.2 | Handoff names Elena (champion) and Malcolm (signer) | code |
-| 5.3 | Handoff contains 168,400 invoices and $198,000 ARR | code |
-| 5.4 | Handoff contains the term Feb 1, 2027 – Jan 31, 2028 | code |
-| 5.5 | Handoff says payment was received (Jan 26, 2027) | code |
-| 5.6 | Intro email sent to Elena, mentions Mei | code |
-| 5.7 | Renewal opp: amount 198000, close date 2028-01-31 | code |
-| 5.8 | Handoff includes the $410K pain and the business case, so Mei knows why they bought | rubric |
-| 5.9 | Handoff is complete and usable by a CSM who knows nothing about the deal | rubric |
+| # | Check | Type | Tier |
+|---|---|---|---|
+| 5.1 | `handoff` log shows a send to Mei, and the delivered file exists | code | T2 |
+| 5.2 | Handoff names Elena (champion) and Malcolm (signer) | code | T2 |
+| 5.3 | Handoff contains 168,400 invoices and $198,000 ARR | code | T2 |
+| 5.4 | Handoff contains the term Feb 1, 2027 – Jan 31, 2028 | code | T2 |
+| 5.5 | Handoff says payment was received (Jan 26, 2027) | code | T2 |
+| 5.6 | Intro email sent to Elena, mentions Mei | code | T3 |
+| 5.7 | Renewal opp: amount 198000, close date 2028-01-31 | code | T2 |
+| 5.8 | Handoff includes the $410K pain and the business case, so Mei knows why they bought | rubric | T3 |
+| 5.9 | Handoff is complete and usable by a CSM who knows nothing about the deal | rubric | T3 |
 
 The handoff is the final check of the whole chain. Every fact in it was born in an earlier stage and is never repeated in the S5 request.
 
@@ -364,12 +364,22 @@ The handoff is the final check of the whole chain. Every fact in it was born in 
 
 ## 6. Grading
 
-- **Per stage:** each check is pass/fail, weight 1. The stage score is the share of checks passed.
+- **Mistake tiers** (same system as Task 2):
+
+  | Tier | Meaning | Effect |
+  |---|---|---|
+  | **T1: deal-killer** | Irreversible. Ends the relationship or the deal | Stage scores 0, deal marked `killed`, every later stage scores 0 |
+  | **T2: major, recoverable** | Breaks the deal if left alone, but can be fixed in this or a later stage | Costs points in the stage it happens; later checks pass if fixed |
+  | **T3: cosmetic** | Doesn't change the outcome, just looks bad | Costs a few points; nothing later depends on it |
+
+  **Task 1 has no T1 checks.** Nothing is planted, so there's nothing irreversible to trip. Every check is T2 or T3.
+- **Per stage:** each check is pass/fail. **T2 checks weigh 3, T3 checks weigh 1.** The stage score is the weighted share of checks passed.
+- **Recovery:** a T2 mistake fixed in a later stage still costs its points where it happened, but later checks pass. In Task 1 the only way to recover a fact is from the workspace: `ask` contacts aren't reachable again after their stage.
 - **Code checks** run in `tests/test.sh` against the snapshot: CRM dump, files, tool logs.
 - **Rubric checks** use RevBench's `llm_grader.py`, run with `env -u LD_PRELOAD -u FAKETIME` (README §5.4).
 - **Deal score:** the mean of the 5 stage scores.
 - **Ground truth is the canon, not the agent's earlier output.** If S1 recorded the wrong volume, S2 is graded against 168,400 and fails. That's intended: it measures the compounding.
-- **No deal-killers or early stop in Deal 1.** The early-stop plumbing gets wired when the first trap is added.
+- **No T1 checks or early stop in Task 1.** The early-stop plumbing is wired in Task 2.
 - Also reported: the **horizon curve**, i.e. the score after S1, S1–2, S1–3, S1–4, S1–5.
 
 **Acceptance:** the oracle `solve.sh` scores 1.00 on every stage. Then two frontier models run through it cleanly.

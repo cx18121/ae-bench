@@ -36,12 +36,21 @@ def sign(key: str, nonce: str, body: str) -> str:
     return hmac.new(key.encode(), (nonce + "\n" + body).encode(), hashlib.sha256).hexdigest()
 
 
+CLOCK_FILE = Path(os.environ.get("RB_CLOCK_FILE", "/opt/revenuebench/clock.txt"))
+
+
 def _now_iso() -> str:
+    try:
+        raw = CLOCK_FILE.read_text().strip().lstrip("@")
+        if raw:
+            return raw.replace(" ", "T")
+    except OSError:
+        pass
     return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def _today_iso() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return _now_iso()[:10]
 
 
 def _load_people_roster(root: Path) -> list[dict]:

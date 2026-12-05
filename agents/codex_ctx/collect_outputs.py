@@ -39,7 +39,7 @@ CTX_STATE_PATH = Path.home() / ".rb_agent_ctx" / "session_id"
 
 
 # context_mode=specialized: fresh context + one specialist system prompt per stage
-# (roles/*.md, from reports/Specialized sales agent system prompts.md), chosen from the
+# (roles/*.md, from docs/specialized-agent-prompts.md), chosen from the
 # stage title ("# Stage N — Title"). Checked in order, so handoff wins over close.
 ROLES_DIR = Path(__file__).resolve().parent / "roles"
 STAGE_ROLES = [

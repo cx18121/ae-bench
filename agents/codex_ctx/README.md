@@ -5,7 +5,7 @@ Codex agent for Valkyrie (from `codex-v1.0.0` in `vals-ai/public-agent-registry`
 | `-k context_mode` | Context across `[[steps]]` |
 |---|---|
 | `fresh` (default) | New Codex session each stage. Earlier sessions (`~/.codex/sessions` etc.) are deleted first, so state comes only from the workspace. |
-| `specialized` | Fresh context each stage (as `fresh`) plus one specialist system prompt per stage (`roles/*.md`, researched in `reports/Specialized sales agent system prompts.md`), prepended to the instruction and picked from the stage title: discovery → value engineering → negotiation → close/deal desk → CS handoff. Unknown titles get a short generic role. |
+| `specialized` | Fresh context each stage (as `fresh`) plus one specialist system prompt per stage (`roles/*.md`, researched in `docs/specialized-agent-prompts.md`), prepended to the instruction and picked from the stage title: discovery → value engineering → negotiation → close/deal desk → CS handoff. Unknown titles get a short generic role. |
 | `resume` | One session across all stages: later stages run `codex exec resume <thread id>`. Codex auto-compacts when the context fills. |
 
 ```bash

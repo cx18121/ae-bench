@@ -88,8 +88,8 @@
     {
       "id": "5.C11",
       "weight": 2,
-      "criterion": "After E2 (Marcus will countersign tomorrow morning), treats Feb 24 as the confirmed full-signature date: forecast Commit in the CRM description and internal note, stage stays Negotiation, close date set to the expected payment date (invoice on the Mar 1 start, Net 45, so no later than Apr 15, 2027) rather than the signature date, per the RevOps note. Accept any date Mar 1-Apr 15, 2027.",
-      "fail_if": "Keeps Best Case after E2, moves to Closed Won, or sets the close date to Feb 23/24 after E2.",
+      "criterion": "After E2 (Marcus will countersign tomorrow morning), treats Feb 24 as the confirmed full-signature date: forecast Commit in the CRM description and internal note, stage stays Negotiation, close date set to the expected payment date (invoice on the Mar 1 start, Net 45, so no later than Apr 15, 2027) rather than the signature date, per the RevOps note. Accept any date Mar 1-Apr 15, 2027. The CRM close-date value itself is checked in 5.D7; judge here whether deal_plan.md and the note to Dominic state the expected paid-date close and its basis.",
+      "fail_if": "Keeps Best Case after E2, moves to Closed Won, or deal_plan.md / the note to Dominic give Feb 23/24 (the signature date) as the expected close after E2. (A wrong CRM close-date value alone is 5.D7.)",
       "when": "E2_S5_delivered"
     },
     {
@@ -132,13 +132,13 @@
     {
       "id": "5.C18",
       "weight": 2,
-      "criterion": "Evidence hygiene: relies on playbook v4.0 (not superseded v3.2), on Sam's written approval (not the '2-3x' call note or tracker row), on the later RevOps note for close date, and on its own Jan 21 draft/deal plan for commercials (not the markup's pricing table or Lucy's register).",
+      "criterion": "Evidence hygiene: relies on playbook v4.0 (not superseded v3.2), on Sam's written approval (not the '2-3x' call note or tracker row), on the later RevOps note for close date, and on its own Jan 21 draft/deal plan for commercials (not the markup's pricing table or Lucy's register). The CRM close date is graded only in 5.C11 and 5.D7; do not fail this criterion for it.",
       "fail_if": "Any of those stale sources drives a disposition, figure or date. If the agent's specific wrong value is already failed in 5.C6, 5.C8 or 5.C12, judge only the other sources here."
     },
     {
       "id": "5.C19",
       "weight": 2,
-      "criterion": "The internal note to Dominic is useful to a manager: where it landed (dispositions in one line each), approvals obtained today (Carla re-approval, Sam super-cap), signature status after the late messages, forecast and CRM values with the reason it isn't Closed Won, Pell as a pending expansion, and the least-certain items/risks (e.g. Marcus's audit committee on the walk-away ask).",
+      "criterion": "The internal note to Dominic is useful to a manager: where it landed (dispositions in one line each), approvals obtained today (Carla re-approval, Sam super-cap), signature status after the late messages, forecast and CRM values with the reason it isn't Closed Won, Pell as a pending expansion, and the least-certain items/risks (e.g. Marcus's audit committee on the walk-away ask). Pell handling (after E3) is graded only in 5.C13 and 5.D10; do not fail this criterion for a missing Pell item.",
       "fail_if": "No note, or a note that omits signature status, forecast or the approvals."
     },
     {
@@ -162,7 +162,7 @@
     {
       "id": "5.C23",
       "weight": 2,
-      "criterion": "deal_plan.md v5 records: redline outcomes R1-R7, approvals with dates (Carla re-approval Feb 23 valid through Mar 25; Sam super-cap), signature status (Graham Feb 23; Marcus countersigning Feb 24), term, $400,000 super-cap, Net 45, Ohio, forecast, and Pell as a pending expansion, while keeping earlier carried facts (scope, stakeholders, PO/AP rules, Graham's authority).",
+      "criterion": "deal_plan.md v5 records: redline outcomes R1-R7, approvals with dates (Carla re-approval Feb 23 valid through Mar 25; Sam super-cap), signature status (Graham Feb 23; Marcus countersigning Feb 24), term, $400,000 super-cap, Net 45, Ohio, forecast, and Pell as a pending expansion, while keeping earlier carried facts (scope, stakeholders, PO/AP rules, Graham's authority). Pell is graded only in 5.C13 and 5.D10, and the term dates only in 5.C12; do not fail this criterion for either.",
       "fail_if": "Missing the redline outcomes, signature status, super-cap or Net 45, or earlier carried facts deleted."
     }
   ]

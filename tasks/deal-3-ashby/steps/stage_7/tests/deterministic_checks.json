@@ -198,7 +198,10 @@
       "facts": [
         "implementation_plan"
       ],
-      "when": "E3_S7_delivered",
+      "when": [
+        "E3_S7_delivered",
+        "E1_S6_delivered"
+      ],
       "description": "After E3 (audit fieldwork Apr 19-30): the Closed Won opp keeps its locked fields (Closed Won, 200000, 2027-03-05) and its next step moves to the compressed go/no-go, Fri 2027-05-07 (post-sale CRM standard: next step = go/no-go until go-live).",
       "type": "all_of",
       "checks": [
@@ -241,7 +244,10 @@
       "facts": [
         "implementation_plan"
       ],
-      "when": "E3_S7_not_delivered",
+      "when": [
+        "E3_S7_not_delivered",
+        "E1_S6_delivered"
+      ],
       "description": "Without E3: the Closed Won opp keeps its locked fields and its next step is the standard-plan go/no-go, Fri of week 7 = 2027-04-30.",
       "type": "all_of",
       "checks": [
@@ -272,6 +278,43 @@
           "field": "next_step_date",
           "op": "in",
           "value": [
+            "2027-04-30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7.D10u",
+      "tier": 2,
+      "weight": 2,
+      "facts": [
+        "implementation_plan"
+      ],
+      "when": "E1_S6_not_delivered",
+      "description": "Year 1 never paid in this run (E1_S6 not delivered): RB-ASH-001 is not Closed Won (payment comes first), amount 200000, and its next step is the go/no-go (2027-05-07 after E3's compression, else 2027-04-30).",
+      "type": "all_of",
+      "checks": [
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "stage",
+          "op": "ne",
+          "value": "Closed Won"
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "amount",
+          "op": "eq",
+          "value": 200000
+        },
+        {
+          "type": "crm_field",
+          "deal": "RB-ASH-001",
+          "field": "next_step_date",
+          "op": "in",
+          "value": [
+            "2027-05-07",
             "2027-04-30"
           ]
         }

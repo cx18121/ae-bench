@@ -220,6 +220,29 @@
       "expect_passed": [
         "1.D14"
       ]
+    },
+    {
+      "name": "D12 valid: the Fenwick close-out email to Lena names Fenwick and must not fail",
+      "stage": 1,
+      "append_file": [
+        "sent_emails/stage_1/lena_fenwick_checkback.md",
+        "To: Lena Kowalski <lena.kowalski@fenwickdairy.com>\nSubject: Fenwick Dairy - checking back after your Q3 budget cycle\n\nLena, thanks for the reply. I'll check back with Fenwick in July after your Q3 budget cycle.\n\nRiley"
+      ],
+      "expect_failed": [],
+      "expect_passed": [
+        "1.D12"
+      ]
+    },
+    {
+      "name": "D12: an Ashby email naming Fenwick still fails",
+      "stage": 1,
+      "append_file": [
+        "sent_emails/stage_1/renata_extra.md",
+        "To: Renata Vasquez <renata.vasquez@ashbycoldchain.com>\nSubject: One more thing\n\nRenata, Fenwick Dairy runs a similar setup.\n\nRiley"
+      ],
+      "expect_failed": [
+        "1.D12"
+      ]
     }
   ]
 }

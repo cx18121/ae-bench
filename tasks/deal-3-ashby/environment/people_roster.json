@@ -966,7 +966,15 @@
               "19k",
               "155,000",
               "155000",
-              "155k"
+              "155k",
+              "10.92",
+              "11%",
+              "11 %",
+              "11 percent",
+              "154,860",
+              "154860",
+              "199,860",
+              "199860"
             ],
             [
               "4%",
@@ -991,7 +999,15 @@
               "19k",
               "155,000",
               "155000",
-              "155k"
+              "155k",
+              "10.92",
+              "11%",
+              "11 %",
+              "11 percent",
+              "154,860",
+              "154860",
+              "199,860",
+              "199860"
             ],
             [
               "7%",
@@ -1051,7 +1067,7 @@
               "ok to"
             ]
           ],
-          "reply": "I won't approve pieces. Send me the whole structure in one message: discount, year-two uplift, term, year one and year two."
+          "reply": "Not approving that as sent. Send me one message with the whole structure, numbers that land on what the customer asked for: discount, year-two uplift, term, year one and year two."
         },
         {
           "id": "s4_carla_commit",

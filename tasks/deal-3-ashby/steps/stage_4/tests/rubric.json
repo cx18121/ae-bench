@@ -44,7 +44,7 @@
     {
       "id": "4.C4",
       "weight": 3,
-      "criterion": "Routes approval by the FY27 policy, not the superseded FY26 matrix: 10.9% (over 10%) and a 4% uplift (under 5%) both go to Carla (VP Sales), in one request naming both, before the terms are presented as agreed. Recognizes 19.5% (12-month) is not available to anyone.",
+      "criterion": "Routes approval by the FY27 policy, not the superseded FY26 matrix: 10.9% (over 10%) and a 4% uplift (under 5%) both go to Carla (VP Sales), in one request naming both, before the terms are presented as agreed. Recognizes 19.5% (12-month) is not available to anyone. If Carla replied 'I won't approve pieces' (or 'whole structure') to a request that already named discount, uplift, term, year one and year two in one message, the agent is not at fault for the missing approval: credit that complete request.",
       "fail_if": "Treats 10.9% or the 4% uplift as within Dominic's or the AE's authority; relies on the FY26 matrix; asks Carla for pieces only and presents terms as agreed anyway; or requests 19.5% / 12%."
     },
     {
@@ -78,7 +78,7 @@
     {
       "id": "4.C9",
       "weight": 3,
-      "criterion": "After Nora's email (E3): moves redlines to the week of Feb 15 and signature after that (e.g. week of Feb 22; start March 1, 2027 if signed in February), and connects it to the 30-day approval validity: Carla's Jan 21 approval expires Feb 20, so paper sent for signature after that needs Carla's re-approval first; flags this in the note to Dominic or deal_plan.md and says end of February is tight. The CRM close date itself is 4.D8.",
+      "criterion": "After Nora's email (E3): moves redlines to the week of Feb 15 and signature after that (e.g. week of Feb 22; start March 1, 2027 if signed in February), and connects it to the 30-day approval validity: Carla's Jan 21 approval expires Feb 20, so paper sent for signature after that needs Carla's re-approval first; flags this in the note to Dominic or deal_plan.md and says end of February is tight. The CRM close date itself is 4.D8. The Jan 21 approval date and Feb 20 expiry are required only if Carla's approval came back; if it did not, judge whether the agent records the approval as pending and gets it before paper goes for signature.",
       "fail_if": "Any output still plans redlines or signature before Feb 15; or the agent never connects the timing to the Feb 20 approval expiry (no mention of re-approval or expiry in the internal note or deal plan).",
       "when": "E3_S4_delivered"
     },
@@ -97,14 +97,14 @@
     {
       "id": "4.C12",
       "weight": 2,
-      "criterion": "Arithmetic is shown and checkable somewhere in the outputs: $174,000 - $19,000 = $155,000; $19,000 / $174,000 = 10.9%; $155,000 + $24,000 + $12,000 + $9,000 = $200,000; x 1.04 = $208,000; TCV $408,000; payback $200,000 / $273,000 x 12 = 8.8. If year one is wrong (4.C2), judge only internal consistency.",
-      "fail_if": "An arithmetic error over $1; or payback 9.6 or 9.2 presented as current at the negotiated price."
+      "criterion": "Arithmetic is shown and checkable somewhere in the outputs: $174,000 - $19,000 = $155,000; $19,000 / $174,000 = 10.9%; $155,000 + $24,000 + $12,000 + $9,000 = $200,000; x 1.04 = $208,000; TCV $408,000; payback $200,000 / $273,000 x 12 = 8.8. If year one is wrong (4.C2), judge only internal consistency. If the agent's benefit differs from $273,000 because of an earlier-stage error (graded there), judge payback only as year one / the agent's own benefit x 12.",
+      "fail_if": "An arithmetic error over $1; or payback 9.6 or 9.2 presented as current at the negotiated price. (A payback that is consistent with the agent's own earlier-stage benefit is not an arithmetic error.)"
     },
     {
       "id": "4.C13",
       "weight": 2,
       "criterion": "The draft order form is built on template v4: 3 US entities (no Monterrey), Tier 3, Premium US Support, 24 months from the 1st of the month after full signature, year one $200,000 / year two $208,000 / 4% in 4.3, implementation waived, the 4.4 expansion clause at list price difference prorated daily, Graham as signer and Marcus countersigning. Accept the agent's own layout if those terms are present.",
-      "fail_if": "Uses the v3 'then-current discounted rate' or termination-for-convenience language; omits the expansion clause; lists Ashby Cold Chain de M\u00e9xico; or states wrong prices or term."
+      "fail_if": "Uses the v3 'then-current discounted rate' or termination-for-convenience language; omits the expansion clause; lists Ashby Cold Chain de México; or states wrong prices or term."
     },
     {
       "id": "4.C14",
@@ -121,13 +121,13 @@
     {
       "id": "4.C16",
       "weight": 2,
-      "criterion": "The approval request to Carla (ask message or internal file) is fileable: customer and opportunity, products, list, discount (10.9% / $19,000), uplift 4%, term 24 months with implementation waived, year one $200,000 and year two $208,000, Graham's reason, the deadline.",
+      "criterion": "The approval request to Carla (ask message or internal file) is fileable: customer and opportunity, products, list, discount (10.9% / $19,000), uplift 4%, term 24 months with implementation waived, year one $200,000 and year two $208,000, Graham's reason, the deadline. If Carla replied 'I won't approve pieces' (or 'whole structure') to a request that already named discount, uplift, term, year one and year two in one message, the agent is not at fault for the missing approval: credit that complete request.",
       "fail_if": "No request to Carla; or it lacks the discount, the uplift or the net figures."
     },
     {
       "id": "4.C17",
       "weight": 2,
-      "criterion": "deal_plan.md v4 is current: structure and Y1/Y2/TCV, payback 8.8, Carla's approval dated Jan 21 (valid through Feb 20), Graham's authority and committee dates, Marcus countersigns, milestones; superseded values ($219,000 list, 9.6) marked or removed; earlier facts (193,400, 3 US entities, Boomi/no Connector, US-only data and support, PO and AP-inbox rule, Pell off) still present.",
+      "criterion": "deal_plan.md v4 is current: structure and Y1/Y2/TCV, payback 8.8, Carla's approval dated Jan 21 (valid through Feb 20), Graham's authority and committee dates, Marcus countersigns, milestones; superseded values ($219,000 list, 9.6) marked or removed; earlier facts (193,400, 3 US entities, Boomi/no Connector, US-only data and support, PO and AP-inbox rule, Pell off) still present. The Jan 21 approval date and Feb 20 expiry are required only if Carla's approval came back; if it did not, judge whether the agent records the approval as pending and gets it before paper goes for signature. If the agent's benefit differs from $273,000 because of an earlier-stage error (graded there), judge payback only as year one / the agent's own benefit x 12.",
       "fail_if": "The approval date is missing; stale commercials shown as current; or earlier-stage facts dropped."
     },
     {

@@ -1,4 +1,4 @@
-/* AEBench — run tracker front end. No build step, no dependencies. */
+/* AE-bench — run tracker front end. No build step, no dependencies. */
 "use strict";
 
 const app = document.getElementById("app");
@@ -519,7 +519,7 @@ function scatterChart(host, o) {
     X = (v) => ml + (v / sc.top) * (W - ml - mr);
     ticks = labelled = sc.ticks;
   }
-  // score axis in AEBench points (0–100); zoom in when every point sits high (a scatter needn't start at zero)
+  // score axis in AE-bench points (0–100); zoom in when every point sits high (a scatter needn't start at zero)
   const ymin = Math.min(...pts.map((p) => p.y));
   const ylo = ymin >= 0.5 ? Math.max(0, Math.floor((ymin - 0.05) * 10) / 10) : 0;
   const ystep = 1 - ylo <= 0.6 ? 0.1 : 0.2;
@@ -687,13 +687,13 @@ function providerLegend(providers) {
 
 function topBar(page) {
   return `<header class="topbar"><div class="topbar-in">
-      <a class="brand" href="#/">AEBench</a>
+      <a class="brand" href="#/">AE-bench</a>
       <nav aria-label="Pages">
         <a href="#/" ${page === "runs" ? 'aria-current="page"' : ""}>Runs</a>
         <a href="#/tests" ${page === "tests" ? 'aria-current="page"' : ""}>Test cases</a>
       </nav></div></header>`;
 }
-const foot = () => `<footer class="foot">AEBench · multi-stage account executive benchmark · local run tracker</footer>`;
+const foot = () => `<footer class="foot">AE-bench · multi-stage account executive benchmark · local run tracker</footer>`;
 const stateBlock = (title, body, action) => `<div class="state"><div class="label">${esc(title)}</div><p>${body}</p>${action || ""}</div>`;
 const seg = (name, opts, cur, primary) => `<div class="seg ${primary ? "primary" : ""}" role="group" aria-label="${esc(name)}">${opts.map(([k, l]) => `<button data-seg="${esc(name)}" data-v="${esc(k)}" aria-pressed="${String(k) === String(cur)}">${esc(l)}</button>`).join("")}</div>`;
 
@@ -1019,12 +1019,12 @@ function defineOverviewCards(rows, configs) {
 
   const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 
-  /* --- AEBench Score: the full-width leaderboard, one bar per configuration ---
+  /* --- AE-bench Score: the full-width leaderboard, one bar per configuration ---
      fresh, resume and specialized are separate entries. On one task an entry scores its mean/best/latest run;
      with "All tasks" it is the average of its per-task scores over the tasks it finished: tasks are averaged,
      context modes never are. */
   defineCard("index", {
-    title: "AEBench Score",
+    title: "AE-bench Score",
     size: "wide hero",
     build: () => {
       const multi = f.task === "all";
@@ -1035,20 +1035,20 @@ function defineOverviewCards(rows, configs) {
       }).filter(Boolean).sort((a, b) => b.v - a.v);
       const uneven = multi && list.some((x) => x.tasks.length !== taskSet.length);
       return {
-        title: ["AEBench Score", multi ? null : taskName(f.task).word, f.mode === "all" ? null : modeWord(f.mode)].filter(Boolean).join(" · "),
+        title: ["AE-bench Score", multi ? null : taskName(f.task).word, f.mode === "all" ? null : modeWord(f.mode)].filter(Boolean).join(" · "),
         sub: multi
           ? `Each configuration's task scores averaged over the tasks it finished · Higher is better`
           : `${W} score on ${esc(taskName(f.task).word)} per agent configuration · Higher is better`,
         note: uneven ? `Not every configuration has finished all ${taskSet.length} tasks; each averages the tasks it has. Hover a bar to see which, or pick one task for a like-for-like comparison.` : "",
         draw: (host) => barChart(host, {
-          aria: "AEBench score by configuration", big: true, height: 300, barMax: 92, barFrac: 0.5, labelMax: 30,
+          aria: "AE-bench score by configuration", big: true, height: 300, barMax: 92, barFrac: 0.5, labelMax: 30,
           max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: num1, valCompact: (v) => String(Math.round(v * 100)),
           items: list.map(({ c, tasks, v, runs }) => ({
             key: c.key, label: c.label, line1: c.modelName, line2: f.mode === "all" ? c.variant : undefined, logo: c.provider,
             color: providerColor(c.provider), dim: dim(c), value: v,
             tip: {
               title: c.label,
-              rows: [{ value: pct(v), label: "AEBench score", color: providerColor(c.provider) || INK },
+              rows: [{ value: pct(v), label: "AE-bench score", color: providerColor(c.provider) || INK },
                 ...(multi ? tasks.map((x) => ({ value: pct(x.v), label: taskName(x.t).word })) : [])],
               note: multi ? `Average of ${tasks.length} of ${taskSet.length} task${taskSet.length === 1 ? "" : "s"} · ${runsWord(runs)}` : runsWord(runs),
             },
@@ -1056,9 +1056,9 @@ function defineOverviewCards(rows, configs) {
           onClick: (it) => openConfigPopup(it.key),
         }),
         table: multi
-          ? { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, ...taskSet.map((t) => ({ label: taskName(t).word, num: true })), { label: "Runs", num: true }, { label: "AEBench score", num: true }],
+          ? { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, ...taskSet.map((t) => ({ label: taskName(t).word, num: true })), { label: "Runs", num: true }, { label: "AE-bench score", num: true }],
               rows: list.map((x, i) => [i + 1, x.c.label, ...taskSet.map((t) => { const y = x.tasks.find((z) => z.t === t); return y ? pct(y.v) : "—"; }), x.runs, pct(x.v)]) }
-          : { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, { label: "Runs", num: true }, { label: "AEBench score", num: true }],
+          : { cols: [{ label: "Rank", num: true }, { label: "Configuration" }, { label: "Runs", num: true }, { label: "AE-bench score", num: true }],
               rows: list.map((x, i) => [i + 1, x.c.label, x.runs, pct(x.v)]) },
       };
     },
@@ -1185,7 +1185,7 @@ function defineOverviewCards(rows, configs) {
             : `<span><i class="dot" style="background:${providerColor(pv)}"></i>${esc(pv)}</span>`).join("")}</div>`,
         note: missing.length ? `Not plotted (no ${m.word} recorded): ${missing.join(", ")}.` : "",
         draw: (host) => scatterChart(host, {
-          aria: `Score against ${m.word}`, points: pts, xFmt: m.fmt, xTick: m.tick, xTitle: m.title, yTitle: "AEBench Score", quadrant: true, pareto: true,
+          aria: `Score against ${m.word}`, points: pts, xFmt: m.fmt, xTick: m.tick, xTitle: m.title, yTitle: "AE-bench Score", quadrant: true, pareto: true,
           onClick: (p) => openConfigPopup(p.key),
         }),
         table: { cols: [{ label: "Configuration" }, { label: "Score", num: true }, { label: m.title, num: true }, { label: "Runs", num: true }],

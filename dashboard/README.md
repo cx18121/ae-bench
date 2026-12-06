@@ -1,4 +1,4 @@
-# AEBench dashboard: local run tracker
+# AE-bench dashboard: local run tracker
 
 ```bash
 python3 dashboard/server.py        # http://127.0.0.1:8765

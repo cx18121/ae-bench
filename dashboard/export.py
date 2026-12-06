@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a static AEBench snapshot that any static host (Vercel) can serve.
+"""Export a static AE-bench snapshot that any static host (Vercel) can serve.
 
     python3 dashboard/export.py                 # writes run-output/aebench/
     cd run-output/aebench && vercel deploy      # protected preview URL
@@ -124,7 +124,7 @@ def main():
     total = 0
 
     # static assets, with the snapshot flag injected ahead of app.js
-    for name in ("app.css", "app.js"):
+    for name in ("app.css", "app.js", "favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
         shutil.copy2(S.STATIC / name, out / name)
     html = (S.STATIC / "index.html").read_text()
     flag = f'<script>window.AEBENCH_STATIC = {json.dumps({"at": at})};</script>\n  '
